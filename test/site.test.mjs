@@ -49,13 +49,18 @@ test('each page names its language and links both versions', () => {
 
 // Links may lead anywhere (the policy links each processor's own); what a page loads may not.
 test('nothing is loaded from another host', () => {
+  // Absolute (https://host) and protocol-relative (//host) addresses in anything the browser loads.
+  const loaded =
+    /(?:\s(?:src|srcset|poster)="|<link [^>]*href="|url\(["']?)(?:https?:)?\/\/([^/"'\s)]+)/g;
   for (const file of [...all, 'styles.css']) {
-    const hosts = [...readPage(file).matchAll(/(?:src="|<link [^>]*href=")https:\/\/([^/"]+)/g)]
+    const hosts = [...readPage(file).matchAll(loaded)]
       .map((m) => m[1])
       .filter((host) => host !== 'frostwise.app');
     assert.deepEqual([...new Set(hosts)], [], file);
   }
-  assert.doesNotMatch(readPage('styles.css'), /url\(["']?https?:/);
+  for (const html of ['<img src="//cdn.example/a.webp">', '<img srcset="https://cdn.example/a.webp 2x">']) {
+    assert.match(html, new RegExp(loaded.source), html);
+  }
 });
 
 test('the pages run no scripts', () => {
@@ -221,4 +226,46 @@ test('every character on the pages is in the fonts', () => {
       assert.ok(inFonts(char.codePointAt(0)), `${page}: ${char} U+${char.codePointAt(0).toString(16)}`);
     }
   }
+});
+
+// Width and height of a PNG or a lossy WebP, read from the file's header.
+function imageSize(path) {
+  const b = readFileSync(new URL(path, root));
+  if (b.toString('latin1', 1, 4) === 'PNG') return [b.readUInt32BE(16), b.readUInt32BE(20)];
+  assert.equal(b.toString('latin1', 12, 16), 'VP8 ', path);
+  return [b.readUInt16LE(26) & 0x3fff, b.readUInt16LE(28) & 0x3fff];
+}
+
+test('every image is as large as the page says', () => {
+  for (const page of all) {
+    const html = readPage(page);
+    for (const [img] of html.matchAll(/<img [^>]*>/g)) {
+      const [, src] = img.match(/src="\/([^"]+)"/);
+      const size = [img.match(/width="(\d+)"/)[1], img.match(/height="(\d+)"/)[1]].map(Number);
+      assert.deepEqual(imageSize(src), size, `${page} ${src}`);
+    }
+    const [, og] = html.match(/<meta property="og:image" content="https:\/\/frostwise\.app\/([^"]+)">/);
+    const ogSize = ['width', 'height'].map((side) =>
+      Number(html.match(new RegExp(`<meta property="og:image:${side}" content="(\\d+)">`))[1]),
+    );
+    assert.deepEqual(imageSize(og), ogSize, `${page} ${og}`);
+  }
+});
+
+test('the sitemap lists every page with its other language', () => {
+  const sitemap = readPage('sitemap.xml');
+  const entries = [...sitemap.matchAll(/<url>([\s\S]*?)<\/url>/g)].map(([, url]) => url);
+  const listed = entries.map((url) => url.match(/<loc>([^<]+)<\/loc>/)[1]);
+  const pageUrl = (page) => readPage(page).match(/<meta property="og:url" content="([^"]+)">/)[1];
+  assert.deepEqual(listed.toSorted(), all.map(pageUrl).toSorted());
+  for (const page of all) {
+    const entry = entries[listed.indexOf(pageUrl(page))];
+    const alternates = (text, pattern) => [...text.matchAll(pattern)].map((m) => `${m[1]} ${m[2]}`);
+    assert.deepEqual(
+      alternates(entry, /<xhtml:link rel="alternate" hreflang="([^"]+)" href="([^"]+)"\/>/g),
+      alternates(readPage(page), /<link rel="alternate" hreflang="([^"]+)" href="([^"]+)">/g),
+      page,
+    );
+  }
+  assert.match(readPage('robots.txt'), /^Sitemap: https:\/\/frostwise\.app\/sitemap\.xml$/m);
 });
