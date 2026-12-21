@@ -80,6 +80,16 @@ a {
   font-weight: 700;
 }
 
+/* The browser's own ring is a thin line that a cream page or the butter button nearly hides. */
+:focus-visible {
+  outline: 3px solid var(--forest);
+  outline-offset: 3px;
+}
+
+.hero :focus-visible {
+  outline-color: var(--butter);
+}
+
 /* Header */
 
 .hero {
@@ -344,7 +354,9 @@ summary {
   justify-content: space-between;
   gap: 16px;
   min-height: calc(var(--target) + 8px);
-  padding: 8px 0;
+  /* Room on each side for the focus ring, while the text stays in line with the column. */
+  margin: 0 -8px;
+  padding: 8px;
   font-weight: 700;
   cursor: pointer;
   list-style: none;
@@ -360,6 +372,11 @@ summary::after {
   font-size: 24px;
   line-height: 1;
   color: var(--forest);
+}
+
+/* Drawn inside, so the ring does not cover the first line of the answer under it. */
+summary:focus-visible {
+  outline-offset: -3px;
 }
 
 details[open] summary::after {
