@@ -87,7 +87,9 @@ test('each page shares a title, a description and an image', () => {
     const html = readPage(page);
     assert.match(html, /<meta property="og:title" content="[^"]+">/);
     assert.match(html, /<meta property="og:description" content="[^"]+">/);
-    assert.match(html, /<meta property="og:image" content="https:\/\/frostwise\.app\/og\.png">/);
+    const lang = page.startsWith('ru/') ? 'ru' : 'en';
+    assert.ok(html.includes(`<meta property="og:image" content="https://frostwise.app/og/${lang}.png">`), page);
+    assert.ok(existsSync(new URL(`og/${lang}.png`, root)), lang);
   }
 });
 
