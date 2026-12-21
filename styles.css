@@ -18,28 +18,28 @@
 }
 
 @font-face {
-  font-family: Lora;
+  font-family: 'Frostwise Serif';
   font-weight: 600;
   font-display: swap;
-  src: url('fonts/Lora-SemiBold.ttf') format('truetype');
+  src: url('fonts/FrostwiseSerif-SemiBold.woff2') format('woff2');
 }
 @font-face {
   font-family: Nunito;
   font-weight: 400;
   font-display: swap;
-  src: url('fonts/Nunito-Regular.ttf') format('truetype');
+  src: url('fonts/Nunito-Regular.woff2') format('woff2');
 }
 @font-face {
   font-family: Nunito;
   font-weight: 700;
   font-display: swap;
-  src: url('fonts/Nunito-Bold.ttf') format('truetype');
+  src: url('fonts/Nunito-Bold.woff2') format('woff2');
 }
 @font-face {
   font-family: Nunito;
   font-weight: 800;
   font-display: swap;
-  src: url('fonts/Nunito-ExtraBold.ttf') format('truetype');
+  src: url('fonts/Nunito-ExtraBold.woff2') format('woff2');
 }
 
 *,
@@ -123,7 +123,7 @@ a.wordmark {
 }
 
 h1 {
-  font-family: Lora, Georgia, serif;
+  font-family: 'Frostwise Serif', Georgia, serif;
   font-weight: 600;
   /* Two lines on a 320px phone in either language. */
   font-size: clamp(30px, 9.4vw, 36px);
@@ -207,7 +207,7 @@ section {
 
 h2 {
   margin: 0 0 12px;
-  font-family: Lora, Georgia, serif;
+  font-family: 'Frostwise Serif', Georgia, serif;
   font-weight: 600;
   font-size: 28px;
   line-height: 1.2;

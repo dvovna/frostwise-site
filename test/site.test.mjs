@@ -208,3 +208,17 @@ test('both free-for-good pages carry the same sections and lead home in their la
   assert.match(readPage(promises[0]), /<a class="wordmark" href="\/">/);
   assert.match(readPage(promises[1]), /<a class="wordmark" href="\/ru\/">/);
 });
+
+test('every character on the pages is in the fonts', () => {
+  const ranges = readPage('fonts/subset.txt')
+    .trim()
+    .split(',')
+    .map((r) => r.replace('U+', '').split('-').map((h) => parseInt(h, 16)));
+  const inFonts = (code) => ranges.some(([from, to = from]) => code >= from && code <= to);
+  for (const page of all) {
+    const text = readPage(page).replace(/<[^>]*>/g, ' ');
+    for (const char of new Set(text.replace(/\s/g, ''))) {
+      assert.ok(inFonts(char.codePointAt(0)), `${page}: ${char} U+${char.codePointAt(0).toString(16)}`);
+    }
+  }
+});
