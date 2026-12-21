@@ -329,6 +329,47 @@ section p {
   margin-top: 16px;
 }
 
+/* Questions: each answer opens under its question, without a script. */
+details {
+  border-top: 1px solid var(--hairline);
+}
+
+details:last-of-type {
+  border-bottom: 1px solid var(--hairline);
+}
+
+summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: calc(var(--target) + 8px);
+  padding: 8px 0;
+  font-weight: 700;
+  cursor: pointer;
+  list-style: none;
+}
+
+summary::-webkit-details-marker {
+  display: none;
+}
+
+summary::after {
+  content: '+';
+  flex: 0 0 auto;
+  font-size: 24px;
+  line-height: 1;
+  color: var(--forest);
+}
+
+details[open] summary::after {
+  content: '−';
+}
+
+details p {
+  margin: 0 0 16px;
+}
+
 /* Footer */
 
 .foot {

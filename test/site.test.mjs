@@ -23,6 +23,7 @@ test('both pages carry the same sections in the same order', () => {
       'harvest',
       'safe',
       'join',
+      'questions',
       'data',
     ]);
   }
