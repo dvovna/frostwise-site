@@ -17,6 +17,13 @@ npm test                     # structure and rules of every page
 npx --yes serve -l 4321 .    # look at it on http://localhost:4321
 ```
 
+The link preview, `og/en.png` and `og/ru.png` (1200×630), is drawn by `og/card.html`; `#ru` shows
+the Russian card. After a change, render both from `og/`:
+
+```bash
+for l in en ru; do f=; [ $l = ru ] && f='#ru'; "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --hide-scrollbars --force-device-scale-factor=1 --window-size=1200,630 --virtual-time-budget=3000 --screenshot="$PWD/$l.png" "file://$PWD/card.html$f"; done
+```
+
 `reachability/256k.bin` is fetched by the app's `server/scripts/reachability.mjs frostwise.app`
 to check the site opens from Russia and Belarus.
 
