@@ -111,7 +111,7 @@ const JOIN = [
 // Google Play lets an account install the test only after it is in the group and has opted in.
 test('both pages lead to the test in its three steps, in order', () => {
   for (const page of pages) {
-    const steps = section(page, 'join').split('<ol class="steps">')[1].split('</ol>')[0];
+    const steps = section(page, 'join').split('<ol class="steps" role="list">')[1].split('</ol>')[0];
     const links = [...steps.matchAll(/<a href="([^"]+)"/g)].map((m) => m[1]);
     assert.deepEqual(links, JOIN, page);
   }
