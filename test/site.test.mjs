@@ -5,7 +5,8 @@ import { test } from 'node:test';
 const root = new URL('../', import.meta.url);
 const pages = ['index.html', 'ru/index.html'];
 const policies = ['privacy/index.html', 'ru/privacy/index.html'];
-const all = [...pages, ...policies];
+const promises = ['free/index.html', 'ru/free/index.html'];
+const all = [...pages, ...policies, ...promises];
 
 function readPage(path) {
   return readFileSync(new URL(path, root), 'utf8');
@@ -22,6 +23,7 @@ test('each page names its language and links both versions', () => {
   const versions = [
     { en: 'index.html', ru: 'ru/index.html', path: '' },
     { en: 'privacy/index.html', ru: 'ru/privacy/index.html', path: 'privacy/' },
+    { en: 'free/index.html', ru: 'ru/free/index.html', path: 'free/' },
   ];
   for (const { en, ru, path } of versions) {
     assert.match(readPage(en), /<html lang="en">/);
@@ -175,4 +177,17 @@ test('both policies name the same processors', () => {
 test('the policy pages lead home in their language', () => {
   assert.match(readPage('privacy/index.html'), /<a class="wordmark" href="\/">/);
   assert.match(readPage('ru/privacy/index.html'), /<a class="wordmark" href="\/ru\/">/);
+});
+
+test('the home pages link the free-for-good page in their own language', () => {
+  assert.match(footer('index.html'), /<a href="\/free\/">/);
+  assert.match(footer('ru/index.html'), /<a href="\/ru\/free\/">/);
+});
+
+test('both free-for-good pages carry the same sections and lead home in their language', () => {
+  const ids = (html) => [...html.matchAll(/<section id="([^"]+)"/g)].map((m) => m[1]);
+  assert.deepEqual(ids(readPage(promises[0])), ['free', 'safe', 'paid', 'promise']);
+  assert.deepEqual(ids(readPage(promises[1])), ids(readPage(promises[0])));
+  assert.match(readPage(promises[0]), /<a class="wordmark" href="\/">/);
+  assert.match(readPage(promises[1]), /<a class="wordmark" href="\/ru\/">/);
 });
