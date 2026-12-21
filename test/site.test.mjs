@@ -293,3 +293,17 @@ test('every page names its icons, and they are the size they say', () => {
     assert.deepEqual(imageSize(src.slice(1)), sizes.split('x').map(Number), src);
   }
 });
+
+// The file a root-relative address is served from: a folder's address serves its index.html.
+const servedFile = (path) => (path.endsWith('/') ? `${path}index.html` : path).slice(1);
+
+test('every address on the site leads to a file, and every #anchor to an id there', () => {
+  for (const page of [...all, notFound]) {
+    for (const [, address] of readPage(page).matchAll(/(?:href|src)="(\/[^"]*)"/g)) {
+      const [path, anchor] = address.split('#');
+      const file = servedFile(path);
+      assert.ok(existsSync(new URL(file, root)), `${page}: ${address}`);
+      if (anchor) assert.ok(readPage(file).includes(`id="${anchor}"`), `${page}: ${address}`);
+    }
+  }
+});
