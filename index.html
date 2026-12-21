@@ -41,44 +41,61 @@
     </header>
     <main class="home">
       <section id="plan" class="feature wide">
-        <img class="phone" src="/img/en/plan.webp" width="540" height="960" alt="The garden plan: six beds, a greenhouse, berry bushes and an apple tree, with the Salad bed selected" loading="lazy">
+        <div class="plot plot-grass">
+          <img class="phone" src="/img/en/plan.webp" width="540" height="960" alt="The garden plan: six beds, a greenhouse, berry bushes and an apple tree, with the Salad bed selected" loading="lazy">
+        </div>
         <div class="feature-text">
           <h2>Draw the plot as it is</h2>
           <p>Beds of any shape, a greenhouse, paths, trees and bushes, in feet or metres. Move a bed with a finger, and every change saves itself.</p>
         </div>
       </section>
       <section id="planting" class="feature wide">
-        <img class="phone" src="/img/en/planting.webp" width="540" height="960" alt="Planting the Salad bed by squares: lettuce, radish, onion, dill and arugula, with the number of plants of each" loading="lazy">
+        <div class="plot plot-butter">
+          <img class="phone" src="/img/en/planting.webp" width="540" height="960" alt="Planting the Salad bed by squares: lettuce, radish, onion, dill and arugula, with the number of plants of each" loading="lazy">
+        </div>
         <div class="feature-text">
           <h2>Plant by squares or in rows</h2>
           <p>Tap a crop, then the squares. The app counts the plants and the seeds to buy, and says which crops grow well side by side.</p>
         </div>
       </section>
       <section id="dates" class="feature wide">
-        <img class="phone" src="/img/en/calendar.webp" width="540" height="960" alt="The season's calendar: when each crop starts indoors, grows and is harvested, between the last spring frost and the first autumn frost" loading="lazy">
+        <div class="plot plot-frost">
+          <img class="phone" src="/img/en/calendar.webp" width="540" height="960" alt="The season's calendar: when each crop starts indoors, grows and is harvested, between the last spring frost and the first autumn frost" loading="lazy">
+        </div>
         <div class="feature-text">
           <h2>Dates for your place, not a zone</h2>
           <p>The last spring frost and the first autumn frost come from long-term weather where your garden is, and you can correct them. Every sowing and planting date follows from them.</p>
         </div>
       </section>
       <section id="harvest" class="feature wide">
-        <img class="phone" src="/img/en/harvest.webp" width="540" height="960" alt="Harvest of the season: what each crop should give by the plan, with a place to record what it gave" loading="lazy">
+        <div class="plot plot-harvest">
+          <img class="phone" src="/img/en/harvest.webp" width="540" height="960" alt="Harvest of the season: what each crop should give by the plan, with a place to record what it gave" loading="lazy">
+        </div>
         <div class="feature-text">
           <h2>What your plan should yield</h2>
           <p>A rough harvest for each crop, with good care and ordinary weather. Write down what you picked and compare it next year.</p>
         </div>
       </section>
-      <section id="sources" class="wrap">
-        <h2>Where the dates come from</h2>
-        <p>Frost dates are worked out from the daily weather in your garden's area over the last ten years, from the ERA5-Land climate archive through Open-Meteo. If you know your garden is colder or warmer, correct them, and every date in the plan moves with them.</p>
-        <p>When to sow and plant out each crop, the temperatures at which it needs cover or shade, and the varieties offered come from published growing guides: university extension services in the United States, the Royal Horticultural Society, Ontario's Ministry of Agriculture, Russia's State Commission for Variety Testing, the National Academy of Sciences of Belarus, and Russian and Belarusian agricultural universities. The app lists every guide in Settings, under Crop data.</p>
-        <p class="note">A date is a guide, not a promise: the weather of the year can move it.</p>
+      <section id="sources" class="band">
+        <div class="wrap">
+          <h2>Where the dates come from</h2>
+          <figure class="season" role="img" aria-label="A season in the app: sowing indoors, then the garden, then the harvest, set between the last spring frost and the first autumn frost">
+            <span class="frost-mark frost-spring">Last spring frost</span>
+            <span class="frost-mark frost-autumn">First autumn frost</span>
+            <span class="phase phase-indoors">Indoors</span>
+            <span class="phase phase-garden">In the garden</span>
+            <span class="phase phase-harvest">Harvest</span>
+          </figure>
+          <p>Frost dates are worked out from the daily weather in your garden's area over the last ten years, from the ERA5-Land climate archive through Open-Meteo. If you know your garden is colder or warmer, correct them, and every date in the plan moves with them.</p>
+          <p>When to sow and plant out each crop, the temperatures at which it needs cover or shade, and the varieties offered come from published growing guides: university extension services in the United States, the Royal Horticultural Society, Ontario's Ministry of Agriculture, Russia's State Commission for Variety Testing, the National Academy of Sciences of Belarus, and Russian and Belarusian agricultural universities. The app lists every guide in Settings, under Crop data.</p>
+          <p class="note">A date is a guide, not a promise: the weather of the year can move it.</p>
+        </div>
       </section>
       <section id="safe" class="wrap">
         <h2>Free, and your garden stays put</h2>
         <p>No ads, and keeping your garden safe is never something to pay for. Reminders come at most once a day, and a frost in the forecast comes with a warning. Save a copy of the garden to a file, or sign in with Google to keep a copy in your Frostwise account. <a href="/free/">What stays free</a></p>
       </section>
-      <section id="join" class="wrap">
+      <section id="join" class="wrap panel">
         <h2>Join the test</h2>
         <p>The app is in a closed test on Google Play. Use the Google account you have on your phone:</p>
         <ol class="steps" role="list">
