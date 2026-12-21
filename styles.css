@@ -297,7 +297,8 @@ section p {
   }
 }
 
-/* The steps to the test: numbered cards, each one link as wide as the column. */
+/* The steps to the test: numbered cards, each one link as wide as the column. Without markers
+   Safari no longer reads it as a list, so the pages give the list role in HTML. */
 .steps {
   list-style: none;
   margin: 0;
@@ -320,6 +321,8 @@ section p {
 
 .steps a::before {
   content: counter(list-item);
+  /* The list already tells a screen reader the step's place; the number is for the eye. */
+  content: counter(list-item) / '';
   flex: 0 0 36px;
   height: 36px;
   border-radius: 50%;
@@ -368,6 +371,9 @@ summary::-webkit-details-marker {
 
 summary::after {
   content: '+';
+  /* Read aloud, the sign would be "plus" at the end of every question; the open state is
+     announced by the browser. The first line is for browsers without alternative text. */
+  content: '+' / '';
   flex: 0 0 auto;
   font-size: 24px;
   line-height: 1;
@@ -381,6 +387,7 @@ summary:focus-visible {
 
 details[open] summary::after {
   content: '−';
+  content: '−' / '';
 }
 
 details p {
