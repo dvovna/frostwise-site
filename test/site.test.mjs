@@ -280,3 +280,16 @@ test('a missing address leads home in both languages and stays out of search', (
   assert.doesNotMatch(html, /(?:href|src)="(?!\/|https:|mailto:)/);
   for (const link of ['/', '/#join', '/ru/', '/ru/#join']) assert.ok(html.includes(`href="${link}"`), link);
 });
+
+test('every page names its icons, and they are the size they say', () => {
+  for (const page of [...all, notFound]) {
+    const html = readPage(page);
+    assert.ok(html.includes('<link rel="apple-touch-icon" href="/icons/icon-180.png">'), page);
+    assert.ok(html.includes('<link rel="manifest" href="/site.webmanifest">'), page);
+  }
+  assert.deepEqual(imageSize('icons/icon-180.png'), [180, 180]);
+  const manifest = JSON.parse(readPage('site.webmanifest'));
+  for (const { src, sizes } of manifest.icons) {
+    assert.deepEqual(imageSize(src.slice(1)), sizes.split('x').map(Number), src);
+  }
+});
