@@ -11,6 +11,7 @@
   --forest: #2f4a34;
   --forest-text: #f3ecdd;
   --forest-text-muted: #cfd8c6;
+  --frost-text: #3e5873;
   --butter: #f2d9a0;
   --target: 48px;
   --gutter: 16px;
@@ -161,11 +162,25 @@ h1 {
 /* On the home page the hero's screen rises from the bottom edge: its lower part is cut, the top
    tells the story. */
 .hero-home {
+  position: relative;
   overflow: hidden;
   padding-bottom: 0;
 }
 
+/* The hills of the app's Today card: the hero ends in a cream slope, and the screen grows out of
+   it instead of being cut by a straight edge. */
+.hero-home::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 96px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 96' preserveAspectRatio='none'%3E%3Cpath d='M0 52C240 8 520 8 760 44S1220 86 1440 30V96H0Z' fill='%233B5A40'/%3E%3Cpath d='M0 80C320 44 640 52 940 76S1300 92 1440 66V96H0Z' fill='%23F3ECDD'/%3E%3C/svg%3E")
+    bottom / 100% 100% no-repeat;
+}
+
 .hero-body {
+  position: relative;
+  z-index: 1;
   display: grid;
   gap: 32px;
   justify-items: start;
@@ -180,6 +195,8 @@ h1 {
 }
 
 .hero-phone {
+  position: relative;
+  z-index: 0;
   width: min(260px, 70vw);
   justify-self: center;
   margin-bottom: -140px;
@@ -246,9 +263,38 @@ section p {
   gap: 24px;
 }
 
-.feature .phone {
-  width: min(240px, 64vw);
+/* Each screen grows out of a plot tinted with the app's own colour for what it shows. */
+.plot {
+  display: flex;
+  justify-content: center;
+  width: min(100%, 360px);
+  height: 320px;
   justify-self: center;
+  padding: 32px 32px 0;
+  overflow: hidden;
+  border-radius: 32px;
+}
+
+.plot-grass {
+  background: #e3e8d2;
+}
+
+.plot-butter {
+  background: #f6e7c4;
+}
+
+.plot-frost {
+  background: #dce5ec;
+}
+
+.plot-harvest {
+  background: #f4ded2;
+}
+
+.feature .phone {
+  width: 220px;
+  flex: none;
+  border-bottom: 0;
 }
 
 .feature-text {
@@ -262,7 +308,7 @@ section p {
   }
 
   .home > section:first-child {
-    padding-top: 120px;
+    padding-top: 72px;
   }
 
   .home > .wrap + .wrap {
@@ -270,21 +316,27 @@ section p {
   }
 
   .feature {
-    grid-template-columns: 280px minmax(0, 480px);
+    grid-template-columns: 420px minmax(0, 440px);
     justify-content: center;
     align-items: center;
-    gap: 80px;
+    gap: 72px;
+  }
+
+  .plot {
+    width: 100%;
+    height: 440px;
+    padding: 48px 48px 0;
   }
 
   .feature .phone {
-    width: 100%;
+    width: 280px;
   }
 
   .feature:nth-child(even of .feature) {
-    grid-template-columns: minmax(0, 480px) 280px;
+    grid-template-columns: minmax(0, 440px) 420px;
   }
 
-  .feature:nth-child(even of .feature) .phone {
+  .feature:nth-child(even of .feature) .plot {
     order: 2;
   }
 
@@ -294,6 +346,138 @@ section p {
 
   .feature-text p {
     font-size: 19px;
+  }
+}
+
+/* Where the dates come from: a paper band across the page, with a season drawn the way the
+   app's calendar draws it. */
+.band {
+  margin-top: 96px;
+  padding-bottom: 48px;
+  background: var(--paper);
+  border-block: 1px solid var(--hairline-soft);
+}
+
+.home > .band {
+  padding-top: 56px;
+}
+
+.season {
+  position: relative;
+  height: 244px;
+  margin: 24px 0 32px;
+  font-size: 15px;
+  line-height: 1.25;
+}
+
+.frost-mark {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  max-width: 68%;
+  color: var(--frost-text);
+  font-weight: 700;
+}
+
+.frost-spring {
+  left: 26%;
+  padding-left: 8px;
+  border-left: 2px dashed var(--frost-text);
+}
+
+/* The autumn label sits at the bottom, so the two labels never meet on a narrow phone. */
+.frost-autumn {
+  right: 16%;
+  max-width: 54%;
+  display: flex;
+  align-items: flex-end;
+  padding-right: 8px;
+  border-right: 2px dashed var(--frost-text);
+  text-align: right;
+}
+
+.phase {
+  position: absolute;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  padding-left: 12px;
+  border-radius: 10px;
+  border-left: 6px solid;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.phase-indoors {
+  top: 64px;
+  left: 0;
+  width: 26%;
+  background: #dce5ec;
+  border-color: #6f8fb3;
+  color: var(--frost-text);
+}
+
+.phase-garden {
+  top: 108px;
+  left: 26%;
+  width: 40%;
+  background: #e1e8d6;
+  border-color: #7fa36e;
+  color: var(--forest);
+}
+
+.phase-harvest {
+  top: 152px;
+  left: 56%;
+  width: 28%;
+  background: #f4ded2;
+  border-color: #c0643c;
+  color: #8a3e1e;
+}
+
+/* Joining the test: the forest of the hero again, so the page ends where it began. */
+.panel {
+  width: min(640px, 100% - 2 * var(--gutter));
+  margin-top: 64px;
+  padding: 32px 24px;
+  border-radius: 28px;
+  background: var(--forest);
+  color: var(--forest-text);
+}
+
+.home > .wrap.panel {
+  padding-top: 32px;
+}
+
+.panel .note {
+  color: var(--forest-text-muted);
+}
+
+.panel .note a {
+  color: var(--butter);
+}
+
+.panel :focus-visible {
+  outline-color: var(--butter);
+}
+
+@media (min-width: 820px) {
+  .band {
+    margin-top: 120px;
+  }
+
+  .home > .band {
+    padding-top: 80px;
+  }
+
+  .season {
+    height: 220px;
+    font-size: 16px;
+  }
+
+  .panel,
+  .home > .wrap.panel {
+    padding: 48px;
   }
 }
 
