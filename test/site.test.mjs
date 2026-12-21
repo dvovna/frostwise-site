@@ -7,6 +7,8 @@ const pages = ['index.html', 'ru/index.html'];
 const policies = ['privacy/index.html', 'ru/privacy/index.html'];
 const promises = ['free/index.html', 'ru/free/index.html'];
 const all = [...pages, ...policies, ...promises];
+// GitHub Pages answers any missing address with it; it shares nothing and is not indexed.
+const notFound = '404.html';
 
 function readPage(path) {
   return readFileSync(new URL(path, root), 'utf8');
@@ -53,7 +55,7 @@ test('nothing is loaded from another host', () => {
   // Absolute (https://host) and protocol-relative (//host) addresses in anything the browser loads.
   const loaded =
     /(?:\s(?:src|srcset|poster)="|<link [^>]*href="|url\(["']?)(?:https?:)?\/\/([^/"'\s)]+)/g;
-  for (const file of [...all, 'styles.css']) {
+  for (const file of [...all, notFound, 'styles.css']) {
     const hosts = [...readPage(file).matchAll(loaded)]
       .map((m) => m[1])
       .filter((host) => host !== 'frostwise.app');
@@ -65,7 +67,7 @@ test('nothing is loaded from another host', () => {
 });
 
 test('the pages run no scripts', () => {
-  for (const page of all) assert.doesNotMatch(readPage(page), /<script/);
+  for (const page of [...all, notFound]) assert.doesNotMatch(readPage(page), /<script/);
 });
 
 test('body text is at least 16px and targets at least 48px', () => {
@@ -221,7 +223,7 @@ test('every character on the pages is in the fonts', () => {
     .split(',')
     .map((r) => r.replace('U+', '').split('-').map((h) => parseInt(h, 16)));
   const inFonts = (code) => ranges.some(([from, to = from]) => code >= from && code <= to);
-  for (const page of all) {
+  for (const page of [...all, notFound]) {
     const text = readPage(page).replace(/<[^>]*>/g, ' ');
     for (const char of new Set(text.replace(/\s/g, ''))) {
       assert.ok(inFonts(char.codePointAt(0)), `${page}: ${char} U+${char.codePointAt(0).toString(16)}`);
@@ -269,4 +271,12 @@ test('the sitemap lists every page with its other language', () => {
     );
   }
   assert.match(readPage('robots.txt'), /^Sitemap: https:\/\/frostwise\.app\/sitemap\.xml$/m);
+});
+
+test('a missing address leads home in both languages and stays out of search', () => {
+  const html = readPage(notFound);
+  assert.match(html, /<meta name="robots" content="noindex">/);
+  // Served at any depth, so every address on it starts at the root.
+  assert.doesNotMatch(html, /(?:href|src)="(?!\/|https:|mailto:)/);
+  for (const link of ['/', '/#join', '/ru/', '/ru/#join']) assert.ok(html.includes(`href="${link}"`), link);
 });
