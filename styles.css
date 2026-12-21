@@ -6,14 +6,12 @@
   --hairline-soft: #e8ddc6;
   --outline-strong: #8e7b55;
   --ink: #26332a;
-  --ink-muted: #5e665a;
   --ink-soft: #6b6a5c;
   --eyebrow: #7a5c34;
   --forest: #2f4a34;
   --forest-text: #f3ecdd;
   --forest-text-muted: #cfd8c6;
   --butter: #f2d9a0;
-  --hint-good: #e1e8d6;
   --target: 48px;
   --gutter: 16px;
   --radius: 16px;
@@ -62,10 +60,19 @@ body {
   hyphens: auto;
 }
 
-.wrap {
-  max-width: 640px;
+.wrap,
+.wide {
   margin: 0 auto;
   padding: 0 var(--gutter);
+}
+
+.wrap {
+  max-width: 640px;
+}
+
+/* The home page's hero and screens; its text keeps the narrow column. */
+.wide {
+  max-width: 1040px;
 }
 
 a {
@@ -118,7 +125,8 @@ a.wordmark {
 h1 {
   font-family: Lora, Georgia, serif;
   font-weight: 600;
-  font-size: 36px;
+  /* Two lines on a 320px phone in either language. */
+  font-size: clamp(30px, 9.4vw, 36px);
   line-height: 1.15;
   margin: 24px 0 12px;
 }
@@ -140,114 +148,185 @@ h1 {
   text-decoration: none;
 }
 
+/* On the home page the hero's screen rises from the bottom edge: its lower part is cut, the top
+   tells the story. */
+.hero-home {
+  overflow: hidden;
+  padding-bottom: 0;
+}
+
+.hero-body {
+  display: grid;
+  gap: 32px;
+  justify-items: start;
+}
+
+.phone {
+  display: block;
+  height: auto;
+  border: 5px solid var(--forest);
+  border-radius: 28px;
+  background: var(--paper);
+}
+
+.hero-phone {
+  width: min(260px, 70vw);
+  justify-self: center;
+  margin-bottom: -140px;
+  border-color: var(--forest-text-muted);
+  border-bottom: 0;
+}
+
+@media (min-width: 820px) {
+  .hero-body {
+    grid-template-columns: minmax(0, 1fr) 300px;
+    align-items: end;
+    gap: 64px;
+  }
+
+  .hero-text {
+    padding-bottom: 120px;
+  }
+
+  h1 {
+    font-size: 52px;
+  }
+
+  .hero-phone {
+    width: 300px;
+    margin-top: 16px;
+    margin-bottom: -220px;
+  }
+}
+
 /* Sections */
 
 section {
   padding-top: 32px;
 }
 
-.eyebrow {
-  margin: 0 0 16px;
-  font-size: 14px;
-  font-weight: 800;
-  letter-spacing: 0.8px;
-  text-transform: uppercase;
-  color: var(--eyebrow);
+h2 {
+  margin: 0 0 12px;
+  font-family: Lora, Georgia, serif;
+  font-weight: 600;
+  font-size: 28px;
+  line-height: 1.2;
 }
 
-.points {
+section p {
+  margin: 0 0 12px;
+}
+
+/* The home page's rhythm: more room after the hero, less between the closing text sections. */
+.home > section {
+  padding-top: 56px;
+}
+
+.home > section:first-child {
+  padding-top: 72px;
+}
+
+.home > .wrap + .wrap {
+  padding-top: 40px;
+}
+
+/* A screen with what it shows: stacked on a phone, side by side and alternating on a wide screen. */
+.feature {
+  display: grid;
+  gap: 24px;
+}
+
+.feature .phone {
+  width: min(240px, 64vw);
+  justify-self: center;
+}
+
+.feature-text {
+  max-width: 480px;
+  justify-self: center;
+}
+
+@media (min-width: 820px) {
+  .home > section {
+    padding-top: 96px;
+  }
+
+  .home > section:first-child {
+    padding-top: 120px;
+  }
+
+  .home > .wrap + .wrap {
+    padding-top: 64px;
+  }
+
+  .feature {
+    grid-template-columns: 280px minmax(0, 480px);
+    justify-content: center;
+    align-items: center;
+    gap: 80px;
+  }
+
+  .feature .phone {
+    width: 100%;
+  }
+
+  .feature:nth-child(even of .feature) {
+    grid-template-columns: minmax(0, 480px) 280px;
+  }
+
+  .feature:nth-child(even of .feature) .phone {
+    order: 2;
+  }
+
+  h2 {
+    font-size: 34px;
+  }
+
+  .feature-text p {
+    font-size: 19px;
+  }
+}
+
+/* The steps to the test: numbered cards, each one link as wide as the column. */
+.steps {
   list-style: none;
   margin: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 16px;
-}
-
-.point {
-  display: flex;
-  gap: 16px;
-  align-items: flex-start;
-}
-
-.point p {
-  min-width: 0;
-  margin: 0;
-  color: var(--ink-muted);
-}
-
-.point strong {
-  display: block;
-  color: var(--ink);
-}
-
-.tile {
-  flex: 0 0 48px;
-  height: 48px;
-  border-radius: 12px;
-  background: var(--hint-good);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.tile svg {
-  width: 26px;
-  height: 26px;
-  fill: none;
-  stroke: var(--forest);
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.steps {
-  margin: 0 0 16px;
-  padding-left: 24px;
-  display: grid;
   gap: 8px;
 }
 
-.note {
-  margin: 0;
-  color: var(--ink-soft);
-}
-
-.form {
+.steps a {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: calc(var(--target) + 16px);
+  padding: 8px 16px;
   background: var(--paper);
   border: 1px solid var(--hairline);
   border-radius: var(--radius);
-  overflow: hidden;
+  text-decoration: none;
 }
 
-.form-frame {
-  display: block;
-  width: 100%;
-  height: 900px;
-  border: 0;
-}
-
-.form-link {
+.steps a::before {
+  content: counter(list-item);
+  flex: 0 0 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--forest);
+  color: var(--forest-text);
+  font-weight: 800;
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: var(--target);
-  padding: 8px 16px;
-  border-top: 1px solid var(--hairline-soft);
-  text-align: center;
 }
 
-.form-hint {
-  margin: 0 0 16px;
+.note {
   color: var(--ink-soft);
 }
 
-/* An inline link in a sentence, not the bar under the frame. */
-.form-hint .form-link {
-  display: inline;
-  min-height: 0;
-  padding: 0;
-  border: 0;
+.steps + .note {
+  margin-top: 16px;
 }
 
 /* Footer */
@@ -277,9 +356,6 @@ section {
 }
 
 .policy h2 {
-  margin: 0 0 12px;
-  font-family: Lora, Georgia, serif;
-  font-weight: 600;
   font-size: 24px;
   line-height: 1.25;
 }
@@ -290,12 +366,8 @@ section {
   font-weight: 800;
 }
 
-.policy p,
 .policy ul {
   margin: 0 0 12px;
-}
-
-.policy ul {
   padding-left: 24px;
 }
 

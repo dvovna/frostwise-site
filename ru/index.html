@@ -4,11 +4,11 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Frostwise — огород по вашим датам заморозков</title>
-    <meta name="description" content="План грядок и календарь посадок для вашего места. Бесплатно, без подписок. Бета-тест на Android в январе.">
+    <meta name="description" content="План грядок и календарь посадок для вашего места. Бесплатно, без обязательных подписок. Закрытый тест в Google Play уже идёт.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://frostwise.app/ru/">
     <meta property="og:title" content="Frostwise — огород по вашим датам заморозков">
-    <meta property="og:description" content="План грядок и календарь посадок для вашего места. Бесплатно, без подписок. Бета-тест на Android в январе.">
+    <meta property="og:description" content="План грядок и календарь посадок для вашего места. Бесплатно, без обязательных подписок. Закрытый тест в Google Play уже идёт.">
     <meta property="og:image" content="https://frostwise.app/og.png">
     <meta property="og:locale" content="ru_RU">
     <link rel="alternate" hreflang="en" href="https://frostwise.app/">
@@ -18,59 +18,72 @@
     <link rel="stylesheet" href="/styles.css">
   </head>
   <body>
-    <header class="hero">
-      <div class="wrap">
+    <header class="hero hero-home">
+      <div class="wide">
         <nav class="bar">
           <span class="wordmark">Frostwise</span>
           <a class="lang" href="/" hreflang="en" lang="en">English</a>
         </nav>
-        <h1>Огород по вашим датам заморозков</h1>
-        <p class="lead">План грядок и календарь посадок для вашего места. Бесплатно, без подписок.</p>
-        <a class="chip" href="#signup">Бета-тест в январе — запишитесь</a>
+        <div class="hero-body">
+          <div class="hero-text">
+            <h1>Огород по вашим датам заморозков</h1>
+            <p class="lead">План грядок и календарь посадок для вашего места, с делами на каждый день. Бесплатно, без обязательных подписок.</p>
+            <a class="chip" href="#join">Присоединиться к тесту в Google Play</a>
+          </div>
+          <img class="phone hero-phone" fetchpriority="high" src="/img/ru/today.webp" width="540" height="960" alt="Сегодня: девять дней после последнего заморозка, теплолюбивые можно высаживать, и главные дела дня с датами и грядками">
+        </div>
       </div>
     </header>
-    <main class="wrap">
-      <section id="what">
-        <h2 class="eyebrow">Что умеет</h2>
-        <ul class="points">
-          <li class="point">
-            <span class="tile" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21V11M12 11c0-4 3-7 8-7 0 5-3 8-8 7Zm0 3c0-3-2-5-6-5 0 4 2 6 6 5Z"/></svg></span>
-            <p><strong>План участка</strong> грядки любой формы, посадки по клеткам</p>
-          </li>
-          <li class="point">
-            <span class="tile" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2v20M3.3 7l17.4 10M3.3 17l17.4-10M9 3.5l3 2 3-2M9 20.5l3-2 3 2"/></svg></span>
-            <p><strong>Даты заморозков для вашего места</strong> по многолетней погоде, и их можно поправить</p>
-          </li>
-          <li class="point">
-            <span class="tile" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4l2-2Zm4 4h4"/></svg></span>
-            <p><strong>Напоминания и предупреждения о заморозках</strong> не больше одного напоминания в день</p>
-          </li>
-        </ul>
-      </section>
-      <section id="beta">
-        <h2 class="eyebrow">Как попасть в бета-тест</h2>
-        <ol class="steps">
-          <li>Оставьте ниже свой адрес Gmail</li>
-          <li>В январе мы пришлём ссылку на тест в Google Play</li>
-          <li>Пользуйтесь приложением две недели и расскажите, что мешает</li>
-        </ol>
-        <p class="note">Google Play пускает тестировщиков по аккаунту Google, поэтому мы просим адрес Gmail.</p>
-      </section>
-      <section id="signup">
-        <h2 class="eyebrow">Запись</h2>
-        <p class="form-hint">Форма пустая или просит войти? Пришли из Telegram, VK или Facebook? <a class="form-link" href="https://docs.google.com/forms/d/e/1FAIpQLSenQcG1S4xHIgITK16zReEzcNjp5z9NIffepPU142SHzd40rg/viewform" target="_blank" rel="noopener">Откройте форму в браузере</a>, например в Chrome.</p>
-        <div class="form">
-          <iframe class="form-frame" src="https://docs.google.com/forms/d/e/1FAIpQLSenQcG1S4xHIgITK16zReEzcNjp5z9NIffepPU142SHzd40rg/viewform?embedded=true" title="Форма записи" loading="lazy"></iframe>
-          <a class="form-link" href="https://docs.google.com/forms/d/e/1FAIpQLSenQcG1S4xHIgITK16zReEzcNjp5z9NIffepPU142SHzd40rg/viewform" target="_blank" rel="noopener">Открыть форму в новой вкладке</a>
+    <main class="home">
+      <section id="plan" class="feature wide">
+        <img class="phone" src="/img/ru/plan.webp" width="540" height="960" alt="План участка: шесть грядок, теплица, ягодные кусты и яблоня, выбрана грядка «Салат»" loading="lazy">
+        <div class="feature-text">
+          <h2>Участок как он есть</h2>
+          <p>Грядки любой формы, теплица, дорожки, деревья и кусты, в метрах или футах. Грядку можно передвинуть пальцем, а каждое изменение сохраняется само.</p>
         </div>
       </section>
-      <section id="data">
-        <h2 class="eyebrow">Ваши данные</h2>
-        <p class="note">Ваш адрес Google, страну и модель телефона мы храним в таблице Google, которую можем открыть только мы, чтобы пригласить вас в бета-тест и сообщить о запуске. После запуска список удаляем. Напишите на <a href="mailto:hello@frostwise.app">hello@frostwise.app</a>, и мы удалим вашу запись раньше.</p>
+      <section id="planting" class="feature wide">
+        <img class="phone" src="/img/ru/planting.webp" width="540" height="960" alt="Посадка на грядке «Салат» по клеткам: салат, редис, лук, укроп и руккола, с числом растений каждой культуры" loading="lazy">
+        <div class="feature-text">
+          <h2>Посадки по клеткам или рядами</h2>
+          <p>Выберите культуру и нажмите на клетки. Приложение посчитает растения и семена, которые нужно купить, и подскажет, какие культуры хорошо растут рядом.</p>
+        </div>
+      </section>
+      <section id="dates" class="feature wide">
+        <img class="phone" src="/img/ru/calendar.webp" width="540" height="960" alt="Календарь сезона: когда каждую культуру сеять на рассаду, когда она растёт и когда собирать урожай, между последним весенним и первым осенним заморозком" loading="lazy">
+        <div class="feature-text">
+          <h2>Сроки для вашего места, а не для региона</h2>
+          <p>Последний весенний и первый осенний заморозок считаются по многолетней погоде там, где ваш огород, и их можно поправить. От них считаются все сроки посева и высадки.</p>
+        </div>
+      </section>
+      <section id="harvest" class="feature wide">
+        <img class="phone" src="/img/ru/harvest.webp" width="540" height="960" alt="Урожай сезона: сколько каждая культура должна дать по плану, и где записать, сколько дала" loading="lazy">
+        <div class="feature-text">
+          <h2>Какой урожай должен дать план</h2>
+          <p>Примерный урожай каждой культуры при хорошем уходе и обычной погоде. Запишите, сколько собрали, и сравните на следующий год.</p>
+        </div>
+      </section>
+      <section id="safe" class="wrap">
+        <h2>Бесплатно, и огород не потеряется</h2>
+        <p>Рекламы нет, а за сохранность огорода платить не придётся никогда. Напоминания приходят не чаще раза в день, а о заморозке в прогнозе приложение предупредит заранее. Копию огорода можно сохранить в файл, а если войти через Google, копия будет храниться в вашем аккаунте Frostwise. <a href="/ru/free/">Что останется бесплатным</a></p>
+      </section>
+      <section id="join" class="wrap">
+        <h2>Как попасть в тест</h2>
+        <p>Приложение проходит закрытый тест в Google Play. Нужен тот аккаунт Google, который у вас на телефоне:</p>
+        <ol class="steps">
+          <li><a href="https://groups.google.com/g/frostwise-testers" target="_blank" rel="noopener">Вступите в группу тестировщиков</a></li>
+          <li><a href="https://play.google.com/apps/testing/com.dvovna.gardenplanner" target="_blank" rel="noopener">Станьте тестировщиком в Google Play</a></li>
+          <li><a href="https://play.google.com/store/apps/details?id=com.dvovna.gardenplanner" target="_blank" rel="noopener">Установите приложение</a></li>
+        </ol>
+        <p class="note">Google Play показывает приложение только аккаунтам из группы, поэтому ссылка на установку работает после первых двух шагов. Пользуйтесь приложением две недели и напишите на <a href="mailto:hello@frostwise.app">hello@frostwise.app</a>, что мешает.</p>
+      </section>
+      <section id="data" class="wrap">
+        <h2>Ваши данные</h2>
+        <p class="note">Когда вы вступаете в группу, Google показывает нам адрес, с которым вы вступили. Он нужен нам только для теста, а выйти из группы можно в любой момент. Что хранит само приложение, написано в <a href="/ru/privacy/">политике конфиденциальности</a>.</p>
       </section>
     </main>
     <footer class="wrap foot">
-      <span>Android, весна 2027</span>
+      <span>Google Play, февраль 2027</span>
       <a href="mailto:hello@frostwise.app">hello@frostwise.app</a>
       <a href="/ru/privacy/">Конфиденциальность</a>
       <a href="/ru/free/">Бесплатно навсегда</a>

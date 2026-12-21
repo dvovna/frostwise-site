@@ -1,5 +1,8 @@
 # Sign-up forms
 
+Used before the closed test opened in December 2026. The site no longer links them; both should be
+closed to new answers in Google Forms, and the sheet is deleted after the launch, as the privacy policy says.
+
 Two Google Forms, English and Russian, made under the owner's Google account. Both send their
 answers to one Google Sheet. Google Play lets closed-test testers in by their Google account, so
 the forms collect the signed-in, verified address rather than a typed one.
@@ -47,10 +50,3 @@ this Google address.
 
 **Сообщение после отправки:** Спасибо! В январе мы пришлём ссылку на бета-тест в Google Play на
 этот адрес Google.
-
-## Linking a form to the site
-
-**Send → `<>` (Embed HTML)** shows an iframe whose `src` ends with `viewform?embedded=true`. The
-iframe in `index.html` (English) or `ru/index.html` (Russian) takes that address; the
-`form-link` under it takes the same address without `?embedded=true`. `npm test` checks that both
-pages link a form and that the two forms differ.
