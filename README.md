@@ -6,13 +6,14 @@ testers group, the opt-in page and the store listing. The sign-up forms used bef
 in `FORMS.md`; the site no longer links them.
 The privacy policy of the app and the site is at `/privacy/` and `/ru/privacy/`; the app's
 Data safety answers in Play Console match it (`docs/play-console.md` in the app repository).
+What stays free is promised at `/free/` and `/ru/free/`.
 
 Plain HTML and CSS served by GitHub Pages with the custom domain in `CNAME`: no build step, no
 scripts, nothing loaded from another host. Colours and fonts follow the app's
 Warm Garden tokens; the fonts are Lora and Nunito under the SIL Open Font License (`fonts/`).
 
 ```bash
-npm test                     # structure and rules of both pages
+npm test                     # structure and rules of every page
 npx --yes serve -l 4321 .    # look at it on http://localhost:4321
 ```
 

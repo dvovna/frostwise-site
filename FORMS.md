@@ -1,7 +1,7 @@
 # Sign-up forms
 
-Used before the closed test opened in December 2026. The site no longer links them; they stay
-closed to new answers, and the sheet is deleted after the launch, as the privacy policy says.
+Used before the closed test opened in December 2026. The site no longer links them; both should be
+closed to new answers in Google Forms, and the sheet is deleted after the launch, as the privacy policy says.
 
 Two Google Forms, English and Russian, made under the owner's Google account. Both send their
 answers to one Google Sheet. Google Play lets closed-test testers in by their Google account, so
