@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { test } from 'node:test';
 
 const root = new URL('../', import.meta.url);
@@ -15,7 +15,15 @@ function readPage(path) {
 test('both pages carry the same sections in the same order', () => {
   const ids = (html) => [...html.matchAll(/<section id="([^"]+)"/g)].map((m) => m[1]);
   for (const page of pages) {
-    assert.deepEqual(ids(readPage(page)), ['what', 'beta', 'signup', 'data']);
+    assert.deepEqual(ids(readPage(page)), [
+      'plan',
+      'planting',
+      'dates',
+      'harvest',
+      'safe',
+      'join',
+      'data',
+    ]);
   }
 });
 
@@ -38,11 +46,11 @@ test('each page names its language and links both versions', () => {
 });
 
 // Links may lead anywhere (the policy links each processor's own); what a page loads may not.
-test('nothing is loaded from another host but the form', () => {
+test('nothing is loaded from another host', () => {
   for (const file of [...all, 'styles.css']) {
     const hosts = [...readPage(file).matchAll(/(?:src="|<link [^>]*href=")https:\/\/([^/"]+)/g)]
       .map((m) => m[1])
-      .filter((host) => host !== 'frostwise.app' && host !== 'docs.google.com');
+      .filter((host) => host !== 'frostwise.app');
     assert.deepEqual([...new Set(hosts)], [], file);
   }
   assert.doesNotMatch(readPage('styles.css'), /url\(["']?https?:/);
@@ -82,31 +90,38 @@ test('each page shares a title, a description and an image', () => {
   }
 });
 
-test('the form has a plain link beside its frame', () => {
+const JOIN = [
+  'https://groups.google.com/g/frostwise-testers',
+  'https://play.google.com/apps/testing/com.dvovna.gardenplanner',
+  'https://play.google.com/store/apps/details?id=com.dvovna.gardenplanner',
+];
+
+// Google Play lets an account install the test only after it is in the group and has opted in.
+test('both pages lead to the test in its three steps, in order', () => {
   for (const page of pages) {
-    const signup = readPage(page).split('<section id="signup"')[1].split('</section>')[0];
-    assert.match(signup, /<iframe class="form-frame"/);
-    assert.match(signup, /<a class="form-link"/);
+    const steps = section(page, 'join').split('<ol class="steps">')[1].split('</ol>')[0];
+    const links = [...steps.matchAll(/<a href="([^"]+)"/g)].map((m) => m[1]);
+    assert.deepEqual(links, JOIN, page);
   }
 });
 
-test('both forms are linked, each in its own language', () => {
-  const form = /https:\/\/docs\.google\.com\/forms\/d\/e\/([\w-]+)\/viewform/g;
-  const en = [...readPage('index.html').matchAll(form)].map((m) => m[1]);
-  const ru = [...readPage('ru/index.html').matchAll(form)].map((m) => m[1]);
-  assert.equal(new Set(en).size, 1);
-  assert.equal(new Set(ru).size, 1);
-  assert.notEqual(en[0], ru[0]);
-  for (const page of pages) assert.doesNotMatch(readPage(page), /FORM_URL_/);
+test('the hero leads to the steps', () => {
+  for (const page of pages) assert.match(readPage(page), /<a class="chip" href="#join">/);
 });
 
-test('a way out of a blank or sign-in frame comes before the frame', () => {
-  for (const page of pages) {
-    const signup = readPage(page).split('<section id="signup"')[1].split('</section>')[0];
-    const hint = signup.indexOf('<p class="form-hint">');
-    assert.ok(hint !== -1 && hint < signup.indexOf('<iframe'), page);
-    assert.match(signup.slice(hint, signup.indexOf('<iframe')), /<a class="form-link"/);
-  }
+test('both pages show the same screens, each in its own language, with a description', () => {
+  const shots = (page, lang) =>
+    [...readPage(page).matchAll(/<img [^>]*src="\/img\/(\w+)\/(\w+)\.webp"[^>]* alt="([^"]+)"/g)].map(
+      ([, folder, name, alt]) => {
+        assert.equal(folder, lang, page);
+        assert.ok(alt.length > 20, `${page} ${name}`);
+        assert.ok(existsSync(new URL(`img/${lang}/${name}.webp`, root)), `${lang}/${name}`);
+        return name;
+      },
+    );
+  const en = shots('index.html', 'en');
+  assert.deepEqual(en, ['today', 'plan', 'planting', 'calendar', 'harvest']);
+  assert.deepEqual(shots('ru/index.html', 'ru'), en);
 });
 
 test('the domain file names frostwise.app', () => {

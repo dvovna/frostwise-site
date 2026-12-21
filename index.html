@@ -4,11 +4,11 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Frostwise — your garden by your frost dates</title>
-    <meta name="description" content="A plan of your beds and a planting calendar for your exact place. Free, no subscriptions. Beta test on Android in January.">
+    <meta name="description" content="A plan of your beds and a planting calendar for your exact place. Free, no subscriptions. The closed test on Google Play is open now.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://frostwise.app/">
     <meta property="og:title" content="Frostwise — your garden by your frost dates">
-    <meta property="og:description" content="A plan of your beds and a planting calendar for your exact place. Free, no subscriptions. Beta test on Android in January.">
+    <meta property="og:description" content="A plan of your beds and a planting calendar for your exact place. Free, no subscriptions. The closed test on Google Play is open now.">
     <meta property="og:image" content="https://frostwise.app/og.png">
     <meta property="og:locale" content="en_US">
     <link rel="alternate" hreflang="en" href="https://frostwise.app/">
@@ -19,58 +19,71 @@
   </head>
   <body>
     <header class="hero">
-      <div class="wrap">
+      <div class="wide">
         <nav class="bar">
           <span class="wordmark">Frostwise</span>
           <a class="lang" href="/ru/" hreflang="ru" lang="ru">Русский</a>
         </nav>
-        <h1>Your garden by your frost dates</h1>
-        <p class="lead">A plan of your beds and a planting calendar for your exact place. Free, no subscriptions.</p>
-        <a class="chip" href="#signup">Beta test in January — sign up</a>
+        <div class="hero-body">
+          <div class="hero-text">
+            <h1>Your garden by your frost dates</h1>
+            <p class="lead">A plan of your beds and a planting calendar for your exact place, with the day's tasks. Free, no subscriptions.</p>
+            <a class="chip" href="#join">Join the test on Google Play</a>
+          </div>
+          <img class="phone hero-phone" src="/img/en/today.webp" width="540" height="960" alt="Today: eight days since the last frost, so tender crops can go out, and the day's tasks with their dates and beds">
+        </div>
       </div>
     </header>
-    <main class="wrap">
-      <section id="what">
-        <h2 class="eyebrow">What it does</h2>
-        <ul class="points">
-          <li class="point">
-            <span class="tile" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21V11M12 11c0-4 3-7 8-7 0 5-3 8-8 7Zm0 3c0-3-2-5-6-5 0 4 2 6 6 5Z"/></svg></span>
-            <p><strong>Plot plan</strong> beds of any shape, planting by squares</p>
-          </li>
-          <li class="point">
-            <span class="tile" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2v20M3.3 7l17.4 10M3.3 17l17.4-10M9 3.5l3 2 3-2M9 20.5l3-2 3 2"/></svg></span>
-            <p><strong>Frost dates for your place</strong> from long-term weather, and you can correct them</p>
-          </li>
-          <li class="point">
-            <span class="tile" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4l2-2Zm4 4h4"/></svg></span>
-            <p><strong>Reminders and frost warnings</strong> at most one reminder a day</p>
-          </li>
-        </ul>
-      </section>
-      <section id="beta">
-        <h2 class="eyebrow">How to join the beta</h2>
-        <ol class="steps">
-          <li>Leave your Gmail address below</li>
-          <li>In January we send you a link to the test on Google Play</li>
-          <li>Use the app for two weeks and tell us what gets in the way</li>
-        </ol>
-        <p class="note">Google Play lets testers in by their Google account, so we ask for a Gmail address.</p>
-      </section>
-      <section id="signup">
-        <h2 class="eyebrow">Sign up</h2>
-        <p class="form-hint">Form blank or asking you to sign in? Came here from Telegram, VK or Facebook? <a class="form-link" href="https://docs.google.com/forms/d/e/1FAIpQLSfEmBC6Qk20G_iKcZBhZphVHSjhlrjrxqHFV7CmTz7oY4Jwbg/viewform" target="_blank" rel="noopener">Open the form in your browser</a>, Chrome for example.</p>
-        <div class="form">
-          <iframe class="form-frame" src="https://docs.google.com/forms/d/e/1FAIpQLSfEmBC6Qk20G_iKcZBhZphVHSjhlrjrxqHFV7CmTz7oY4Jwbg/viewform?embedded=true" title="Sign-up form" loading="lazy"></iframe>
-          <a class="form-link" href="https://docs.google.com/forms/d/e/1FAIpQLSfEmBC6Qk20G_iKcZBhZphVHSjhlrjrxqHFV7CmTz7oY4Jwbg/viewform" target="_blank" rel="noopener">Open the form in a new tab</a>
+    <main>
+      <section id="plan" class="feature wide">
+        <img class="phone" src="/img/en/plan.webp" width="540" height="960" alt="The garden plan: six beds, a greenhouse, berry bushes and an apple tree, with the Salad bed selected" loading="lazy">
+        <div class="feature-text">
+          <h2>Draw the plot as it is</h2>
+          <p>Beds of any shape, a greenhouse, paths, trees and bushes, in feet or metres. Move a bed with a finger, and every change saves itself.</p>
         </div>
       </section>
-      <section id="data">
-        <h2 class="eyebrow">Your data</h2>
-        <p class="note">We keep your Google address, country and phone model in a Google Sheet only we can open, to invite you to the beta and tell you about the launch. We delete the list after the launch. Write to <a href="mailto:hello@frostwise.app">hello@frostwise.app</a> and we delete your entry sooner.</p>
+      <section id="planting" class="feature wide">
+        <img class="phone" src="/img/en/planting.webp" width="540" height="960" alt="Planting the Salad bed by squares: lettuce, radish, onion, dill and arugula, with the number of plants of each" loading="lazy">
+        <div class="feature-text">
+          <h2>Plant by squares or in rows</h2>
+          <p>Tap a crop, then the squares. The app counts the plants and the seeds to buy, and says which crops grow well side by side.</p>
+        </div>
+      </section>
+      <section id="dates" class="feature wide">
+        <img class="phone" src="/img/en/calendar.webp" width="540" height="960" alt="The season's calendar: when each crop starts indoors, grows and is harvested, between the last spring frost and the first autumn frost" loading="lazy">
+        <div class="feature-text">
+          <h2>Dates for your place, not a zone</h2>
+          <p>The last spring frost and the first autumn frost come from long-term weather where your garden is, and you can correct them. Every sowing and planting date follows from them.</p>
+        </div>
+      </section>
+      <section id="harvest" class="feature wide">
+        <img class="phone" src="/img/en/harvest.webp" width="540" height="960" alt="Harvest of the season: what each crop should give by the plan, with a place to record what it gave" loading="lazy">
+        <div class="feature-text">
+          <h2>See what the plan should give</h2>
+          <p>A rough harvest for each crop, with good care and ordinary weather. Write down what you picked and compare it next year.</p>
+        </div>
+      </section>
+      <section id="safe" class="wrap">
+        <h2>Free, and your garden stays put</h2>
+        <p>No subscriptions and no ads. Reminders come at most once a day, and a cold night ahead comes with a warning. Keep a copy of the garden in a file, or sign in and keep one in your Google account. <a href="/free/">What stays free</a></p>
+      </section>
+      <section id="join" class="wrap">
+        <h2>Join the test</h2>
+        <p>The app is in a closed test on Google Play. Use the Google account you have on your phone:</p>
+        <ol class="steps">
+          <li><a href="https://groups.google.com/g/frostwise-testers" target="_blank" rel="noopener">Join the testers group</a></li>
+          <li><a href="https://play.google.com/apps/testing/com.dvovna.gardenplanner" target="_blank" rel="noopener">Become a tester on Google Play</a></li>
+          <li><a href="https://play.google.com/store/apps/details?id=com.dvovna.gardenplanner" target="_blank" rel="noopener">Install the app</a></li>
+        </ol>
+        <p class="note">Google Play shows the app only to accounts in the group, so the install link works after the first two steps. Use the app for two weeks and write to <a href="mailto:hello@frostwise.app">hello@frostwise.app</a> about whatever gets in the way.</p>
+      </section>
+      <section id="data" class="wrap">
+        <h2>Your data</h2>
+        <p class="note">When you join the group, Google shows us the address you joined with. We use it only for the test, and you can leave the group whenever you like. What the app keeps is in the <a href="/privacy/">privacy policy</a>.</p>
       </section>
     </main>
     <footer class="wrap foot">
-      <span>Android, spring 2027</span>
+      <span>Google Play, February 2027</span>
       <a href="mailto:hello@frostwise.app">hello@frostwise.app</a>
       <a href="/privacy/">Privacy</a>
       <a href="/free/">Free for good</a>
