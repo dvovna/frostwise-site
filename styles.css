@@ -6,14 +6,12 @@
   --hairline-soft: #e8ddc6;
   --outline-strong: #8e7b55;
   --ink: #26332a;
-  --ink-muted: #5e665a;
   --ink-soft: #6b6a5c;
   --eyebrow: #7a5c34;
   --forest: #2f4a34;
   --forest-text: #f3ecdd;
   --forest-text-muted: #cfd8c6;
   --butter: #f2d9a0;
-  --hint-good: #e1e8d6;
   --target: 48px;
   --gutter: 16px;
   --radius: 16px;
@@ -62,10 +60,19 @@ body {
   hyphens: auto;
 }
 
-.wrap {
-  max-width: 640px;
+.wrap,
+.wide {
   margin: 0 auto;
   padding: 0 var(--gutter);
+}
+
+.wrap {
+  max-width: 640px;
+}
+
+/* The home page's hero and screens; its text keeps the narrow column. */
+.wide {
+  max-width: 1040px;
 }
 
 a {
@@ -141,30 +148,17 @@ h1 {
   text-decoration: none;
 }
 
-/* A wider column for the hero and the screens; text keeps the narrow one. */
-.wide {
-  max-width: 1040px;
-  margin: 0 auto;
-  padding: 0 var(--gutter);
+/* On the home page the hero's screen rises from the bottom edge: its lower part is cut, the top
+   tells the story. */
+.hero-home {
+  overflow: hidden;
+  padding-bottom: 0;
 }
 
 .hero-body {
   display: grid;
   gap: 32px;
   justify-items: start;
-}
-
-/* The hero's screen rises from the bottom edge: its lower part is cut, the top tells the story. */
-.hero:has(.hero-body) {
-  overflow: hidden;
-  padding-bottom: 0;
-}
-
-.hero-phone {
-  width: min(260px, 70vw);
-  justify-self: center;
-  margin-bottom: -140px;
-  border-bottom: 0;
 }
 
 .phone {
@@ -175,8 +169,12 @@ h1 {
   background: var(--paper);
 }
 
-.hero .phone {
+.hero-phone {
+  width: min(260px, 70vw);
+  justify-self: center;
+  margin-bottom: -140px;
   border-color: var(--forest-text-muted);
+  border-bottom: 0;
 }
 
 @media (min-width: 820px) {
@@ -204,7 +202,7 @@ h1 {
 /* Sections */
 
 section {
-  padding-top: 48px;
+  padding-top: 32px;
 }
 
 h2 {
@@ -217,6 +215,19 @@ h2 {
 
 section p {
   margin: 0 0 12px;
+}
+
+/* The home page's rhythm: more room after the hero, less between the closing text sections. */
+.home > section {
+  padding-top: 56px;
+}
+
+.home > section:first-child {
+  padding-top: 72px;
+}
+
+.home > .wrap + .wrap {
+  padding-top: 40px;
 }
 
 /* A screen with what it shows: stacked on a phone, side by side and alternating on a wide screen. */
@@ -232,15 +243,20 @@ section p {
 
 .feature-text {
   max-width: 480px;
-}
-
-#plan {
-  padding-top: 72px;
+  justify-self: center;
 }
 
 @media (min-width: 820px) {
-  #plan {
+  .home > section {
+    padding-top: 96px;
+  }
+
+  .home > section:first-child {
     padding-top: 120px;
+  }
+
+  .home > .wrap + .wrap {
+    padding-top: 64px;
   }
 
   .feature {
@@ -248,19 +264,18 @@ section p {
     justify-content: center;
     align-items: center;
     gap: 80px;
-    padding-top: 80px;
   }
 
   .feature .phone {
-    width: 280px;
+    width: 100%;
   }
 
-  .feature:nth-of-type(even) .phone {
-    order: 2;
-  }
-
-  .feature:nth-of-type(even) {
+  .feature:nth-child(even of .feature) {
     grid-template-columns: minmax(0, 480px) 280px;
+  }
+
+  .feature:nth-child(even of .feature) .phone {
+    order: 2;
   }
 
   h2 {
@@ -269,15 +284,6 @@ section p {
 
   .feature-text p {
     font-size: 19px;
-  }
-
-  #safe {
-    padding-top: 112px;
-  }
-
-  #join,
-  #data {
-    padding-top: 64px;
   }
 }
 
@@ -288,18 +294,13 @@ section p {
   padding: 0;
   display: grid;
   gap: 8px;
-  counter-reset: step;
-}
-
-.steps li {
-  counter-increment: step;
 }
 
 .steps a {
   display: flex;
   align-items: center;
   gap: 16px;
-  min-height: 64px;
+  min-height: calc(var(--target) + 16px);
   padding: 8px 16px;
   background: var(--paper);
   border: 1px solid var(--hairline);
@@ -308,7 +309,7 @@ section p {
 }
 
 .steps a::before {
-  content: counter(step);
+  content: counter(list-item);
   flex: 0 0 36px;
   height: 36px;
   border-radius: 50%;
@@ -324,7 +325,6 @@ section p {
   color: var(--ink-soft);
 }
 
-.note + .steps,
 .steps + .note {
   margin-top: 16px;
 }
@@ -356,9 +356,6 @@ section p {
 }
 
 .policy h2 {
-  margin: 0 0 12px;
-  font-family: Lora, Georgia, serif;
-  font-weight: 600;
   font-size: 24px;
   line-height: 1.25;
 }
@@ -369,12 +366,8 @@ section p {
   font-weight: 800;
 }
 
-.policy p,
 .policy ul {
   margin: 0 0 12px;
-}
-
-.policy ul {
   padding-left: 24px;
 }
 

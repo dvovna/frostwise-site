@@ -12,8 +12,9 @@ function readPage(path) {
   return readFileSync(new URL(path, root), 'utf8');
 }
 
+const ids = (html) => [...html.matchAll(/<section id="([^"]+)"/g)].map((m) => m[1]);
+
 test('both pages carry the same sections in the same order', () => {
-  const ids = (html) => [...html.matchAll(/<section id="([^"]+)"/g)].map((m) => m[1]);
   for (const page of pages) {
     assert.deepEqual(ids(readPage(page)), [
       'plan',
@@ -142,7 +143,6 @@ test('the home pages link the policy in their own language', () => {
 });
 
 test('both policies carry the same sections in the same order', () => {
-  const ids = (html) => [...html.matchAll(/<section id="([^"]+)"/g)].map((m) => m[1]);
   const en = ids(readPage(policies[0]));
   assert.deepEqual(en, [
     'summary',
@@ -200,7 +200,6 @@ test('the home pages link the free-for-good page in their own language', () => {
 });
 
 test('both free-for-good pages carry the same sections and lead home in their language', () => {
-  const ids = (html) => [...html.matchAll(/<section id="([^"]+)"/g)].map((m) => m[1]);
   assert.deepEqual(ids(readPage(promises[0])), ['free', 'safe', 'paid', 'promise']);
   assert.deepEqual(ids(readPage(promises[1])), ids(readPage(promises[0])));
   assert.match(readPage(promises[0]), /<a class="wordmark" href="\/">/);
