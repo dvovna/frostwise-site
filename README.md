@@ -11,6 +11,12 @@ What stays free is promised at `/free/` and `/ru/free/`.
 Plain HTML and CSS served by GitHub Pages with the custom domain in `CNAME`: no build step, no
 scripts, nothing loaded from another host. Colours and fonts follow the app's
 Warm Garden tokens; the fonts are Lora and Nunito under the SIL Open Font License (`fonts/`).
+They are served as WOFF2 cut down to the characters in `fonts/subset.txt` (Latin and Cyrillic).
+Lora's licence reserves its name for the original, so the cut-down copy is named Frostwise Serif.
+A page that needs a character outside the list fails `npm test`; add it and cut the fonts again
+from the original TTFs (github.com/cyrealtype/Lora-Cyrillic, github.com/googlefonts/nunito) with
+fontTools: `pyftsubset <font>.ttf --unicodes-file=fonts/subset.txt --layout-features+=tnum,onum,case
+--flavor=woff2`, then rename Lora's family to Frostwise Serif in its name table.
 
 ```bash
 npm test                     # structure and rules of every page
