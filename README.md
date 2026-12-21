@@ -30,6 +30,8 @@ the Russian card. After a change, render both from `og/`:
 for l in en ru; do f=; [ $l = ru ] && f='#ru'; "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --hide-scrollbars --force-device-scale-factor=1 --window-size=1200,630 --virtual-time-budget=3000 --screenshot="$PWD/$l.png" "file://$PWD/card.html$f"; done
 ```
 
+`sitemap.xml` lists the six pages with their other language; `robots.txt` points to it.
+
 `reachability/256k.bin` is fetched by the app's `server/scripts/reachability.mjs frostwise.app`
 to check the site opens from Russia and Belarus.
 

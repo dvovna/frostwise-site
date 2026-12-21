@@ -251,3 +251,21 @@ test('every image is as large as the page says', () => {
     assert.deepEqual(imageSize(og), ogSize, `${page} ${og}`);
   }
 });
+
+test('the sitemap lists every page with its other language', () => {
+  const sitemap = readPage('sitemap.xml');
+  const entries = [...sitemap.matchAll(/<url>([\s\S]*?)<\/url>/g)].map(([, url]) => url);
+  const listed = entries.map((url) => url.match(/<loc>([^<]+)<\/loc>/)[1]);
+  const pageUrl = (page) => readPage(page).match(/<meta property="og:url" content="([^"]+)">/)[1];
+  assert.deepEqual(listed.toSorted(), all.map(pageUrl).toSorted());
+  for (const page of all) {
+    const entry = entries[listed.indexOf(pageUrl(page))];
+    const alternates = (text, pattern) => [...text.matchAll(pattern)].map((m) => `${m[1]} ${m[2]}`);
+    assert.deepEqual(
+      alternates(entry, /<xhtml:link rel="alternate" hreflang="([^"]+)" href="([^"]+)"\/>/g),
+      alternates(readPage(page), /<link rel="alternate" hreflang="([^"]+)" href="([^"]+)">/g),
+      page,
+    );
+  }
+  assert.match(readPage('robots.txt'), /^Sitemap: https:\/\/frostwise\.app\/sitemap\.xml$/m);
+});
