@@ -21,6 +21,7 @@ test('both pages carry the same sections in the same order', () => {
       'planting',
       'dates',
       'harvest',
+      'sources',
       'safe',
       'join',
       'questions',
