@@ -21,83 +21,131 @@
     <link rel="manifest" href="/site.webmanifest">
     <meta name="theme-color" content="#2f4a34">
     <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/home.css">
   </head>
-  <body>
-    <header class="hero hero-home">
-      <div class="wide">
-        <nav class="bar">
-          <span class="wordmark">Frostwise</span>
-          <a class="lang" href="/ru/" hreflang="ru" lang="ru">Русский</a>
+  <body class="home-page">
+    <header class="top">
+      <div>
+        <nav class="menu frame">
+          <a class="brand" href="/"><img src="/mark.svg" width="40" height="40" alt="">Frostwise</a>
+          <span class="menu-links"><a href="#plan">The app</a><a href="#dates">Frost dates</a><a href="#questions">Questions</a></span>
+          <a class="menu-lang" href="/ru/" hreflang="ru" lang="ru">Русский</a>
         </nav>
-        <div class="hero-body">
-          <div class="hero-text">
+      </div>
+      <div class="opening-stage">
+        <img class="garden" src="/img/garden.webp" width="2160" height="1800" alt="" fetchpriority="high">
+        <div class="frame opening">
+          <div class="opening-text">
             <h1>Your garden by your frost dates</h1>
             <p class="lead">A plan of your beds and a planting calendar for your exact place, with the day's tasks. Free, no forced subscriptions.</p>
             <a class="chip" href="#join">Join the test on Google Play</a>
           </div>
-          <img class="phone hero-phone" fetchpriority="high" src="/img/en/today.webp" width="540" height="960" alt="Today: eight days since the last frost, so tender crops can go out, and the day's tasks with their dates and beds">
+          <img class="phone opening-phone" fetchpriority="high" src="/img/en/today.webp" width="810" height="1440" alt="Today: eight days since the last frost, so tender crops can go out, and the day's tasks with their dates and beds">
         </div>
       </div>
     </header>
-    <main class="home">
-      <section id="plan" class="feature wide">
-        <div class="plot plot-grass">
-          <img class="phone" src="/img/en/plan.webp" width="540" height="960" alt="The garden plan: six beds, a greenhouse, berry bushes and an apple tree, with the Salad bed selected" loading="lazy">
-        </div>
-        <div class="feature-text">
+    <main>
+      <div class="frame pair">
+        <section id="plan" class="tile tile-plan">
           <h2>Draw the plot as it is</h2>
           <p>Beds of any shape, a greenhouse, paths, trees and bushes, in feet or metres. Move a bed with a finger, and every change saves itself.</p>
-        </div>
-      </section>
-      <section id="planting" class="feature wide">
-        <div class="plot plot-butter">
-          <img class="phone" src="/img/en/planting.webp" width="540" height="960" alt="Planting the Salad bed by squares: lettuce, radish, onion, dill and arugula, with the number of plants of each" loading="lazy">
-        </div>
-        <div class="feature-text">
+          <img class="phone" loading="lazy" src="/img/en/plan.webp" width="810" height="1440" alt="The garden plan: six beds, a greenhouse, berry bushes and an apple tree, with the Salad bed selected">
+        </section>
+        <section id="planting" class="tile tile-planting">
           <h2>Plant by squares or in rows</h2>
           <p>Tap a crop, then the squares. The app counts the plants and the seeds to buy, and says which crops grow well side by side.</p>
-        </div>
-      </section>
-      <section id="dates" class="feature wide">
-        <div class="plot plot-frost">
-          <img class="phone" src="/img/en/calendar.webp" width="540" height="960" alt="The season's calendar: when each crop starts indoors, grows and is harvested, between the last spring frost and the first autumn frost" loading="lazy">
-        </div>
-        <div class="feature-text">
+          <img class="phone" loading="lazy" src="/img/en/planting.webp" width="810" height="1440" alt="Planting the Salad bed by squares: lettuce, radish, onion, dill and arugula, with the number of plants of each">
+        </section>
+      </div>
+      <section id="dates" class="frame">
+        <div class="intro">
           <h2>Dates for your place, not a zone</h2>
           <p>The last spring frost and the first autumn frost come from long-term weather where your garden is, and you can correct them. Every sowing and planting date follows from them.</p>
         </div>
+        <figure class="calendar">
+          <div class="calendar-chart" role="img" aria-label="The season of seven crops in an example garden: onion, sweet pepper, lettuce, tomato and basil start indoors in winter and spring and move to the garden; pea and arugula are sown outdoors. All are harvested between April and August, before the first autumn frost.">
+            <div class="crop-row months"><span class="crop-name"></span><span class="track"><span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span><span>Jul</span><span>Aug</span><span>Sep</span><span>Oct</span><span>Nov</span></span></div>
+            <div class="crop-row">
+              <span class="crop-name"><img src="/img/crops/onion.svg" width="40" height="40" alt="">Onion</span>
+              <span class="track"><i class="span span-indoors" style="left:2.5%;width:21.0%"></i><i class="span span-garden" style="left:23.5%;width:27.0%"></i><i class="span span-harvest" style="left:50.5%;width:15.4%"></i></span>
+            </div>
+            <div class="crop-row">
+              <span class="crop-name"><img src="/img/crops/sweet-pepper.svg" width="40" height="40" alt="">Sweet pepper</span>
+              <span class="track"><i class="span span-indoors" style="left:12.1%;width:24.0%"></i><i class="span span-garden" style="left:36.1%;width:21.2%"></i><i class="span span-harvest" style="left:57.3%;width:8.6%"></i></span>
+            </div>
+            <div class="crop-row">
+              <span class="crop-name"><img src="/img/crops/lettuce.svg" width="40" height="40" alt="">Lettuce</span>
+              <span class="track"><i class="span span-indoors" style="left:15.2%;width:10.6%"></i><i class="span span-garden" style="left:25.8%;width:13.4%"></i><i class="span span-harvest" style="left:39.1%;width:19.9%"></i></span>
+            </div>
+            <div class="crop-row">
+              <span class="crop-name"><img src="/img/crops/tomato.svg" width="40" height="40" alt="">Tomato</span>
+              <span class="track"><i class="span span-indoors" style="left:16.2%;width:18.2%"></i><i class="span span-garden" style="left:34.3%;width:17.7%"></i><i class="span span-harvest" style="left:52.0%;width:9.6%"></i></span>
+            </div>
+            <div class="crop-row">
+              <span class="crop-name"><img src="/img/crops/basil.svg" width="40" height="40" alt="">Basil</span>
+              <span class="track"><i class="span span-indoors" style="left:19.4%;width:16.7%"></i><i class="span span-garden" style="left:36.1%;width:9.1%"></i><i class="span span-harvest" style="left:45.2%;width:8.8%"></i></span>
+            </div>
+            <div class="crop-row">
+              <span class="crop-name"><img src="/img/crops/pea.svg" width="40" height="40" alt="">Pea</span>
+              <span class="track"><i class="span span-garden" style="left:21.7%;width:16.4%"></i><i class="span span-harvest" style="left:38.1%;width:12.9%"></i></span>
+            </div>
+            <div class="crop-row">
+              <span class="crop-name"><img src="/img/crops/arugula.svg" width="40" height="40" alt="">Arugula</span>
+              <span class="track"><i class="span span-garden" style="left:23.7%;width:8.8%"></i><i class="span span-harvest" style="left:32.6%;width:20.5%"></i></span>
+            </div>
+            <div class="frosts"><span class="frost" style="left:32.1%"><b><span>Last frost </span>≈ Apr 18</b></span><span class="frost" style="left:88.6%"><b><span>First frost </span>≈ Oct 24</b></span></div>
+          </div>
+          <figcaption><span class="keys" aria-hidden="true"><span class="key key-indoors">Indoors</span><span class="key key-garden">In the garden</span><span class="key key-harvest">Harvest</span></span>An example garden from the app: the last frost comes around April 18, the first around October 24.</figcaption>
+        </figure>
       </section>
-      <section id="harvest" class="feature wide">
-        <div class="plot plot-harvest">
-          <img class="phone" src="/img/en/harvest.webp" width="540" height="960" alt="Harvest of the season: what each crop should give by the plan, with a place to record what it gave" loading="lazy">
-        </div>
-        <div class="feature-text">
-          <h2>What your plan should yield</h2>
-          <p>A rough harvest for each crop, with good care and ordinary weather. Write down what you picked and compare it next year.</p>
+      <section id="harvest" class="yield">
+        <div class="frame yield-body">
+          <div class="intro">
+            <h2>What your plan should yield</h2>
+            <p>A rough harvest for each crop, with good care and ordinary weather. Write down what you picked and compare it next year.</p>
+            <p class="small">From an example garden, by its plan.</p>
+          </div>
+          <ul class="amounts" role="list">
+            <li><img src="/img/crops/apple.svg" width="72" height="72" alt="" loading="lazy"><span class="crop">Apple</span><span class="amount">44–155 <small>lb</small></span></li>
+            <li><img src="/img/crops/bush-bean.svg" width="72" height="72" alt="" loading="lazy"><span class="crop">Bush bean</span><span class="amount">29–59 <small>lb</small></span></li>
+            <li><img src="/img/crops/carrot.svg" width="72" height="72" alt="" loading="lazy"><span class="crop">Carrot</span><span class="amount">32–53 <small>lb</small></span></li>
+            <li><img src="/img/crops/beetroot.svg" width="72" height="72" alt="" loading="lazy"><span class="crop">Beet</span><span class="amount">13–20 <small>lb</small></span></li>
+          </ul>
         </div>
       </section>
-      <section id="sources" class="band">
-        <div class="wrap">
+      <section id="sources" class="frame split">
+        <div>
           <h2>Where the dates come from</h2>
-          <figure class="season" role="img" aria-label="A season in the app: sowing indoors, then the garden, then the harvest, set between the last spring frost and the first autumn frost">
-            <span class="frost-mark frost-spring">Last spring frost</span>
-            <span class="frost-mark frost-autumn">First autumn frost</span>
-            <span class="phase phase-indoors">Indoors</span>
-            <span class="phase phase-garden">In the garden</span>
-            <span class="phase phase-harvest">Harvest</span>
-          </figure>
           <p>Frost dates are worked out from the daily weather in your garden's area over the last ten years, from the ERA5-Land climate archive through Open-Meteo. If you know your garden is colder or warmer, correct them, and every date in the plan moves with them.</p>
-          <p>When to sow and plant out each crop, the temperatures at which it needs cover or shade, and the varieties offered come from published growing guides: university extension services in the United States, the Royal Horticultural Society, Ontario's Ministry of Agriculture, Russia's State Commission for Variety Testing, the National Academy of Sciences of Belarus, and Russian and Belarusian agricultural universities. The app lists every guide in Settings, under Crop data.</p>
+          <p>When to sow and plant out each crop, the temperatures at which it needs cover or shade, and the varieties offered come from published growing guides. The app lists every guide in Settings, under Crop data.</p>
           <p class="note">A date is a guide, not a promise: the weather of the year can move it.</p>
         </div>
+        <div>
+          <p>The guides are published by:</p>
+          <ul class="institutions" role="list">
+            <li>University extension services in the United States</li>
+            <li>The Royal Horticultural Society</li>
+            <li>Ontario’s Ministry of Agriculture</li>
+            <li>Russia’s State Commission for Variety Testing</li>
+            <li>The National Academy of Sciences of Belarus</li>
+            <li>Russian and Belarusian agricultural universities</li>
+          </ul>
+        </div>
       </section>
-      <section id="safe" class="wrap">
-        <h2>Free, and your garden stays put</h2>
-        <p>No ads, and keeping your garden safe is never something to pay for. Reminders come at most once a day, and a frost in the forecast comes with a warning. Save a copy of the garden to a file, or sign in with Google to keep a copy in your Frostwise account. <a href="/free/">What stays free</a></p>
+      <section id="safe" class="promise">
+        <div class="frame split">
+          <h2>Free, and your garden stays put</h2>
+          <div>
+            <p>No ads, and keeping your garden safe is never something to pay for. Reminders come at most once a day, and a frost in the forecast comes with a warning. Save a copy of the garden to a file, or sign in with Google to keep a copy in your Frostwise account.</p>
+            <p><a href="/free/">What stays free</a></p>
+          </div>
+        </div>
       </section>
-      <section id="join" class="wrap panel">
-        <h2>Join the test</h2>
-        <p>The app is in a closed test on Google Play. Use the Google account you have on your phone:</p>
+      <section id="join" class="frame">
+        <div class="intro">
+          <h2>Join the test</h2>
+          <p>The app is in a closed test on Google Play. Use the Google account you have on your phone:</p>
+        </div>
         <ol class="steps" role="list">
           <li><a href="https://groups.google.com/g/frostwise-testers" target="_blank" rel="noopener">Join the testers group</a></li>
           <li><a href="https://play.google.com/apps/testing/com.dvovna.gardenplanner" target="_blank" rel="noopener">Become a tester on Google Play</a></li>
@@ -105,44 +153,49 @@
         </ol>
         <p class="note">Google Play shows the app only to accounts in the group, so the install link works after the first two steps. Use the app for two weeks and write to <a href="mailto:hello@frostwise.app">hello@frostwise.app</a> about whatever gets in the way.</p>
       </section>
-      <section id="questions" class="wrap">
+      <section id="questions" class="frame split">
         <h2>Questions</h2>
-        <details>
-          <summary>Google Play says the app is not available</summary>
-          <p>Google Play lets in only the account that joined the group and became a tester. Check that both steps above were done with the Google account your phone uses in Google Play. If the phone has several accounts, switch to that one in Google Play. After the second step Google Play can take a few minutes to show the app.</p>
-        </details>
-        <details>
-          <summary>Which phones does it work on?</summary>
-          <p>Android phones with Android 7 or newer.</p>
-        </details>
-        <details>
-          <summary>Do I need the internet?</summary>
-          <p>The plan, the calendar and the day's tasks work without it, and every change is saved on the phone. The internet is needed to find the frost dates for your place and for the forecast behind the frost warnings.</p>
-        </details>
-        <details>
-          <summary>Do I have to share my location?</summary>
-          <p>No. You can find your place by the name of a town, or enter the frost dates yourself. This test version finds only the capitals of regions and countries by name, so pick the nearest one. If you do use the phone's location, the app asks for the approximate one, only while it is open.</p>
-        </details>
-        <details>
-          <summary>Do I need an account?</summary>
-          <p>No. Without one the garden stays on your phone, and you can save a copy to a file. If you sign in with Google, a copy is kept in your Frostwise account and comes back on a new phone. You can delete the account in Settings.</p>
-        </details>
-        <details>
-          <summary>How do I leave the test?</summary>
-          <p>Open the second link above and choose to leave the program, then leave the group. To keep your garden, save a copy to a file first.</p>
-        </details>
+        <div>
+          <details>
+            <summary>Google Play says the app is not available</summary>
+            <p>Google Play lets in only the account that joined the group and became a tester. Check that both steps above were done with the Google account your phone uses in Google Play. If the phone has several accounts, switch to that one in Google Play. After the second step Google Play can take a few minutes to show the app.</p>
+          </details>
+          <details>
+            <summary>Which phones does it work on?</summary>
+            <p>Android phones with Android 7 or newer.</p>
+          </details>
+          <details>
+            <summary>Do I need the internet?</summary>
+            <p>The plan, the calendar and the day's tasks work without it, and every change is saved on the phone. The internet is needed to find the frost dates for your place and for the forecast behind the frost warnings.</p>
+          </details>
+          <details>
+            <summary>Do I have to share my location?</summary>
+            <p>No. You can find your place by the name of a town, or enter the frost dates yourself. This test version finds only the capitals of regions and countries by name, so pick the nearest one. If you do use the phone's location, the app asks for the approximate one, only while it is open.</p>
+          </details>
+          <details>
+            <summary>Do I need an account?</summary>
+            <p>No. Without one the garden stays on your phone, and you can save a copy to a file. If you sign in with Google, a copy is kept in your Frostwise account and comes back on a new phone. You can delete the account in Settings.</p>
+          </details>
+          <details>
+            <summary>How do I leave the test?</summary>
+            <p>Open the second link above and choose to leave the program, then leave the group. To keep your garden, save a copy to a file first.</p>
+          </details>
+        </div>
       </section>
-      <section id="data" class="wrap">
+      <section id="data" class="frame split">
         <h2>Your data</h2>
-        <p class="note">When you join the group, Google shows us the address you joined with. We use it only for the test, and you can leave the group whenever you like. What the app keeps is in the <a href="/privacy/">privacy policy</a>.</p>
+        <p>When you join the group, Google shows us the address you joined with. We use it only for the test, and you can leave the group whenever you like. What the app keeps is in the <a href="/privacy/">privacy policy</a>.</p>
       </section>
     </main>
-    <footer class="wrap foot">
-      <span>Google Play, February 2027</span>
-      <a href="mailto:hello@frostwise.app">hello@frostwise.app</a>
-      <a href="/privacy/">Privacy</a>
-      <a href="/free/">Free for good</a>
-      <a href="/ru/" hreflang="ru" lang="ru">Русский</a>
+    <footer class="base">
+      <div class="frame">
+        <a class="brand" href="/"><img src="/mark.svg" width="40" height="40" alt="">Frostwise</a>
+        <span>Google Play, February 2027</span>
+        <a href="mailto:hello@frostwise.app">hello@frostwise.app</a>
+        <a href="/privacy/">Privacy</a>
+        <a href="/free/">Free for good</a>
+        <a href="/ru/" hreflang="ru" lang="ru">Русский</a>
+      </div>
     </footer>
   </body>
 </html>

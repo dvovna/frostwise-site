@@ -55,7 +55,7 @@ test('nothing is loaded from another host', () => {
   // Absolute (https://host) and protocol-relative (//host) addresses in anything the browser loads.
   const loaded =
     /(?:\s(?:src|srcset|poster)="|<link [^>]*href="|url\(["']?)(?:https?:)?\/\/([^/"'\s)]+)/g;
-  for (const file of [...all, notFound, 'styles.css']) {
+  for (const file of [...all, notFound, 'styles.css', 'home.css']) {
     const hosts = [...readPage(file).matchAll(loaded)]
       .map((m) => m[1])
       .filter((host) => host !== 'frostwise.app');
@@ -74,6 +74,8 @@ test('body text is at least 16px and targets at least 48px', () => {
   const css = readPage('styles.css');
   assert.match(css, /body\s*{[^}]*font-size:\s*(1[6-9]|2\d)px/);
   assert.match(css, /--target:\s*48px/);
+  const sizes = [...readPage('home.css').matchAll(/font-size:\s*(\d+)px/g)].map((m) => Number(m[1]));
+  assert.ok(Math.min(...sizes) >= 16, 'home.css');
 });
 
 // \b knows only ASCII word characters, so the Russian words are bounded by \p{L} instead.
@@ -132,7 +134,7 @@ test('both pages show the same screens, each in its own language, with a descrip
       },
     );
   const en = shots('index.html', 'en');
-  assert.deepEqual(en, ['today', 'plan', 'planting', 'calendar', 'harvest']);
+  assert.deepEqual(en, ['today', 'plan', 'planting']);
   assert.deepEqual(shots('ru/index.html', 'ru'), en);
 });
 
@@ -235,7 +237,10 @@ test('every character on the pages is in the fonts', () => {
 function imageSize(path) {
   const b = readFileSync(new URL(path, root));
   if (b.toString('latin1', 1, 4) === 'PNG') return [b.readUInt32BE(16), b.readUInt32BE(20)];
-  assert.equal(b.toString('latin1', 12, 16), 'VP8 ', path);
+  const kind = b.toString('latin1', 12, 16);
+  // With transparency the size is in the extended header, less one.
+  if (kind === 'VP8X') return [b.readUIntLE(24, 3) + 1, b.readUIntLE(27, 3) + 1];
+  assert.equal(kind, 'VP8 ', path);
   return [b.readUInt16LE(26) & 0x3fff, b.readUInt16LE(28) & 0x3fff];
 }
 
@@ -244,6 +249,8 @@ test('every image is as large as the page says', () => {
     const html = readPage(page);
     for (const [img] of html.matchAll(/<img [^>]*>/g)) {
       const [, src] = img.match(/src="\/([^"]+)"/);
+      // A drawing in vectors has no size of its own.
+      if (src.endsWith('.svg')) continue;
       const size = [img.match(/width="(\d+)"/)[1], img.match(/height="(\d+)"/)[1]].map(Number);
       assert.deepEqual(imageSize(src), size, `${page} ${src}`);
     }

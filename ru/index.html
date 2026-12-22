@@ -21,83 +21,131 @@
     <link rel="manifest" href="/site.webmanifest">
     <meta name="theme-color" content="#2f4a34">
     <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/home.css">
   </head>
-  <body>
-    <header class="hero hero-home">
-      <div class="wide">
-        <nav class="bar">
-          <span class="wordmark">Frostwise</span>
-          <a class="lang" href="/" hreflang="en" lang="en">English</a>
+  <body class="home-page">
+    <header class="top">
+      <div>
+        <nav class="menu frame">
+          <a class="brand" href="/ru/"><img src="/mark.svg" width="40" height="40" alt="">Frostwise</a>
+          <span class="menu-links"><a href="#plan">Приложение</a><a href="#dates">Заморозки</a><a href="#questions">Вопросы</a></span>
+          <a class="menu-lang" href="/" hreflang="en" lang="en">English</a>
         </nav>
-        <div class="hero-body">
-          <div class="hero-text">
+      </div>
+      <div class="opening-stage">
+        <img class="garden" src="/img/garden.webp" width="2160" height="1800" alt="" fetchpriority="high">
+        <div class="frame opening">
+          <div class="opening-text">
             <h1>Огород по вашим датам заморозков</h1>
             <p class="lead">План грядок и календарь посадок для вашего места, с делами на каждый день. Бесплатно, без обязательных подписок.</p>
             <a class="chip" href="#join">Присоединиться к тесту в Google Play</a>
           </div>
-          <img class="phone hero-phone" fetchpriority="high" src="/img/ru/today.webp" width="540" height="960" alt="Сегодня: девять дней после последнего заморозка, теплолюбивые можно высаживать, и главные дела дня с датами и грядками">
+          <img class="phone opening-phone" fetchpriority="high" src="/img/ru/today.webp" width="810" height="1440" alt="Сегодня: девять дней после последнего заморозка, теплолюбивые можно высаживать, и главные дела дня с датами и грядками">
         </div>
       </div>
     </header>
-    <main class="home">
-      <section id="plan" class="feature wide">
-        <div class="plot plot-grass">
-          <img class="phone" src="/img/ru/plan.webp" width="540" height="960" alt="План участка: шесть грядок, теплица, ягодные кусты и яблоня, выбрана грядка «Салат»" loading="lazy">
-        </div>
-        <div class="feature-text">
+    <main>
+      <div class="frame pair">
+        <section id="plan" class="tile tile-plan">
           <h2>Участок как он есть</h2>
           <p>Грядки любой формы, теплица, дорожки, деревья и кусты, в метрах или футах. Грядку можно передвинуть пальцем, а каждое изменение сохраняется само.</p>
-        </div>
-      </section>
-      <section id="planting" class="feature wide">
-        <div class="plot plot-butter">
-          <img class="phone" src="/img/ru/planting.webp" width="540" height="960" alt="Посадка на грядке «Салат» по клеткам: салат, редис, лук, укроп и руккола, с числом растений каждой культуры" loading="lazy">
-        </div>
-        <div class="feature-text">
+          <img class="phone" loading="lazy" src="/img/ru/plan.webp" width="810" height="1440" alt="План участка: шесть грядок, теплица, ягодные кусты и яблоня, выбрана грядка «Салат»">
+        </section>
+        <section id="planting" class="tile tile-planting">
           <h2>Посадки по клеткам или рядами</h2>
           <p>Выберите культуру и нажмите на клетки. Приложение посчитает растения и семена, которые нужно купить, и подскажет, какие культуры хорошо растут рядом.</p>
-        </div>
-      </section>
-      <section id="dates" class="feature wide">
-        <div class="plot plot-frost">
-          <img class="phone" src="/img/ru/calendar.webp" width="540" height="960" alt="Календарь сезона: когда каждую культуру сеять на рассаду, когда она растёт и когда собирать урожай, между последним весенним и первым осенним заморозком" loading="lazy">
-        </div>
-        <div class="feature-text">
+          <img class="phone" loading="lazy" src="/img/ru/planting.webp" width="810" height="1440" alt="Посадка на грядке «Салат» по клеткам: салат, редис, лук, укроп и руккола, с числом растений каждой культуры">
+        </section>
+      </div>
+      <section id="dates" class="frame">
+        <div class="intro">
           <h2>Сроки для вашего места, а не для региона</h2>
           <p>Последний весенний и первый осенний заморозок считаются по многолетней погоде там, где ваш огород, и их можно поправить. От них считаются все сроки посева и высадки.</p>
         </div>
+        <figure class="calendar">
+          <div class="calendar-chart" role="img" aria-label="Сезон семи культур на примере одного огорода: лук, сладкий перец, салат, томат и базилик начинают рассадой в конце зимы и весной, а потом высаживают в грунт; горох и рукколу сеют сразу в грунт. Урожай всех собирают с мая по сентябрь, до первого осеннего заморозка.">
+            <div class="crop-row months"><span class="crop-name"></span><span class="track"><span>фев</span><span>мар</span><span>апр</span><span>май</span><span>июн</span><span>июл</span><span>авг</span><span>сен</span><span>окт</span><span>ноя</span></span></div>
+            <div class="crop-row">
+              <span class="crop-name"><img src="/img/crops/onion.svg" width="40" height="40" alt="">Лук репчатый</span>
+              <span class="track"><i class="span span-indoors" style="left:2.6%;width:23.2%"></i><i class="span span-garden" style="left:25.8%;width:29.6%"></i><i class="span span-harvest" style="left:55.4%;width:17.1%"></i></span>
+            </div>
+            <div class="crop-row">
+              <span class="crop-name"><img src="/img/crops/sweet-pepper.svg" width="40" height="40" alt="">Сладкий перец</span>
+              <span class="track"><i class="span span-indoors" style="left:13.3%;width:26.5%"></i><i class="span span-garden" style="left:39.8%;width:23.0%"></i><i class="span span-harvest" style="left:62.8%;width:9.7%"></i></span>
+            </div>
+            <div class="crop-row">
+              <span class="crop-name"><img src="/img/crops/lettuce.svg" width="40" height="40" alt="">Салат</span>
+              <span class="track"><i class="span span-indoors" style="left:16.6%;width:11.5%"></i><i class="span span-garden" style="left:28.1%;width:15.1%"></i><i class="span span-harvest" style="left:43.1%;width:21.9%"></i></span>
+            </div>
+            <div class="crop-row">
+              <span class="crop-name"><img src="/img/crops/tomato.svg" width="40" height="40" alt="">Томат</span>
+              <span class="track"><i class="span span-indoors" style="left:17.3%;width:20.2%"></i><i class="span span-garden" style="left:37.5%;width:19.6%"></i><i class="span span-harvest" style="left:57.1%;width:10.7%"></i></span>
+            </div>
+            <div class="crop-row">
+              <span class="crop-name"><img src="/img/crops/basil.svg" width="40" height="40" alt="">Базилик</span>
+              <span class="track"><i class="span span-indoors" style="left:21.2%;width:18.6%"></i><i class="span span-garden" style="left:39.8%;width:9.9%"></i><i class="span span-harvest" style="left:49.7%;width:9.7%"></i></span>
+            </div>
+            <div class="crop-row">
+              <span class="crop-name"><img src="/img/crops/pea.svg" width="40" height="40" alt="">Горох</span>
+              <span class="track"><i class="span span-garden" style="left:23.5%;width:18.1%"></i><i class="span span-harvest" style="left:41.6%;width:14.5%"></i></span>
+            </div>
+            <div class="crop-row">
+              <span class="crop-name"><img src="/img/crops/arugula.svg" width="40" height="40" alt="">Руккола</span>
+              <span class="track"><i class="span span-garden" style="left:25.8%;width:9.9%"></i><i class="span span-harvest" style="left:35.7%;width:22.7%"></i></span>
+            </div>
+            <div class="frosts"><span class="frost" style="left:34.9%"><b><span>Последний заморозок </span>≈ 18 мая</b></span><span class="frost" style="left:77.0%"><b><span>Первый </span>≈ 22 сент.</b></span></div>
+          </div>
+          <figcaption><span class="keys" aria-hidden="true"><span class="key key-indoors">Рассада</span><span class="key key-garden">В грунте</span><span class="key key-harvest">Урожай</span></span>Пример огорода из приложения: последний заморозок около 18 мая, первый осенний около 22 сентября.</figcaption>
+        </figure>
       </section>
-      <section id="harvest" class="feature wide">
-        <div class="plot plot-harvest">
-          <img class="phone" src="/img/ru/harvest.webp" width="540" height="960" alt="Урожай сезона: сколько каждая культура должна дать по плану, и где записать, сколько дала" loading="lazy">
-        </div>
-        <div class="feature-text">
-          <h2>Какой урожай должен дать план</h2>
-          <p>Примерный урожай каждой культуры при хорошем уходе и обычной погоде. Запишите, сколько собрали, и сравните на следующий год.</p>
+      <section id="harvest" class="yield">
+        <div class="frame yield-body">
+          <div class="intro">
+            <h2>Какой урожай должен дать план</h2>
+            <p>Примерный урожай каждой культуры при хорошем уходе и обычной погоде. Запишите, сколько собрали, и сравните на следующий год.</p>
+            <p class="small">Пример одного огорода, по его плану.</p>
+          </div>
+          <ul class="amounts" role="list">
+            <li><img src="/img/crops/carrot.svg" width="72" height="72" alt="" loading="lazy"><span class="crop">Морковь</span><span class="amount">17–29 <small>кг</small></span></li>
+            <li><img src="/img/crops/bush-bean.svg" width="72" height="72" alt="" loading="lazy"><span class="crop">Фасоль кустовая</span><span class="amount">12–26 <small>кг</small></span></li>
+            <li><img src="/img/crops/apple.svg" width="72" height="72" alt="" loading="lazy"><span class="crop">Яблоня</span><span class="amount">7–19 <small>кг</small></span></li>
+            <li><img src="/img/crops/beetroot.svg" width="72" height="72" alt="" loading="lazy"><span class="crop">Свёкла</span><span class="amount">5–15 <small>кг</small></span></li>
+          </ul>
         </div>
       </section>
-      <section id="sources" class="band">
-        <div class="wrap">
+      <section id="sources" class="frame split">
+        <div>
           <h2>Откуда берутся сроки</h2>
-          <figure class="season" role="img" aria-label="Сезон в приложении: рассада, затем грунт, затем урожай, между последним весенним и первым осенним заморозком">
-            <span class="frost-mark frost-spring">Последний весенний заморозок</span>
-            <span class="frost-mark frost-autumn">Первый осенний заморозок</span>
-            <span class="phase phase-indoors">Рассада</span>
-            <span class="phase phase-garden">В грунте</span>
-            <span class="phase phase-harvest">Урожай</span>
-          </figure>
           <p>Даты заморозков рассчитываются по ежедневной погоде в районе вашего участка за последние десять лет, по климатическому архиву ERA5-Land через Open-Meteo. Если вы знаете, что у вас холоднее или теплее, поправьте их, и все сроки в плане сдвинутся вместе с ними.</p>
-          <p>Когда сеять и высаживать каждую культуру, при какой температуре её укрывать или притенять и какие сорта предлагать, взято из опубликованных руководств: университетских сельскохозяйственных служб США, Королевского садоводческого общества Великобритании, Министерства сельского хозяйства Онтарио, Госсорткомиссии России, Национальной академии наук Беларуси, российских и белорусских аграрных университетов. Все руководства перечислены в приложении: Настройки, раздел «Данные о культурах».</p>
+          <p>Когда сеять и высаживать каждую культуру, при какой температуре её укрывать или притенять и какие сорта предлагать, взято из опубликованных руководств. Все они перечислены в приложении: Настройки, раздел «Данные о культурах».</p>
           <p class="note">Сроки — это ориентир, а не обещание: погода года может их сдвинуть.</p>
         </div>
+        <div>
+          <p>Эти руководства опубликовали:</p>
+          <ul class="institutions" role="list">
+            <li>Университетские сельскохозяйственные службы США</li>
+            <li>Королевское садоводческое общество Великобритании</li>
+            <li>Министерство сельского хозяйства Онтарио</li>
+            <li>Госсорткомиссия России</li>
+            <li>Национальная академия наук Беларуси</li>
+            <li>Российские и белорусские аграрные университеты</li>
+          </ul>
+        </div>
       </section>
-      <section id="safe" class="wrap">
-        <h2>Бесплатно, и огород не потеряется</h2>
-        <p>Рекламы нет, а за сохранность огорода платить не придётся никогда. Напоминания приходят не чаще раза в день, а о заморозке в прогнозе приложение предупредит заранее. Копию огорода можно сохранить в файл, а если войти через Google, копия будет храниться в вашем аккаунте Frostwise. <a href="/ru/free/">Что останется бесплатным</a></p>
+      <section id="safe" class="promise">
+        <div class="frame split">
+          <h2>Бесплатно, и огород не потеряется</h2>
+          <div>
+            <p>Рекламы нет, а за сохранность огорода платить не придётся никогда. Напоминания приходят не чаще раза в день, а о заморозке в прогнозе приложение предупредит заранее. Копию огорода можно сохранить в файл, а если войти через Google, копия будет храниться в вашем аккаунте Frostwise.</p>
+            <p><a href="/ru/free/">Что останется бесплатным</a></p>
+          </div>
+        </div>
       </section>
-      <section id="join" class="wrap panel">
-        <h2>Как попасть в тест</h2>
-        <p>Приложение проходит закрытый тест в Google Play. Нужен тот аккаунт Google, который у вас на телефоне:</p>
+      <section id="join" class="frame">
+        <div class="intro">
+          <h2>Как попасть в тест</h2>
+          <p>Приложение проходит закрытый тест в Google Play. Нужен тот аккаунт Google, который у вас на телефоне:</p>
+        </div>
         <ol class="steps" role="list">
           <li><a href="https://groups.google.com/g/frostwise-testers" target="_blank" rel="noopener">Вступите в группу тестировщиков</a></li>
           <li><a href="https://play.google.com/apps/testing/com.dvovna.gardenplanner" target="_blank" rel="noopener">Станьте тестировщиком в Google Play</a></li>
@@ -105,44 +153,49 @@
         </ol>
         <p class="note">Google Play показывает приложение только аккаунтам из группы, поэтому ссылка на установку работает после первых двух шагов. Пользуйтесь приложением две недели и напишите на <a href="mailto:hello@frostwise.app">hello@frostwise.app</a>, что мешает.</p>
       </section>
-      <section id="questions" class="wrap">
+      <section id="questions" class="frame split">
         <h2>Вопросы</h2>
-        <details>
-          <summary>Google Play пишет, что приложение недоступно</summary>
-          <p>Google Play пускает только тот аккаунт, который вступил в группу и стал тестировщиком. Проверьте, что оба шага выше сделаны с тем аккаунтом Google, который стоит в Google Play на телефоне. Если на телефоне несколько аккаунтов, переключитесь в Google Play на этот. После второго шага приложение может появиться в Google Play через несколько минут.</p>
-        </details>
-        <details>
-          <summary>На каких телефонах работает?</summary>
-          <p>На телефонах с Android 7 или новее.</p>
-        </details>
-        <details>
-          <summary>Нужен ли интернет?</summary>
-          <p>План, календарь и дела на день работают без него, а каждое изменение сохраняется на телефоне. Интернет нужен, чтобы найти даты заморозков для вашего места, и для прогноза, по которому приходят предупреждения о заморозках.</p>
-        </details>
-        <details>
-          <summary>Обязательно ли давать доступ к местоположению?</summary>
-          <p>Нет. Место можно найти по названию города или ввести даты заморозков самому. Тестовая версия находит по названию только областные центры и столицы, поэтому выберите ближайший. Если всё же разрешить местоположение, приложение спросит только приблизительное и только пока оно открыто.</p>
-        </details>
-        <details>
-          <summary>Нужен ли аккаунт?</summary>
-          <p>Нет. Без него огород хранится на телефоне, и копию можно сохранить в файл. Если войти через Google, копия будет храниться в вашем аккаунте Frostwise и вернётся на новом телефоне. Удалить аккаунт можно в настройках.</p>
-        </details>
-        <details>
-          <summary>Как выйти из теста?</summary>
-          <p>Откройте вторую ссылку выше и выйдите из программы тестирования, затем выйдите из группы. Чтобы сохранить огород, сначала сохраните копию в файл.</p>
-        </details>
+        <div>
+          <details>
+            <summary>Google Play пишет, что приложение недоступно</summary>
+            <p>Google Play пускает только тот аккаунт, который вступил в группу и стал тестировщиком. Проверьте, что оба шага выше сделаны с тем аккаунтом Google, который стоит в Google Play на телефоне. Если на телефоне несколько аккаунтов, переключитесь в Google Play на этот. После второго шага приложение может появиться в Google Play через несколько минут.</p>
+          </details>
+          <details>
+            <summary>На каких телефонах работает?</summary>
+            <p>На телефонах с Android 7 или новее.</p>
+          </details>
+          <details>
+            <summary>Нужен ли интернет?</summary>
+            <p>План, календарь и дела на день работают без него, а каждое изменение сохраняется на телефоне. Интернет нужен, чтобы найти даты заморозков для вашего места, и для прогноза, по которому приходят предупреждения о заморозках.</p>
+          </details>
+          <details>
+            <summary>Обязательно ли давать доступ к местоположению?</summary>
+            <p>Нет. Место можно найти по названию города или ввести даты заморозков самому. Тестовая версия находит по названию только областные центры и столицы, поэтому выберите ближайший. Если всё же разрешить местоположение, приложение спросит только приблизительное и только пока оно открыто.</p>
+          </details>
+          <details>
+            <summary>Нужен ли аккаунт?</summary>
+            <p>Нет. Без него огород хранится на телефоне, и копию можно сохранить в файл. Если войти через Google, копия будет храниться в вашем аккаунте Frostwise и вернётся на новом телефоне. Удалить аккаунт можно в настройках.</p>
+          </details>
+          <details>
+            <summary>Как выйти из теста?</summary>
+            <p>Откройте вторую ссылку выше и выйдите из программы тестирования, затем выйдите из группы. Чтобы сохранить огород, сначала сохраните копию в файл.</p>
+          </details>
+        </div>
       </section>
-      <section id="data" class="wrap">
+      <section id="data" class="frame split">
         <h2>Ваши данные</h2>
-        <p class="note">Когда вы вступаете в группу, Google показывает нам адрес, с которым вы вступили. Он нужен нам только для теста, а выйти из группы можно в любой момент. Что хранит само приложение, написано в <a href="/ru/privacy/">политике конфиденциальности</a>.</p>
+        <p>Когда вы вступаете в группу, Google показывает нам адрес, с которым вы вступили. Он нужен нам только для теста, а выйти из группы можно в любой момент. Что хранит само приложение, написано в <a href="/ru/privacy/">политике конфиденциальности</a>.</p>
       </section>
     </main>
-    <footer class="wrap foot">
-      <span>Google Play, февраль 2027</span>
-      <a href="mailto:hello@frostwise.app">hello@frostwise.app</a>
-      <a href="/ru/privacy/">Конфиденциальность</a>
-      <a href="/ru/free/">Бесплатно навсегда</a>
-      <a href="/" hreflang="en" lang="en">English</a>
+    <footer class="base">
+      <div class="frame">
+        <a class="brand" href="/ru/"><img src="/mark.svg" width="40" height="40" alt="">Frostwise</a>
+        <span>Google Play, февраль 2027</span>
+        <a href="mailto:hello@frostwise.app">hello@frostwise.app</a>
+        <a href="/ru/privacy/">Конфиденциальность</a>
+        <a href="/ru/free/">Бесплатно навсегда</a>
+        <a href="/" hreflang="en" lang="en">English</a>
+      </div>
     </footer>
   </body>
 </html>
