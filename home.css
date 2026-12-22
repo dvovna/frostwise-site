@@ -73,7 +73,7 @@
   transition: background-color 0.15s;
 }
 
-.home-page .chip:hover {
+.home-page .top .chip:hover {
   background: #f9e7bb;
 }
 
@@ -384,37 +384,6 @@
   color: var(--butter);
 }
 
-/* The three steps, side by side where there is room. */
-.home-page .steps {
-  display: grid;
-  gap: 16px;
-  margin: 32px 0 24px;
-}
-
-.home-page .steps li {
-  margin: 0;
-}
-
-.home-page .steps a {
-  height: 100%;
-  background: var(--cream);
-  border: 0;
-  border-radius: 20px;
-  padding: 20px;
-  font-size: 19px;
-  line-height: 1.3;
-  transition: background-color 0.15s;
-}
-
-.home-page .steps a:hover {
-  background: var(--hairline-soft);
-}
-
-.home-page #join .note {
-  max-width: 44em;
-  font-size: 17px;
-}
-
 .home-page summary {
   font-size: 19px;
 }
@@ -447,26 +416,6 @@
 
   .span {
     border-radius: 14px;
-  }
-
-  .home-page .steps {
-    grid-template-columns: repeat(3, 1fr);
-  }
-
-  .home-page .steps a {
-    flex-direction: column;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 48px;
-    padding: 28px;
-    font-size: 22px;
-  }
-
-  .home-page .steps a::before {
-    flex: none;
-    width: 48px;
-    height: 48px;
-    font-size: 20px;
   }
 
   .amounts li {

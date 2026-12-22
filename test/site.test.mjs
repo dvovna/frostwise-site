@@ -38,7 +38,7 @@ test('both pages carry the same sections in the same order', () => {
       'harvest',
       'sources',
       'safe',
-      'join',
+      'install',
       'questions',
       'data',
     ]);
@@ -124,23 +124,27 @@ test('each page shares a title, a description and an image', () => {
   }
 });
 
-const JOIN = [
-  'https://groups.google.com/g/frostwise-testers',
-  'https://play.google.com/apps/testing/com.dvovna.gardenplanner',
-  'https://play.google.com/store/apps/details?id=com.dvovna.gardenplanner',
-];
+const PLAY = 'https://play.google.com/store/apps/details?id=com.dvovna.gardenplanner';
 
-// Google Play lets an account install the test only after it is in the group and has opted in.
-test('both pages lead to the test in its three steps, in order', () => {
-  for (const page of pages) {
-    const steps = section(page, 'join').split('<ol class="steps" role="list">')[1].split('</ol>')[0];
-    const links = [...steps.matchAll(/<a href="([^"]+)"/g)].map((m) => m[1]);
-    assert.deepEqual(links, JOIN, page);
+// Everywhere the app is offered, the link is its store page itself, and nothing sends to the test.
+test('every page leads to the app on Google Play, and none to the closed test', () => {
+  for (const page of [...all, notFound]) {
+    const html = readPage(page);
+    const google = [...html.matchAll(/href="(https:\/\/(?:play|groups)\.google\.com[^"]*)"/g)].map((m) => m[1]);
+    assert.ok(google.length > 0, page);
+    for (const href of google) assert.equal(href, PLAY, page);
+    if (page !== notFound) assert.ok(footer(page).includes(`href="${PLAY}"`), page);
+    assert.doesNotMatch(html, /#join|in a closed test|test version|идёт закрытый тест|тестовая версия|coming soon|скоро в/i, page);
   }
 });
 
-test('the hero leads to the steps', () => {
-  for (const page of pages) assert.match(readPage(page), /<a class="chip" href="#join">/);
+test('the home pages offer the app at the top and after the tour', () => {
+  for (const page of pages) {
+    const html = readPage(page);
+    assert.equal(html.split(`<a class="chip" href="${PLAY}"`).length - 1, 2, page);
+    assert.ok(html.split('</header>')[0].includes(`<a class="chip" href="${PLAY}"`), page);
+    assert.ok(section(page, 'install').includes(`<a class="chip" href="${PLAY}"`), page);
+  }
 });
 
 test('both pages show the same screens, each in its own language, with a description', () => {
@@ -239,15 +243,15 @@ test('both free-for-good pages carry the same sections and lead home in their la
   assert.match(readPage(promises[1]), /<a class="brand" href="\/ru\/">/);
 });
 
-test("a crop's two pages carry the same sections, its name and drawing, and links to the test", () => {
+test("a crop's two pages carry the same sections, its name and drawing, and leads to the app", () => {
   for (const { slug, drawing, en, ru } of crops) {
     assert.deepEqual(ids(readPage(cropPage(slug, 'en'))), [
       'rule', 'dates', 'warmth', 'spacing', 'neighbours', 'app', 'crops', 'sources',
     ]);
     assert.deepEqual(ids(readPage(cropPage(slug, 'ru'))), ids(readPage(cropPage(slug, 'en'))));
-    for (const [lang, other, start, join] of [
-      ['en', 'ru', `When to plant ${en.toLowerCase()}`, '/#join'],
-      ['ru', 'en', `Когда сажать ${ru.toLowerCase()}`, '/ru/#join'],
+    for (const [lang, other, start] of [
+      ['en', 'ru', `When to plant ${en.toLowerCase()}`],
+      ['ru', 'en', `Когда сажать ${ru.toLowerCase()}`],
     ]) {
       const page = cropPage(slug, lang);
       const html = readPage(page);
@@ -257,7 +261,7 @@ test("a crop's two pages carry the same sections, its name and drawing, and link
       assert.ok(h1.startsWith(start), `${page}: ${h1}`);
       assert.ok(title.startsWith(h1), `${page}: ${title}`);
       assert.ok(description.length <= 155, `${page}: a description of ${description.length}`);
-      assert.ok(html.includes(`<a class="chip" href="${join}">`), page);
+      assert.ok(html.includes(`<a class="chip" href="${PLAY}"`), page);
       assert.ok(html.includes(`--crop:url('/img/crops/${drawing}.svg')`), page);
       // Outside the list of other crops, a page links only to itself in the other language.
       const linked = [...html.replace(section(page, 'crops'), '').matchAll(/href="(\/[^"]*when-to-plant[^"]*)"/g)];
@@ -459,7 +463,7 @@ test('a missing address leads home in both languages and stays out of search', (
   assert.match(html, /<meta name="robots" content="noindex">/);
   // Served at any depth, so every address on it starts at the root.
   assert.doesNotMatch(html, /(?:href|src)="(?!\/|https:|mailto:)/);
-  for (const link of ['/', '/#join', '/ru/', '/ru/#join']) assert.ok(html.includes(`href="${link}"`), link);
+  for (const link of ['/', '/ru/']) assert.ok(html.includes(`href="${link}"`), link);
 });
 
 test('every page names its icons, and they are the size they say', () => {
