@@ -19,7 +19,8 @@ const cropSlugs = crops.map((crop) => crop.slug);
 const cropPath = (slug, lang) => `${lang === 'ru' ? '/ru' : ''}/when-to-plant/${slug}/`;
 const cropPage = (slug, lang) => `${lang === 'ru' ? 'ru/' : ''}when-to-plant/${slug}/index.html`;
 const cropPages = cropSlugs.flatMap((slug) => [cropPage(slug, 'en'), cropPage(slug, 'ru')]);
-const all = [...pages, ...policies, ...promises, ...cropPages];
+const frostPages = ['last-frost/index.html', 'ru/last-frost/index.html'];
+const all = [...pages, ...policies, ...promises, ...cropPages, ...frostPages];
 // GitHub Pages answers any missing address with it; it shares nothing and is not indexed.
 const notFound = '404.html';
 
@@ -50,6 +51,7 @@ test('each page names its language and links both versions', () => {
     { en: 'index.html', ru: 'ru/index.html', path: '' },
     { en: 'privacy/index.html', ru: 'ru/privacy/index.html', path: 'privacy/' },
     { en: 'free/index.html', ru: 'ru/free/index.html', path: 'free/' },
+    { en: frostPages[0], ru: frostPages[1], path: 'last-frost/' },
     ...cropSlugs.map((slug) => ({
       en: cropPage(slug, 'en'),
       ru: cropPage(slug, 'ru'),
@@ -271,6 +273,48 @@ test("a crop's two pages carry the same sections, its name and drawing, and lead
   }
 });
 
+test('the last frost pages carry the same sections, and every crop and home page leads to them', () => {
+  const [en, ru] = frostPages;
+  assert.deepEqual(ids(readPage(en)), [
+    'springs', 'meaning', 'find', 'garden', 'forecast', 'autumn', 'app', 'crops', 'sources',
+  ]);
+  assert.deepEqual(ids(readPage(ru)), ids(readPage(en)));
+  for (const [lang, page, prefix] of [['en', en, ''], ['ru', ru, '/ru']]) {
+    const [, description] = readPage(page).match(/name="description" content="([^"]+)"/);
+    assert.ok(description.length <= 155, `${page}: a description of ${description.length}`);
+    assert.ok(section(page, 'app').includes(`<a class="chip" href="${PLAY}"`), page);
+    assert.ok(section(lang === 'ru' ? pages[1] : pages[0], 'dates').includes(`href="${prefix}/last-frost/"`), lang);
+    for (const slug of cropSlugs) {
+      // Garlic is the one crop counted from the first autumn frost.
+      const anchor = slug === 'garlic' ? '#autumn' : '';
+      assert.ok(section(cropPage(slug, lang), 'dates').includes(`href="${prefix}/last-frost/${anchor}"`), `${lang} ${slug}`);
+    }
+  }
+});
+
+test('the chart of ten springs draws the dates it names and marks the sixth', () => {
+  for (const [index, page] of frostPages.entries()) {
+    const names = MONTHS[index === 0 ? 'en' : 'ru'];
+    const day = (text) => {
+      const month = names.findIndex((name) => text.includes(name));
+      return Date.UTC(2027, month, Number(text.match(/\d+/)[0])) / 86_400_000;
+    };
+    const chart = section(page, 'springs');
+    const rows = [...chart.matchAll(/<li><b>(\d{4})<\/b> <span>([^<]+)<\/span><i style="width:([\d.]+)%"><\/i><\/li>/g)];
+    assert.deepEqual(rows.map((row) => Number(row[1])), Array.from({ length: 10 }, (_, i) => 2017 + i), page);
+    const springs = rows.map((row) => ({ at: day(row[2]), width: Number(row[3]) })).sort((a, b) => a.at - b.at);
+    const [first, last] = [springs[0], springs.at(-1)];
+    const perDay = (last.width - first.width) / (last.at - first.at);
+    for (const { at, width } of springs) {
+      assert.ok(Math.abs(width - first.width - (at - first.at) * perDay) < 0.2, `${page}: ${width}% wide`);
+    }
+    // The app's rule: the first date that more than half the springs are safe by.
+    const marked = chart.match(/<div class="springs-date"[^>]*><span><b>([^<]+)<\/b>/)[1];
+    assert.equal(day(marked), springs[5].at, page);
+    assert.ok(Math.abs(Number(chart.match(/--date:([\d.]+)/)[1]) * 100 - springs[5].width) < 0.2, page);
+  }
+});
+
 test('the home pages list every crop, and a crop page every other one', () => {
   for (const [lang, home] of [['en', 'index.html'], ['ru', 'ru/index.html']]) {
     const items = (html) =>
@@ -278,6 +322,8 @@ test('the home pages list every crop, and a crop page every other one', () => {
     const expected = (list) =>
       list.map((crop) => [cropPath(crop.slug, lang), `/img/crops/${crop.drawing}.svg`, crop[lang]]);
     assert.deepEqual(items(section(home, 'dates')), expected(crops), home);
+    const frostPage = frostPages[lang === 'en' ? 0 : 1];
+    assert.deepEqual(items(section(frostPage, 'crops')), expected(crops), frostPage);
     for (const { slug } of crops) {
       const others = crops.filter((crop) => crop.slug !== slug);
       assert.deepEqual(items(section(cropPage(slug, lang), 'crops')), expected(others), `${lang} ${slug}`);
