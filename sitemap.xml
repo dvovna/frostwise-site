@@ -25,6 +25,18 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://frostwise.app/free/"/>
   </url>
   <url>
+    <loc>https://frostwise.app/when-to-plant/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frostwise.app/when-to-plant/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://frostwise.app/ru/when-to-plant/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://frostwise.app/when-to-plant/"/>
+  </url>
+  <url>
+    <loc>https://frostwise.app/ru/when-to-plant/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frostwise.app/when-to-plant/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://frostwise.app/ru/when-to-plant/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://frostwise.app/when-to-plant/"/>
+  </url>
+  <url>
     <loc>https://frostwise.app/when-to-plant/tomatoes/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://frostwise.app/when-to-plant/tomatoes/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://frostwise.app/ru/when-to-plant/tomatoes/"/>
