@@ -6,7 +6,17 @@ const root = new URL('../', import.meta.url);
 const pages = ['index.html', 'ru/index.html'];
 const policies = ['privacy/index.html', 'ru/privacy/index.html'];
 const promises = ['free/index.html', 'ru/free/index.html'];
-const cropSlugs = ['tomatoes', 'cucumbers', 'peppers', 'potatoes', 'carrots', 'garlic'];
+// Each crop with its page, its drawing and its name in the lists of links.
+const crops = [
+  { slug: 'tomatoes', drawing: 'tomato', en: 'Tomatoes', ru: 'Томаты' },
+  { slug: 'cucumbers', drawing: 'cucumber', en: 'Cucumbers', ru: 'Огурцы' },
+  { slug: 'peppers', drawing: 'sweet-pepper', en: 'Sweet peppers', ru: 'Сладкий перец' },
+  { slug: 'potatoes', drawing: 'potato', en: 'Potatoes', ru: 'Картофель' },
+  { slug: 'carrots', drawing: 'carrot', en: 'Carrots', ru: 'Морковь' },
+  { slug: 'garlic', drawing: 'garlic', en: 'Garlic', ru: 'Чеснок' },
+];
+const cropSlugs = crops.map((crop) => crop.slug);
+const cropPath = (slug, lang) => `${lang === 'ru' ? '/ru' : ''}/when-to-plant/${slug}/`;
 const cropPage = (slug, lang) => `${lang === 'ru' ? 'ru/' : ''}when-to-plant/${slug}/index.html`;
 const cropPages = cropSlugs.flatMap((slug) => [cropPage(slug, 'en'), cropPage(slug, 'ru')]);
 const all = [...pages, ...policies, ...promises, ...cropPages];
@@ -229,92 +239,155 @@ test('both free-for-good pages carry the same sections and lead home in their la
   assert.match(readPage(promises[1]), /<a class="brand" href="\/ru\/">/);
 });
 
-test("a crop's two pages carry the same sections, its drawing, and links to the test and the other crops", () => {
-  for (const slug of cropSlugs) {
-    const [en, ru] = [cropPage(slug, 'en'), cropPage(slug, 'ru')];
-    assert.deepEqual(ids(readPage(en)), [
+test("a crop's two pages carry the same sections, its name and drawing, and links to the test", () => {
+  for (const { slug, drawing, en, ru } of crops) {
+    assert.deepEqual(ids(readPage(cropPage(slug, 'en'))), [
       'rule', 'dates', 'warmth', 'spacing', 'neighbours', 'app', 'crops', 'sources',
     ]);
-    assert.deepEqual(ids(readPage(ru)), ids(readPage(en)));
-    assert.match(readPage(en), /<a class="chip" href="\/#join">/);
-    assert.match(readPage(ru), /<a class="chip" href="\/ru\/#join">/);
-    for (const page of [en, ru]) {
-      const [, drawing] = readPage(page).match(/--crop:url\('\/([^']+)'\)/);
-      assert.ok(existsSync(new URL(drawing, root)), `${page}: ${drawing}`);
+    assert.deepEqual(ids(readPage(cropPage(slug, 'ru'))), ids(readPage(cropPage(slug, 'en'))));
+    for (const [lang, other, start, join] of [
+      ['en', 'ru', `When to plant ${en.toLowerCase()}`, '/#join'],
+      ['ru', 'en', `Когда сажать ${ru.toLowerCase()}`, '/ru/#join'],
+    ]) {
+      const page = cropPage(slug, lang);
+      const html = readPage(page);
+      const [, h1] = html.match(/<h1>([^<]+)<\/h1>/);
+      const [, title] = html.match(/<title>([^<]+)<\/title>/);
+      const [, description] = html.match(/name="description" content="([^"]+)"/);
+      assert.ok(h1.startsWith(start), `${page}: ${h1}`);
+      assert.ok(title.startsWith(h1), `${page}: ${title}`);
+      assert.ok(description.length <= 155, `${page}: a description of ${description.length}`);
+      assert.ok(html.includes(`<a class="chip" href="${join}">`), page);
+      assert.ok(html.includes(`--crop:url('/img/crops/${drawing}.svg')`), page);
+      // Outside the list of other crops, a page links only to itself in the other language.
+      const linked = [...html.replace(section(page, 'crops'), '').matchAll(/href="(\/[^"]*when-to-plant[^"]*)"/g)];
+      assert.ok(linked.length > 0, page);
+      for (const [, href] of linked) assert.equal(href, cropPath(slug, other), page);
     }
   }
+});
+
+test('the home pages list every crop, and a crop page every other one', () => {
   for (const [lang, home] of [['en', 'index.html'], ['ru', 'ru/index.html']]) {
-    const linked = (html) => [...html.matchAll(/<li><a href="[^"]*when-to-plant\/([^/]+)\/">/g)].map((m) => m[1]);
-    assert.deepEqual(linked(readPage(home)), cropSlugs);
-    for (const slug of cropSlugs) {
-      assert.deepEqual(linked(section(cropPage(slug, lang), 'crops')), cropSlugs.filter((s) => s !== slug));
+    const items = (html) =>
+      [...html.matchAll(/<li><a href="([^"]+)"><img src="([^"]+)"[^>]*>([^<]+)<\/a><\/li>/g)].map((m) => m.slice(1));
+    const expected = (list) =>
+      list.map((crop) => [cropPath(crop.slug, lang), `/img/crops/${crop.drawing}.svg`, crop[lang]]);
+    assert.deepEqual(items(section(home, 'dates')), expected(crops), home);
+    for (const { slug } of crops) {
+      const others = crops.filter((crop) => crop.slug !== slug);
+      assert.deepEqual(items(section(cropPage(slug, lang), 'crops')), expected(others), `${lang} ${slug}`);
     }
   }
 });
 
 // Days from the frost that heads the table, as the app counts them (its data/crops/crops.json).
-// A harvest is counted from the first and the last day of planting: a tomato's is 60 days after
-// day 7 to 85 days after day 14.
+// A harvest is counted from the first and the last day of planting, and says its own days: a
+// tomato's is 60 days after day 7 to 85 days after day 14.
 const SPRING = ['Last frost', 'Последний заморозок'];
+const AUTUMN = ['First autumn frost', 'Первый осенний заморозок'];
 const CROP_TABLES = {
   tomatoes: [
-    [SPRING, ['Sow indoors', 'Посев на рассаду', -53, -28], ['Plant out', 'Высадка в грунт', 7, 14], ['First ripe', 'Первые спелые', 7 + 60, 14 + 85]],
+    SPRING,
+    ['Sow indoors', 'Посев на рассаду', -53, -28],
+    ['Plant out', 'Высадка в грунт', 7, 14],
+    ['First ripe', 'Первые спелые', 7 + 60, 14 + 85, [60, 85]],
   ],
   cucumbers: [
-    [SPRING, ['Sow indoors', 'Посев на рассаду', -16, 8], ['Plant out', 'Высадка рассады', 14, 28], ['Or sow outdoors', 'Или посев в грунт', 14, 35]],
+    SPRING,
+    ['Sow indoors', 'Посев на рассаду', -16, 8],
+    ['Plant out', 'Высадка рассады', 14, 28],
+    ['Or sow outdoors', 'Или посев в грунт', 14, 35],
   ],
   peppers: [
-    [SPRING, ['Sow indoors', 'Посев на рассаду', -66, -28], ['Plant out', 'Высадка в грунт', 14, 28], ['First peppers', 'Первые перцы', 14 + 70, 28 + 85]],
+    SPRING,
+    ['Sow indoors', 'Посев на рассаду', -66, -28],
+    ['Plant out', 'Высадка в грунт', 14, 28],
+    ['First peppers', 'Первые перцы', 14 + 70, 28 + 85, [70, 85]],
   ],
-  potatoes: [[SPRING, ['Plant', 'Посадка', -14, 14], ['Harvest', 'Урожай', -14 + 70, 14 + 120]]],
+  potatoes: [SPRING, ['Plant', 'Посадка', -14, 14], ['Harvest', 'Урожай', -14 + 70, 14 + 120, [70, 120]]],
   // The first carrots come from the first sowing alone.
-  carrots: [[SPRING, ['Sow', 'Посев', -21, 60], ['First carrots', 'Первая морковь', -21 + 70, -21 + 100]]],
-  garlic: [
-    [['First autumn frost', 'Первый осенний заморозок'], ['Plant', 'Посадка', -14, 21]],
-  ],
+  carrots: [SPRING, ['Sow', 'Посев', -21, 60], ['First carrots', 'Первая морковь', -21 + 70, -21 + 100, [70, 100]]],
+  garlic: [AUTUMN, ['Plant', 'Посадка', -14, 21]],
+};
+// The cucumber's table has no room for the harvest, so only its chart shows it.
+const CHART_ONLY = { cucumbers: [['First cucumbers', 'Первые огурцы', 14 + 50, 35 + 70, [50, 70]]] };
+const FROSTS = {
+  en: new Map([
+    [SPRING, ['Apr 1', 'Apr 15', 'May 1', 'May 15', 'Jun 1', 'South of the equator', 'Sep 15', 'Oct 1', 'Oct 15']],
+    [AUTUMN, ['Sep 15', 'Oct 1', 'Oct 15', 'Nov 1', 'Nov 15', 'South of the equator', 'Apr 15', 'May 1', 'May 15']],
+  ]),
+  ru: new Map([
+    [SPRING, ['15 апреля', '1 мая', '10 мая', '20 мая', '1 июня', '10 июня']],
+    [AUTUMN, ['15 сентября', '25 сентября', '5 октября', '15 октября', '25 октября']],
+  ]),
+};
+const MONTHS = {
+  en: 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' '),
+  ru: 'января февраля марта апреля мая июня июля августа сентября октября ноября декабря'.split(' '),
 };
 
 test("every date in the crops' tables follows from the frost date in its row", () => {
-  const months = {
-    en: 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec',
-    ru: 'января февраля марта апреля мая июня июля августа сентября октября ноября декабря',
-  };
   const texts = (html, tag) =>
-    [...html.matchAll(new RegExp(`<${tag} [^>]*>([^<]+)</${tag}>`, 'g'))].map((m) => m[1]);
-  const parts = (text) => text.replaceAll('&nbsp;', ' ').split(/\s*–\s*/);
+    [...html.matchAll(new RegExp(`<${tag} [^>]*>([^<]+)</${tag}>`, 'g'))].map((m) => m[1].replaceAll('&nbsp;', ' '));
   assert.deepEqual(Object.keys(CROP_TABLES), cropSlugs);
-  for (const slug of cropSlugs) {
+  for (const [slug, [anchor, ...steps]] of Object.entries(CROP_TABLES)) {
     for (const [index, lang] of ['en', 'ru'].entries()) {
       const page = cropPage(slug, lang);
-      const names = months[lang].split(' ');
+      const names = MONTHS[lang];
       // "Apr 8" or "8 апреля"; a day alone takes the month of the range's other end.
-      const day = (text, other) => {
+      const day = (text, other = text) => {
         const read = (value) => names.findIndex((name) => value.includes(name));
         const month = read(text) < 0 ? read(other) : read(text);
-        return Date.UTC(2027, month, Number(text.match(/\d+/)[0])) / 86_400_000;
+        const number = Number(text.match(/\d+/)[0]);
+        const date = new Date(Date.UTC(2027, month, number));
+        assert.equal(date.getUTCDate(), number, `${page}: no such day as ${text}`);
+        return date.getTime() / 86_400_000;
       };
-      const tables = [...section(page, 'dates').matchAll(/<table.*?<\/table>/gs)].map((m) => m[0]);
-      assert.equal(tables.length, CROP_TABLES[slug].length, page);
-      for (const [number, [frostName, ...steps]] of CROP_TABLES[slug].entries()) {
-        const [head, body] = tables[number].split('</thead>');
-        const columns = steps.map((step) => step[index]);
-        assert.deepEqual(texts(head, 'th'), [frostName[index], ...columns], page);
-        const rows = [...body.matchAll(/<tr [^>]*>(.*?)<\/tr>/g)].filter(([row]) => row.includes('<td'));
-        // The English tables add three frosts south of the equator.
-        const count = lang === 'en' ? 8 : slug === 'garlic' ? 5 : 6;
-        assert.equal(rows.length, count, page);
-        for (const [, cells] of rows) {
-          const [frost] = texts(cells, 'th');
-          const from = day(parts(frost)[0]);
-          // The only column names a phone shows.
-          assert.deepEqual([...cells.matchAll(/data-step="([^"]+)"/g)].map((m) => m[1]), columns, `${page} ${frost}`);
-          const days = texts(cells, 'td').map((cell) => {
-            const [start, end = start] = parts(cell);
-            // A range south of the equator may end in the next year.
-            return [day(start, end), day(end, start)].map((d) => (d < from - 100 ? d + 365 : d) - from);
-          });
-          assert.deepEqual(days, steps.map((step) => step.slice(2)), `${page} ${frost}`);
-        }
+      const columns = steps.map((step) => step[index]);
+      const [head, body] = section(page, 'dates').split('</thead>');
+      assert.deepEqual(texts(head, 'th'), [anchor[index], ...columns], page);
+      const rows = body.match(/<tr [^>]*>.*?<\/tr>/g);
+      assert.deepEqual(rows.map((row) => texts(row, 'th')[0]), FROSTS[lang].get(anchor), page);
+      for (const row of rows) {
+        const [frost] = texts(row, 'th');
+        if (frost === 'South of the equator') continue;
+        const from = day(frost);
+        // The only column names a phone shows.
+        assert.deepEqual([...row.matchAll(/data-step="([^"]+)"/g)].map((m) => m[1]), columns, `${page} ${frost}`);
+        const days = texts(row, 'td').map((cell) => {
+          const [start, end] = cell.split(/\s*–\s*/);
+          // A range south of the equator may end in the next year.
+          return [day(start, end), day(end, start)].map((d) => (d < from - 100 ? d + 365 : d) - from);
+        });
+        assert.deepEqual(days, steps.map((step) => step.slice(2, 4)), `${page} ${frost}`);
+      }
+    }
+  }
+});
+
+test("the crops' charts draw and name the days of their tables", () => {
+  for (const [slug, [, ...inTable]] of Object.entries(CROP_TABLES)) {
+    const steps = [...inTable, ...(CHART_ONLY[slug] ?? [])];
+    for (const lang of ['en', 'ru']) {
+      const page = cropPage(slug, lang);
+      const chart = section(page, 'rule');
+      const frost = Number(chart.match(/--frost:([\d.]+)/)[1]) * 100;
+      const bars = [...chart.matchAll(/left:([\d.]+)%;width:([\d.]+)%/g)].map((m) => m.slice(1).map(Number));
+      assert.equal(bars.length, steps.length, page);
+      // The widest bar gives the scale most exactly.
+      const widest = bars.reduce((best, bar, i) => (bar[1] > bars[best][1] ? i : best), 0);
+      const perDay = bars[widest][1] / (steps[widest][3] - steps[widest][2]);
+      const words = [...chart.matchAll(/<small>(.*?)<\/small>/g)].map((m) =>
+        m[1].replace(/<[^>]+>/g, '').replace('через неделю', 'через 1 неделю').match(/\d+/g).map(Number).sort((a, b) => a - b),
+      );
+      for (const [i, [name, , start, end, harvest]] of steps.entries()) {
+        const [left, width] = bars[i];
+        assert.ok(Math.abs(left - (frost + start * perDay)) < 0.5, `${page} ${name}: starts at ${left}%`);
+        assert.ok(Math.abs(width - (end - start) * perDay) < 0.5, `${page} ${name}: ${width}% wide`);
+        const weeks = (harvest ?? [start, end]).map((d) => Math.round(Math.abs(d) / 7)).sort((a, b) => a - b);
+        const inDays = harvest && String(words[i]) === String(harvest);
+        assert.ok(inDays || String(words[i]) === String(weeks), `${page} ${name}: says ${words[i]}`);
       }
     }
   }

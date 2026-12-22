@@ -10,7 +10,8 @@ What stays free is promised at `/free/` and `/ru/free/`.
 `/when-to-plant/<crop>/` and `/ru/when-to-plant/<crop>/` say when to sow and plant six crops. Their
 facts come from the app's cited crop data (`data/crops/` in the app repository); `npm test` counts
 every date in their tables again from the frost date in its row. If the app's timing for a crop
-changes, change its pages and `CROP_TABLES` in the test together. `crop.css` styles them.
+changes, change its pages (table, chart, first paragraph, description) and `CROP_TABLES` in the test
+together. `crop.css` styles them.
 
 Plain HTML and CSS served by GitHub Pages with the custom domain in `CNAME`: no build step, no
 scripts, nothing loaded from another host. Colours and fonts follow the app's
