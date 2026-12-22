@@ -30,6 +30,15 @@ the Russian card. After a change, render both from `og/`:
 for l in en ru; do f=; [ $l = ru ] && f='#ru'; "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --hide-scrollbars --force-device-scale-factor=1 --window-size=1200,630 --virtual-time-budget=3000 --screenshot="$PWD/$l.png" "file://$PWD/card.html$f"; done
 ```
 
+`home.css` styles the home page, `styles.css` what every page shares. The garden and the bed on the
+home page are drawn by `node art/draw.mjs` from `art/crops.json`, the app's own crop drawings
+(`src/editor/cropIcons.ts` in the app repository): it writes `art/garden.svg`, `art/bed.svg` and
+`img/crops/`. Render the first two with Chrome, the garden on a transparent background, and save
+them as `img/garden.webp` (2160×1800) and `img/bed.webp` (1800×1140).
+
+The calendar and the harvest on the home page repeat the app's store screenshots
+(`docs/design/store/` in the app repository); change them together.
+
 `icons/` holds `icon.svg` as PNG at 180 (iPhone home screen), 192 and 512 (`site.webmanifest`,
 Android); render them again with Chrome, as for the preview cards, if the icon changes.
 
