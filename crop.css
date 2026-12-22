@@ -8,6 +8,15 @@
   background: #a3764b var(--crop) 0 50% / 92px 92px round;
 }
 
+/* The page about the frost: snowflakes between the plants. */
+.frosty {
+  --crop: url('img/crops/tomato.svg');
+  background-image: url('img/flake.svg'), var(--crop);
+  background-position: 92px 50%, 0 50%;
+  background-repeat: repeat-x;
+  background-size: 184px 92px;
+}
+
 .crop-page .page-head .frame {
   padding-bottom: 40px;
 }
@@ -96,6 +105,85 @@
   color: var(--frost-text);
   white-space: nowrap;
   translate: -50% 0;
+}
+
+/* The last frost of each spring: the frost runs from the left up to its day. --date is the date
+   that more than half the springs are safe by, from 0 to 1 on the same scale. */
+.springs {
+  container-type: inline-size;
+  position: relative;
+  margin: 8px 0 24px;
+  padding-top: 48px;
+}
+
+.springs ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.springs li {
+  display: grid;
+  grid-template-columns: 2.8em 5.4em 1fr;
+  gap: 8px;
+  align-items: center;
+  padding-block: 6px;
+}
+
+.policy .springs li + li {
+  margin: 0;
+  border-top: 1px solid var(--hairline-soft);
+}
+
+.springs li > span {
+  white-space: nowrap;
+}
+
+.springs i {
+  height: 22px;
+  border-radius: 0 11px 11px 0;
+  background: #6f8fb3;
+  forced-color-adjust: none;
+}
+
+.springs-date {
+  position: absolute;
+  inset: 0 0 0 calc(8.2em + 16px);
+  pointer-events: none;
+}
+
+.springs-date span {
+  position: absolute;
+  inset-block: 40px 0;
+  left: calc(var(--date) * 100%);
+  border-left: 2px dashed var(--ink);
+}
+
+.springs-date b {
+  position: absolute;
+  bottom: 100%;
+  left: 0;
+  padding: 2px 12px;
+  border-radius: 16px;
+  background: #dce5ec;
+  color: var(--frost-text);
+  white-space: nowrap;
+  translate: -50% 0;
+}
+
+/* With letters enlarged on a phone, the frost goes under its year. */
+@container (max-width: 14em) {
+  .springs li {
+    grid-template-columns: 2.8em 1fr;
+  }
+
+  .springs i {
+    grid-column: 1 / -1;
+  }
+
+  .springs-date {
+    inset: 0;
+  }
 }
 
 /* A short range, such as 4–8 weeks, stays on one line. */
@@ -258,8 +346,14 @@
     rotate: -11deg;
   }
 
+  .frosty {
+    background-position: 94px 94px, 20px 20px;
+    background-repeat: repeat;
+    background-size: 148px 148px;
+  }
+
   /* The rule is the page's answer, so it takes the whole width. */
-  .crop-page #rule > * {
+  .crop-page :is(#rule, #springs) > * {
     grid-column: 1 / -1;
     grid-row: auto;
   }
