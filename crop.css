@@ -1,18 +1,19 @@
-/* A crop's page: when to sow and plant it, counted from the last spring frost. */
+/* A crop's page: when to sow and plant it, counted from the frost. --crop is its drawing. */
 
 /* A bed of the crop, drawn with its own plant from the app, runs off the edge of the header. */
 .crop-bed {
   height: 132px;
   margin-top: -8px;
   border-block: 10px solid #8a6240;
-  background: #a3764b url('img/crops/tomato.svg') 0 50% / 92px 92px round;
+  background: #a3764b var(--crop) 0 50% / 92px 92px round;
 }
 
 .crop-page .page-head .frame {
   padding-bottom: 40px;
 }
 
-/* The rule: one line for each step, on one scale of weeks around the frost. */
+/* The rule: one line for each step, on one scale of days. --frost is the frost's place on it,
+   from 0 to 1. */
 .rule {
   position: relative;
   margin: 8px 0 0;
@@ -81,6 +82,7 @@
 .rule-frost span {
   position: absolute;
   inset-block: 40px 0;
+  left: calc(var(--frost) * 100%);
   border-left: 2px dashed var(--frost-text);
 }
 
@@ -192,11 +194,10 @@
   }
 }
 
-/* The label starts at the page's edge, so enlarged letters have the whole width; the frost is
-   34.8% of the way along. */
+/* The label starts at the page's edge, so enlarged letters have the whole width. */
 @media (max-width: 699px) {
   .rule-frost b {
-    left: calc(-0.348 * (100vw - 2 * clamp(20px, 5vw, 64px)));
+    left: calc(var(--frost) * -1 * (100vw - 2 * clamp(20px, 5vw, 64px)));
     width: max-content;
     max-width: calc(100vw - 2 * clamp(20px, 5vw, 64px));
     white-space: normal;
@@ -206,12 +207,12 @@
 
 @media (min-width: 700px) {
   .rule-row {
-    grid-template-columns: 230px 1fr;
+    grid-template-columns: 290px 1fr;
     align-items: center;
   }
 
   .rule-frost {
-    left: 254px;
+    left: 314px;
   }
 
   .neighbours {

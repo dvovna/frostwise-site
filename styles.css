@@ -469,3 +469,24 @@ details p {
     margin-right: auto;
   }
 }
+
+/* Links to the crops' own pages, each with its plant. */
+ul.crop-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 28px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.crop-links li + li {
+  margin-top: 0;
+}
+
+.crop-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: var(--target);
+}
