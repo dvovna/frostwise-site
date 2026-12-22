@@ -74,8 +74,10 @@ test('body text is at least 16px and targets at least 48px', () => {
   const css = readPage('styles.css');
   assert.match(css, /body\s*{[^}]*font-size:\s*(1[6-9]|2\d)px/);
   assert.match(css, /--target:\s*48px/);
-  const sizes = [...readPage('home.css').matchAll(/font-size:\s*(\d+)px/g)].map((m) => Number(m[1]));
-  assert.ok(Math.min(...sizes) >= 16, 'home.css');
+  for (const file of ['styles.css', 'home.css']) {
+    const sizes = [...readPage(file).matchAll(/font-size:\s*(\d+)px/g)].map((m) => Number(m[1]));
+    assert.ok(Math.min(...sizes) >= 16, file);
+  }
 });
 
 // \b knows only ASCII word characters, so the Russian words are bounded by \p{L} instead.
@@ -203,8 +205,8 @@ test('both policies name the same processors', () => {
 });
 
 test('the policy pages lead home in their language', () => {
-  assert.match(readPage('privacy/index.html'), /<a class="wordmark" href="\/">/);
-  assert.match(readPage('ru/privacy/index.html'), /<a class="wordmark" href="\/ru\/">/);
+  assert.match(readPage('privacy/index.html'), /<a class="brand" href="\/">/);
+  assert.match(readPage('ru/privacy/index.html'), /<a class="brand" href="\/ru\/">/);
 });
 
 test('the home pages link the free-for-good page in their own language', () => {
@@ -215,8 +217,8 @@ test('the home pages link the free-for-good page in their own language', () => {
 test('both free-for-good pages carry the same sections and lead home in their language', () => {
   assert.deepEqual(ids(readPage(promises[0])), ['free', 'safe', 'paid', 'promise']);
   assert.deepEqual(ids(readPage(promises[1])), ids(readPage(promises[0])));
-  assert.match(readPage(promises[0]), /<a class="wordmark" href="\/">/);
-  assert.match(readPage(promises[1]), /<a class="wordmark" href="\/ru\/">/);
+  assert.match(readPage(promises[0]), /<a class="brand" href="\/">/);
+  assert.match(readPage(promises[1]), /<a class="brand" href="\/ru\/">/);
 });
 
 test('every character on the pages is in the fonts', () => {
