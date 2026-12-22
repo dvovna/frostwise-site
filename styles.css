@@ -471,7 +471,7 @@ details p {
 }
 
 /* Links to the crops' own pages, each with its plant. */
-.crop-links {
+ul.crop-links {
   display: flex;
   flex-wrap: wrap;
   gap: 4px 28px;
@@ -480,9 +480,13 @@ details p {
   list-style: none;
 }
 
+.crop-links li + li {
+  margin-top: 0;
+}
+
 .crop-links a {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  min-height: 48px;
+  min-height: var(--target);
 }
