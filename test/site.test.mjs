@@ -634,3 +634,11 @@ test('every address on the site leads to a file, and every #anchor to an id ther
     }
   }
 });
+
+test("the calendar's bars are drawn as the page scrolls, and stand drawn on paper", () => {
+  const motion = readPage('home.css').match(/@media ([^{]*prefers-reduced-motion[^{]*)\{([\s\S]*)$/);
+  assert.match(motion[1], /^screen and /);
+  const [, draw] = motion[2].match(/@keyframes draw \{([\s\S]*?\n    )\}/);
+  assert.match(draw, /from \{\s*clip-path: inset\(0 100% 0 0\);/);
+  assert.match(draw, /to \{\s*clip-path: inset\(0\);/);
+});
