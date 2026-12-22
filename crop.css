@@ -1,0 +1,272 @@
+/* A crop's page: when to sow and plant it, counted from the last spring frost. */
+
+/* A bed of the crop, drawn with its own plant from the app, runs off the edge of the header. */
+.crop-bed {
+  height: 132px;
+  margin-top: -8px;
+  border-block: 10px solid #8a6240;
+  background: #a3764b url('img/crops/tomato.svg') 0 50% / 92px 92px round;
+}
+
+.crop-page .page-head .frame {
+  padding-bottom: 40px;
+}
+
+/* The rule: one line for each step, on one scale of weeks around the frost. */
+.rule {
+  position: relative;
+  margin: 8px 0 0;
+  padding-top: 48px;
+}
+
+.rule-row {
+  display: grid;
+  gap: 8px 24px;
+  padding-block: 16px;
+  border-top: 1px solid var(--hairline-soft);
+}
+
+/* On a phone the frost line runs behind the words, so they keep the page's ground under them. */
+.rule-row b,
+.rule-row small {
+  position: relative;
+  z-index: 1;
+  width: fit-content;
+  padding-right: 8px;
+  background: var(--paper);
+}
+
+.rule-row b {
+  display: block;
+  font-size: 20px;
+  line-height: 1.3;
+}
+
+.rule-row small {
+  display: block;
+  font-size: 17px;
+  color: var(--ink-soft);
+}
+
+.rule-track {
+  position: relative;
+  height: 28px;
+}
+
+.rule-track i {
+  position: absolute;
+  inset-block: 0;
+  border-radius: 14px;
+  forced-color-adjust: none;
+}
+
+.sow {
+  background: #6f8fb3;
+}
+
+.plant {
+  background: #5e8459;
+}
+
+.ripe {
+  background: #c0643c;
+}
+
+.rule-frost {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.rule-frost span {
+  position: absolute;
+  inset-block: 40px 0;
+  border-left: 2px dashed var(--frost-text);
+}
+
+.rule-frost b {
+  position: absolute;
+  bottom: 100%;
+  left: -1px;
+  padding: 2px 12px;
+  border-radius: 16px;
+  background: #dce5ec;
+  color: var(--frost-text);
+  white-space: nowrap;
+  translate: -50% 0;
+}
+
+/* A short range, such as 4–8 weeks, stays on one line. */
+.nowrap {
+  white-space: nowrap;
+}
+
+.dates {
+  width: 100%;
+  margin: 8px 0 20px;
+  border-collapse: collapse;
+}
+
+.dates th,
+.dates td {
+  padding: 14px 12px 14px 0;
+  border-bottom: 1px solid var(--hairline);
+  text-align: left;
+  vertical-align: top;
+}
+
+.dates thead th {
+  color: var(--ink-soft);
+  font-size: 16px;
+}
+
+.dates tbody th {
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.dates .half th {
+  padding-top: 32px;
+  color: var(--ink-soft);
+  white-space: normal;
+}
+
+.neighbours {
+  display: grid;
+  gap: 24px clamp(24px, 4vw, 56px);
+}
+
+.crop-page .neighbours h3 {
+  margin-top: 4px;
+}
+
+.crop-page .policy .chip {
+  margin-top: 8px;
+  background: var(--forest);
+  color: var(--forest-text);
+}
+
+/* Four columns are too narrow on a phone: each frost date becomes a block with named dates. */
+@media (max-width: 699px) {
+  .dates thead {
+    display: none;
+  }
+
+  .dates tbody,
+  .dates tr,
+  .dates th,
+  .dates td {
+    display: block;
+  }
+
+  .dates tr {
+    padding-block: 16px;
+    border-bottom: 1px solid var(--hairline);
+  }
+
+  .dates .half {
+    padding-bottom: 0;
+    border: 0;
+  }
+
+  .dates th,
+  .dates td {
+    padding: 2px 0;
+    border: 0;
+  }
+
+  .dates tbody th {
+    font-size: 20px;
+  }
+
+  .dates td {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .dates td::before {
+    content: attr(data-step);
+    white-space: normal;
+    color: var(--ink-soft);
+  }
+}
+
+/* The label starts at the page's edge, so enlarged letters have the whole width; the frost is
+   34.8% of the way along. */
+@media (max-width: 699px) {
+  .rule-frost b {
+    left: calc(-0.348 * (100vw - 2 * clamp(20px, 5vw, 64px)));
+    width: max-content;
+    max-width: calc(100vw - 2 * clamp(20px, 5vw, 64px));
+    white-space: normal;
+    translate: none;
+  }
+}
+
+@media (min-width: 700px) {
+  .rule-row {
+    grid-template-columns: 230px 1fr;
+    align-items: center;
+  }
+
+  .rule-frost {
+    left: 254px;
+  }
+
+  .neighbours {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 900px) {
+  .crop-page .top {
+    position: relative;
+    overflow: clip;
+  }
+
+  .crop-page .menu {
+    position: relative;
+    z-index: 1;
+  }
+
+  .crop-page .page-head {
+    overflow: visible;
+  }
+
+  .crop-page .page-head .frame {
+    z-index: 1;
+    padding-bottom: clamp(56px, 7vw, 104px);
+  }
+
+  .crop-page .page-head .frame > * {
+    max-width: 560px;
+  }
+
+  .crop-bed {
+    position: absolute;
+    top: 96px;
+    left: max(56%, 640px);
+    width: 1100px;
+    height: 640px;
+    margin: 0;
+    border: 14px solid #8a6240;
+    border-radius: 14px;
+    background-position: 20px 20px;
+    background-size: 148px 148px;
+    rotate: -11deg;
+  }
+
+  /* The rule is the page's answer, so it takes the whole width. */
+  .crop-page #rule > * {
+    grid-column: 1 / -1;
+    grid-row: auto;
+  }
+}
+
+/* Wide enough for every range of dates on one line. */
+@media (min-width: 1340px) {
+  .dates td {
+    white-space: nowrap;
+  }
+}

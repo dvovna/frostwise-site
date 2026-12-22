@@ -7,6 +7,10 @@ in `FORMS.md`; the site no longer links them.
 The privacy policy of the app and the site is at `/privacy/` and `/ru/privacy/`; the app's
 Data safety answers in Play Console match it (`docs/play-console.md` in the app repository).
 What stays free is promised at `/free/` and `/ru/free/`.
+`/when-to-plant/tomatoes/` and its Russian version say when to sow and plant tomatoes. Their facts
+come from the app's cited crop data (`data/crops/` in the app repository); `npm test` counts every
+date in their tables again from the frost date in its row. If the app's timing for a tomato
+changes, change the pages and `TOMATO_STEPS` in the test together. `crop.css` styles them.
 
 Plain HTML and CSS served by GitHub Pages with the custom domain in `CNAME`: no build step, no
 scripts, nothing loaded from another host. Colours and fonts follow the app's
@@ -42,7 +46,7 @@ The calendar and the harvest on the home page repeat the app's store screenshots
 `icons/` holds `icon.svg` as PNG at 180 (iPhone home screen), 192 and 512 (`site.webmanifest`,
 Android); render them again with Chrome, as for the preview cards, if the icon changes.
 
-`sitemap.xml` lists the six pages with their other language; `robots.txt` points to it.
+`sitemap.xml` lists every page with its other language; `robots.txt` points to it.
 
 `reachability/256k.bin` is fetched by the app's `server/scripts/reachability.mjs frostwise.app`
 to check the site opens from Russia and Belarus.
