@@ -244,9 +244,9 @@ test('every date in the tomato tables follows from the frost date in its row', (
     en: 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec',
     ru: 'января февраля марта апреля мая июня июля августа сентября октября ноября декабря',
   };
-  for (const [page, lang] of [
-    [tomatoes[0], 'en'],
-    [tomatoes[1], 'ru'],
+  for (const [page, lang, count, columns] of [
+    [tomatoes[0], 'en', 8, ['Last frost', 'Sow indoors', 'Plant out', 'First ripe']],
+    [tomatoes[1], 'ru', 6, ['Последний заморозок', 'Посев на рассаду', 'Высадка в грунт', 'Первые спелые']],
   ]) {
     const names = months[lang].split(' ');
     const parts = (text) => text.replaceAll('&nbsp;', ' ').split(/\s*–\s*/);
@@ -256,11 +256,23 @@ test('every date in the tomato tables follows from the frost date in its row', (
       const month = read(text) < 0 ? read(other) : read(text);
       return Date.UTC(2027, month, Number(text.match(/\d+/)[0])) / 86_400_000;
     };
-    const rows = [...section(page, 'dates').matchAll(/<tr><th scope="row">([^<]+)<\/th>(.*?)<\/tr>/g)];
-    assert.ok(rows.length >= 6, page);
-    for (const [, frost, cells] of rows) {
+    const table = section(page, 'dates');
+    const texts = (html, tag) =>
+      [...html.matchAll(new RegExp(`<${tag} [^>]*>([^<]+)</${tag}>`, 'g'))].map((m) => m[1]);
+    const [head, body] = table.split('</thead>');
+    assert.deepEqual(texts(head, 'th'), columns, page);
+    const rows = [...body.matchAll(/<tr [^>]*>(.*?)<\/tr>/g)].filter(([row]) => row.includes('<td'));
+    assert.equal(rows.length, count, page);
+    for (const [, cells] of rows) {
+      const [frost] = texts(cells, 'th');
       const last = day(parts(frost)[0]);
-      const steps = [...cells.matchAll(/<td [^>]*>([^<]+)<\/td>/g)].map(([, cell]) => {
+      // The only column names a phone shows.
+      assert.deepEqual(
+        [...cells.matchAll(/data-step="([^"]+)"/g)].map((m) => m[1]),
+        columns.slice(1),
+        `${page} ${frost}`,
+      );
+      const steps = texts(cells, 'td').map((cell) => {
         const [from, to] = parts(cell);
         // A range south of the equator may end in the next year.
         return [day(from, to), day(to, from)].map((d) => (d < last - 100 ? d + 365 : d) - last);

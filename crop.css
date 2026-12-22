@@ -96,6 +96,11 @@
   translate: -50% 0;
 }
 
+/* A short range, such as 4–8 weeks, stays on one line. */
+.nowrap {
+  white-space: nowrap;
+}
+
 .dates {
   width: 100%;
   margin: 8px 0 20px;
@@ -142,7 +147,7 @@
 }
 
 /* Four columns are too narrow on a phone: each frost date becomes a block with named dates. */
-@media (max-width: 700px) {
+@media (max-width: 699px) {
   .dates thead {
     display: none;
   }
@@ -182,7 +187,20 @@
 
   .dates td::before {
     content: attr(data-step);
+    white-space: normal;
     color: var(--ink-soft);
+  }
+}
+
+/* The label starts at the page's edge, so enlarged letters have the whole width; the frost is
+   34.8% of the way along. */
+@media (max-width: 699px) {
+  .rule-frost b {
+    left: calc(-0.348 * (100vw - 2 * clamp(20px, 5vw, 64px)));
+    width: max-content;
+    max-width: calc(100vw - 2 * clamp(20px, 5vw, 64px));
+    white-space: normal;
+    translate: none;
   }
 }
 
@@ -247,7 +265,7 @@
 }
 
 /* Wide enough for every range of dates on one line. */
-@media (min-width: 1280px) {
+@media (min-width: 1340px) {
   .dates td {
     white-space: nowrap;
   }

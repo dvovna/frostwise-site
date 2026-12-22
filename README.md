@@ -46,7 +46,7 @@ The calendar and the harvest on the home page repeat the app's store screenshots
 `icons/` holds `icon.svg` as PNG at 180 (iPhone home screen), 192 and 512 (`site.webmanifest`,
 Android); render them again with Chrome, as for the preview cards, if the icon changes.
 
-`sitemap.xml` lists every page with their other language; `robots.txt` points to it.
+`sitemap.xml` lists every page with its other language; `robots.txt` points to it.
 
 `reachability/256k.bin` is fetched by the app's `server/scripts/reachability.mjs frostwise.app`
 to check the site opens from Russia and Belarus.
