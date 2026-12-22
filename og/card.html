@@ -32,27 +32,42 @@
         display: block;
       }
 
-      .text {
+      .garden {
         position: absolute;
-        left: 80px;
-        top: 72px;
-        width: 640px;
+        top: -150px;
+        left: 568px;
+        width: 1060px;
+        rotate: -11deg;
       }
 
-      .card .wordmark {
-        font-size: 30px;
+      .text {
+        position: absolute;
+        left: 64px;
+        top: 52px;
+        width: 520px;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        font-weight: 800;
+        font-size: 32px;
       }
 
       .card h1 {
-        margin: 40px 0 24px;
-        font-size: 68px;
-        line-height: 1.08;
+        margin: 44px 0 20px;
+        font-size: 66px;
+        line-height: 1.05;
+        letter-spacing: -0.022em;
+        hyphens: manual;
       }
 
       .card .lead {
-        margin: 0 0 40px;
-        font-size: 28px;
+        margin: 0 0 36px;
+        font-size: 26px;
         line-height: 1.35;
+        hyphens: manual;
         text-wrap: balance;
       }
 
@@ -60,25 +75,25 @@
         min-height: 64px;
         padding: 0 28px;
         border-radius: 32px;
-        font-size: 26px;
+        font-size: 25px;
       }
 
       .card .phone {
         position: absolute;
-        right: 96px;
-        top: 64px;
-        width: 330px;
-        border-color: var(--forest-text-muted);
-        border-width: 7px;
-        border-bottom: 0;
-        border-radius: 40px 40px 0 0;
+        right: 88px;
+        top: 56px;
+        width: 340px;
+        border: 9px solid #1b221d;
+        border-radius: 38px;
+        box-shadow: 0 36px 64px -12px rgb(20 28 20 / 0.5);
       }
     </style>
   </head>
   <body>
     <div class="card" id="ru" lang="ru">
+      <img class="garden" src="../img/garden.webp" alt="">
       <div class="text">
-        <div class="wordmark">Frostwise</div>
+        <div class="brand"><img src="../mark.svg" width="52" height="52" alt="">Frostwise</div>
         <h1>Огород по вашим датам заморозков</h1>
         <p class="lead">План грядок и календарь посадок для вашего места</p>
         <span class="chip">Закрытый тест в Google Play</span>
@@ -86,8 +101,9 @@
       <img class="phone" src="../img/ru/today.webp" alt="">
     </div>
     <div class="card" id="en" lang="en">
+      <img class="garden" src="../img/garden.webp" alt="">
       <div class="text">
-        <div class="wordmark">Frostwise</div>
+        <div class="brand"><img src="../mark.svg" width="52" height="52" alt="">Frostwise</div>
         <h1>Your garden by your frost dates</h1>
         <p class="lead">A plan of your beds and a planting calendar for your exact place</p>
         <span class="chip">Closed test on Google Play</span>
