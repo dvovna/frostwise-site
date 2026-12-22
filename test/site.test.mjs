@@ -6,8 +6,10 @@ const root = new URL('../', import.meta.url);
 const pages = ['index.html', 'ru/index.html'];
 const policies = ['privacy/index.html', 'ru/privacy/index.html'];
 const promises = ['free/index.html', 'ru/free/index.html'];
-const tomatoes = ['when-to-plant/tomatoes/index.html', 'ru/when-to-plant/tomatoes/index.html'];
-const all = [...pages, ...policies, ...promises, ...tomatoes];
+const cropSlugs = ['tomatoes', 'cucumbers', 'peppers', 'potatoes', 'carrots', 'garlic'];
+const cropPage = (slug, lang) => `${lang === 'ru' ? 'ru/' : ''}when-to-plant/${slug}/index.html`;
+const cropPages = cropSlugs.flatMap((slug) => [cropPage(slug, 'en'), cropPage(slug, 'ru')]);
+const all = [...pages, ...policies, ...promises, ...cropPages];
 // GitHub Pages answers any missing address with it; it shares nothing and is not indexed.
 const notFound = '404.html';
 
@@ -38,7 +40,11 @@ test('each page names its language and links both versions', () => {
     { en: 'index.html', ru: 'ru/index.html', path: '' },
     { en: 'privacy/index.html', ru: 'ru/privacy/index.html', path: 'privacy/' },
     { en: 'free/index.html', ru: 'ru/free/index.html', path: 'free/' },
-    { en: tomatoes[0], ru: tomatoes[1], path: 'when-to-plant/tomatoes/' },
+    ...cropSlugs.map((slug) => ({
+      en: cropPage(slug, 'en'),
+      ru: cropPage(slug, 'ru'),
+      path: `when-to-plant/${slug}/`,
+    })),
   ];
   for (const { en, ru, path } of versions) {
     assert.match(readPage(en), /<html lang="en">/);
@@ -223,61 +229,93 @@ test('both free-for-good pages carry the same sections and lead home in their la
   assert.match(readPage(promises[1]), /<a class="brand" href="\/ru\/">/);
 });
 
-test('both tomato pages carry the same sections and lead to the test', () => {
-  const en = ids(readPage(tomatoes[0]));
-  assert.deepEqual(en, ['rule', 'dates', 'warmth', 'spacing', 'neighbours', 'app', 'sources']);
-  assert.deepEqual(ids(readPage(tomatoes[1])), en);
-  assert.match(readPage(tomatoes[0]), /<a class="chip" href="\/#join">/);
-  assert.match(readPage(tomatoes[1]), /<a class="chip" href="\/ru\/#join">/);
+test("a crop's two pages carry the same sections, its drawing, and links to the test and the other crops", () => {
+  for (const slug of cropSlugs) {
+    const [en, ru] = [cropPage(slug, 'en'), cropPage(slug, 'ru')];
+    assert.deepEqual(ids(readPage(en)), [
+      'rule', 'dates', 'warmth', 'spacing', 'neighbours', 'app', 'crops', 'sources',
+    ]);
+    assert.deepEqual(ids(readPage(ru)), ids(readPage(en)));
+    assert.match(readPage(en), /<a class="chip" href="\/#join">/);
+    assert.match(readPage(ru), /<a class="chip" href="\/ru\/#join">/);
+    for (const page of [en, ru]) {
+      const [, drawing] = readPage(page).match(/--crop:url\('\/([^']+)'\)/);
+      assert.ok(existsSync(new URL(drawing, root)), `${page}: ${drawing}`);
+    }
+  }
+  for (const [lang, home] of [['en', 'index.html'], ['ru', 'ru/index.html']]) {
+    const linked = (html) => [...html.matchAll(/<li><a href="[^"]*when-to-plant\/([^/]+)\/">/g)].map((m) => m[1]);
+    assert.deepEqual(linked(readPage(home)), cropSlugs);
+    for (const slug of cropSlugs) {
+      assert.deepEqual(linked(section(cropPage(slug, lang), 'crops')), cropSlugs.filter((s) => s !== slug));
+    }
+  }
 });
 
-// Days from the last spring frost, as the app counts them for a tomato (its data/crops/crops.json):
-// sowing indoors, planting out, and the first ripe fruit 60 to 85 days after planting out.
-const TOMATO_STEPS = [
-  [-53, -28],
-  [7, 14],
-  [7 + 60, 14 + 85],
-];
+// Days from the frost that heads the table, as the app counts them (its data/crops/crops.json).
+// A harvest is counted from the first and the last day of planting: a tomato's is 60 days after
+// day 7 to 85 days after day 14.
+const SPRING = ['Last frost', 'Последний заморозок'];
+const CROP_TABLES = {
+  tomatoes: [
+    [SPRING, ['Sow indoors', 'Посев на рассаду', -53, -28], ['Plant out', 'Высадка в грунт', 7, 14], ['First ripe', 'Первые спелые', 7 + 60, 14 + 85]],
+  ],
+  cucumbers: [
+    [SPRING, ['Sow indoors', 'Посев на рассаду', -16, 8], ['Plant out', 'Высадка рассады', 14, 28], ['Or sow outdoors', 'Или посев в грунт', 14, 35]],
+  ],
+  peppers: [
+    [SPRING, ['Sow indoors', 'Посев на рассаду', -66, -28], ['Plant out', 'Высадка в грунт', 14, 28], ['First peppers', 'Первые перцы', 14 + 70, 28 + 85]],
+  ],
+  potatoes: [[SPRING, ['Plant', 'Посадка', -14, 14], ['Harvest', 'Урожай', -14 + 70, 14 + 120]]],
+  // The first carrots come from the first sowing alone.
+  carrots: [[SPRING, ['Sow', 'Посев', -21, 60], ['First carrots', 'Первая морковь', -21 + 70, -21 + 100]]],
+  garlic: [
+    [['First autumn frost', 'Первый осенний заморозок'], ['Plant', 'Посадка', -14, 21]],
+  ],
+};
 
-test('every date in the tomato tables follows from the frost date in its row', () => {
+test("every date in the crops' tables follows from the frost date in its row", () => {
   const months = {
     en: 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec',
     ru: 'января февраля марта апреля мая июня июля августа сентября октября ноября декабря',
   };
-  for (const [page, lang, count, columns] of [
-    [tomatoes[0], 'en', 8, ['Last frost', 'Sow indoors', 'Plant out', 'First ripe']],
-    [tomatoes[1], 'ru', 6, ['Последний заморозок', 'Посев на рассаду', 'Высадка в грунт', 'Первые спелые']],
-  ]) {
-    const names = months[lang].split(' ');
-    const parts = (text) => text.replaceAll('&nbsp;', ' ').split(/\s*–\s*/);
-    // "Apr 8" or "8 апреля"; a day alone takes the month of the range's other end.
-    const day = (text, other) => {
-      const read = (value) => names.findIndex((name) => value.includes(name));
-      const month = read(text) < 0 ? read(other) : read(text);
-      return Date.UTC(2027, month, Number(text.match(/\d+/)[0])) / 86_400_000;
-    };
-    const table = section(page, 'dates');
-    const texts = (html, tag) =>
-      [...html.matchAll(new RegExp(`<${tag} [^>]*>([^<]+)</${tag}>`, 'g'))].map((m) => m[1]);
-    const [head, body] = table.split('</thead>');
-    assert.deepEqual(texts(head, 'th'), columns, page);
-    const rows = [...body.matchAll(/<tr [^>]*>(.*?)<\/tr>/g)].filter(([row]) => row.includes('<td'));
-    assert.equal(rows.length, count, page);
-    for (const [, cells] of rows) {
-      const [frost] = texts(cells, 'th');
-      const last = day(parts(frost)[0]);
-      // The only column names a phone shows.
-      assert.deepEqual(
-        [...cells.matchAll(/data-step="([^"]+)"/g)].map((m) => m[1]),
-        columns.slice(1),
-        `${page} ${frost}`,
-      );
-      const steps = texts(cells, 'td').map((cell) => {
-        const [from, to] = parts(cell);
-        // A range south of the equator may end in the next year.
-        return [day(from, to), day(to, from)].map((d) => (d < last - 100 ? d + 365 : d) - last);
-      });
-      assert.deepEqual(steps, TOMATO_STEPS, `${page} ${frost}`);
+  const texts = (html, tag) =>
+    [...html.matchAll(new RegExp(`<${tag} [^>]*>([^<]+)</${tag}>`, 'g'))].map((m) => m[1]);
+  const parts = (text) => text.replaceAll('&nbsp;', ' ').split(/\s*–\s*/);
+  assert.deepEqual(Object.keys(CROP_TABLES), cropSlugs);
+  for (const slug of cropSlugs) {
+    for (const [index, lang] of ['en', 'ru'].entries()) {
+      const page = cropPage(slug, lang);
+      const names = months[lang].split(' ');
+      // "Apr 8" or "8 апреля"; a day alone takes the month of the range's other end.
+      const day = (text, other) => {
+        const read = (value) => names.findIndex((name) => value.includes(name));
+        const month = read(text) < 0 ? read(other) : read(text);
+        return Date.UTC(2027, month, Number(text.match(/\d+/)[0])) / 86_400_000;
+      };
+      const tables = [...section(page, 'dates').matchAll(/<table.*?<\/table>/gs)].map((m) => m[0]);
+      assert.equal(tables.length, CROP_TABLES[slug].length, page);
+      for (const [number, [frostName, ...steps]] of CROP_TABLES[slug].entries()) {
+        const [head, body] = tables[number].split('</thead>');
+        const columns = steps.map((step) => step[index]);
+        assert.deepEqual(texts(head, 'th'), [frostName[index], ...columns], page);
+        const rows = [...body.matchAll(/<tr [^>]*>(.*?)<\/tr>/g)].filter(([row]) => row.includes('<td'));
+        // The English tables add three frosts south of the equator.
+        const count = lang === 'en' ? 8 : slug === 'garlic' ? 5 : 6;
+        assert.equal(rows.length, count, page);
+        for (const [, cells] of rows) {
+          const [frost] = texts(cells, 'th');
+          const from = day(parts(frost)[0]);
+          // The only column names a phone shows.
+          assert.deepEqual([...cells.matchAll(/data-step="([^"]+)"/g)].map((m) => m[1]), columns, `${page} ${frost}`);
+          const days = texts(cells, 'td').map((cell) => {
+            const [start, end = start] = parts(cell);
+            // A range south of the equator may end in the next year.
+            return [day(start, end), day(end, start)].map((d) => (d < from - 100 ? d + 365 : d) - from);
+          });
+          assert.deepEqual(days, steps.map((step) => step.slice(2)), `${page} ${frost}`);
+        }
+      }
     }
   }
 });

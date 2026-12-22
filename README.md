@@ -7,10 +7,10 @@ in `FORMS.md`; the site no longer links them.
 The privacy policy of the app and the site is at `/privacy/` and `/ru/privacy/`; the app's
 Data safety answers in Play Console match it (`docs/play-console.md` in the app repository).
 What stays free is promised at `/free/` and `/ru/free/`.
-`/when-to-plant/tomatoes/` and its Russian version say when to sow and plant tomatoes. Their facts
-come from the app's cited crop data (`data/crops/` in the app repository); `npm test` counts every
-date in their tables again from the frost date in its row. If the app's timing for a tomato
-changes, change the pages and `TOMATO_STEPS` in the test together. `crop.css` styles them.
+`/when-to-plant/<crop>/` and `/ru/when-to-plant/<crop>/` say when to sow and plant six crops. Their
+facts come from the app's cited crop data (`data/crops/` in the app repository); `npm test` counts
+every date in their tables again from the frost date in its row. If the app's timing for a crop
+changes, change its pages and `CROP_TABLES` in the test together. `crop.css` styles them.
 
 Plain HTML and CSS served by GitHub Pages with the custom domain in `CNAME`: no build step, no
 scripts, nothing loaded from another host. Colours and fonts follow the app's

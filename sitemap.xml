@@ -37,6 +37,66 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://frostwise.app/when-to-plant/tomatoes/"/>
   </url>
   <url>
+    <loc>https://frostwise.app/when-to-plant/cucumbers/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frostwise.app/when-to-plant/cucumbers/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://frostwise.app/ru/when-to-plant/cucumbers/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://frostwise.app/when-to-plant/cucumbers/"/>
+  </url>
+  <url>
+    <loc>https://frostwise.app/ru/when-to-plant/cucumbers/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frostwise.app/when-to-plant/cucumbers/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://frostwise.app/ru/when-to-plant/cucumbers/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://frostwise.app/when-to-plant/cucumbers/"/>
+  </url>
+  <url>
+    <loc>https://frostwise.app/when-to-plant/peppers/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frostwise.app/when-to-plant/peppers/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://frostwise.app/ru/when-to-plant/peppers/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://frostwise.app/when-to-plant/peppers/"/>
+  </url>
+  <url>
+    <loc>https://frostwise.app/ru/when-to-plant/peppers/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frostwise.app/when-to-plant/peppers/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://frostwise.app/ru/when-to-plant/peppers/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://frostwise.app/when-to-plant/peppers/"/>
+  </url>
+  <url>
+    <loc>https://frostwise.app/when-to-plant/potatoes/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frostwise.app/when-to-plant/potatoes/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://frostwise.app/ru/when-to-plant/potatoes/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://frostwise.app/when-to-plant/potatoes/"/>
+  </url>
+  <url>
+    <loc>https://frostwise.app/ru/when-to-plant/potatoes/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frostwise.app/when-to-plant/potatoes/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://frostwise.app/ru/when-to-plant/potatoes/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://frostwise.app/when-to-plant/potatoes/"/>
+  </url>
+  <url>
+    <loc>https://frostwise.app/when-to-plant/carrots/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frostwise.app/when-to-plant/carrots/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://frostwise.app/ru/when-to-plant/carrots/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://frostwise.app/when-to-plant/carrots/"/>
+  </url>
+  <url>
+    <loc>https://frostwise.app/ru/when-to-plant/carrots/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frostwise.app/when-to-plant/carrots/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://frostwise.app/ru/when-to-plant/carrots/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://frostwise.app/when-to-plant/carrots/"/>
+  </url>
+  <url>
+    <loc>https://frostwise.app/when-to-plant/garlic/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frostwise.app/when-to-plant/garlic/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://frostwise.app/ru/when-to-plant/garlic/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://frostwise.app/when-to-plant/garlic/"/>
+  </url>
+  <url>
+    <loc>https://frostwise.app/ru/when-to-plant/garlic/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frostwise.app/when-to-plant/garlic/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://frostwise.app/ru/when-to-plant/garlic/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://frostwise.app/when-to-plant/garlic/"/>
+  </url>
+  <url>
     <loc>https://frostwise.app/privacy/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://frostwise.app/privacy/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://frostwise.app/ru/privacy/"/>
