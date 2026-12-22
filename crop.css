@@ -1,4 +1,4 @@
-/* A crop's page: when to sow and plant it, counted from the frost. --crop is its drawing. */
+/* The crops' pages: when to sow and plant them, counted from the frost. --crop is a page's drawing. */
 
 /* A bed of the crop, drawn with its own plant from the app, runs off the edge of the header. */
 .crop-bed {
@@ -242,6 +242,7 @@
     display: none;
   }
 
+  .dates,
   .dates tbody,
   .dates tr,
   .dates th,
@@ -363,5 +364,277 @@
 @media (min-width: 1340px) {
   .dates td {
     white-space: nowrap;
+  }
+}
+
+/* All the crops on one page. The chosen frost date shows its own table; a browser without :has()
+   shows them all. */
+.season-page fieldset {
+  min-width: 0;
+  margin: 8px 0 0;
+  padding: 0;
+  border: 0;
+}
+
+.season-page legend {
+  margin-bottom: 8px;
+  padding: 0;
+  font-weight: 800;
+}
+
+.picks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.picks label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: var(--target);
+  padding: 8px 18px 8px 14px;
+  border: 1px solid var(--hairline);
+  border-radius: 24px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.picks input {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--forest);
+}
+
+.picks label:has(:checked) {
+  border-color: var(--forest);
+  background: #dbe6c8;
+}
+
+.picks label:has(:focus-visible) {
+  outline: 3px solid var(--forest);
+  outline-offset: 3px;
+}
+
+/* The ring is on the label, where the browser can put it there. */
+@supports selector(:has(*)) {
+  .picks input:focus-visible {
+    outline: none;
+  }
+}
+
+.picks .half {
+  width: 100%;
+  margin-top: 8px;
+  color: var(--ink-soft);
+}
+
+.picker:has([value='1']:checked) .sheet:not(:nth-child(1)),
+.picker:has([value='2']:checked) .sheet:not(:nth-child(2)),
+.picker:has([value='3']:checked) .sheet:not(:nth-child(3)),
+.picker:has([value='4']:checked) .sheet:not(:nth-child(4)),
+.picker:has([value='5']:checked) .sheet:not(:nth-child(5)),
+.picker:has([value='6']:checked) .sheet:not(:nth-child(6)),
+.picker:has([value='7']:checked) .sheet:not(:nth-child(7)),
+.picker:has([value='8']:checked) .sheet:not(:nth-child(8)) {
+  display: none;
+}
+
+.season-page .sheet h3 {
+  margin: 32px 0 8px;
+  font-size: 24px;
+}
+
+.sheet th a {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: var(--target);
+  vertical-align: middle;
+}
+
+.season-page .sheet :is(th, td) {
+  vertical-align: middle;
+}
+
+.way {
+  display: block;
+}
+
+.way small {
+  color: var(--ink-soft);
+  font-size: 16px;
+}
+
+/* A step may start before the last one ends, so the harvest is drawn on a line of its own. */
+.season .rule-track {
+  height: 36px;
+}
+
+.season .rule-track i {
+  inset-block: 0 18px;
+  border-radius: 9px;
+}
+
+.season .rule-track .ripe {
+  inset-block: 18px 0;
+}
+
+.keys {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 32px;
+  margin: 16px 0 0;
+  color: var(--ink-soft);
+}
+
+.key {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: none;
+}
+
+.key::before {
+  content: '';
+  width: 28px;
+  height: 14px;
+  border-radius: 7px;
+  forced-color-adjust: none;
+}
+
+.key.sow::before {
+  background: #6f8fb3;
+}
+
+.key.plant::before {
+  background: #5e8459;
+}
+
+.key.ripe::before {
+  background: #c0643c;
+}
+
+@media (max-width: 699px) {
+  .sheet .none {
+    display: none;
+  }
+
+  .sheet .dates tbody th {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .sheet .dates td {
+    text-align: right;
+  }
+
+  .sheet .dates td::before {
+    text-align: left;
+  }
+}
+
+@media (min-width: 900px) {
+  /* The garden stays under the menu, so the link to the other language is read on plain ground. */
+  .season-page .page-head {
+    overflow: clip;
+  }
+
+  /* The table is the page's answer, so it takes the whole width. */
+  .season-page :is(#dates, #season) > * {
+    grid-column: 1 / -1;
+    grid-row: auto;
+  }
+
+  .season-page .notes {
+    max-width: 760px;
+  }
+}
+
+/* On paper: the chosen date and the garlic, on one sheet. */
+@media print {
+  @page season {
+    margin: 14mm;
+  }
+
+  .season-page {
+    page: season;
+    display: block;
+    background: none;
+    color: #000;
+    font-size: 11pt;
+    line-height: 1.35;
+  }
+
+  .season-page :is(.menu, .lead, .how, fieldset, .notes p:nth-child(n + 3), .screen, #season, #app, .more, .base, #dates > h2) {
+    display: none;
+  }
+
+  .season-page .top {
+    background: none;
+    color: #000;
+  }
+
+  .season-page .page-garden::before {
+    display: none;
+  }
+
+  .season-page :is(.frame, .page-head .frame, .policy section) {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+  }
+
+  .season-page h1 {
+    margin: 0;
+    font-size: 26pt;
+  }
+
+  .season-page .policy h2 {
+    margin: 8mm 0 2mm;
+    font-size: 16pt;
+  }
+
+  .season-page .sheet h3 {
+    margin: 2mm 0;
+    font-size: 14pt;
+  }
+
+  .sheet,
+  .season-page #garlic {
+    break-inside: avoid;
+  }
+
+  .season-page a {
+    color: #000;
+    text-decoration: none;
+  }
+
+  .season-page .dates :is(th, td) {
+    padding: 1.5mm 3mm 1.5mm 0;
+    border-color: #999;
+    color: #000;
+  }
+
+  .season-page .dates thead th,
+  .way small {
+    font-size: 10pt;
+  }
+
+  .sheet th a {
+    min-height: 0;
+  }
+
+  .sheet th img {
+    width: 8mm;
+    height: 8mm;
+  }
+
+  .season-page main::after {
+    content: 'frostwise.app';
+    display: block;
+    margin-top: 6mm;
   }
 }
