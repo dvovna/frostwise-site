@@ -10,6 +10,9 @@ facts come from the app's cited crop data (`data/crops/` in the app repository);
 every date in their tables again from the frost date in its row. If the app's timing for a crop
 changes, change its pages (table, chart, first paragraph, description) and `CROP_TABLES` in the test
 together. `crop.css` styles them.
+`/when-to-plant/` and `/ru/when-to-plant/` put the same dates of every crop on one page: the visitor
+chooses a frost date (radio buttons and `:has()`, no script), and printing leaves only its table and
+the garlic. `npm test` compares each date with the crop's own page.
 `/last-frost/` and `/ru/last-frost/` say how to find the date those pages count from. Their charts
 show the last spring night at 0 °C or colder in 2017–2026 at Chicago O'Hare (NOAA, 32 °F) and in
 Moscow (pogodaiklimat.ru, station 27612), and mark the date by the app's own rule

@@ -445,6 +445,10 @@ ul.crop-links {
   list-style: none;
 }
 
+.all-crops {
+  margin-top: 12px;
+}
+
 .crop-links li + li {
   margin-top: 0;
 }
