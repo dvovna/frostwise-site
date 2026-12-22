@@ -6,7 +6,8 @@ const root = new URL('../', import.meta.url);
 const pages = ['index.html', 'ru/index.html'];
 const policies = ['privacy/index.html', 'ru/privacy/index.html'];
 const promises = ['free/index.html', 'ru/free/index.html'];
-const all = [...pages, ...policies, ...promises];
+const tomatoes = ['when-to-plant/tomatoes/index.html', 'ru/when-to-plant/tomatoes/index.html'];
+const all = [...pages, ...policies, ...promises, ...tomatoes];
 // GitHub Pages answers any missing address with it; it shares nothing and is not indexed.
 const notFound = '404.html';
 
@@ -37,6 +38,7 @@ test('each page names its language and links both versions', () => {
     { en: 'index.html', ru: 'ru/index.html', path: '' },
     { en: 'privacy/index.html', ru: 'ru/privacy/index.html', path: 'privacy/' },
     { en: 'free/index.html', ru: 'ru/free/index.html', path: 'free/' },
+    { en: tomatoes[0], ru: tomatoes[1], path: 'when-to-plant/tomatoes/' },
   ];
   for (const { en, ru, path } of versions) {
     assert.match(readPage(en), /<html lang="en">/);
@@ -55,7 +57,7 @@ test('nothing is loaded from another host', () => {
   // Absolute (https://host) and protocol-relative (//host) addresses in anything the browser loads.
   const loaded =
     /(?:\s(?:src|srcset|poster)="|<link [^>]*href="|url\(["']?)(?:https?:)?\/\/([^/"'\s)]+)/g;
-  for (const file of [...all, notFound, 'styles.css', 'home.css']) {
+  for (const file of [...all, notFound, 'styles.css', 'home.css', 'crop.css']) {
     const hosts = [...readPage(file).matchAll(loaded)]
       .map((m) => m[1])
       .filter((host) => host !== 'frostwise.app');
@@ -74,7 +76,7 @@ test('body text is at least 16px and targets at least 48px', () => {
   const css = readPage('styles.css');
   assert.match(css, /body\s*{[^}]*font-size:\s*(1[6-9]|2\d)px/);
   assert.match(css, /--target:\s*48px/);
-  for (const file of ['styles.css', 'home.css']) {
+  for (const file of ['styles.css', 'home.css', 'crop.css']) {
     const sizes = [...readPage(file).matchAll(/font-size:\s*(\d+)px/g)].map((m) => Number(m[1]));
     assert.ok(Math.min(...sizes) >= 16, file);
   }
@@ -219,6 +221,53 @@ test('both free-for-good pages carry the same sections and lead home in their la
   assert.deepEqual(ids(readPage(promises[1])), ids(readPage(promises[0])));
   assert.match(readPage(promises[0]), /<a class="brand" href="\/">/);
   assert.match(readPage(promises[1]), /<a class="brand" href="\/ru\/">/);
+});
+
+test('both tomato pages carry the same sections and lead to the test', () => {
+  const en = ids(readPage(tomatoes[0]));
+  assert.deepEqual(en, ['rule', 'dates', 'warmth', 'spacing', 'neighbours', 'app', 'sources']);
+  assert.deepEqual(ids(readPage(tomatoes[1])), en);
+  assert.match(readPage(tomatoes[0]), /<a class="chip" href="\/#join">/);
+  assert.match(readPage(tomatoes[1]), /<a class="chip" href="\/ru\/#join">/);
+});
+
+// Days from the last spring frost, as the app counts them for a tomato (its data/crops/crops.json):
+// sowing indoors, planting out, and the first ripe fruit 60 to 85 days after planting out.
+const TOMATO_STEPS = [
+  [-53, -28],
+  [7, 14],
+  [7 + 60, 14 + 85],
+];
+
+test('every date in the tomato tables follows from the frost date in its row', () => {
+  const months = {
+    en: 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec',
+    ru: 'января февраля марта апреля мая июня июля августа сентября октября ноября декабря',
+  };
+  for (const [page, lang] of [
+    [tomatoes[0], 'en'],
+    [tomatoes[1], 'ru'],
+  ]) {
+    const names = months[lang].split(' ');
+    const parts = (text) => text.replaceAll('&nbsp;', ' ').split(/\s*–\s*/);
+    // "Apr 8" or "8 апреля"; a day alone takes the month of the range's other end.
+    const day = (text, other) => {
+      const read = (value) => names.findIndex((name) => value.includes(name));
+      const month = read(text) < 0 ? read(other) : read(text);
+      return Date.UTC(2027, month, Number(text.match(/\d+/)[0])) / 86_400_000;
+    };
+    const rows = [...section(page, 'dates').matchAll(/<tr><th scope="row">([^<]+)<\/th>(.*?)<\/tr>/g)];
+    assert.ok(rows.length >= 6, page);
+    for (const [, frost, cells] of rows) {
+      const last = day(parts(frost)[0]);
+      const steps = [...cells.matchAll(/<td [^>]*>([^<]+)<\/td>/g)].map(([, cell]) => {
+        const [from, to] = parts(cell);
+        // A range south of the equator may end in the next year.
+        return [day(from, to), day(to, from)].map((d) => (d < last - 100 ? d + 365 : d) - last);
+      });
+      assert.deepEqual(steps, TOMATO_STEPS, `${page} ${frost}`);
+    }
+  }
 });
 
 test('every character on the pages is in the fonts', () => {
