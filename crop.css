@@ -197,10 +197,8 @@
   border-collapse: collapse;
 }
 
-/* A date is never broken inside its number. */
 .dates th,
 .dates td {
-  overflow-wrap: break-word;
   padding: 14px 12px 14px 0;
   border-bottom: 1px solid var(--hairline);
   text-align: left;
