@@ -1,37 +1,5 @@
 /* The home page, English and Russian. Colours, fonts and the shared parts are in styles.css. */
 
-.home-page {
-  --soil: #a3764b;
-  --soft: 20px;
-  background: var(--paper);
-  font-size: 18px;
-  line-height: 1.55;
-}
-
-.frame {
-  width: min(1240px, 100% - 2 * clamp(20px, 5vw, 64px));
-  margin-inline: auto;
-}
-
-.home-page h1,
-.home-page h2 {
-  letter-spacing: -0.022em;
-  text-wrap: balance;
-  overflow-wrap: normal;
-  hyphens: manual;
-}
-
-.home-page h2 {
-  margin: 0 0 20px;
-  font-size: clamp(32px, 4.4vw, 56px);
-  line-height: 1.08;
-}
-
-.home-page p {
-  text-wrap: pretty;
-  hyphens: manual;
-}
-
 .home-page section p {
   margin: 0 0 16px;
 }
@@ -51,17 +19,6 @@
 }
 
 /* The opening: a garden seen from above, drawn with the app's own crops, running off the edges. */
-.top {
-  background: var(--forest);
-  color: var(--forest-text);
-}
-
-.top :focus-visible,
-.promise :focus-visible,
-.base :focus-visible {
-  outline-color: var(--butter);
-}
-
 .opening-stage {
   position: relative;
   overflow: clip;
@@ -78,31 +35,11 @@
   rotate: -9deg;
 }
 
-.menu {
-  display: flex;
-  align-items: center;
-  gap: 32px;
-  padding-block: 16px;
-}
-
-.brand {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  min-height: var(--target);
-  color: inherit;
-  font-weight: 800;
-  font-size: 22px;
-  letter-spacing: -0.01em;
-  text-decoration: none;
-}
-
 .menu-links {
   display: none;
 }
 
-.menu-links a,
-.menu-lang {
+.menu-links a {
   display: inline-flex;
   align-items: center;
   min-height: var(--target);
@@ -110,15 +47,9 @@
   text-decoration: none;
 }
 
-.menu-links a:hover,
-.menu-lang:hover,
-.base a:hover {
+.menu-links a:hover {
   text-decoration: underline;
   text-underline-offset: 6px;
-}
-
-.menu-lang {
-  margin-left: auto;
 }
 
 .home-page h1 {
@@ -468,7 +399,7 @@
   height: 100%;
   background: var(--cream);
   border: 0;
-  border-radius: var(--soft);
+  border-radius: 20px;
   padding: 20px;
   font-size: 19px;
   line-height: 1.3;
@@ -486,32 +417,6 @@
 
 .home-page summary {
   font-size: 19px;
-}
-
-.base {
-  margin-top: clamp(72px, 10vw, 144px);
-  background: var(--forest);
-  color: var(--forest-text);
-}
-
-.base .frame {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px 32px;
-  padding-block: 40px;
-}
-
-.base a:not(.brand) {
-  display: inline-flex;
-  align-items: center;
-  min-height: var(--target);
-  color: var(--forest-text);
-  text-decoration: none;
-}
-
-.base .brand {
-  width: 100%;
 }
 
 @media (min-width: 700px) {
@@ -640,11 +545,6 @@
   .split,
   .yield-body {
     grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-  }
-
-  .base .brand {
-    width: auto;
-    margin-right: auto;
   }
 }
 
