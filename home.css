@@ -355,6 +355,28 @@
   letter-spacing: 0;
 }
 
+/* What the app does after planting: a line for each. */
+.jobs {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.jobs li {
+  padding-block: 20px;
+  border-top: 1px solid var(--hairline);
+}
+
+.jobs h3 {
+  margin: 0 0 4px;
+  font-size: 22px;
+  line-height: 1.3;
+}
+
+.jobs p {
+  margin: 0;
+}
+
 .institutions li {
   padding-block: 18px;
   border-top: 1px solid var(--hairline);
