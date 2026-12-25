@@ -175,53 +175,18 @@ li {
   text-decoration: none;
 }
 
+/* Below the dark header the light button would melt into the page. */
+main .chip {
+  background: var(--forest);
+  color: var(--forest-text);
+}
+
 section p {
   margin: 0 0 12px;
 }
 
-/* The steps to the test: numbered cards, each one link as wide as the column. Without markers
-   Safari no longer reads it as a list, so the pages give the list role in HTML. */
-.steps {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  gap: 8px;
-}
-
-.steps a {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  min-height: calc(var(--target) + 16px);
-  padding: 8px 16px;
-  background: var(--paper);
-  border: 1px solid var(--hairline);
-  border-radius: var(--radius);
-  text-decoration: none;
-}
-
-.steps a::before {
-  content: counter(list-item);
-  /* The list already tells a screen reader the step's place; the number is for the eye. */
-  content: counter(list-item) / '';
-  flex: 0 0 36px;
-  height: 36px;
-  border-radius: 50%;
-  background: var(--forest);
-  color: var(--forest-text);
-  font-weight: 800;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
 .note {
   color: var(--ink-soft);
-}
-
-.steps + .note {
-  margin-top: 16px;
 }
 
 /* Questions: each answer opens under its question, without a script. */

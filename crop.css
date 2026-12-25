@@ -232,8 +232,6 @@
 
 .crop-page .policy .chip {
   margin-top: 8px;
-  background: var(--forest);
-  color: var(--forest-text);
 }
 
 /* Four columns are too narrow on a phone: each frost date becomes a block with named dates. */

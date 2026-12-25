@@ -1,9 +1,7 @@
 # frostwise.app
 
 The home page of Frostwise, a garden planner for Android: English at `/`, Russian at `/ru/`.
-It shows the app's screens and leads into the closed test on Google Play in three steps: the
-testers group, the opt-in page and the store listing. The sign-up forms used before the test are
-in `FORMS.md`; the site no longer links them.
+It shows the app's screens and leads to its page on Google Play.
 The privacy policy of the app and the site is at `/privacy/` and `/ru/privacy/`; the app's
 Data safety answers in Play Console match it (`docs/play-console.md` in the app repository).
 What stays free is promised at `/free/` and `/ru/free/`.
