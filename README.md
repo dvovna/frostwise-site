@@ -52,6 +52,11 @@ The calendar and the harvest on the home page repeat the app's store screenshots
 `icons/` holds `icon.svg` as PNG at 180 (iPhone home screen), 192 and 512 (`site.webmanifest`,
 Android); render them again with Chrome, as for the preview cards, if the icon changes.
 
+Each link to Google Play carries the page it is on, so that Play Console's report of the store listing
+shows which pages bring gardeners: `utm_source=frostwise-site` and the page's address with dashes as
+`utm_campaign` (`ru-when-to-plant-tomatoes`), once as plain parameters and once inside `referrer`.
+`npm test` checks them. A page with few visitors is counted there under Other.
+
 `sitemap.xml` lists every page with its other language; `robots.txt` points to it.
 
 `reachability/256k.bin` is fetched by the app's `server/scripts/reachability.mjs frostwise.app`
