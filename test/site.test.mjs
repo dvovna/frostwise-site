@@ -130,7 +130,28 @@ test('each page shares a title, a description and an image', () => {
   }
 });
 
-const PLAY = 'https://play.google.com/store/apps/details?id=com.dvovna.gardenplanner';
+/** The page's name in Play Console: its address with dashes, `home` for a home page. */
+const campaign = (page) => {
+  if (page === notFound) return 'not-found';
+  const path = page.replace(/\/?index\.html$/, '');
+  return (path === '' || path === 'ru' ? `${path}/home` : path).replace(/^\//, '').replaceAll('/', '-');
+};
+/**
+ * The app's store page, tagged with the page the link is on. Play Console's help asks for plain
+ * parameters and the documentation of campaign links for `referrer`, so a link carries both.
+ */
+const play = (page) => {
+  const tags = `utm_source=frostwise-site&utm_campaign=${campaign(page)}`;
+  const url = `https://play.google.com/store/apps/details?id=com.dvovna.gardenplanner&${tags}&referrer=${encodeURIComponent(tags)}`;
+  return url.replaceAll('&', '&amp;');
+};
+
+test('a page is named in Play Console by its address', () => {
+  assert.deepEqual(
+    ['index.html', 'ru/index.html', 'free/index.html', 'ru/when-to-plant/tomatoes/index.html', notFound].map(campaign),
+    ['home', 'ru-home', 'free', 'ru-when-to-plant-tomatoes', 'not-found'],
+  );
+});
 
 // Everywhere the app is offered, the link is its store page itself, and nothing sends to the test.
 test('every page leads to the app on Google Play, and none to the closed test', () => {
@@ -138,8 +159,8 @@ test('every page leads to the app on Google Play, and none to the closed test', 
     const html = readPage(page);
     const google = [...html.matchAll(/href="(https:\/\/(?:play|groups)\.google\.com[^"]*)"/g)].map((m) => m[1]);
     assert.ok(google.length > 0, page);
-    for (const href of google) assert.equal(href, PLAY, page);
-    if (page !== notFound) assert.ok(footer(page).includes(`href="${PLAY}"`), page);
+    for (const href of google) assert.equal(href, play(page), page);
+    if (page !== notFound) assert.ok(footer(page).includes(`href="${play(page)}"`), page);
     assert.doesNotMatch(html, /#join|in a closed test|test version|идёт закрытый тест|тестовая версия|coming soon|скоро в/i, page);
   }
 });
@@ -147,9 +168,9 @@ test('every page leads to the app on Google Play, and none to the closed test', 
 test('the home pages offer the app at the top and after the tour', () => {
   for (const page of pages) {
     const html = readPage(page);
-    assert.equal(html.split(`<a class="chip" href="${PLAY}"`).length - 1, 2, page);
-    assert.ok(html.split('</header>')[0].includes(`<a class="chip" href="${PLAY}"`), page);
-    assert.ok(section(page, 'install').includes(`<a class="chip" href="${PLAY}"`), page);
+    assert.equal(html.split(`<a class="chip" href="${play(page)}"`).length - 1, 2, page);
+    assert.ok(html.split('</header>')[0].includes(`<a class="chip" href="${play(page)}"`), page);
+    assert.ok(section(page, 'install').includes(`<a class="chip" href="${play(page)}"`), page);
   }
 });
 
@@ -267,7 +288,7 @@ test("a crop's two pages carry the same sections, its name and drawing, and lead
       assert.ok(h1.startsWith(start), `${page}: ${h1}`);
       assert.ok(title.startsWith(h1), `${page}: ${title}`);
       assert.ok(description.length <= 155, `${page}: a description of ${description.length}`);
-      assert.ok(html.includes(`<a class="chip" href="${PLAY}"`), page);
+      assert.ok(html.includes(`<a class="chip" href="${play(page)}"`), page);
       assert.ok(html.includes(`--crop:url('/img/crops/${drawing}.svg')`), page);
       // Outside the list of other crops, a page links only to itself in the other language.
       const linked = [...html.replace(section(page, 'crops'), '').matchAll(/href="(\/[^"]*when-to-plant[^"]*)"/g)];
@@ -286,7 +307,7 @@ test('the last frost pages carry the same sections, and every crop and home page
   for (const [lang, page, prefix] of [['en', en, ''], ['ru', ru, '/ru']]) {
     const [, description] = readPage(page).match(/name="description" content="([^"]+)"/);
     assert.ok(description.length <= 155, `${page}: a description of ${description.length}`);
-    assert.ok(section(page, 'app').includes(`<a class="chip" href="${PLAY}"`), page);
+    assert.ok(section(page, 'app').includes(`<a class="chip" href="${play(page)}"`), page);
     assert.ok(section(lang === 'ru' ? pages[1] : pages[0], 'dates').includes(`href="${prefix}/last-frost/"`), lang);
     for (const slug of cropSlugs) {
       // Garlic is the one crop counted from the first autumn frost.
@@ -504,7 +525,7 @@ test('the home, last frost and crop pages lead to the page of all crops', () => 
     assert.ok(section(pages[index], 'dates').includes(link), lang);
     assert.ok(section(frostPages[index], 'crops').includes(link), lang);
     for (const slug of cropSlugs) assert.ok(section(cropPage(slug, lang), 'crops').includes(link), `${lang} ${slug}`);
-    assert.ok(section(seasonPages[index], 'app').includes(`<a class="chip" href="${PLAY}"`), lang);
+    assert.ok(section(seasonPages[index], 'app').includes(`<a class="chip" href="${play(seasonPages[index])}"`), lang);
     const description = readPage(seasonPages[index]).match(/name="description" content="([^"]+)"/)[1];
     assert.ok(description.length <= 155, `${lang}: a description of ${description.length}`);
   }
