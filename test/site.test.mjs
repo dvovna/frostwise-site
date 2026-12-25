@@ -164,7 +164,7 @@ test('both pages show the same screens, each in its own language, with a descrip
       },
     );
   const en = shots('index.html', 'en');
-  assert.deepEqual(en, ['today', 'plan', 'planting']);
+  assert.deepEqual(en, ['today', 'plan', 'planting', 'year']);
   assert.deepEqual(shots('ru/index.html', 'ru'), en);
 });
 

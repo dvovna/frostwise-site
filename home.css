@@ -355,7 +355,11 @@
   letter-spacing: 0;
 }
 
-/* What the app does after planting: a line for each. */
+/* What the app does after planting: the year on a phone, and a line for each kind of work. */
+#care .phone {
+  margin: 40px auto 24px;
+}
+
 .jobs {
   margin: 0;
   padding: 0;
