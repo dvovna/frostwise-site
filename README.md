@@ -13,6 +13,11 @@ together. `crop.css` styles them.
 `/when-to-plant/` and `/ru/when-to-plant/` put the same dates of every crop on one page: the visitor
 chooses a frost date (radio buttons and `:has()`, no script), and printing leaves only its table and
 the garlic. `npm test` compares each date with the crop's own page.
+`/when-to-plant/in/<city>/` and `/ru/when-to-plant/v/<city>/` give the planting days of one city, each in
+the language spoken there; their folders hold the list of the cities. `node cities/build.mjs` writes these
+pages and their part of the sitemap from `cities/cities.json`, the days worked out in the app repository
+(`scripts/cities/`), `cities/words.mjs`, what every city says, and `cities/texts.mjs`, a city's own words.
+Never edit the pages by hand. Before a city gets its words, compare its days with a local source.
 `/last-frost/` and `/ru/last-frost/` say how to find the date those pages count from. Their charts
 show the last spring night at 0 °C or colder in 2017–2026 at Chicago O'Hare (NOAA, 32 °F) and in
 Moscow (pogodaiklimat.ru, station 27612), and mark the date by the app's own rule

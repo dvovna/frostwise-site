@@ -98,7 +98,7 @@ const closeUp = bed(-20, 0, 1240, 760, [
 writeFileSync(new URL('art/garden.svg', root), svg(1800, 1500, garden));
 writeFileSync(new URL('art/bed.svg', root), svg(1200, 760, closeUp));
 mkdirSync(new URL('img/crops/', root), { recursive: true });
-for (const id of ['onion', 'sweet-pepper', 'lettuce', 'tomato', 'basil', 'pea', 'arugula', 'apple', 'bush-bean', 'carrot', 'beetroot', 'cucumber', 'potato', 'garlic']) {
+for (const id of ['onion', 'sweet-pepper', 'lettuce', 'tomato', 'basil', 'pea', 'arugula', 'apple', 'bush-bean', 'carrot', 'beetroot', 'cucumber', 'potato', 'garlic', 'cabbage', 'zucchini', 'radish', 'dill', 'kale']) {
   writeFileSync(
     new URL(`img/crops/${id}.svg`, root),
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">${crops[id].map(shape).join('')}</svg>\n`,

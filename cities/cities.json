@@ -1,0 +1,1943 @@
+[
+  {
+    "id": "minsk",
+    "frost": {
+      "lastSpring": "05-12",
+      "firstAutumn": "10-08"
+    },
+    "frostFreeDays": 149,
+    "station": {
+      "lastFrosts": [
+        "2016-03-29",
+        "2017-05-12",
+        "2018-04-03",
+        "2019-05-04",
+        "2020-05-15",
+        "2021-05-09",
+        "2022-05-10",
+        "2023-05-11",
+        "2024-05-13",
+        "2025-05-16"
+      ],
+      "firstFrosts": [
+        "2016-10-13",
+        "2017-10-22",
+        "2018-10-22",
+        "2019-09-21",
+        "2020-11-09",
+        "2021-10-08",
+        "2022-09-07",
+        "2023-10-11",
+        "2024-10-13",
+        "2025-09-25"
+      ],
+      "lastColdNight": {
+        "date": "2023-06-04",
+        "min": 0.7
+      }
+    },
+    "crops": [
+      {
+        "id": "pea",
+        "indoors": null,
+        "plantOut": null,
+        "sowOutside": [
+          "04-02",
+          "04-30"
+        ],
+        "harvestFrom": "06-15"
+      },
+      {
+        "id": "lettuce",
+        "indoors": [
+          "03-12",
+          "04-09"
+        ],
+        "plantOut": [
+          "04-16",
+          "05-07"
+        ],
+        "sowOutside": [
+          "04-16",
+          "06-06"
+        ],
+        "harvestFrom": "06-22"
+      },
+      {
+        "id": "carrot",
+        "indoors": null,
+        "plantOut": null,
+        "sowOutside": [
+          "04-16",
+          "07-06"
+        ],
+        "harvestFrom": "07-31"
+      },
+      {
+        "id": "potato",
+        "indoors": null,
+        "plantOut": null,
+        "sowOutside": [
+          "04-23",
+          "05-21"
+        ],
+        "harvestFrom": "07-22"
+      },
+      {
+        "id": "beetroot",
+        "indoors": null,
+        "plantOut": null,
+        "sowOutside": [
+          "04-23",
+          "07-06"
+        ],
+        "harvestFrom": "07-10"
+      },
+      {
+        "id": "radish",
+        "indoors": null,
+        "plantOut": null,
+        "sowOutside": [
+          "04-16",
+          "05-28"
+        ],
+        "harvestFrom": "05-26"
+      },
+      {
+        "id": "cabbage",
+        "indoors": [
+          "02-20",
+          "04-02"
+        ],
+        "plantOut": [
+          "04-16",
+          "05-07"
+        ],
+        "sowOutside": null,
+        "harvestFrom": "06-30"
+      },
+      {
+        "id": "dill",
+        "indoors": null,
+        "plantOut": null,
+        "sowOutside": [
+          "04-16",
+          "07-06"
+        ],
+        "harvestFrom": "06-26"
+      },
+      {
+        "id": "tomato",
+        "indoors": [
+          "03-20",
+          "04-14"
+        ],
+        "plantOut": [
+          "05-19",
+          "05-26"
+        ],
+        "sowOutside": null,
+        "harvestFrom": "08-03"
+      },
+      {
+        "id": "bush-bean",
+        "indoors": null,
+        "plantOut": null,
+        "sowOutside": [
+          "05-19",
+          "07-11"
+        ],
+        "harvestFrom": "08-06"
+      },
+      {
+        "id": "cucumber",
+        "indoors": [
+          "04-26",
+          "05-20"
+        ],
+        "plantOut": [
+          "05-26",
+          "06-09"
+        ],
+        "sowOutside": [
+          "05-26",
+          "06-16"
+        ],
+        "harvestFrom": "08-03"
+      },
+      {
+        "id": "zucchini",
+        "indoors": [
+          "04-21",
+          "05-19"
+        ],
+        "plantOut": [
+          "05-26",
+          "06-09"
+        ],
+        "sowOutside": [
+          "05-26",
+          "06-16"
+        ],
+        "harvestFrom": "07-29"
+      },
+      {
+        "id": "sweet-pepper",
+        "indoors": [
+          "03-07",
+          "04-14"
+        ],
+        "plantOut": [
+          "05-26",
+          "06-09"
+        ],
+        "sowOutside": null,
+        "harvestFrom": "09-02"
+      },
+      {
+        "id": "garlic",
+        "indoors": null,
+        "plantOut": null,
+        "sowOutside": [
+          "09-24",
+          "10-29"
+        ],
+        "harvestFrom": null
+      }
+    ]
+  },
+  {
+    "id": "gomel",
+    "frost": {
+      "lastSpring": "05-12",
+      "firstAutumn": "09-30"
+    },
+    "frostFreeDays": 141,
+    "station": {
+      "lastFrosts": [
+        "2016-03-29",
+        "2017-05-12",
+        "2018-04-08",
+        "2019-04-15",
+        "2020-04-23",
+        "2021-04-27",
+        "2022-04-06",
+        "2023-03-31",
+        "2024-03-27",
+        "2025-05-12"
+      ],
+      "firstFrosts": [
+        "2016-10-13",
+        "2017-10-22",
+        "2018-10-22",
+        "2019-09-24",
+        "2020-11-16",
+        "2021-10-08",
+        "2022-10-21",
+        "2023-10-11",
+        "2024-10-19",
+        "2025-11-16"
+      ],
+      "lastColdNight": null
+    },
+    "crops": [
+      {
+        "id": "pea",
+        "indoors": null,
+        "plantOut": null,
+        "sowOutside": [
+          "03-24",
+          "04-21"
+        ],
+        "harvestFrom": "06-07"
+      },
+      {
+        "id": "lettuce",
+        "indoors": [
+          "03-03",
+          "03-31"
+        ],
+        "plantOut": [
+          "04-07",
+          "04-28"
+        ],
+        "sowOutside": [
+          "04-07",
+          "05-28"
+        ],
+        "harvestFrom": "06-14"
+      },
+      {
+        "id": "carrot",
+        "indoors": null,
+        "plantOut": null,
+        "sowOutside": [
+          "04-07",
+          "06-27"
+        ],
+        "harvestFrom": "07-19"
+      },
+      {
+        "id": "potato",
+        "indoors": null,
+        "plantOut": null,
+        "sowOutside": [
+          "04-14",
+          "05-12"
+        ],
+        "harvestFrom": "07-11"
+      },
+      {
+        "id": "beetroot",
+        "indoors": null,
+        "plantOut": null,
+        "sowOutside": [
+          "04-14",
+          "06-27"
+        ],
+        "harvestFrom": "06-30"
+      },
+      {
+        "id": "radish",
+        "indoors": null,
+        "plantOut": null,
+        "sowOutside": [
+          "04-07",
+          "05-19"
+        ],
+        "harvestFrom": "05-18"
+      },
+      {
+        "id": "cabbage",
+        "indoors": [
+          "02-11",
+          "03-24"
+        ],
+        "plantOut": [
+          "04-07",
+          "04-28"
+        ],
+        "sowOutside": null,
+        "harvestFrom": "06-21"
+      },
+      {
+        "id": "dill",
+        "indoors": null,
+        "plantOut": null,
+        "sowOutside": [
+          "04-07",
+          "06-27"
+        ],
+        "harvestFrom": "06-18"
+      },
+      {
+        "id": "tomato",
+        "indoors": [
+          "03-20",
+          "04-14"
+        ],
+        "plantOut": [
+          "05-19",
+          "05-26"
+        ],
+        "sowOutside": null,
+        "harvestFrom": "07-22"
+      },
+      {
+        "id": "bush-bean",
+        "indoors": null,
+        "plantOut": null,
+        "sowOutside": [
+          "05-19",
+          "07-11"
+        ],
+        "harvestFrom": "07-25"
+      },
+      {
+        "id": "cucumber",
+        "indoors": [
+          "04-26",
+          "05-20"
+        ],
+        "plantOut": [
+          "05-26",
+          "06-09"
+        ],
+        "sowOutside": [
+          "05-26",
+          "06-16"
+        ],
+        "harvestFrom": "07-23"
+      },
+      {
+        "id": "zucchini",
+        "indoors": [
+          "04-21",
+          "05-19"
+        ],
+        "plantOut": [
+          "05-26",
+          "06-09"
+        ],
+        "sowOutside": [
+          "05-26",
+          "06-16"
+        ],
+        "harvestFrom": "07-22"
+      },
+      {
+        "id": "sweet-pepper",
+        "indoors": [
+          "03-07",
+          "04-14"
+        ],
+        "plantOut": [
+          "05-26",
+          "06-09"
+        ],
+        "sowOutside": null,
+        "harvestFrom": "08-16"
+      },
+      {
+        "id": "garlic",
+        "indoors": null,
+        "plantOut": null,
+        "sowOutside": [
+          "09-16",
+          "10-21"
+        ],
+        "harvestFrom": null
+      }
+    ]
+  },
+  {
+    "id": "vitebsk",
+    "frost": {
+      "lastSpring": "05-13",
+      "firstAutumn": "09-26"
+    },
+    "frostFreeDays": 136,
+    "station": {
+      "lastFrosts": [
+        "2016-04-16",
+        "2017-05-12",
+        "2018-04-23",
+        "2019-05-04",
+        "2020-05-01",
+        "2021-04-26",
+        "2022-05-05",
+        "2023-05-08",
+        "2024-05-09",
+        "2025-05-09"
+      ],
+      "firstFrosts": [
+        "2016-10-12",
+        "2017-10-21",
+        "2018-10-05",
+        "2019-09-23",
+        "2020-11-09",
+        "2021-09-30",
+        "2022-09-09",
+        "2023-10-20",
+        "2024-10-18",
+        "2025-10-01"
+      ],
+      "lastColdNight": null
+    },
+    "crops": [
+      {
+        "id": "pea",
+        "indoors": null,
+        "plantOut": null,
+        "sowOutside": [
+          "04-05",
+          "05-03"
+        ],
+        "harvestFrom": "06-17"
+      },
+      {
+        "id": "lettuce",
+        "indoors": [
+          "03-15",
+          "04-12"
+        ],
+        "plantOut": [
+          "04-19",
+          "05-10"
+        ],
+        "sowOutside": [
+          "04-19",
+          "06-09"
+        ],
+        "harvestFrom": "06-24"
+      },
+      {
+        "id": "carrot",
+        "indoors": null,
+        "plantOut": null,
+        "sowOutside": [
+          "04-19",
+          "07-09"
+        ],
+        "harvestFrom": "08-02"
+      },
+      {
+        "id": "potato",
+        "indoors": null,
+        "plantOut": null,
+        "sowOutside": [
+          "04-26",
+          "05-24"
+        ],
+        "harvestFrom": "07-24"
+      },
+      {
+        "id": "beetroot",
+        "indoors": null,
+        "plantOut": null,
+        "sowOutside": [
+          "04-26",
+          "07-09"
+        ],
+        "harvestFrom": "07-12"
+      },
+      {
+        "id": "radish",
+        "indoors": null,
+        "plantOut": null,
+        "sowOutside": [
+          "04-19",
+          "05-31"
+        ],
+        "harvestFrom": "05-29"
+      },
+      {
+        "id": "cabbage",
+        "indoors": [
+          "02-23",
+          "04-05"
+        ],
+        "plantOut": [
+          "04-19",
+          "05-10"
+        ],
+        "sowOutside": null,
+        "harvestFrom": "07-02"
+      },
+      {
+        "id": "dill",
+        "indoors": null,
+        "plantOut": null,
+        "sowOutside": [
+          "04-19",
+          "07-09"
+        ],
+        "harvestFrom": "06-29"
+      },
+      {
+        "id": "tomato",
+        "indoors": [
+          "03-21",
+          "04-15"
+        ],
+        "plantOut": [
+          "05-20",
+          "05-27"
+        ],
+        "sowOutside": null,
+        "harvestFrom": "08-05"
+      },
+      {
+        "id": "bush-bean",
+        "indoors": null,
+        "plantOut": null,
+        "sowOutside": [
+          "05-20",
+          "07-12"
+        ],
+        "harvestFrom": "08-08"
+      },
+      {
+        "id": "cucumber",
+        "indoors": [
+          "04-27",
+          "05-21"
+        ],
+        "plantOut": [
+          "05-27",
+          "06-10"
+        ],
+        "sowOutside": [
+          "05-27",
+          "06-17"
+        ],
+        "harvestFrom": "08-05"
+      },
+      {
+        "id": "zucchini",
+        "indoors": [
+          "04-22",
+          "05-20"
+        ],
+        "plantOut": [
+          "05-27",
+          "06-10"
+        ],
+        "sowOutside": [
+          "05-27",
+          "06-17"
+        ],
+        "harvestFrom": "07-31"
+      },
+      {
+        "id": "sweet-pepper",
+        "indoors": [
+          "03-08",
+          "04-15"
+        ],
+        "plantOut": [
+          "05-27",
+          "06-10"
+        ],
+        "sowOutside": null,
+        "harvestFrom": "09-08"
+      },
+      {
+        "id": "garlic",
+        "indoors": null,
+        "plantOut": null,
+        "sowOutside": [
+          "09-12",
+          "10-17"
+        ],
+        "harvestFrom": null
+      }
+    ]
+  },
+  {
+    "id": "moscow",
+    "frost": {
+      "lastSpring": "05-14",
+      "firstAutumn": "09-29"
+    },
+    "frostFreeDays": 138,
+    "station": {
+      "lastFrosts": [
+        "2016-04-17",
+        "2017-05-12",
+        "2018-04-24",
+        "2019-04-16",
+        "2020-04-27",
+        "2021-04-10",
+        "2022-05-01",
+        "2023-05-09",
+        "2024-05-09",
+        "2025-05-03"
+      ],
+      "firstFrosts": [
+        "2016-10-24",
+        "2017-10-21",
+        "2018-09-30",
+        "2019-10-16",
+        "2020-11-09",
+        "2021-10-07",
+        "2022-10-12",
+        "2023-10-11",
+        "2024-10-17",
+        "2025-09-30"
+      ],
+      "lastColdNight": {
+        "date": "2022-05-23",
+        "min": 1.5
+      }
+    },
+    "crops": [
+      {
+        "id": "pea",
+        "indoors": null,
+        "plantOut": null,
+        "sowOutside": [
+          "03-31",
+          "04-28"
+        ],
+        "harvestFrom": "06-19"
+      },
+      {
+        "id": "lettuce",
+        "indoors": [
+          "03-10",
+          "04-07"
+        ],
+        "plantOut": [
+          "04-14",
+          "05-05"
+        ],
+        "sowOutside": [
+          "04-14",
+          "06-04"
+        ],
+        "harvestFrom": "06-25"
+      },
+      {
+        "id": "carrot",
+        "indoors": null,
+        "plantOut": null,
+        "sowOutside": [
+          "04-14",
+          "07-04"
+        ],
+        "harvestFrom": "08-01"
+      },
+      {
+        "id": "potato",
+        "indoors": null,
+        "plantOut": null,
+        "sowOutside": [
+          "04-21",
+          "05-19"
+        ],
+        "harvestFrom": "07-23"
+      },
+      {
+        "id": "beetroot",
+        "indoors": null,
+        "plantOut": null,
+        "sowOutside": [
+          "04-21",
+          "07-04"
+        ],
+        "harvestFrom": "07-12"
+      },
+      {
+        "id": "radish",
+        "indoors": null,
+        "plantOut": null,
+        "sowOutside": [
+          "04-14",
+          "05-26"
+        ],
+        "harvestFrom": "05-29"
+      },
+      {
+        "id": "cabbage",
+        "indoors": [
+          "02-18",
+          "03-31"
+        ],
+        "plantOut": [
+          "04-14",
+          "05-05"
+        ],
+        "sowOutside": null,
+        "harvestFrom": "07-03"
+      },
+      {
+        "id": "dill",
+        "indoors": null,
+        "plantOut": null,
+        "sowOutside": [
+          "04-14",
+          "07-04"
+        ],
+        "harvestFrom": "06-29"
+      },
+      {
+        "id": "tomato",
+        "indoors": [
+          "03-22",
+          "04-16"
+        ],
+        "plantOut": [
+          "05-21",
+          "05-28"
+        ],
+        "sowOutside": null,
+        "harvestFrom": "08-03"
+      },
+      {
+        "id": "bush-bean",
+        "indoors": null,
+        "plantOut": null,
+        "sowOutside": [
+          "05-21",
+          "07-13"
+        ],
+        "harvestFrom": "08-07"
+      },
+      {
+        "id": "cucumber",
+        "indoors": [
+          "04-28",
+          "05-22"
+        ],
+        "plantOut": [
+          "05-28",
+          "06-11"
+        ],
+        "sowOutside": [
+          "05-28",
+          "06-18"
+        ],
+        "harvestFrom": "08-03"
+      },
+      {
+        "id": "zucchini",
+        "indoors": [
+          "04-23",
+          "05-21"
+        ],
+        "plantOut": [
+          "05-28",
+          "06-11"
+        ],
+        "sowOutside": [
+          "05-28",
+          "06-18"
+        ],
+        "harvestFrom": "07-30"
+      },
+      {
+        "id": "sweet-pepper",
+        "indoors": [
+          "03-09",
+          "04-16"
+        ],
+        "plantOut": [
+          "05-28",
+          "06-11"
+        ],
+        "sowOutside": null,
+        "harvestFrom": "09-05"
+      }
+    ]
+  },
+  {
+    "id": "yekaterinburg",
+    "frost": {
+      "lastSpring": "05-30",
+      "firstAutumn": "09-21"
+    },
+    "frostFreeDays": 114,
+    "station": {
+      "lastFrosts": [
+        "2016-05-09",
+        "2017-05-30",
+        "2018-05-05",
+        "2019-05-01",
+        "2020-04-25",
+        "2021-05-01",
+        "2022-05-02",
+        "2023-05-09",
+        "2024-05-15",
+        "2025-05-02"
+      ],
+      "firstFrosts": [
+        "2016-10-07",
+        "2017-09-25",
+        "2018-10-10",
+        "2019-09-23",
+        "2020-09-22",
+        "2021-09-30",
+        "2022-09-27",
+        "2023-10-22",
+        "2024-10-10",
+        "2025-09-28"
+      ],
+      "lastColdNight": null
+    },
+    "crops": [
+      {
+        "id": "pea",
+        "indoors": null,
+        "plantOut": null,
+        "sowOutside": [
+          "04-19",
+          "05-17"
+        ],
+        "harvestFrom": "06-26"
+      },
+      {
+        "id": "lettuce",
+        "indoors": [
+          "03-29",
+          "04-26"
+        ],
+        "plantOut": [
+          "05-03",
+          "05-24"
+        ],
+        "sowOutside": [
+          "05-03",
+          "06-23"
+        ],
+        "harvestFrom": "07-05"
+      },
+      {
+        "id": "carrot",
+        "indoors": null,
+        "plantOut": null,
+        "sowOutside": [
+          "05-03",
+          "07-23"
+        ],
+        "harvestFrom": "08-13"
+      },
+      {
+        "id": "potato",
+        "indoors": null,
+        "plantOut": null,
+        "sowOutside": [
+          "05-10",
+          "06-07"
+        ],
+        "harvestFrom": "08-04"
+      },
+      {
+        "id": "beetroot",
+        "indoors": null,
+        "plantOut": null,
+        "sowOutside": [
+          "05-10",
+          "07-23"
+        ],
+        "harvestFrom": "07-23"
+      },
+      {
+        "id": "radish",
+        "indoors": null,
+        "plantOut": null,
+        "sowOutside": [
+          "05-03",
+          "06-14"
+        ],
+        "harvestFrom": "06-08"
+      },
+      {
+        "id": "cabbage",
+        "indoors": [
+          "03-09",
+          "04-19"
+        ],
+        "plantOut": [
+          "05-03",
+          "05-24"
+        ],
+        "sowOutside": null,
+        "harvestFrom": "07-12"
+      },
+      {
+        "id": "dill",
+        "indoors": null,
+        "plantOut": null,
+        "sowOutside": [
+          "05-03",
+          "07-23"
+        ],
+        "harvestFrom": "07-09"
+      },
+      {
+        "id": "tomato",
+        "indoors": [
+          "04-07",
+          "05-02"
+        ],
+        "plantOut": [
+          "06-06",
+          "06-13"
+        ],
+        "sowOutside": null,
+        "harvestFrom": "08-19"
+      },
+      {
+        "id": "bush-bean",
+        "indoors": null,
+        "plantOut": null,
+        "sowOutside": [
+          "06-06",
+          "07-29"
+        ],
+        "harvestFrom": "08-24"
+      },
+      {
+        "id": "cucumber",
+        "indoors": [
+          "05-14",
+          "06-07"
+        ],
+        "plantOut": [
+          "06-13",
+          "06-27"
+        ],
+        "sowOutside": [
+          "06-13",
+          "07-04"
+        ],
+        "harvestFrom": "08-21"
+      },
+      {
+        "id": "zucchini",
+        "indoors": [
+          "05-09",
+          "06-06"
+        ],
+        "plantOut": [
+          "06-13",
+          "06-27"
+        ],
+        "sowOutside": [
+          "06-13",
+          "07-04"
+        ],
+        "harvestFrom": "08-16"
+      }
+    ]
+  },
+  {
+    "id": "novosibirsk",
+    "frost": {
+      "lastSpring": "05-29",
+      "firstAutumn": "09-14"
+    },
+    "frostFreeDays": 108,
+    "station": {
+      "lastFrosts": [
+        "2016-05-19",
+        "2017-05-19",
+        "2018-05-20",
+        "2019-05-17",
+        "2020-04-27",
+        "2021-05-21",
+        "2022-05-09",
+        "2023-05-18",
+        "2024-06-01",
+        "2025-05-29"
+      ],
+      "firstFrosts": [
+        "2016-09-27",
+        "2017-09-24",
+        "2018-09-11",
+        "2019-09-14",
+        "2020-09-28",
+        "2021-09-24",
+        "2022-09-13",
+        "2023-09-26",
+        "2024-10-03",
+        "2025-09-29"
+      ],
+      "lastColdNight": {
+        "date": "2021-06-10",
+        "min": 1.7
+      }
+    },
+    "crops": [
+      {
+        "id": "pea",
+        "indoors": null,
+        "plantOut": null,
+        "sowOutside": [
+          "04-14",
+          "05-12"
+        ],
+        "harvestFrom": "06-23"
+      },
+      {
+        "id": "carrot",
+        "indoors": null,
+        "plantOut": null,
+        "sowOutside": [
+          "04-28",
+          "07-18"
+        ],
+        "harvestFrom": "08-06"
+      },
+      {
+        "id": "potato",
+        "indoors": null,
+        "plantOut": null,
+        "sowOutside": [
+          "05-05",
+          "06-02"
+        ],
+        "harvestFrom": "07-27"
+      },
+      {
+        "id": "beetroot",
+        "indoors": null,
+        "plantOut": null,
+        "sowOutside": [
+          "05-05",
+          "07-18"
+        ],
+        "harvestFrom": "07-16"
+      },
+      {
+        "id": "radish",
+        "indoors": null,
+        "plantOut": null,
+        "sowOutside": [
+          "04-28",
+          "06-09"
+        ],
+        "harvestFrom": "06-05"
+      },
+      {
+        "id": "dill",
+        "indoors": null,
+        "plantOut": null,
+        "sowOutside": [
+          "04-28",
+          "07-18"
+        ],
+        "harvestFrom": "07-03"
+      },
+      {
+        "id": "tomato",
+        "indoors": [
+          "04-06",
+          "05-01"
+        ],
+        "plantOut": [
+          "06-05",
+          "06-12"
+        ],
+        "sowOutside": null,
+        "harvestFrom": "08-09"
+      },
+      {
+        "id": "bush-bean",
+        "indoors": null,
+        "plantOut": null,
+        "sowOutside": [
+          "06-05",
+          "07-28"
+        ],
+        "harvestFrom": "08-13"
+      },
+      {
+        "id": "cucumber",
+        "indoors": [
+          "05-13",
+          "06-06"
+        ],
+        "plantOut": [
+          "06-12",
+          "06-26"
+        ],
+        "sowOutside": [
+          "06-12",
+          "07-03"
+        ],
+        "harvestFrom": "08-11"
+      },
+      {
+        "id": "zucchini",
+        "indoors": [
+          "05-08",
+          "06-05"
+        ],
+        "plantOut": [
+          "06-12",
+          "06-26"
+        ],
+        "sowOutside": [
+          "06-12",
+          "07-03"
+        ],
+        "harvestFrom": "08-09"
+      }
+    ]
+  },
+  {
+    "id": "columbus-ohio",
+    "frost": {
+      "lastSpring": "05-12",
+      "firstAutumn": "10-18"
+    },
+    "frostFreeDays": 159,
+    "station": {
+      "lastFrosts": [
+        "2016-05-16",
+        "2017-04-08",
+        "2018-04-21",
+        "2019-04-02",
+        "2020-05-12",
+        "2021-04-23",
+        "2022-04-20",
+        "2023-04-25",
+        "2024-04-07",
+        "2025-04-13"
+      ],
+      "firstFrosts": [
+        "2016-11-10",
+        "2017-10-26",
+        "2018-10-22",
+        "2019-11-01",
+        "2020-10-31",
+        "2021-11-03",
+        "2022-10-20",
+        "2023-10-31",
+        "2024-10-17",
+        "2025-11-04"
+      ],
+      "lastColdNight": null
+    },
+    "crops": [
+      {
+        "id": "pea",
+        "indoors": null,
+        "plantOut": null,
+        "sowOutside": [
+          "03-21",
+          "04-18"
+        ],
+        "harvestFrom": "05-22"
+      },
+      {
+        "id": "lettuce",
+        "indoors": [
+          "02-28",
+          "03-28"
+        ],
+        "plantOut": [
+          "04-04",
+          "04-25"
+        ],
+        "sowOutside": [
+          "04-04",
+          "05-25"
+        ],
+        "harvestFrom": "05-31"
+      },
+      {
+        "id": "carrot",
+        "indoors": null,
+        "plantOut": null,
+        "sowOutside": [
+          "04-04",
+          "06-24"
+        ],
+        "harvestFrom": "07-03"
+      },
+      {
+        "id": "potato",
+        "indoors": null,
+        "plantOut": null,
+        "sowOutside": [
+          "04-11",
+          "05-09"
+        ],
+        "harvestFrom": "06-26"
+      },
+      {
+        "id": "beetroot",
+        "indoors": null,
+        "plantOut": null,
+        "sowOutside": [
+          "04-11",
+          "06-24"
+        ],
+        "harvestFrom": "06-17"
+      },
+      {
+        "id": "radish",
+        "indoors": null,
+        "plantOut": null,
+        "sowOutside": [
+          "04-04",
+          "05-16"
+        ],
+        "harvestFrom": "05-07"
+      },
+      {
+        "id": "kale",
+        "indoors": null,
+        "plantOut": null,
+        "sowOutside": [
+          "03-21",
+          "04-04"
+        ],
+        "harvestFrom": "05-12"
+      },
+      {
+        "id": "tomato",
+        "indoors": [
+          "03-20",
+          "04-14"
+        ],
+        "plantOut": [
+          "05-19",
+          "05-26"
+        ],
+        "sowOutside": null,
+        "harvestFrom": "07-18"
+      },
+      {
+        "id": "bush-bean",
+        "indoors": null,
+        "plantOut": null,
+        "sowOutside": [
+          "05-19",
+          "07-11"
+        ],
+        "harvestFrom": "07-11"
+      },
+      {
+        "id": "cucumber",
+        "indoors": [
+          "04-26",
+          "05-20"
+        ],
+        "plantOut": [
+          "05-26",
+          "06-09"
+        ],
+        "sowOutside": [
+          "05-26",
+          "06-16"
+        ],
+        "harvestFrom": "07-15"
+      },
+      {
+        "id": "zucchini",
+        "indoors": [
+          "04-21",
+          "05-19"
+        ],
+        "plantOut": [
+          "05-26",
+          "06-09"
+        ],
+        "sowOutside": [
+          "05-26",
+          "06-16"
+        ],
+        "harvestFrom": "07-15"
+      },
+      {
+        "id": "sweet-pepper",
+        "indoors": [
+          "03-07",
+          "04-14"
+        ],
+        "plantOut": [
+          "05-26",
+          "06-09"
+        ],
+        "sowOutside": null,
+        "harvestFrom": "08-04"
+      },
+      {
+        "id": "basil",
+        "indoors": [
+          "03-31",
+          "05-10"
+        ],
+        "plantOut": [
+          "05-26",
+          "06-09"
+        ],
+        "sowOutside": null,
+        "harvestFrom": "06-25"
+      },
+      {
+        "id": "garlic",
+        "indoors": null,
+        "plantOut": null,
+        "sowOutside": [
+          "10-04",
+          "11-08"
+        ],
+        "harvestFrom": null
+      }
+    ]
+  },
+  {
+    "id": "minneapolis",
+    "frost": {
+      "lastSpring": "05-03",
+      "firstAutumn": "10-11"
+    },
+    "frostFreeDays": 161,
+    "station": {
+      "lastFrosts": [
+        "2016-04-12",
+        "2017-04-27",
+        "2018-04-20",
+        "2019-04-15",
+        "2020-04-21",
+        "2021-04-21",
+        "2022-04-27",
+        "2023-04-25",
+        "2024-04-20",
+        "2025-04-08"
+      ],
+      "firstFrosts": [
+        "2016-11-18",
+        "2017-10-27",
+        "2018-10-11",
+        "2019-10-24",
+        "2020-10-04",
+        "2021-10-23",
+        "2022-10-14",
+        "2023-10-27",
+        "2024-11-01",
+        "2025-10-24"
+      ],
+      "lastColdNight": {
+        "date": "2016-05-15",
+        "min": 1.1
+      }
+    },
+    "crops": [
+      {
+        "id": "pea",
+        "indoors": null,
+        "plantOut": null,
+        "sowOutside": [
+          "03-23",
+          "04-20"
+        ],
+        "harvestFrom": "06-09"
+      },
+      {
+        "id": "lettuce",
+        "indoors": [
+          "03-02",
+          "03-30"
+        ],
+        "plantOut": [
+          "04-06",
+          "04-27"
+        ],
+        "sowOutside": [
+          "04-06",
+          "05-27"
+        ],
+        "harvestFrom": "06-14"
+      },
+      {
+        "id": "carrot",
+        "indoors": null,
+        "plantOut": null,
+        "sowOutside": [
+          "04-06",
+          "06-26"
+        ],
+        "harvestFrom": "07-15"
+      },
+      {
+        "id": "potato",
+        "indoors": null,
+        "plantOut": null,
+        "sowOutside": [
+          "04-13",
+          "05-11"
+        ],
+        "harvestFrom": "07-06"
+      },
+      {
+        "id": "beetroot",
+        "indoors": null,
+        "plantOut": null,
+        "sowOutside": [
+          "04-13",
+          "06-26"
+        ],
+        "harvestFrom": "06-27"
+      },
+      {
+        "id": "radish",
+        "indoors": null,
+        "plantOut": null,
+        "sowOutside": [
+          "04-06",
+          "05-18"
+        ],
+        "harvestFrom": "05-22"
+      },
+      {
+        "id": "kale",
+        "indoors": null,
+        "plantOut": null,
+        "sowOutside": [
+          "03-23",
+          "04-06"
+        ],
+        "harvestFrom": "05-30"
+      },
+      {
+        "id": "tomato",
+        "indoors": [
+          "03-11",
+          "04-05"
+        ],
+        "plantOut": [
+          "05-10",
+          "05-17"
+        ],
+        "sowOutside": null,
+        "harvestFrom": "07-10"
+      },
+      {
+        "id": "bush-bean",
+        "indoors": null,
+        "plantOut": null,
+        "sowOutside": [
+          "05-10",
+          "07-02"
+        ],
+        "harvestFrom": "07-12"
+      },
+      {
+        "id": "cucumber",
+        "indoors": [
+          "04-17",
+          "05-11"
+        ],
+        "plantOut": [
+          "05-17",
+          "05-31"
+        ],
+        "sowOutside": [
+          "05-17",
+          "06-07"
+        ],
+        "harvestFrom": "07-10"
+      },
+      {
+        "id": "zucchini",
+        "indoors": [
+          "04-12",
+          "05-10"
+        ],
+        "plantOut": [
+          "05-17",
+          "05-31"
+        ],
+        "sowOutside": [
+          "05-17",
+          "06-07"
+        ],
+        "harvestFrom": "07-09"
+      },
+      {
+        "id": "sweet-pepper",
+        "indoors": [
+          "02-26",
+          "04-05"
+        ],
+        "plantOut": [
+          "05-17",
+          "05-31"
+        ],
+        "sowOutside": null,
+        "harvestFrom": "07-29"
+      },
+      {
+        "id": "basil",
+        "indoors": [
+          "03-22",
+          "05-01"
+        ],
+        "plantOut": [
+          "05-17",
+          "05-31"
+        ],
+        "sowOutside": null,
+        "harvestFrom": "06-18"
+      },
+      {
+        "id": "garlic",
+        "indoors": null,
+        "plantOut": null,
+        "sowOutside": [
+          "09-27",
+          "11-01"
+        ],
+        "harvestFrom": null
+      }
+    ]
+  },
+  {
+    "id": "denver",
+    "frost": {
+      "lastSpring": "05-24",
+      "firstAutumn": "10-02"
+    },
+    "frostFreeDays": 131,
+    "station": {
+      "lastFrosts": [
+        "2016-05-03",
+        "2017-05-21",
+        "2018-04-26",
+        "2019-05-22",
+        "2020-04-19",
+        "2021-05-12",
+        "2022-05-22",
+        "2023-04-24",
+        "2024-04-28",
+        "2025-04-20"
+      ],
+      "firstFrosts": [
+        "2016-10-20",
+        "2017-10-09",
+        "2018-10-10",
+        "2019-10-10",
+        "2020-09-09",
+        "2021-10-15",
+        "2022-10-17",
+        "2023-10-13",
+        "2024-10-31",
+        "2025-10-19"
+      ],
+      "lastColdNight": null
+    },
+    "crops": [
+      {
+        "id": "pea",
+        "indoors": null,
+        "plantOut": null,
+        "sowOutside": [
+          "04-08",
+          "05-06"
+        ],
+        "harvestFrom": "06-15"
+      },
+      {
+        "id": "lettuce",
+        "indoors": [
+          "03-18",
+          "04-15"
+        ],
+        "plantOut": [
+          "04-22",
+          "05-13"
+        ],
+        "sowOutside": [
+          "04-22",
+          "06-12"
+        ],
+        "harvestFrom": "06-22"
+      },
+      {
+        "id": "carrot",
+        "indoors": null,
+        "plantOut": null,
+        "sowOutside": [
+          "04-22",
+          "07-12"
+        ],
+        "harvestFrom": "07-25"
+      },
+      {
+        "id": "potato",
+        "indoors": null,
+        "plantOut": null,
+        "sowOutside": [
+          "04-29",
+          "05-27"
+        ],
+        "harvestFrom": "07-17"
+      },
+      {
+        "id": "beetroot",
+        "indoors": null,
+        "plantOut": null,
+        "sowOutside": [
+          "04-29",
+          "07-12"
+        ],
+        "harvestFrom": "07-07"
+      },
+      {
+        "id": "radish",
+        "indoors": null,
+        "plantOut": null,
+        "sowOutside": [
+          "04-22",
+          "06-03"
+        ],
+        "harvestFrom": "05-29"
+      },
+      {
+        "id": "kale",
+        "indoors": null,
+        "plantOut": null,
+        "sowOutside": [
+          "04-08",
+          "04-22"
+        ],
+        "harvestFrom": "06-05"
+      },
+      {
+        "id": "tomato",
+        "indoors": [
+          "04-01",
+          "04-26"
+        ],
+        "plantOut": [
+          "05-31",
+          "06-07"
+        ],
+        "sowOutside": null,
+        "harvestFrom": "07-30"
+      },
+      {
+        "id": "bush-bean",
+        "indoors": null,
+        "plantOut": null,
+        "sowOutside": [
+          "05-31",
+          "07-23"
+        ],
+        "harvestFrom": "07-27"
+      },
+      {
+        "id": "cucumber",
+        "indoors": [
+          "05-08",
+          "06-01"
+        ],
+        "plantOut": [
+          "06-07",
+          "06-21"
+        ],
+        "sowOutside": [
+          "06-07",
+          "06-28"
+        ],
+        "harvestFrom": "07-27"
+      },
+      {
+        "id": "zucchini",
+        "indoors": [
+          "05-03",
+          "05-31"
+        ],
+        "plantOut": [
+          "06-07",
+          "06-21"
+        ],
+        "sowOutside": [
+          "06-07",
+          "06-28"
+        ],
+        "harvestFrom": "07-27"
+      },
+      {
+        "id": "sweet-pepper",
+        "indoors": [
+          "03-19",
+          "04-26"
+        ],
+        "plantOut": [
+          "06-07",
+          "06-21"
+        ],
+        "sowOutside": null,
+        "harvestFrom": "08-16"
+      },
+      {
+        "id": "basil",
+        "indoors": [
+          "04-12",
+          "05-22"
+        ],
+        "plantOut": [
+          "06-07",
+          "06-21"
+        ],
+        "sowOutside": null,
+        "harvestFrom": "07-07"
+      },
+      {
+        "id": "garlic",
+        "indoors": null,
+        "plantOut": null,
+        "sowOutside": [
+          "09-18",
+          "10-23"
+        ],
+        "harvestFrom": null
+      }
+    ]
+  },
+  {
+    "id": "london",
+    "frost": {
+      "lastSpring": "05-01",
+      "firstAutumn": "11-03"
+    },
+    "frostFreeDays": 186,
+    "station": null,
+    "crops": [
+      {
+        "id": "pea",
+        "indoors": null,
+        "plantOut": null,
+        "sowOutside": [
+          "03-05",
+          "04-02"
+        ],
+        "harvestFrom": "06-02"
+      },
+      {
+        "id": "lettuce",
+        "indoors": [
+          "02-12",
+          "03-12"
+        ],
+        "plantOut": [
+          "03-19",
+          "04-09"
+        ],
+        "sowOutside": [
+          "03-19",
+          "05-09"
+        ],
+        "harvestFrom": "06-13"
+      },
+      {
+        "id": "carrot",
+        "indoors": null,
+        "plantOut": null,
+        "sowOutside": [
+          "03-19",
+          "06-08"
+        ],
+        "harvestFrom": "07-23"
+      },
+      {
+        "id": "potato",
+        "indoors": null,
+        "plantOut": null,
+        "sowOutside": [
+          "03-26",
+          "04-23"
+        ],
+        "harvestFrom": "07-15"
+      },
+      {
+        "id": "beetroot",
+        "indoors": null,
+        "plantOut": null,
+        "sowOutside": [
+          "03-26",
+          "06-08"
+        ],
+        "harvestFrom": "07-03"
+      },
+      {
+        "id": "radish",
+        "indoors": null,
+        "plantOut": null,
+        "sowOutside": [
+          "03-19",
+          "04-30"
+        ],
+        "harvestFrom": "05-08"
+      },
+      {
+        "id": "kale",
+        "indoors": null,
+        "plantOut": null,
+        "sowOutside": [
+          "03-05",
+          "03-19"
+        ],
+        "harvestFrom": "05-19"
+      },
+      {
+        "id": "tomato",
+        "indoors": [
+          "03-11",
+          "04-05"
+        ],
+        "plantOut": [
+          "05-10",
+          "05-17"
+        ],
+        "sowOutside": null,
+        "harvestFrom": "08-08"
+      },
+      {
+        "id": "bush-bean",
+        "indoors": null,
+        "plantOut": null,
+        "sowOutside": [
+          "05-10",
+          "07-02"
+        ],
+        "harvestFrom": "08-12"
+      },
+      {
+        "id": "cucumber",
+        "indoors": [
+          "04-15",
+          "05-09"
+        ],
+        "plantOut": [
+          "05-15",
+          "05-29"
+        ],
+        "sowOutside": [
+          "05-15",
+          "06-05"
+        ],
+        "harvestFrom": "08-06"
+      },
+      {
+        "id": "zucchini",
+        "indoors": [
+          "04-10",
+          "05-08"
+        ],
+        "plantOut": [
+          "05-15",
+          "05-29"
+        ],
+        "sowOutside": [
+          "05-15",
+          "06-05"
+        ],
+        "harvestFrom": "07-29"
+      },
+      {
+        "id": "sweet-pepper",
+        "indoors": [
+          "02-24",
+          "04-03"
+        ],
+        "plantOut": [
+          "05-15",
+          "05-29"
+        ],
+        "sowOutside": null,
+        "harvestFrom": "09-08"
+      },
+      {
+        "id": "basil",
+        "indoors": [
+          "03-20",
+          "04-29"
+        ],
+        "plantOut": [
+          "05-15",
+          "05-29"
+        ],
+        "sowOutside": null,
+        "harvestFrom": "07-03"
+      },
+      {
+        "id": "garlic",
+        "indoors": null,
+        "plantOut": null,
+        "sowOutside": [
+          "10-20",
+          "11-24"
+        ],
+        "harvestFrom": null
+      }
+    ]
+  }
+]

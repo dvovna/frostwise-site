@@ -2,6 +2,8 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { test } from 'node:test';
 
+import { TEXTS } from '../cities/texts.mjs';
+
 const root = new URL('../', import.meta.url);
 const pages = ['index.html', 'ru/index.html'];
 const policies = ['privacy/index.html', 'ru/privacy/index.html'];
@@ -22,7 +24,16 @@ const cropPages = cropSlugs.flatMap((slug) => [cropPage(slug, 'en'), cropPage(sl
 const frostPages = ['last-frost/index.html', 'ru/last-frost/index.html'];
 // Every crop on one page.
 const seasonPages = ['when-to-plant/index.html', 'ru/when-to-plant/index.html'];
-const all = [...pages, ...policies, ...promises, ...seasonPages, ...cropPages, ...frostPages];
+// Written by cities/build.mjs and checked in cities.test.mjs: the lists are in both languages, a
+// city in the one spoken there.
+const cityPages = [
+  'when-to-plant/in/index.html',
+  'ru/when-to-plant/v/index.html',
+  ...Object.entries(TEXTS).map(([id, { lang }]) =>
+    lang === 'ru' ? `ru/when-to-plant/v/${id}/index.html` : `when-to-plant/in/${id}/index.html`,
+  ),
+];
+const all = [...pages, ...policies, ...promises, ...seasonPages, ...cropPages, ...frostPages, ...cityPages];
 // GitHub Pages answers any missing address with it; it shares nothing and is not indexed.
 const notFound = '404.html';
 
@@ -79,7 +90,7 @@ test('nothing is loaded from another host', () => {
   // Absolute (https://host) and protocol-relative (//host) addresses in anything the browser loads.
   const loaded =
     /(?:\s(?:src|srcset|poster)="|<link [^>]*href="|url\(["']?)(?:https?:)?\/\/([^/"'\s)]+)/g;
-  for (const file of [...all, notFound, 'styles.css', 'home.css', 'crop.css']) {
+  for (const file of [...all, notFound, 'styles.css', 'home.css', 'crop.css', 'city.css']) {
     const hosts = [...readPage(file).matchAll(loaded)]
       .map((m) => m[1])
       .filter((host) => host !== 'frostwise.app');
@@ -98,7 +109,7 @@ test('body text is at least 16px and targets at least 48px', () => {
   const css = readPage('styles.css');
   assert.match(css, /body\s*{[^}]*font-size:\s*(1[6-9]|2\d)px/);
   assert.match(css, /--target:\s*48px/);
-  for (const file of ['styles.css', 'home.css', 'crop.css']) {
+  for (const file of ['styles.css', 'home.css', 'crop.css', 'city.css']) {
     const sizes = [...readPage(file).matchAll(/font-size:\s*(\d+)px/g)].map((m) => Number(m[1]));
     assert.ok(Math.min(...sizes) >= 16, file);
   }
