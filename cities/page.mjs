@@ -134,7 +134,7 @@ export function cityPage(city, all, texts) {
 
   const tomato = cropOf('tomato');
   const [out] = tomato.plantOut;
-  const { lastFrosts, firstFrosts, coldestAfterTomatoes: cold } = city.station ?? {};
+  const { lastFrosts, firstFrosts, lastColdNight: cold } = city.station ?? {};
   // The sentences below count on ten springs and ten autumns, each with a frost.
   if (lastFrosts?.length !== 10 || firstFrosts?.length !== 10) {
     throw new Error(`${city.id} has no ten years of a weather station`);
@@ -157,7 +157,7 @@ export function cityPage(city, all, texts) {
     .map((day) => {
       const [month, date] = day.split('-').map(Number);
       const name = SHORT_MONTHS[lang][month - 1];
-      return `<span style="left:${inSpring(day)}">${lang === 'ru' ? `${date}&nbsp;${name}` : `${name}&nbsp;${date}`}</span>`;
+      return `<span style="left:${inSpring(day)}">${lang === 'ru' ? say(day, 'ru') : `${name}&nbsp;${date}`}</span>`;
     });
 
   const groups = Object.entries(t.groups).flatMap(([group, [title, note]]) => {
@@ -186,6 +186,7 @@ export function cityPage(city, all, texts) {
     description: t.description(text, { tomatoes, others: city.crops.length - 1 }),
     lead: t.lead({
       tomatoes,
+      covered: text.onlyCovered,
       cucumbers: inWords(cropOf('cucumber').plantOut[0]),
       carrots: inWords(cropOf('carrot').sowOutside[0]),
       potatoes: inWords(cropOf('potato').sowOutside[0]),
@@ -196,11 +197,12 @@ export function cityPage(city, all, texts) {
         `<h2>${t.tomatoHead(text)}</h2>`,
         '<ol class="steps" role="list">',
         `  <li><b>${saySpan(tomato.indoors, lang)}</b><span>${t.sowIndoors}</span></li>`,
-        `  <li><b>${t.from(say(out, lang))}</b><span>${t.plantFrom}</span></li>`,
+        `  <li><b>${t.from(say(out, lang))}</b><span>${text.onlyCovered ? t.plantCovered : t.plantFrom}</span></li>`,
         `  <li><b>${t.from(say(tomato.harvestFrom, lang))}</b><span>${t.ripe}</span></li>`,
         '</ol>',
         `<p>${t.whyThen({ latest: sayWithYear(springs.at(-1), lang), tomatoes })} ${night ? t.stillCold(night) : t.noCold}</p>`,
       ]],
+      ['about', [`<h2>${text.aboutHead}</h2>`, ...text.about(city, (id) => all.find((one) => one.id === id)).map((line) => `<p>${line}</p>`)]],
       ['calendar', [
         `<h2>${t.calendarHead(text)}</h2>`,
         `<p>${t.basis} <a href="${address}#sources">${t.basisLink}</a></p>`,
@@ -230,7 +232,6 @@ export function cityPage(city, all, texts) {
         `<p>${t.autumn({ earliest: sayWithYear(autumns[0], lang), latest: sayWithYear(autumns.at(-1), lang) })}</p>`,
         `<p>${t.autumnWatch({ watch: inWords(plus(autumns[0].slice(5), -7)) })}</p>`,
       ]],
-      ['about', [`<h2>${text.aboutHead}</h2>`, ...text.about(city, (id) => all.find((one) => one.id === id)).map((line) => `<p>${line}</p>`)]],
       ['plot', [
         `<h2>${t.plotHead}</h2>`,
         `<p>${t.plot}</p>`,

@@ -2,7 +2,7 @@
 const YEAR = 2027;
 const DAY = 86_400_000;
 
-export const MONTHS = {
+const MONTHS = {
   en: 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' '),
   ru: 'января февраля марта апреля мая июня июля августа сентября октября ноября декабря'.split(' '),
 };

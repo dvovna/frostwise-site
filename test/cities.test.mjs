@@ -51,7 +51,7 @@ test("a city's page carries its sections in order", () => {
     const others = pages.some((page) => page.lang === lang && page.id !== id);
     assert.deepEqual(
       [...read(path).matchAll(/<section id="([^"]+)"/g)].map((match) => match[1]),
-      ['tomato', 'calendar', 'springs', 'autumn', 'about', 'plot', 'app', ...(others ? ['cities'] : []), 'sources'],
+      ['tomato', 'about', 'calendar', 'springs', 'autumn', 'plot', 'app', ...(others ? ['cities'] : []), 'sources'],
       path,
     );
   }
@@ -105,7 +105,7 @@ test('the last frosts and what is said of them are those on record', () => {
   for (const { path, lang, city } of pages) {
     const springs = section(read(path), 'springs');
     const rows = [...springs.matchAll(/<li><b>(\d{4})<\/b> <span>([^<]+)<\/span>/g)];
-    const { lastFrosts, firstFrosts, coldestAfterTomatoes } = city.station;
+    const { lastFrosts, firstFrosts, lastColdNight } = city.station;
     assert.deepEqual(rows.map(([, year, day]) => `${year}-${daysIn(day, lang)[0]}`), lastFrosts, path);
     const lasts = lastFrosts.map((date) => date.slice(5)).toSorted();
     const firsts = firstFrosts.map((date) => date.slice(5)).toSorted();
@@ -114,21 +114,32 @@ test('the last frosts and what is said of them are those on record', () => {
     assert.deepEqual(daysIn(springs.split('</ol>')[1], lang), [tomatoes, lasts[0], lasts.at(-1)], path);
     assert.deepEqual(daysIn(section(read(path), 'autumn').split('</p>')[0], lang), [firsts[0], firsts.at(-1)], path);
     const why = daysIn(section(read(path), 'tomato').split('</ol>')[1], lang);
-    assert.deepEqual(why, [lasts.at(-1), tomatoes, ...(coldestAfterTomatoes ? [coldestAfterTomatoes.date.slice(5)] : [])], path);
+    assert.deepEqual(why, [lasts.at(-1), tomatoes, ...(lastColdNight ? [lastColdNight.date.slice(5)] : [])], path);
   }
 });
 
 test('the first two cities say what was read by hand from their stations', () => {
   const minsk = text(read('ru/when-to-plant/v/minsk/index.html'));
   assert.match(minsk, /Самый поздний заморозок за десять лет метеостанция отметила 16 мая 2025 года, поэтому раньше 19 мая/);
-  assert.match(minsk, /28 мая 2023 года было \+0,7 °C/);
+  assert.match(minsk, /4 июня 2023 года было \+0,7 °C/);
   assert.match(minsk, /самый ранний — 7 сентября 2022 года, самый поздний — 9 ноября 2020 года/);
   assert.match(minsk, /С 31 августа следите за прогнозом/);
   const columbus = text(read('when-to-plant/in/columbus-ohio/index.html'));
-  assert.match(columbus, /The latest frost the weather station had in ten springs came on May 16, 2016/);
+  assert.match(columbus, /The latest frost the weather station recorded in ten springs was on May 16, 2016/);
   assert.match(columbus, /planting tomatoes before May 19 is a gamble/);
   assert.match(columbus, /as early as October 17, 2024 and as late as November 10, 2016/);
   assert.match(columbus, /Watch the forecast from October 10/);
+});
+
+test("every day in a city's own words is worked out, measured or quoted from its source", () => {
+  for (const { path, id, lang, city } of pages) {
+    const known = [
+      ...cities.flatMap(({ crops }) => crops.flatMap((crop) => [crop.plantOut?.[0], crop.sowOutside?.[0], crop.harvestFrom])),
+      ...[...city.station.lastFrosts, ...city.station.firstFrosts].map((date) => date.slice(5)),
+      ...(TEXTS[id].quoted ?? []),
+    ];
+    for (const day of daysIn(section(read(path), 'about'), lang)) assert.ok(known.includes(day), `${path}: ${day}`);
+  }
 });
 
 test('every city has words of its own', () => {
