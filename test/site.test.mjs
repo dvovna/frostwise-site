@@ -3,7 +3,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { test } from 'node:test';
 
 import { TEXTS } from '../cities/texts.mjs';
-import { WEEKS, at, isSouth, mixAt, monthAt, monthNamed, placeOf, seasons, weekAt } from '../year.js';
+import { JULY, WEEKS, at, isSouth, mixAt, monthAt, monthNamed, placeOf, seasons, weekAt } from '../year.js';
 
 const root = new URL('../', import.meta.url);
 const pages = ['index.html', 'ru/index.html'];
@@ -213,7 +213,11 @@ test('the year of both pages has its twelve months, and July stands before the s
       assert.match(year, new RegExp(`<button class="year-toggle"[^>]* ${label}="[^"]+"`), page);
     }
     // The script counts the ruler in thousandths of the year.
-    assert.match(year, /<input type="range" min="0" max="1000" value="\d+" aria-label="[^"]+">/, page);
+    const [, value] = year.match(/<input type="range" min="0" max="1000" value="(\d+)" aria-label="[^"]+">/);
+    assert.equal(Number(value), JULY * 1000, page);
+    // The picture of the page is the nearer of the two the year stands between there.
+    assert.equal(weekAt(JULY), 29);
+    assert.ok(mixAt(JULY) > 0.5);
     // What the script takes from the page: without one of them it would stop.
     const html = readPage(page);
     for (const name of ['sky sky-winter', 'sky sky-spring', 'sky sky-summer', 'sky sky-autumn', 'sun', 'line-winter', 'line-summer', 'year-now', 'year-plot', 'year-track', 'year-words']) {

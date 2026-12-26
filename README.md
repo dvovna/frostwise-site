@@ -26,7 +26,8 @@ Moscow (pogodaiklimat.ru, station 27612), and mark the date by the app's own rul
 Plain HTML and CSS served by GitHub Pages with the custom domain in `CNAME`: no build step and
 nothing loaded from another host. A page may run a script of the site's own; so far only the home
 page does (`home.js`, with the arithmetic it imports from `year.js`), and `npm test` holds every
-other page to none. Colours and fonts follow the app's
+other page of the site to none. `art/year.html` and `og/card.html` are tools, not pages: `robots.txt`
+keeps them out of search. Colours and fonts follow the app's
 Warm Garden tokens; the fonts are Lora and Nunito under the SIL Open Font License (`fonts/`).
 They are served as WOFF2 cut down to the characters in `fonts/subset.txt` (Latin and Cyrillic).
 Lora's licence reserves its name for the original, so the cut-down copy is named Frostwise Serif.
@@ -52,7 +53,7 @@ week from `img/year/` (00 is the week of December 28), the sky and the weather o
 month and its work over the garden, and a ruler to move through the months. The words are in the
 page, a hidden list of twelve in each language, so the script holds none. Without the script, and
 until the first pictures have come, the page shows the garden in July. A picture that does not come
-is asked for again, and the year goes on without it. In the time zones of Australia, New Zealand
+is asked for again every five seconds while the year needs it, and a playing year goes on without it. In the time zones of Australia, New Zealand
 and Antarctica the months are half a year on. With less motion asked for the year waits in July to
 be played; with data being saved (`Save-Data`) it waits at today, and a week's picture is fetched
 only when the year is moved to it.

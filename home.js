@@ -3,7 +3,7 @@
 // page, so this file is the same for both languages. Without it, and until the first pictures have
 // come, the page shows the garden in July.
 
-import { WEEKS, isSouth, mixAt, monthAt, monthNamed, placeOf, seasons, weekAt } from './year.js';
+import { JULY, WEEKS, isSouth, mixAt, monthAt, monthNamed, placeOf, seasons, weekAt } from './year.js';
 
 const top = document.querySelector('.top');
 const year = document.querySelector('.year');
@@ -38,7 +38,7 @@ const summerLine = top.querySelector('.line-summer');
 // With less motion asked for the year stands in July until it is played; with data being saved
 // it waits at today, and a week's picture is fetched only when the year comes to it.
 const today = new Date();
-let pos = reduce ? 0.57 : placeOf(today.getMonth(), today.getDate(), south);
+let pos = reduce ? JULY : placeOf(today.getMonth(), today.getDate(), south);
 let playing = !reduce && !saving;
 let held = false;
 let live = false;
@@ -67,6 +67,8 @@ function request(index) {
     loading -= 1;
     fill();
     wake();
+    // A paused year has no other moment to ask again for the picture it stands on.
+    if (state === 'failed') setTimeout(again, RETRY_MS);
   };
   entry.image.addEventListener('load', settle('ready'));
   entry.image.addEventListener('error', settle('failed'));
@@ -76,8 +78,15 @@ function request(index) {
 const stateOf = (index) => frames.get(index % WEEKS)?.state;
 const pictureOf = (index) => (stateOf(index) === 'ready' ? frames.get(index % WEEKS).image : null);
 
-// Asks for the pictures the year needs now and, while it plays, those it will need next.
+function again() {
+  fill();
+  wake();
+}
+
+// Asks for the pictures the year needs now and, while it plays, those it will need next; never for
+// many at once, so a pull along the whole ruler fetches where it ends, not every week on the way.
 function fill() {
+  if (loading >= AT_ONCE) return;
   const week = weekAt(pos);
   request(week);
   request(week + 1);
@@ -85,8 +94,14 @@ function fill() {
   for (let ahead = 2; ahead <= AHEAD && loading < AT_ONCE; ahead += 1) request(week + ahead);
 }
 
+// A style is written only when it changes; the browser gives it back in another spelling, so
+// what was written is kept here.
+const written = new Map();
 function setStyle(element, name, value) {
-  if (element.style[name] !== value) element.style[name] = value;
+  const styles = written.get(element) ?? written.set(element, {}).get(element);
+  if (styles[name] === value) return;
+  styles[name] = value;
+  element.style[name] = value;
 }
 
 function draw(dt) {
@@ -188,13 +203,18 @@ function spawn(kind) {
   bits.push(bit);
 }
 
-function weather(dt) {
+// How thickly each kind falls where the year stands, 0 outside its months.
+function falling() {
   const month = pos * 12;
-  const strength = {
+  return {
     snow: Math.max(0, Math.min(1, month < 6 ? (2.4 - month) / 1.2 : (month - 11) / 0.8)),
     petal: Math.max(0, 1 - Math.abs(month - 4.5) / 0.7),
     leaf: Math.max(0, 1 - Math.abs(month - 9.6) / 1.1),
   };
+}
+
+function weather(dt) {
+  const strength = falling();
   // Outside its months a kind fades within a second, wherever its pieces are.
   for (const kind of Object.keys(shown)) {
     shown[kind] += ((strength[kind] > 0 ? 1 : 0) - shown[kind]) * Math.min(1, dt * 3);
@@ -249,8 +269,10 @@ function tick(time) {
   draw(dt);
   // Paused, the weather stands still with the year.
   if (live && !reduce) weather(moving || held ? dt : 0);
-  // Nothing changes on a paused year once its sky is lit, or on one out of sight.
-  if (onScreen && !document.hidden && (moving || held || lit < 1)) requestAnimationFrame(tick);
+  // The loop stops on a year out of sight, on a paused one once its sky is lit, and on one whose
+  // pictures neither have come nor are on their way: whatever changes that wakes it.
+  const changing = live ? moving || held || lit < 1 : loading > 0;
+  if (onScreen && !document.hidden && changing) requestAnimationFrame(tick);
   else running = false;
 }
 
@@ -271,6 +293,10 @@ function setPlaying(on) {
 
 function moveTo(place) {
   pos = Math.min(0.999, Math.max(0, place));
+  // The weather stands still on a paused year, so what does not fall in the new month goes at once.
+  const strength = falling();
+  bits = bits.filter((bit) => strength[bit.kind] > 0);
+  for (const kind of Object.keys(shown)) shown[kind] = strength[kind] > 0 ? 1 : 0;
   setPlaying(false);
 }
 

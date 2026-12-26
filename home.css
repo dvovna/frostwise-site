@@ -285,7 +285,10 @@
 
 .year-now {
   display: grid;
+  align-content: center;
   justify-items: center;
+  /* Room for a work of two lines, so that the garden under it stands still from month to month. */
+  min-height: 90px;
   width: fit-content;
   min-width: min(300px, 84%);
   margin: 0 auto 4px;
@@ -371,8 +374,12 @@
   visibility: hidden;
 }
 
+/* A line of its own, so that the sentence before it is centred the same with it and without. */
+.year-hint {
+  display: block;
+}
+
 .year-hint[hidden] {
-  display: inline;
   visibility: hidden;
 }
 
@@ -461,6 +468,17 @@
   cursor: grab;
   /* A finger that moves down the page over the ruler scrolls it. */
   touch-action: pan-y;
+}
+
+/* The ring goes round the whole ruler: round the input alone it would cross the months. */
+.year-track input:focus-visible {
+  outline: none;
+}
+
+.year-track:has(input:focus-visible) {
+  border-radius: 12px;
+  outline: 3px solid var(--forest);
+  outline-offset: 4px;
 }
 
 .year-track input:active {
@@ -879,6 +897,10 @@
 
 /* Side by side: the words on the left, the year on the right. */
 @media (min-width: 800px) {
+  .year-now {
+    min-height: 0;
+  }
+
   .opening {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
     align-items: center;
@@ -1083,7 +1105,7 @@
   }
 }
 
-@media (min-width: 1150px) {
+@media (min-width: 1280px) {
   .year-ticks span span {
     display: inline;
   }

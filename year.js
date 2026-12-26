@@ -14,6 +14,9 @@ export function isSouth(timeZone) {
   return /^(Australia|Antarctica)\/|^Pacific\/(Auckland|Chatham)$/.test(timeZone ?? '');
 }
 
+// The end of July, where the page stands as it comes and the year waits when less motion is asked for.
+export const JULY = 0.57;
+
 // The place of a day in the garden's year; the month counts from 0, as a Date gives it.
 export function placeOf(month, day, south) {
   return ((month + (day - 1) / 31) / 12 + (south ? 0.5 : 0)) % 1;
