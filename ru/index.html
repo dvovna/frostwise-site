@@ -24,6 +24,7 @@
     <link rel="stylesheet" href="/home.css">
     <link rel="modulepreload" href="/year.js">
     <script type="module" src="/home.js"></script>
+    <script type="module" src="/dates.js"></script>
   </head>
   <body class="home-page">
     <header class="top">
@@ -109,6 +110,37 @@
           <p class="all-crops"><a href="/ru/when-to-plant/">Все шесть культур на одной странице</a></p>
           <p><a href="/ru/last-frost/">Как узнать дату последнего заморозка</a></p>
         </div>
+        <div class="place" hidden data-api="https://api.frostwise.app/v1/places" data-table="/data/frost.json"
+          data-months="янв фев мар апр май июн июл авг сен окт ноя дек" data-months-short="янв. февр. марта апр. мая июня июля авг. сент. окт. нояб. дек." data-months-long="января февраля марта апреля мая июня июля августа сентября октября ноября декабря"
+          data-short="Введите хотя бы две буквы." data-searching="Ищем…" data-found="Нашлось мест: {n}. Выберите своё."
+          data-nothing="Такого места не нашлось. Проверьте название или введите ближайший город."
+          data-busy="Поиск сейчас занят. Попробуйте ещё раз через минуту."
+          data-failed="Не получилось найти место. Проверьте интернет и попробуйте ещё раз."
+          data-both="{place}. Последний весенний заморозок здесь обычно бывает около {last}, первый осенний — около {first}. Ниже — сезон по этим датам."
+          data-spring="{place}. Последний весенний заморозок здесь обычно бывает около {last}, а осенью, до самой зимы, заморозков обычно нет. Ниже — сезон по этим датам."
+          data-none="{place}. Заморозков здесь обычно не бывает. Для таких мест в приложении отдельный календарь: что сажать по месяцам. График ниже остался примером."
+          data-unknown="{place}. Для этого места у нас нет оценки заморозков. В приложении даты можно ввести самому. График ниже остался примером."
+          data-caption="{name}: даты примерные, по погоде за десять лет. На графике — огород из примера, сдвинутый под ваши заморозки. В приложении сроки считаются для каждой культуры, а даты можно поправить."
+          data-label="Сезон огорода из примера, сдвинутый под даты заморозков: {name}.">
+          <form>
+            <label for="place">Где ваш огород?</label>
+            <p class="place-hint" id="place-hint">Введите город — покажем ваши даты заморозков и сроки посадки.</p>
+            <div class="place-row">
+              <input id="place" type="search" autocomplete="off" enterkeyhint="search" maxlength="100" aria-describedby="place-hint" placeholder="Город или посёлок">
+              <button class="chip" type="submit">Показать сроки</button>
+              <ul class="place-list" role="list" hidden></ul>
+            </div>
+          </form>
+          <div class="place-side">
+            <p class="place-examples">Например: <button type="button">Минск</button><button type="button">Гомель</button><button type="button">Новосибирск</button></p>
+            <div class="place-result" tabindex="-1" hidden>
+              <p class="place-dates"></p>
+              <p class="place-app"><span>Сроки для всех ваших культур — в приложении. Оно бесплатное.</span><a class="chip" href="https://play.google.com/store/apps/details?id=com.dvovna.gardenplanner&amp;utm_source=frostwise-site&amp;utm_campaign=ru-home&amp;referrer=utm_source%3Dfrostwise-site%26utm_campaign%3Dru-home" target="_blank" rel="noopener">Скачать в Google Play</a></p>
+              <button class="place-back" type="button">Вернуть пример</button>
+            </div>
+          </div>
+          <p class="place-status" aria-live="polite"></p>
+        </div>
         <figure class="calendar">
           <div class="calendar-chart" role="img" aria-label="Сезон семи культур на примере одного огорода: лук, сладкий перец, салат, томат и базилик начинают рассадой в конце зимы и весной, а потом высаживают в грунт; горох и рукколу сеют сразу в грунт. Урожай всех собирают с мая по сентябрь, до первого осеннего заморозка.">
             <div class="crop-row months"><span class="crop-name"></span><span class="track"><span>фев</span><span>мар</span><span>апр</span><span>май</span><span>июн</span><span>июл</span><span>авг</span><span>сен</span><span>окт</span><span>ноя</span></span></div>
@@ -142,7 +174,7 @@
             </div>
             <div class="frosts"><span class="frost" style="left:34.9%"><b><span>Последний заморозок </span>≈ 18 мая</b></span><span class="frost" style="left:77.0%"><b><span>Первый </span>≈ 22 сент.</b></span></div>
           </div>
-          <figcaption><span class="keys" aria-hidden="true"><span class="key key-indoors">Рассада</span><span class="key key-garden">В грунте</span><span class="key key-harvest">Урожай</span></span>Пример огорода из приложения: последний заморозок около 18 мая, первый осенний около 22 сентября.</figcaption>
+          <figcaption><span class="keys" aria-hidden="true"><span class="key key-indoors">Рассада</span><span class="key key-garden">В грунте</span><span class="key key-harvest">Урожай</span></span><span class="calendar-says">Пример огорода из приложения: последний заморозок около 18 мая, первый осенний около 22 сентября.</span></figcaption>
         </figure>
       </section>
       <section id="care" class="frame split">

@@ -3,6 +3,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { test } from 'node:test';
 
 import { TEXTS } from '../cities/texts.mjs';
+import { dayOf, frostOf, movedChart } from '../frost.js';
 import { JULY, WEEKS, at, isSouth, mixAt, monthAt, monthNamed, placeOf, seasons, weekAt } from '../year.js';
 
 const root = new URL('../', import.meta.url);
@@ -102,24 +103,174 @@ test('nothing is loaded from another host', () => {
   }
 });
 
-// The home pages run one script of the site's own, which plays the year at their top, with the
-// arithmetic it imports; no other page runs any. Neither names another host or asks for anything
-// but the year's pictures.
-const scripts = ['home.js', 'year.js'];
+// The home pages run two scripts of the site's own, each with the arithmetic it imports: one plays
+// the year at their top, the other is the place field. No other page runs any. None names another
+// host; the year asks for nothing but its pictures, and the field for the two addresses its page
+// gives it: the frost table and the place search of the app's server.
+const scripts = ['home.js', 'year.js', 'dates.js', 'frost.js'];
+const tags = ['<script type="module" src="/home.js">', '<script type="module" src="/dates.js">'];
 
 test('only the home pages run a script, and it is the site\'s own', () => {
   for (const page of [...all, notFound]) {
-    const tags = readPage(page).match(/<script[^>]*>/g) ?? [];
-    assert.deepEqual(tags, pages.includes(page) ? ['<script type="module" src="/home.js">'] : [], page);
+    assert.deepEqual(readPage(page).match(/<script[^>]*>/g) ?? [], pages.includes(page) ? tags : [], page);
   }
   const addresses = scripts.flatMap((file) => {
     const script = readPage(file);
-    assert.doesNotMatch(script, /\bfetch\(|XMLHttpRequest|sendBeacon|WebSocket|EventSource|\bimport\(/, file);
+    assert.doesNotMatch(script, /XMLHttpRequest|sendBeacon|WebSocket|EventSource|\bimport\(/, file);
+    assert.deepEqual(
+      [...script.matchAll(/\bfetch\(([^,)]+)/g)].map((m) => m[1]),
+      file === 'dates.js' ? ['say.table', 'say.api'] : [],
+      file,
+    );
     // A string that names a host, with its scheme or without.
     assert.doesNotMatch(script, /['"`](?:[a-z]+:)?\/\//i, file);
     return [...script.matchAll(/\.(?:src|href)\s*=\s*([^;]+);|\bfrom\s+('[^']+')/g)].map((m) => m[1] ?? m[2]);
   });
-  assert.deepEqual(addresses, ["'./year.js'", "`/img/year/${String(week).padStart(2, '0')}.webp`"]);
+  assert.deepEqual(addresses, ["'./year.js'", "`/img/year/${String(week).padStart(2, '0')}.webp`", "'./frost.js'"]);
+  for (const page of pages) {
+    const field = fieldOf(page);
+    assert.match(field, / data-api="https:\/\/api\.frostwise\.app\/v1\/places" data-table="\/data\/frost\.json"/, page);
+    assert.doesNotMatch(field.replace(/ data-api="[^"]+"/, '').replace(play(page), ''), /https?:|\/\//, page);
+  }
+  assert.ok(existsSync(new URL('data/frost.json', root)));
+});
+
+// The place field over the calendar. Its script takes every word from the page.
+const fieldOf = (page) => readPage(page).split('<div class="place" hidden')[1].split('<figure class="calendar">')[0];
+const wordsOf = (page) => Object.fromEntries([...fieldOf(page).split('<form>')[0].matchAll(/ data-([a-z-]+)="([^"]*)"/g)].map((m) => [m[1], m[2]]));
+const VALUES = {
+  short: [],
+  searching: [],
+  found: ['n'],
+  nothing: [],
+  busy: [],
+  failed: [],
+  both: ['place', 'last', 'first'],
+  spring: ['place', 'last'],
+  none: ['place'],
+  unknown: ['place'],
+  caption: ['name'],
+  label: ['name'],
+};
+
+test('the place field has in both languages every word its script says, with the same values', () => {
+  for (const page of pages) {
+    const words = wordsOf(page);
+    assert.deepEqual(
+      Object.keys(words),
+      ['api', 'table', 'months', 'months-short', 'months-long', ...Object.keys(VALUES)],
+      page,
+    );
+    for (const list of ['months', 'months-short', 'months-long']) assert.equal(words[list].split(' ').length, 12, `${page} ${list}`);
+    for (const [key, values] of Object.entries(VALUES)) {
+      assert.ok(words[key].length > 0, `${page} ${key}`);
+      assert.deepEqual([...words[key].matchAll(/\{(\w+)\}/g)].map((m) => m[1]), values, `${page} ${key}`);
+    }
+  }
+  const used = [...readPage('dates.js').matchAll(/\bsay\.(\w+)/g)].map((m) => m[1].replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`));
+  assert.deepEqual([...new Set(used)].sort(), Object.keys(wordsOf(pages[0])).sort());
+});
+
+test('the place field stands over the calendar with what its script looks for', () => {
+  for (const page of pages) {
+    const field = fieldOf(page);
+    for (const part of [
+      /<label for="place">[^<]+<\/label>/,
+      /<input id="place" type="search" autocomplete="off" enterkeyhint="search" maxlength="100" aria-describedby="place-hint" placeholder="[^"]+">/,
+      /<p class="place-hint" id="place-hint">/,
+      /<button class="chip" type="submit">/,
+      /<ul class="place-list" role="list" hidden><\/ul>/,
+      /<p class="place-examples">[^<]+(<button type="button">[^<]+<\/button>){3}<\/p>/,
+      /<div class="place-result" tabindex="-1" hidden>\s*<p class="place-dates"><\/p>/,
+      /<button class="place-back" type="button">/,
+      /<p class="place-status" aria-live="polite"><\/p>/,
+    ]) {
+      assert.match(field, part, page);
+    }
+    assert.ok(field.includes(`<a class="chip" href="${play(page)}"`), page);
+    const chart = section(page, 'dates').split('<figure class="calendar">')[1];
+    assert.match(chart, /<span class="calendar-says">[^<]+<\/span><\/figcaption>/, page);
+    // The chart's first month is one of the field's, which is how the script knows where it starts.
+    const [, first] = chart.match(/<span class="track"><span>([^<]+)<\/span>/);
+    assert.ok(wordsOf(page).months.split(' ').includes(first), page);
+    assert.equal(chart.split('<span class="frost"').length - 1, 2, page);
+  }
+});
+
+// Each date is what the app's own reading of its table gives for the place
+// (`estimatedFrostOf(climateCellOf(place), table)` in the app repository).
+test('the frost dates of a place are those the app estimates for it', () => {
+  const table = JSON.parse(readPage('data/frost.json'));
+  const at = (latitude, longitude) => frostOf(table, { latitude, longitude });
+  assert.deepEqual(at(53.9, 27.56), { last: '05-13', first: '09-25' }, 'Minsk');
+  assert.deepEqual(at(55.03, 82.92), { last: '05-31', first: '09-13' }, 'Novosibirsk');
+  assert.deepEqual(at(39.96, -83), { last: '05-13', first: '10-16' }, 'Columbus');
+  assert.deepEqual(at(51.51, -0.13), { last: '04-28', first: '11-06' }, 'London');
+  assert.deepEqual(at(43.65, -79.38), { last: '04-28', first: '10-31' }, 'Toronto');
+  assert.deepEqual(at(69.65, 18.96), { last: '05-31', first: '09-28' }, 'Tromso');
+  // South of the equator spring is in the second half of the year.
+  assert.deepEqual(at(-35.28, 149.13), { last: '11-02', first: '04-11' }, 'Canberra');
+  assert.deepEqual(at(-42.88, 147.33), { last: '09-27', first: '05-08' }, 'Hobart');
+  // A frost in spring and none in autumn; none at all.
+  assert.deepEqual(at(-43.53, 172.64), { last: '11-08', first: null }, 'Christchurch');
+  assert.deepEqual(at(1.29, 103.85), { last: null, first: null }, 'Singapore');
+  // A town whose cell is sea takes the land beside it; an island the table has no land near has no dates.
+  assert.deepEqual(at(-45.87, 170.5), { last: '11-26', first: '03-09' }, 'Dunedin');
+  assert.equal(at(21.31, -157.86), null, 'Honolulu');
+  assert.equal(at(30, -40), null, 'the middle of the Atlantic');
+});
+
+test('a day of the year is counted without a 29 February', () => {
+  assert.equal(dayOf('01-01'), 0);
+  assert.equal(dayOf('02-28'), 58);
+  assert.equal(dayOf('02-29'), 58);
+  assert.equal(dayOf('03-01'), 59);
+  assert.equal(dayOf('12-31'), 364);
+});
+
+// Ten months from February, 303 days: the last frost on 18 May, a bar from 8 February, a harvest
+// of 18 July to 8 September.
+const EXAMPLE = {
+  start: 1,
+  months: 10,
+  last: 34.9,
+  spans: [
+    { left: 2.6, width: 23.2, harvest: false },
+    { left: 55.4, width: 17.1, harvest: true },
+  ],
+};
+
+test('the example chart moves to the frost dates of a place', () => {
+  // The same dates leave it where it is, to the third of a percent that a day is. 22 September
+  // is 233 days after 1 February.
+  const same = movedChart(EXAMPLE, { last: '05-18', first: '09-22' });
+  assert.equal(same.start, 1);
+  assert.deepEqual([same.last, same.spans[0].left, same.spans[1]], [35, 2.7, { left: 55.5, width: 17.1 }]);
+  assert.equal(same.first, 76.9);
+
+  // Five days earlier, as in Minsk: 5 of 303 days is 1.7%.
+  const minsk = movedChart(EXAMPLE, { last: '05-13', first: '09-25' });
+  assert.deepEqual([minsk.start, minsk.last, minsk.spans[0]], [1, 33.3, { left: 1, width: 23.2 }]);
+
+  // Twenty days earlier the first bar begins in January, so the chart does too, and the first
+  // frost of 6 November comes after its ten months: past 100.
+  const london = movedChart(EXAMPLE, { last: '04-28', first: '11-06' });
+  assert.equal(london.start, 0);
+  assert.ok(london.first > 100);
+  assert.deepEqual(london.spans[0], { left: 6.3, width: 23.1 });
+
+  // A harvest ends at the first frost: in Novosibirsk on 13 September, 224 days after 1 February,
+  // not on 21 September, where thirteen days' move would end it.
+  const novosibirsk = movedChart(EXAMPLE, { last: '05-31', first: '09-13' });
+  assert.equal(novosibirsk.first, 73.9);
+  assert.deepEqual(novosibirsk.spans[1], { left: 59.8, width: 14.1 });
+
+  // South of the equator the chart starts in the second half of the year; without an autumn
+  // frost nothing cuts the harvest.
+  const christchurch = movedChart(EXAMPLE, { last: '11-08', first: null });
+  assert.deepEqual([christchurch.start, christchurch.first], [7, null]);
+  assert.equal(christchurch.spans[1].width, 17);
+  for (const span of christchurch.spans) assert.ok(span.left >= 0 && span.left + span.width <= 100);
 });
 
 const yearOf = (page) => readPage(page).split('<figure class="year">')[1].split('</figure>')[0];
@@ -302,7 +453,8 @@ test('every page leads to the app on Google Play, and none to the closed test', 
 test('the home pages offer the app at the top and after the tour', () => {
   for (const page of pages) {
     const html = readPage(page);
-    assert.equal(html.split(`<a class="chip" href="${play(page)}"`).length - 1, 2, page);
+    // And once in the answer of the place field.
+    assert.equal(html.split(`<a class="chip" href="${play(page)}"`).length - 1, 3, page);
     assert.ok(html.split('</header>')[0].includes(`<a class="chip" href="${play(page)}"`), page);
     assert.ok(section(page, 'install').includes(`<a class="chip" href="${play(page)}"`), page);
   }

@@ -25,8 +25,9 @@ Moscow (pogodaiklimat.ru, station 27612), and mark the date by the app's own rul
 
 Plain HTML and CSS served by GitHub Pages with the custom domain in `CNAME`: no build step and
 nothing loaded from another host. A page may run a script of the site's own; so far only the home
-page does (`home.js`, with the arithmetic it imports from `year.js`), and `npm test` holds every
-other page of the site to none. `art/year.html` and `og/card.html` are tools, not pages: `robots.txt`
+page does (`home.js` with the arithmetic it imports from `year.js`, and `dates.js` with `frost.js`),
+and `npm test` holds every other page of the site to none. One request leaves for another host, and
+only when a visitor asks: the place search of `dates.js`, to the app's server. `art/year.html` and `og/card.html` are tools, not pages: `robots.txt`
 keeps them out of search. Colours and fonts follow the app's
 Warm Garden tokens; the fonts are Lora and Nunito under the SIL Open Font License (`fonts/`).
 They are served as WOFF2 cut down to the characters in `fonts/subset.txt` (Latin and Cyrillic).
@@ -58,6 +59,20 @@ long, and a playing year goes on without it. In the time zones of Australia, New
 and Antarctica the months are half a year on. With less motion asked for the year waits in July to
 be played; with data being saved (`Save-Data`) it waits at today, and a week's picture is fetched
 only when the year is moved to it.
+
+Over the calendar the home page asks where the visitor's garden is. `dates.js` sends the town to the
+place search of the app's server (`POST /v1/places` at `api.frostwise.app`, which allows this site's
+origin and counts its searches apart from the phones'; ADR 0099 in the app repository) and moves the
+example chart to the frost dates of the place chosen: every bar by as many days as the last spring
+frost, the harvest cut at the first autumn one. The dates are estimates, read in the browser by
+`frost.js` from `data/frost.json` as the app reads them. That file is a copy of the app's
+`data/climate/frost.json` (ADR 0062 there): copy it over when the app's is made again, and compare
+the dates in `npm test` with the app's for the same places. The estimates are calculated from CPC
+Global Unified Temperature data provided by the NOAA PSL, Boulder, Colorado, USA, from their website
+at https://psl.noaa.gov; they are not official NOAA information. The words of the field are in the
+page, in the `data-` attributes of `.place`. The server's staging app answers recorded searches only,
+and no page but frostwise.app may call either: to try the field on a local copy, stand in for
+`fetch` in the browser's console.
 
 The pictures are frames of a screen recording of the app's Year screen as it plays, taken with the
 demo garden of the store video, one frame a week as 1080×1920 PNG in `art/weeks/` (not kept in the
