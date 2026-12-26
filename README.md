@@ -53,7 +53,8 @@ week from `img/year/` (00 is the week of December 28), the sky and the weather o
 month and its work over the garden, and a ruler to move through the months. The words are in the
 page, a hidden list of twelve in each language, so the script holds none. Without the script, and
 until the first pictures have come, the page shows the garden in July. A picture that does not come
-is asked for again every five seconds while the year needs it, and a playing year goes on without it. In the time zones of Australia, New Zealand
+is asked for again while the page is looked at, after five seconds and then each time after twice as
+long, and a playing year goes on without it. In the time zones of Australia, New Zealand
 and Antarctica the months are half a year on. With less motion asked for the year waits in July to
 be played; with data being saved (`Save-Data`) it waits at today, and a week's picture is fetched
 only when the year is moved to it.

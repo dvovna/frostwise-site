@@ -470,15 +470,18 @@
   touch-action: pan-y;
 }
 
-/* The ring goes round the whole ruler: round the input alone it would cross the months. */
-.year-track input:focus-visible {
-  outline: none;
-}
+/* The ring goes round the whole ruler: round the input alone it would cross the months. A browser
+   that cannot tell the ruler of a focused input keeps the ring on the input. */
+@supports selector(:has(*)) {
+  .year-track input:focus-visible {
+    outline: none;
+  }
 
-.year-track:has(input:focus-visible) {
-  border-radius: 12px;
-  outline: 3px solid var(--forest);
-  outline-offset: 4px;
+  .year-track:has(input:focus-visible) {
+    border-radius: 12px;
+    outline: 3px solid var(--forest);
+    outline-offset: 4px;
+  }
 }
 
 .year-track input:active {

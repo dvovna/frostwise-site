@@ -50,9 +50,13 @@ let drawn = '';
 // The sky of the season comes in over half a second, not at once.
 let lit = 0;
 
-// A week's picture: loading, ready, or failed and to be asked for again later.
+// A week's picture: loading, ready, or failed and to be asked for again later, each time after
+// twice as long, up to a minute.
 const frames = new Map();
+const failures = new Map();
 let loading = 0;
+let came = 0;
+let resting = 0;
 
 function request(index) {
   const week = index % WEEKS;
@@ -61,37 +65,58 @@ function request(index) {
   const entry = { image: new Image(), state: 'loading', retryAt: 0 };
   frames.set(week, entry);
   loading += 1;
-  const settle = (state) => () => {
-    entry.state = state;
-    entry.retryAt = performance.now() + RETRY_MS;
+  entry.image.addEventListener('load', () => {
+    entry.state = 'ready';
     loading -= 1;
-    fill();
-    wake();
-    // A paused year has no other moment to ask again for the picture it stands on.
-    if (state === 'failed') setTimeout(again, RETRY_MS);
-  };
-  entry.image.addEventListener('load', settle('ready'));
-  entry.image.addEventListener('error', settle('failed'));
+    came += 1;
+    failures.delete(week);
+    again();
+  });
+  entry.image.addEventListener('error', () => {
+    const failed = (failures.get(week) ?? 0) + 1;
+    failures.set(week, failed);
+    const wait = Math.min(60000, RETRY_MS * 2 ** (failed - 1));
+    entry.state = 'failed';
+    entry.retryAt = performance.now() + wait;
+    loading -= 1;
+    again();
+    // A paused year has no other moment to ask again for the picture it stands on; a little
+    // late, so that the time to ask has surely come.
+    setTimeout(again, wait + 50);
+  });
   entry.image.src = `/img/year/${String(week).padStart(2, '0')}.webp`;
 }
 
 const stateOf = (index) => frames.get(index % WEEKS)?.state;
 const pictureOf = (index) => (stateOf(index) === 'ready' ? frames.get(index % WEEKS).image : null);
 
-function again() {
-  fill();
-  wake();
-}
-
-// Asks for the pictures the year needs now and, while it plays, those it will need next; never for
-// many at once, so a pull along the whole ruler fetches where it ends, not every week on the way.
-function fill() {
-  if (loading >= AT_ONCE) return;
+function here() {
   const week = weekAt(pos);
   request(week);
   request(week + 1);
-  if (!playing || saving || !onScreen) return;
+}
+
+// Asks for the two pictures the year stands between and, while it plays, a few it will need next.
+// While the ruler is being pulled it waits for the hand to rest, so that a pull along the year
+// fetches where it ends and not every week on the way.
+function fill() {
+  clearTimeout(resting);
+  if (held) {
+    resting = setTimeout(here, 120);
+    return;
+  }
+  here();
+  if (!playing || saving) return;
+  const week = weekAt(pos);
   for (let ahead = 2; ahead <= AHEAD && loading < AT_ONCE; ahead += 1) request(week + ahead);
+}
+
+// Whatever may have changed what the year needs or can draw; nothing is fetched for a page
+// that is not looked at.
+function again() {
+  if (document.hidden || !onScreen) return;
+  fill();
+  wake();
 }
 
 // A style is written only when it changes; the browser gives it back in another spelling, so
@@ -269,9 +294,10 @@ function tick(time) {
   draw(dt);
   // Paused, the weather stands still with the year.
   if (live && !reduce) weather(moving || held ? dt : 0);
-  // The loop stops on a year out of sight, on a paused one once its sky is lit, and on one whose
-  // pictures neither have come nor are on their way: whatever changes that wakes it.
-  const changing = live ? moving || held || lit < 1 : loading > 0;
+  // The loop stops on a year out of sight, on a paused one once its sky is lit, and on one that
+  // has nothing to draw yet and nothing on its way: whatever changes that wakes it. A playing year
+  // whose first pictures failed goes on to those that came.
+  const changing = live ? moving || held || lit < 1 : loading > 0 || (moving && came > 0);
   if (onScreen && !document.hidden && changing) requestAnimationFrame(tick);
   else running = false;
 }
@@ -317,7 +343,9 @@ range.addEventListener('pointerdown', () => {
 });
 for (const type of ['pointerup', 'pointercancel', 'blur']) {
   addEventListener(type, () => {
+    if (!held) return;
     held = false;
+    again();
   });
 }
 // An arrow moves a week, Page Up and Page Down a month, Home and End to the ends of the year.
@@ -339,12 +367,12 @@ range.addEventListener('keydown', (event) => {
 
 new IntersectionObserver(([entry]) => {
   onScreen = entry.isIntersecting;
-  wake();
+  again();
 }).observe(top);
 // The header grows when its fonts come and when the ruler is shown, not only with the window.
 new ResizeObserver(() => {
   size();
   wake();
 }).observe(top);
-document.addEventListener('visibilitychange', wake);
+document.addEventListener('visibilitychange', again);
 setPlaying(playing);
