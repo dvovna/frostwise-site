@@ -3,7 +3,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { test } from 'node:test';
 
 import { TEXTS } from '../cities/texts.mjs';
-import { dayOf, frostOf, movedChart } from '../frost.js';
+import { dateSides, dayOf, frostOf, movedChart } from '../frost.js';
 import { JULY, WEEKS, at, isSouth, mixAt, monthAt, monthNamed, placeOf, seasons, weekAt } from '../year.js';
 
 const root = new URL('../', import.meta.url);
@@ -282,6 +282,36 @@ test('the example chart moves to the frost dates of a place', () => {
   assert.equal(houston.spans[1].width, 17.1);
 });
 
+test('the two frost dates stand where they fit', () => {
+  const sides = (last, first, max = 300, min = 0) =>
+    dateSides({ min, max, last: { x: last, w: 90 }, first: first === null ? null : { x: first, w: 90 } });
+  // Room for both: over their lines.
+  assert.deepEqual(sides(100, 230), ['centre', 'centre']);
+  // 60 apart: the first date ends at 165 over its line, so the second begins at its own.
+  assert.deepEqual(sides(120, 180), ['centre', 'early']);
+  // 30 apart: each goes to its outer side, 30 to 120 and 150 to 240.
+  assert.deepEqual(sides(120, 150), ['late', 'early']);
+  // Near the right edge the second has no room outside, 280 to 370, nor over its line, 235 to
+  // 325: it stands left of it, 190 to 280, and the first clear of it, 90 to 180.
+  assert.deepEqual(sides(100, 280), ['centre', 'late']);
+  assert.deepEqual(sides(180, 280), ['late', 'late']);
+  // At the chart's end the date keeps inside.
+  assert.deepEqual(sides(100, 300), ['centre', 'late']);
+  // Without a first frost the last stands over its line, or beside it at an edge.
+  assert.deepEqual(sides(100, null), ['centre', 'centre']);
+  assert.deepEqual(sides(20, null), ['early', 'centre']);
+  // Beside a column of names the date may reach over it.
+  assert.deepEqual(sides(20, null, 300, -200), ['centre', 'centre']);
+});
+
+// The chart's width on a 320px phone and at 900px, where the wide layout is narrowest, and room
+// for the widest date each page draws there, as Chrome measured them: on a phone the date alone,
+// from 700px with its words, and beside the column of names.
+const DATE_WIDTHS = {
+  'index.html': [{ screen: 280, min: 0, last: 92, first: 92 }, { screen: 569, min: -226, last: 200, first: 165 }],
+  'ru/index.html': [{ screen: 280, min: 0, last: 102, first: 99 }, { screen: 569, min: -226, last: 282, first: 165 }],
+};
+
 // The chart of a page as its script reads it.
 function chartOf(page) {
   const chart = section(page, 'dates').split('<figure class="calendar">')[1];
@@ -317,6 +347,27 @@ test("each page's chart stays whole for every pair of frost dates in the table",
       const where = `${page} ${pair}`;
       assert.ok(moved.last >= 0 && moved.last <= 100, where);
       assert.ok(moved.first === null || moved.first > moved.last, where);
+      // On a narrow phone and at the narrowest of the wide layout, the dates neither leave the
+      // chart nor cover each other.
+      for (const { screen, min, last, first } of DATE_WIDTHS[page]) {
+        const dates = [
+          { x: (moved.last / 100) * screen, w: last },
+          moved.first === null ? null : { x: (Math.min(100, moved.first) / 100) * screen, w: first },
+        ];
+        const sides = dateSides({ min, max: screen, last: dates[0], first: dates[1] });
+        const [a, b] = dates.map((date, k) => {
+          if (date === null) return null;
+          const from = date.x - { centre: 0.5, late: 1, early: 0 }[sides[k]] * date.w;
+          return [from, from + date.w];
+        });
+        // The page keeps 20px beside the chart on a phone. With every date as wide as the widest,
+        // one leans into it by 14px at most, and stays on the screen.
+        assert.ok(a[0] >= min - 16 && a[1] <= screen + 16, `${where} at ${screen}: the last date leaves the chart`);
+        if (b !== null) {
+          assert.ok(b[0] >= min - 16 && b[1] <= screen + 16, `${where} at ${screen}: the first date leaves the chart`);
+          assert.ok(a[1] < b[0], `${where} at ${screen}: the dates overlap`);
+        }
+      }
       moved.spans.forEach((span, k) => {
         assert.ok(span.left >= 0 && span.width >= 0 && span.left + span.width <= 100.05, where);
         // Only a harvest is ever shortened, and only by a frost that comes before its end.

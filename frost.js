@@ -77,6 +77,33 @@ export function frostOf(table, place) {
   return { last: middleDay(found.spring, start.spring), first: middleDay(found.autumn, start.autumn) };
 }
 
+// Where a date may stand by its frost line: over it, or on either side of it.
+const SIDES = { centre: -0.5, late: -1, early: 0 };
+const GAP = 4;
+
+/**
+ * The sides the two frost dates stand on so that they keep inside the chart and clear of each
+ * other, in pixels: the chart from `min` to `max`, each date's line at `x` and its width `w`.
+ * Over the line where there is room; `first` is null without that frost. Where nothing fits, the
+ * dates leave the chart a little sooner than they overlap.
+ */
+export function dateSides({ min, max, last, first }) {
+  const span = (date, side) => [date.x + SIDES[side] * date.w, date.x + (SIDES[side] + 1) * date.w];
+  const out = ([from, to]) => Math.max(0, min - from) + Math.max(0, to - max);
+  let best = null;
+  // In order of liking: both over their lines, then the dates on their outer sides.
+  for (const lastSide of ['centre', 'late', 'early']) {
+    for (const firstSide of first === null ? ['centre'] : ['centre', 'early', 'late']) {
+      const a = span(last, lastSide);
+      const b = first === null ? null : span(first, firstSide);
+      // Two dates over each other cannot be read; a date a little past the chart's edge can.
+      const bad = out(a) + (b === null ? 0 : out(b) + 3 * Math.max(0, a[1] + GAP - b[0]));
+      if (best === null || bad < best.bad) best = { bad, sides: [lastSide, firstSide] };
+    }
+  }
+  return best.sides;
+}
+
 const MONTH_DAYS = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
 const YEAR = 365;
 

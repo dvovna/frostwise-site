@@ -3,7 +3,7 @@
 // request the site sends to another host; the dates are read from the app's table of estimates,
 // which the site keeps a copy of. The words are in the page, so the script holds none.
 
-import { frostOf, movedChart } from './frost.js';
+import { dateSides, frostOf, movedChart } from './frost.js';
 
 const box = document.querySelector('.place');
 const chart = document.querySelector('.calendar-chart');
@@ -60,17 +60,27 @@ function sentence(words, values) {
   });
 }
 
-// Two frosts nearer than this, in percent of the chart, have their dates on the outer sides of
-// their lines: side by side the two would overlap.
-const NEAR = 40;
-
-function drawLine(line, left, date, near) {
+function drawLine(line, left, date) {
   // Past the chart's end the date stands at its edge without a line.
   line.classList.toggle('frost-beyond', left > 100);
-  line.classList.toggle('frost-late', left > 80 || (near && line === lastLine));
-  line.classList.toggle('frost-early', left < 14 || (near && line === firstLine && left <= 80));
   line.style.left = `${Math.min(100, left)}%`;
   line.querySelector('b').lastChild.data = `≈ ${named(date, names.short)}`;
+}
+
+/** Puts the two dates where they fit: measured, for their width changes with the words and the screen. */
+function placeDates() {
+  const frosts = lastLine.parentElement;
+  const lines = [lastLine, firstLine].filter((line) => !line.hidden);
+  // From the lines' own percent, not from where they are on the way there.
+  const [last, first = null] = lines.map((line) => ({
+    x: (percent(line, 'left') / 100) * frosts.clientWidth,
+    w: line.querySelector('b').offsetWidth,
+  }));
+  const sides = dateSides({ min: -frosts.offsetLeft, max: frosts.clientWidth, last, first });
+  lines.forEach((line, k) => {
+    line.classList.toggle('frost-late', sides[k] === 'late');
+    line.classList.toggle('frost-early', sides[k] === 'early');
+  });
 }
 
 function drawExample() {
@@ -86,6 +96,7 @@ function drawExample() {
     line.classList.remove('frost-beyond', 'frost-late', 'frost-early');
     [line.style.left, line.querySelector('b').lastChild.data] = asCame.lines[k];
   });
+  placed = false;
   caption.textContent = asCame.caption;
   chart.setAttribute('aria-label', asCame.label);
 }
@@ -99,10 +110,11 @@ function drawPlace(frost, name) {
     bar.style.left = `${moved.spans[k].left}%`;
     bar.style.width = `${moved.spans[k].width}%`;
   });
-  const near = moved.first !== null && moved.first - moved.last < NEAR;
-  drawLine(lastLine, moved.last, frost.last, near);
+  drawLine(lastLine, moved.last, frost.last);
   firstLine.hidden = moved.first === null;
-  if (moved.first !== null) drawLine(firstLine, moved.first, frost.first, near);
+  if (moved.first !== null) drawLine(firstLine, moved.first, frost.first);
+  placed = true;
+  placeDates();
   caption.textContent = filled(say.caption, { name });
   chart.setAttribute('aria-label', filled(say.label, { name }));
 }
@@ -158,6 +170,13 @@ function offer(places, table) {
   status.textContent = filled(say.found, { n: places.length });
 }
 
+// The dates of a place are put again when the chart's width changes; the example's stand as the
+// page's styles have them.
+let placed = false;
+new ResizeObserver(() => {
+  if (placed) placeDates();
+}).observe(chart);
+
 // The table is asked for with the first search, and again only if it did not come.
 let table;
 const tableOnce = () =>
@@ -212,7 +231,9 @@ async function search() {
   let places;
   let frosts;
   try {
-    [places, frosts] = await Promise.all([placesFor(text, mine.signal), tableOnce()]);
+    // The wait ends both: a table that does not come must not hold the field.
+    const gaveUp = new Promise((_, no) => mine.signal.addEventListener('abort', () => no(mine.signal.reason)));
+    [places, frosts] = await Promise.all([placesFor(text, mine.signal), Promise.race([tableOnce(), gaveUp])]);
   } catch {
     // Said below, unless a newer search has taken over.
   }
