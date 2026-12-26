@@ -22,26 +22,61 @@
     <meta name="theme-color" content="#2f4a34">
     <link rel="stylesheet" href="/styles.css">
     <link rel="stylesheet" href="/home.css">
+    <script type="module" src="/home.js"></script>
   </head>
   <body class="home-page">
     <header class="top">
-      <div>
-        <nav class="menu frame">
-          <a class="brand" href="/ru/"><img src="/mark.svg" width="40" height="40" alt="">Frostwise</a>
-          <span class="menu-links"><a href="#plan">Приложение</a><a href="#dates">Заморозки</a><a href="#questions">Вопросы</a></span>
-          <a class="menu-lang" href="/" hreflang="en" lang="en">English</a>
-        </nav>
-      </div>
-      <div class="opening-stage">
-        <img class="garden" src="/img/garden.webp" width="2160" height="1800" alt="" fetchpriority="high">
-        <div class="frame opening">
-          <div class="opening-text">
-            <h1>Сажайте вовремя</h1>
-            <p class="lead">Сроки по заморозкам в вашей местности, план грядок и дела на каждый день. Бесплатно и без рекламы.</p>
-            <a class="chip" href="https://play.google.com/store/apps/details?id=com.dvovna.gardenplanner&amp;utm_source=frostwise-site&amp;utm_campaign=ru-home&amp;referrer=utm_source%3Dfrostwise-site%26utm_campaign%3Dru-home" target="_blank" rel="noopener">Скачать в Google Play</a>
-          </div>
-          <img class="phone opening-phone" fetchpriority="high" src="/img/ru/today.webp" width="810" height="1440" alt="Сегодня: огород в июле, вид сверху, и главные дела дня под ним: прищипнуть огурцы, собрать базилик">
+      <i class="sky sky-winter"></i><i class="sky sky-spring"></i><i class="sky sky-summer"></i><i class="sky sky-autumn"></i>
+      <i class="sun"></i>
+      <i class="cloud cloud-1"></i><i class="cloud cloud-2"></i><i class="cloud cloud-3"></i>
+      <canvas class="weather" aria-hidden="true"></canvas>
+      <nav class="menu frame">
+        <a class="brand" href="/ru/"><img src="/mark.svg" width="40" height="40" alt="">Frostwise</a>
+        <span class="menu-links"><a href="#plan">Приложение</a><a href="#dates">Заморозки</a><a href="#questions">Вопросы</a></span>
+        <a class="menu-lang" href="/" hreflang="en" lang="en">English</a>
+      </nav>
+      <div class="frame opening">
+        <div class="opening-text">
+          <h1><span class="line-winter">Зимой — план.</span> <span class="line-summer">Летом — урожай.</span></h1>
+          <p class="lead">Frostwise рассчитает сроки посева и высадки по заморозкам в вашей местности и каждую неделю подскажет, что пора делать.</p>
+          <p class="opening-go">
+            <a class="chip" href="https://play.google.com/store/apps/details?id=com.dvovna.gardenplanner&amp;utm_source=frostwise-site&amp;utm_campaign=ru-home&amp;referrer=utm_source%3Dfrostwise-site%26utm_campaign%3Dru-home" target="_blank" rel="noopener"><svg width="22" height="24" viewBox="0 0 22 24" aria-hidden="true"><path d="M1.5 1.6v20.8L12 12z" fill="#f2d9a0"/><path d="M1.5 1.6 12 12l3.4-3.4z" fill="#cfd8c6"/><path d="M1.5 22.4 12 12l3.4 3.4z" fill="#e8b98a"/><path d="M15.4 8.6 20 11.2c.7.4.7 1.2 0 1.6l-4.6 2.6L12 12z" fill="#f3ecdd"/></svg>Скачать в Google Play</a>
+            <a class="opening-more" href="#plan">Что умеет приложение</a>
+          </p>
+          <ul class="facts" role="list"><li>Бесплатно</li><li>Без рекламы</li><li>Работает без регистрации</li></ul>
         </div>
+        <figure class="year">
+          <p class="year-now"><b>Июль</b><span>первые огурцы, малина, смородина</span></p>
+          <div class="year-plot">
+            <img src="/img/year/30.webp" width="800" height="550" alt="Огород в приложении в конце июля, вид сверху: томаты, цветы и зелень на пяти грядках, теплица, ягодные кусты и две яблони с красными яблоками" fetchpriority="high">
+            <canvas width="800" height="550" aria-hidden="true" hidden></canvas>
+          </div>
+          <div class="year-ruler" hidden>
+            <button class="year-toggle" type="button" aria-label="Пауза" data-pause="Пауза" data-play="Продолжить">
+              <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="1" width="4.5" height="14" rx="1.5" fill="currentColor"/><rect x="9.5" y="1" width="4.5" height="14" rx="1.5" fill="currentColor"/></svg>
+              <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.8v12.4c0 .8.9 1.3 1.6.9l10-6.2c.6-.4.6-1.4 0-1.8l-10-6.2C3.9.5 3 1 3 1.8z" fill="currentColor"/></svg>
+            </button>
+            <div class="year-track">
+              <input type="range" min="0" max="1000" value="570" aria-label="Месяц года">
+              <div class="year-ticks" aria-hidden="true"><span>Я<span>нв</span></span><span>Ф<span>ев</span></span><span>М<span>ар</span></span><span>А<span>пр</span></span><span>М<span>ай</span></span><span>И<span>юн</span></span><span>И<span>юл</span></span><span>А<span>вг</span></span><span>С<span>ен</span></span><span>О<span>кт</span></span><span>Н<span>оя</span></span><span>Д<span>ек</span></span></div>
+            </div>
+          </div>
+          <figcaption>Пример огорода из приложения.<span class="year-hint" hidden> Потяните кружок, чтобы посмотреть весь год.</span></figcaption>
+          <ol class="year-words" hidden>
+              <li data-month="Январь">планируем грядки</li>
+              <li data-month="Февраль">сеем перец на рассаду</li>
+              <li data-month="Март">сеем томаты на рассаду</li>
+              <li data-month="Апрель">первые посевы в грунт</li>
+              <li data-month="Май">высаживаем рассаду</li>
+              <li data-month="Июнь">подвязываем и подкармливаем</li>
+              <li data-month="Июль">первые огурцы, малина, смородина</li>
+              <li data-month="Август">томаты, перец, яблоки</li>
+              <li data-month="Сентябрь">убираем урожай</li>
+              <li data-month="Октябрь">сажаем озимый чеснок</li>
+              <li data-month="Ноябрь">укрываем посадки на зиму</li>
+              <li data-month="Декабрь">огород отдыхает</li>
+          </ol>
+        </figure>
       </div>
     </header>
     <main>
@@ -113,7 +148,7 @@
         <div>
           <h2>Что делать весь сезон</h2>
           <p>Отметьте, что вы посадили, и приложение подскажет, что делать дальше. Главное на сегодня — на первом экране.</p>
-          <img class="phone" loading="lazy" src="/img/ru/year.webp" width="810" height="1440" alt="Год 2027 по неделям: огород в конце июля, столбик работы на каждую неделю и дела, которые пора начать">
+          <img class="phone" loading="lazy" src="/img/ru/today.webp" width="810" height="1440" alt="Сегодня: огород в июле, вид сверху, и главные дела дня под ним: прищипнуть огурцы, собрать базилик">
         </div>
         <ul class="jobs" role="list">
           <li>

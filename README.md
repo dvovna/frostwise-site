@@ -23,8 +23,9 @@ show the last spring night at 0 °C or colder in 2017–2026 at Chicago O'Hare (
 Moscow (pogodaiklimat.ru, station 27612), and mark the date by the app's own rule
 (`src/domain/climateFromHistory.ts` in the app repository).
 
-Plain HTML and CSS served by GitHub Pages with the custom domain in `CNAME`: no build step, no
-scripts, nothing loaded from another host. Colours and fonts follow the app's
+Plain HTML and CSS served by GitHub Pages with the custom domain in `CNAME`: no build step and
+nothing loaded from another host. A page may run a script of the site's own; so far only the home
+page does (`home.js`), and `npm test` holds every other page to none. Colours and fonts follow the app's
 Warm Garden tokens; the fonts are Lora and Nunito under the SIL Open Font License (`fonts/`).
 They are served as WOFF2 cut down to the characters in `fonts/subset.txt` (Latin and Cyrillic).
 Lora's licence reserves its name for the original, so the cut-down copy is named Frostwise Serif.
@@ -45,8 +46,26 @@ the Russian card. After a change, render both from `og/`:
 for l in en ru; do f=; [ $l = ru ] && f='#ru'; "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --hide-scrollbars --force-device-scale-factor=1 --window-size=1200,630 --virtual-time-budget=3000 --screenshot="$PWD/$l.png" "file://$PWD/card.html$f"; done
 ```
 
-`home.css` styles the home page, `styles.css` what every page shares. The garden and the bed on the
-home page are drawn by `node art/draw.mjs` from `art/crops.json`, the app's own crop drawings
+The home page opens with the app's garden going through its year. `home.js` plays it: a picture a
+week from `img/year/` (00 is the week of December 28), the sky and the weather of the season, the
+month and its work over the garden, and a ruler to move through the months. The words are in the
+page, a hidden list of twelve in each language, so the script holds none. Without the script the
+page shows the garden in July. In Australia and New Zealand, told by the time zone, the months are
+half a year on. With less motion asked for the year waits to be played.
+
+The pictures are frames of a screen recording of the app's Year screen as it plays, taken with the
+demo garden of the store video, one frame a week as 1080×1920 PNG in `art/weeks/` (not kept in the
+repository). `art/year.html` cuts the garden out of each and removes the screen's stop button;
+serve the repository, then save what it puts in the page:
+
+```bash
+"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --virtual-time-budget=60000 --dump-dom "http://localhost:4321/art/year.html?export" > /tmp/year.html
+node -e "for (const [, k, b] of require('fs').readFileSync('/tmp/year.html', 'utf8').matchAll(/<data id=\"f(\d+)\" value=\"data:image\/webp;base64,([^\"]+)\"/g)) require('fs').writeFileSync('img/year/' + k.padStart(2, '0') + '.webp', Buffer.from(b, 'base64'))"
+```
+
+`home.css` styles the home page, `styles.css` what every page shares. The garden of the link
+preview and of the pages that carry it (`.page-garden`), and the bed on the home page, are drawn by
+`node art/draw.mjs` from `art/crops.json`, the app's own crop drawings
 (`src/editor/cropIcons.ts` in the app repository): it writes `art/garden.svg`, `art/bed.svg` and
 `img/crops/`. Render the first two with Chrome, the garden on a transparent background, and save
 them as `img/garden.webp` (2160×1800) and `img/bed.webp` (1800×1140).

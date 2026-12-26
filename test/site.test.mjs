@@ -90,7 +90,7 @@ test('nothing is loaded from another host', () => {
   // Absolute (https://host) and protocol-relative (//host) addresses in anything the browser loads.
   const loaded =
     /(?:\s(?:src|srcset|poster)="|<link [^>]*href="|url\(["']?)(?:https?:)?\/\/([^/"'\s)]+)/g;
-  for (const file of [...all, notFound, 'styles.css', 'home.css', 'crop.css', 'city.css']) {
+  for (const file of [...all, notFound, 'styles.css', 'home.css', 'crop.css', 'city.css', 'home.js']) {
     const hosts = [...readPage(file).matchAll(loaded)]
       .map((m) => m[1])
       .filter((host) => host !== 'frostwise.app');
@@ -101,8 +101,48 @@ test('nothing is loaded from another host', () => {
   }
 });
 
-test('the pages run no scripts', () => {
-  for (const page of [...all, notFound]) assert.doesNotMatch(readPage(page), /<script/);
+// The home pages run one script of the site's own, which plays the year at their top and loads
+// only pictures of the site; no other page runs any.
+test('only the home pages run a script, and it is the site\'s own', () => {
+  for (const page of [...all, notFound]) {
+    const scripts = readPage(page).match(/<script[^>]*>/g) ?? [];
+    assert.deepEqual(scripts, pages.includes(page) ? ['<script type="module" src="/home.js">'] : [], page);
+  }
+  const script = readPage('home.js');
+  assert.doesNotMatch(script, /https?:|\bfetch\(|\bimport\b|XMLHttpRequest|sendBeacon|WebSocket/);
+  assert.deepEqual([...script.matchAll(/`(\/[^`]*)`/g)].map((m) => m[1]), [
+    "/img/year/${String(week).padStart(2, '0')}.webp",
+  ]);
+});
+
+const yearOf = (page) => readPage(page).split('<figure class="year">')[1].split('</figure>')[0];
+
+test('the year has a picture for each of its weeks', () => {
+  const weeks = Number(readPage('home.js').match(/const WEEKS = (\d+);/)[1]);
+  assert.equal(weeks, 51);
+  for (let week = 0; week < weeks; week += 1) {
+    assert.ok(existsSync(new URL(`img/year/${String(week).padStart(2, '0')}.webp`, root)), `week ${week}`);
+  }
+  assert.ok(!existsSync(new URL(`img/year/${weeks}.webp`, root)));
+});
+
+test('the year of both pages has its twelve months, and July stands before the script runs', () => {
+  for (const page of pages) {
+    const year = yearOf(page);
+    const words = [...year.matchAll(/<li data-month="([^"]+)">([^<]+)<\/li>/g)];
+    assert.equal(words.length, 12, page);
+    assert.equal(year.match(/<div class="year-ticks"[^>]*>(.*)<\/div>/)[1].split('</span></span>').length - 1, 12, page);
+    const [, month, work] = year.match(/<p class="year-now"><b>([^<]+)<\/b><span>([^<]+)<\/span><\/p>/);
+    assert.deepEqual([month, work], [words[6][1], words[6][2]], page);
+    assert.match(year, /<img src="\/img\/year\/30\.webp" width="800" height="550" alt="[^"]{20,}"/, page);
+    // What only the script can work stays hidden until it runs.
+    assert.match(year, /<div class="year-ruler" hidden>/, page);
+    assert.match(year, /<canvas [^>]*hidden>/, page);
+    assert.match(year, /<span class="year-hint" hidden>/, page);
+    for (const label of ['aria-label', 'data-pause', 'data-play']) {
+      assert.match(year, new RegExp(`<button class="year-toggle"[^>]* ${label}="[^"]+"`), page);
+    }
+  }
 });
 
 test('body text is at least 16px and targets at least 48px', () => {
@@ -187,7 +227,7 @@ test('the home pages offer the app at the top and after the tour', () => {
 
 test('both pages show the same screens, each in its own language, with a description', () => {
   const shots = (page, lang) =>
-    [...readPage(page).matchAll(/<img [^>]*src="\/img\/(\w+)\/(\w+)\.webp"[^>]* alt="([^"]+)"/g)].map(
+    [...readPage(page).matchAll(/<img class="phone" [^>]*src="\/img\/(\w+)\/(\w+)\.webp"[^>]* alt="([^"]+)"/g)].map(
       ([, folder, name, alt]) => {
         assert.equal(folder, lang, page);
         assert.ok(alt.length > 20, `${page} ${name}`);
@@ -196,7 +236,7 @@ test('both pages show the same screens, each in its own language, with a descrip
       },
     );
   const en = shots('index.html', 'en');
-  assert.deepEqual(en, ['today', 'plan', 'planting', 'year']);
+  assert.deepEqual(en, ['plan', 'planting', 'today']);
   assert.deepEqual(shots('ru/index.html', 'ru'), en);
 });
 
