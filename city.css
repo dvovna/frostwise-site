@@ -269,6 +269,13 @@
   }
 }
 
+/* Beside the days in words the year is narrow until the window is wide. */
+@media (min-width: 1000px) and (max-width: 1239px) {
+  .months span:nth-child(odd) {
+    display: none;
+  }
+}
+
 @media (min-width: 1000px) {
   .group-head {
     display: grid;
