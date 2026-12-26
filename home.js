@@ -335,16 +335,24 @@ if (south) {
 }
 
 toggle.addEventListener('click', () => setPlaying(!playing));
-// Moving the ruler by any means stops the year; a touch that only scrolls the page does not.
+// Moving the ruler by any means stops the year. A finger that lands on the ruler moves it at
+// once, before the browser knows whether the finger is scrolling the page: when it is, the browser
+// takes the touch away, and the year goes back to where it was and plays on.
+let before = null;
 range.addEventListener('input', () => moveTo(range.value / 1000));
 range.addEventListener('pointerdown', () => {
   held = true;
+  before = { pos, playing };
   wake();
 });
 for (const type of ['pointerup', 'pointercancel', 'blur']) {
   addEventListener(type, () => {
     if (!held) return;
     held = false;
+    if (type === 'pointercancel' && before) {
+      pos = before.pos;
+      setPlaying(before.playing);
+    }
     again();
   });
 }
