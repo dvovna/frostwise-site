@@ -119,6 +119,9 @@ function drawPlace(frost, name) {
   chart.setAttribute('aria-label', filled(say.label, { name }));
 }
 
+// How long a phone's keyboard takes to leave the screen.
+const KEYBOARD_GOES = 350;
+
 function show(place, table) {
   // The region tells two towns of one name apart; a town without one is named with its country.
   const where = [place.name, place.region || place.country].filter(Boolean).join(', ');
@@ -143,10 +146,13 @@ function show(place, table) {
   result.hidden = false;
   // The keyboard goes, and what a screen reader says next is the answer.
   result.focus({ preventScroll: true });
-  // On a phone the answer and the top of the chart come into view together.
+  // On a phone the answer and the top of the chart come into view together, once the keyboard
+  // has gone: while it leaves, the browser drops a scroll that has begun.
   if (matchMedia('(max-width: 899px)').matches) {
     const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    result.scrollIntoView({ block: 'start', behavior: calm ? 'auto' : 'smooth' });
+    setTimeout(() => {
+      if (!result.hidden) result.scrollIntoView({ block: 'start', behavior: calm ? 'auto' : 'smooth' });
+    }, KEYBOARD_GOES);
   }
 }
 
@@ -168,6 +174,8 @@ function offer(places, table) {
   );
   list.hidden = false;
   status.textContent = filled(say.found, { n: places.length });
+  // On a touch screen the keyboard goes and leaves the whole list to choose from.
+  if (matchMedia('(pointer: coarse)').matches) input.blur();
 }
 
 // The dates of a place are put again when the chart's width changes; the example's stand as the
