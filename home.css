@@ -337,7 +337,21 @@
   height: 100%;
 }
 
-/* Once the canvas draws the year the picture stays for those who hear its description. */
+/* The canvas fades in over the picture once the script has drawn its first week; the picture
+   stays for those who hear its description. */
+.year-plot img,
+.year-plot canvas {
+  transition: opacity 0.5s ease;
+}
+
+.year-plot canvas {
+  opacity: 0;
+}
+
+.year-live .year-plot canvas {
+  opacity: 1;
+}
+
 .year-live .year-plot img {
   opacity: 0;
 }
@@ -350,8 +364,16 @@
   margin-top: -2%;
 }
 
+/* What only the script can work keeps its room while hidden, so that nothing under it moves when
+   it is shown. */
 .year-ruler[hidden] {
-  display: none;
+  display: grid;
+  visibility: hidden;
+}
+
+.year-hint[hidden] {
+  display: inline;
+  visibility: hidden;
 }
 
 .year-toggle {
@@ -410,6 +432,7 @@
   font-weight: 700;
   line-height: 1.2;
   text-align: center;
+  white-space: nowrap;
   pointer-events: none;
 }
 
@@ -422,7 +445,7 @@
   border-right: 1px solid rgb(47 74 52 / 0.22);
 }
 
-/* On a phone a month is its first letter. */
+/* A month is its first letter until the ruler is wide enough for three. */
 .year-ticks span span {
   display: none;
 }
@@ -752,7 +775,7 @@
   letter-spacing: 0;
 }
 
-/* What the app does after planting: the year on a phone, and a line for each kind of work. */
+/* What the app does after planting: Today on a phone, and a line for each kind of work. */
 #care .phone {
   margin: 40px auto 24px;
 }
@@ -930,10 +953,6 @@
     display: inline;
   }
 
-  .year-ticks span span {
-    display: inline;
-  }
-
   .pair {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -1002,7 +1021,8 @@
     animation-delay: 0.34s;
   }
 
-  .year {
+  /* The picture itself stands from the first paint: it is the largest thing on the screen. */
+  .year-now {
     animation: settle 0.9s var(--ease-out) 0.1s backwards;
   }
 
@@ -1059,5 +1079,11 @@
       animation-timeline: --row;
       animation-range: cover 4% cover 26%;
     }
+  }
+}
+
+@media (min-width: 1150px) {
+  .year-ticks span span {
+    display: inline;
   }
 }

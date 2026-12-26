@@ -1,4 +1,5 @@
 User-agent: *
 Disallow: /og/card.html
+Disallow: /art/
 
 Sitemap: https://frostwise.app/sitemap.xml

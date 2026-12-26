@@ -25,7 +25,8 @@ Moscow (pogodaiklimat.ru, station 27612), and mark the date by the app's own rul
 
 Plain HTML and CSS served by GitHub Pages with the custom domain in `CNAME`: no build step and
 nothing loaded from another host. A page may run a script of the site's own; so far only the home
-page does (`home.js`), and `npm test` holds every other page to none. Colours and fonts follow the app's
+page does (`home.js`, with the arithmetic it imports from `year.js`), and `npm test` holds every
+other page to none. Colours and fonts follow the app's
 Warm Garden tokens; the fonts are Lora and Nunito under the SIL Open Font License (`fonts/`).
 They are served as WOFF2 cut down to the characters in `fonts/subset.txt` (Latin and Cyrillic).
 Lora's licence reserves its name for the original, so the cut-down copy is named Frostwise Serif.
@@ -49,9 +50,12 @@ for l in en ru; do f=; [ $l = ru ] && f='#ru'; "/Applications/Google Chrome.app/
 The home page opens with the app's garden going through its year. `home.js` plays it: a picture a
 week from `img/year/` (00 is the week of December 28), the sky and the weather of the season, the
 month and its work over the garden, and a ruler to move through the months. The words are in the
-page, a hidden list of twelve in each language, so the script holds none. Without the script the
-page shows the garden in July. In Australia and New Zealand, told by the time zone, the months are
-half a year on. With less motion asked for the year waits to be played.
+page, a hidden list of twelve in each language, so the script holds none. Without the script, and
+until the first pictures have come, the page shows the garden in July. A picture that does not come
+is asked for again, and the year goes on without it. In the time zones of Australia, New Zealand
+and Antarctica the months are half a year on. With less motion asked for the year waits in July to
+be played; with data being saved (`Save-Data`) it waits at today, and a week's picture is fetched
+only when the year is moved to it.
 
 The pictures are frames of a screen recording of the app's Year screen as it plays, taken with the
 demo garden of the store video, one frame a week as 1080×1920 PNG in `art/weeks/` (not kept in the
