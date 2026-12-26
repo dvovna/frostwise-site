@@ -120,13 +120,13 @@ test('the last frosts and what is said of them are those on record', () => {
 
 test('the first two cities say what was read by hand from their stations', () => {
   const minsk = text(read('ru/when-to-plant/v/minsk/index.html'));
-  assert.match(minsk, /Самый поздний заморозок за десять лет метеостанция отметила 16 мая 2025 года, поэтому раньше 19 мая/);
+  assert.match(minsk, /Самый поздний заморозок за десять лет метеостанция отметила 16 мая 2025 года, поэтому томаты, высаженные раньше 19 мая/);
   assert.match(minsk, /4 июня 2023 года было \+0,7 °C/);
   assert.match(minsk, /самый ранний — 7 сентября 2022 года, самый поздний — 9 ноября 2020 года/);
   assert.match(minsk, /С 31 августа следите за прогнозом/);
   const columbus = text(read('when-to-plant/in/columbus-ohio/index.html'));
   assert.match(columbus, /The latest frost the weather station recorded in ten springs was on May 16, 2016/);
-  assert.match(columbus, /planting tomatoes before May 19 is a gamble/);
+  assert.match(columbus, /tomatoes planted before May 19 may need covering/);
   assert.match(columbus, /as early as October 17, 2024 and as late as November 10, 2016/);
   assert.match(columbus, /Watch the forecast from October 10/);
 });
@@ -134,11 +134,30 @@ test('the first two cities say what was read by hand from their stations', () =>
 test("every day in a city's own words is worked out, measured or quoted from its source", () => {
   for (const { path, id, lang, city } of pages) {
     const known = [
-      ...cities.flatMap(({ crops }) => crops.flatMap((crop) => [crop.plantOut?.[0], crop.sowOutside?.[0], crop.harvestFrom])),
+      ...[city, ...(TEXTS[id].beside ?? []).map((one) => cities.find((other) => other.id === one))].flatMap(({ crops }) => crops.flatMap((crop) => [crop.plantOut?.[0], crop.sowOutside?.[0], crop.harvestFrom])),
       ...[...city.station.lastFrosts, ...city.station.firstFrosts].map((date) => date.slice(5)),
       ...(TEXTS[id].quoted ?? []),
     ];
     for (const day of daysIn(section(read(path), 'about'), lang)) assert.ok(known.includes(day), `${path}: ${day}`);
+  }
+});
+
+test('where local advice wants cover, no day for tomatoes goes without it', () => {
+  for (const { path, id, lang, city } of pages.filter((page) => TEXTS[page.id].onlyCovered)) {
+    const [out] = city.crops.find((crop) => crop.id === 'tomato').plantOut;
+    const html = read(path);
+    const row = section(html, 'calendar').split('data-crop="tomato"')[1].split('</li>')[0];
+    const named = [
+      html.match(/name="description" content="([^"]+)"/)[1],
+      html.match(/<p class="lead">([\s\S]*?)<\/p>/)[1],
+      row,
+      section(html, 'springs').split('</ol>')[1],
+      read(`${folder[lang]}index.html`).split(`/${id}/"`)[1].split('</tr>')[0],
+    ];
+    for (const words of named) {
+      assert.ok(daysIn(words, lang).includes(out), `${path}: ${text(words)}`);
+      assert.match(text(words), /под укрытие|under cover/, path);
+    }
   }
 });
 

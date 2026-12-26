@@ -3,18 +3,20 @@ export const WORDS = {
   ru: {
     title: (c) => `Когда сажать томаты и другие овощи ${c.inFull ?? c.in}`,
     description: (c, d) =>
-      `Томаты ${c.in} высаживают с ${d.tomatoes}. Сроки посадки ещё ${d.others} культур и заморозки последних десяти лет.`,
+      `Томаты ${c.in} высаживают с ${d.tomatoes}${d.covered ? ' под укрытие' : ''}. Сроки посадки ещё ${d.others} культур и заморозки последних десяти лет.`,
     lead: (d) =>
-      `Томаты высаживают с&nbsp;${d.tomatoes}${d.covered ? ' под укрытие' : ''}, огурцы&nbsp;— с&nbsp;${d.cucumbers}. Морковь сеют с&nbsp;${d.carrots}, картофель сажают с&nbsp;${d.potatoes}.`,
+      `Томаты высаживают с&nbsp;${d.tomatoes}${d.covered ? ' под укрытие' : ''}, огурцы&nbsp;— с&nbsp;${d.cucumbers}${d.covered ? ', тоже под укрытие' : ''}. Морковь сеют с&nbsp;${d.carrots}, картофель сажают с&nbsp;${d.potatoes}.`,
     tomatoHead: (c) => `Томаты ${c.in}`,
     sowIndoors: 'Посев на рассаду',
     indoors: 'На рассаду',
     plantFrom: 'Высадка в грунт',
     plantCovered: 'Высадка под укрытие',
+    underCover: 'под укрытие',
+    untilSafe: 'Томаты, огурцы, кабачки и фасоль до середины июня держите под укрытием.',
     ripe: 'Первые спелые томаты',
     from: (day) => `с&nbsp;${day}`,
     whyThen: (d) =>
-      `Самый поздний заморозок за десять лет метеостанция отметила ${d.latest}, поэтому раньше ${d.tomatoes} томаты высаживать рискованно.`,
+      `Самый поздний заморозок за десять лет метеостанция отметила ${d.latest}, поэтому томаты, высаженные раньше ${d.tomatoes}, может погубить мороз.`,
     stillCold: (d) =>
       `Холодные ночи бывают и потом: ${d.cold} было ${d.degrees}. Это температура на высоте двух метров, а у&nbsp;самой земли в&nbsp;такую ночь возможен заморозок. Держите наготове укрывной материал.`,
     noCold: 'С&nbsp;этого дня и до конца июня ночей с&nbsp;+2&nbsp;°C и ниже за десять лет не было. Но у&nbsp;самой земли бывает холоднее, чем на метеостанции, поэтому следите за прогнозом.',
@@ -24,7 +26,7 @@ export const WORDS = {
     keys: ['Рассада дома', 'В грунт', 'Первый урожай'],
     keyFrost: (day) => `Самый поздний заморозок за десять лет, ${day}`,
     groups: {
-      cool: ['Их сажают раньше', 'Небольшой холод им не страшен. Всходы картофеля перед заморозком окучьте или укройте.'],
+      cool: ['Их сажают раньше', 'Небольшой холод им не страшен, но подождите, пока земля оттает и просохнет. Всходы картофеля перед заморозком окучьте или укройте.'],
       warm: ['Ждут тепла', 'Если ночью обещают холод, укройте их.'],
       autumn: ['Сажают осенью', 'Урожай будет следующим летом.'],
     },
@@ -36,7 +38,7 @@ export const WORDS = {
     springsHead: (often) => (often ? 'Заморозки в&nbsp;мае&nbsp;— обычное дело' : 'Когда бывает последний заморозок'),
     springsIntro: (c) => `Когда весной ${c.in} в&nbsp;последний раз было 0&nbsp;°C или ниже:`,
     springsAfter: (d) =>
-      `Зелёная линия&nbsp;— ${d.tomatoes}, с&nbsp;этого дня можно высаживать томаты. Последний заморозок приходил в&nbsp;разные дни: от ${d.first} до ${d.latest}.`,
+      `Зелёная линия&nbsp;— ${d.tomatoes}, с&nbsp;этого дня можно высаживать томаты${d.covered ? ' под укрытие' : ''}. Последний заморозок приходил в&nbsp;разные дни: от ${d.first} до ${d.latest}.`,
     autumnHead: 'Когда ждать холодов осенью',
     autumn: (d) =>
       `Первый осенний заморозок приходил в&nbsp;разное время: самый ранний&nbsp;— ${d.earliest}, самый поздний&nbsp;— ${d.latest}.`,
@@ -77,10 +79,12 @@ export const WORDS = {
     indoors: 'Sow indoors',
     plantFrom: 'Plant out',
     plantCovered: 'Plant out under cover',
+    underCover: 'under cover',
+    untilSafe: 'Keep tomatoes, cucumbers, zucchini and beans under cover until mid-June.',
     ripe: 'First ripe tomatoes',
     from: (day) => `from ${day}`,
     whyThen: (d) =>
-      `The latest frost the weather station recorded in ten springs was on ${d.latest}, so planting tomatoes before ${d.tomatoes} is a gamble.`,
+      `The latest frost the weather station recorded in ten springs was on ${d.latest}, so tomatoes planted before ${d.tomatoes} may need covering.`,
     stillCold: (d) =>
       `There can still be cold nights: it was ${d.degrees} on ${d.cold}. That was measured about 6&nbsp;feet up; on a night like that there can be frost on the ground, so keep a cover at hand.`,
     noCold: 'From then to the end of June no night in those years was at 35&nbsp;°F or below. It can be colder at the ground than at the station, though, so watch the forecast.',
@@ -90,7 +94,7 @@ export const WORDS = {
     keys: ['Indoors', 'In the garden', 'First harvest'],
     keyFrost: (day) => `The latest frost in ten years, ${day}`,
     groups: {
-      cool: ['These go in early', 'A little cold does them no harm. Hill soil over potato shoots, or cover them, before a frost.'],
+      cool: ['These go in early', 'A little cold does them no harm, but wait until the soil has thawed and dried. Hill soil over potato shoots, or cover them, before a frost.'],
       warm: ['These wait for warmth', 'Cover them when a cold night is forecast.'],
       autumn: ['Planted in fall', 'Harvest comes the following summer.'],
     },
@@ -102,7 +106,7 @@ export const WORDS = {
     springsHead: (often) => (often ? 'Frost in May is common' : 'When the last frost comes'),
     springsIntro: (c) => `The last spring day it dropped to 32&nbsp;°F or below ${c.in}:`,
     springsAfter: (d) =>
-      `The green line is ${d.tomatoes}, when tomatoes can go out. The last frost came on very different days, from ${d.first} to ${d.latest}.`,
+      `The green line is ${d.tomatoes}, when tomatoes can go out${d.covered ? ' under cover' : ''}. The last frost came on very different days, from ${d.first} to ${d.latest}.`,
     autumnHead: 'When to expect the cold in fall',
     autumn: (d) =>
       `The first frost of fall came as early as ${d.earliest} and as late as ${d.latest}.`,

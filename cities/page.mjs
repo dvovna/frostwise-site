@@ -92,12 +92,15 @@ const bar = (kind, [from, to]) =>
   `<i class="${kind}" style="left:${inYear(from)};width:${percent((number(to) - number(from) + 1) / (YEAR.to - YEAR.from))}"></i>`;
 
 /** A crop's days in words, and drawn on the year. */
-function cropRow({ id, indoors, plantOut, sowOutside, harvestFrom }, lang) {
+function cropRow({ id, indoors, plantOut, sowOutside, harvestFrom }, lang, covered) {
   const t = WORDS[lang];
   const { group, page, [lang]: name } = CROPS[id];
   // A crop that waits for warmth may go in long after the days the app advises, and garlic is planted
   // until the ground freezes, so only the first day is given.
-  const outside = (span) => (group === 'cool' ? saySpan(span, lang) : t.from(say(span[0], lang)));
+  const outside = (span) => {
+    if (group === 'cool') return saySpan(span, lang);
+    return `${t.from(say(span[0], lang))}${covered && group === 'warm' ? ` ${t.underCover}` : ''}`;
+  };
   const steps = [
     indoors && ['sow', t.indoors, saySpan(indoors, lang)],
     plantOut && ['plant', t.plantOut, outside(plantOut)],
@@ -167,7 +170,7 @@ export function cityPage(city, all, texts) {
       `<div class="group">`,
       `  <div class="group-head"><div><h3>${title}</h3><p>${note}</p></div><div class="months" aria-hidden="true">${months(lang)}</div></div>`,
       '  <ul role="list">',
-      ...rows.flatMap((crop) => cropRow(crop, lang)).map((line) => `    ${line}`),
+      ...rows.flatMap((crop) => cropRow(crop, lang, text.onlyCovered)).map((line) => `    ${line}`),
       '  </ul>',
       '</div>',
     ];
@@ -183,7 +186,7 @@ export function cityPage(city, all, texts) {
     lang,
     address,
     title: t.title(text),
-    description: t.description(text, { tomatoes, others: city.crops.length - 1 }),
+    description: t.description(text, { tomatoes, covered: text.onlyCovered, others: city.crops.length - 1 }),
     lead: t.lead({
       tomatoes,
       covered: text.onlyCovered,
@@ -210,7 +213,7 @@ export function cityPage(city, all, texts) {
         `<div class="year" style="${frostLine}">`,
         ...groups.map((line) => `  ${line}`),
         '</div>',
-        `<p class="note">${t.openGround}</p>`,
+        `<p class="note">${t.openGround}${text.onlyCovered ? ` ${t.untilSafe}` : ''}</p>`,
         `<p><a href="${store}" target="_blank" rel="noopener">${t.appLink}</a></p>`,
       ]],
       ['springs', [
@@ -225,7 +228,7 @@ export function cityPage(city, all, texts) {
         ),
         '  </ol>',
         '</div>',
-        `<p>${t.springsAfter({ tomatoes, first: inWords(lasts[0]), latest: inWords(latest) })}</p>`,
+        `<p>${t.springsAfter({ tomatoes, covered: text.onlyCovered, first: inWords(lasts[0]), latest: inWords(latest) })}</p>`,
       ]],
       ['autumn', [
         `<h2>${t.autumnHead}</h2>`,
@@ -266,7 +269,7 @@ export function indexPage(lang, all, texts) {
     .map(([id, text]) => {
       const city = all.find((one) => one.id === id);
       const [out] = city.crops.find((crop) => crop.id === 'tomato').plantOut;
-      return `    <tr role="row"><th role="rowheader" scope="row"><a href="${cityAddress(id, text)}">${text.name}</a></th><td role="cell" data-step="${last}">${say(city.station.lastFrosts.map((date) => date.slice(5)).toSorted().at(-1), lang)}</td><td role="cell" data-step="${tomatoes}">${t.from(say(out, lang))}</td></tr>`;
+      return `    <tr role="row"><th role="rowheader" scope="row"><a href="${cityAddress(id, text)}">${text.name}</a></th><td role="cell" data-step="${last}">${say(city.station.lastFrosts.map((date) => date.slice(5)).toSorted().at(-1), lang)}</td><td role="cell" data-step="${tomatoes}">${t.from(say(out, lang))}${text.onlyCovered ? ` ${t.underCover}` : ''}</td></tr>`;
     });
   return frame({
     lang,
