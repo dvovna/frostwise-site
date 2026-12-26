@@ -1010,7 +1010,11 @@
   border-radius: var(--radius);
   background: #dce5ec;
   color: var(--frost-text);
-  outline-offset: 3px;
+}
+
+/* Focus comes here for a screen reader to read the answer: nothing to press, so no ring. */
+.place-result:focus-visible {
+  outline: none;
 }
 
 .place-result p {
