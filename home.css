@@ -500,6 +500,7 @@
 
 .year figcaption {
   margin-top: 10px;
+  hyphens: manual;
   color: var(--ink-soft);
   font-size: 16px;
   text-align: center;
