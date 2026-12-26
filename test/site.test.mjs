@@ -3,6 +3,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { test } from 'node:test';
 
 import { TEXTS } from '../cities/texts.mjs';
+import { JULY, WEEKS, at, isSouth, mixAt, monthAt, monthNamed, placeOf, seasons, weekAt } from '../year.js';
 
 const root = new URL('../', import.meta.url);
 const pages = ['index.html', 'ru/index.html'];
@@ -101,8 +102,130 @@ test('nothing is loaded from another host', () => {
   }
 });
 
-test('the pages run no scripts', () => {
-  for (const page of [...all, notFound]) assert.doesNotMatch(readPage(page), /<script/);
+// The home pages run one script of the site's own, which plays the year at their top, with the
+// arithmetic it imports; no other page runs any. Neither names another host or asks for anything
+// but the year's pictures.
+const scripts = ['home.js', 'year.js'];
+
+test('only the home pages run a script, and it is the site\'s own', () => {
+  for (const page of [...all, notFound]) {
+    const tags = readPage(page).match(/<script[^>]*>/g) ?? [];
+    assert.deepEqual(tags, pages.includes(page) ? ['<script type="module" src="/home.js">'] : [], page);
+  }
+  const addresses = scripts.flatMap((file) => {
+    const script = readPage(file);
+    assert.doesNotMatch(script, /\bfetch\(|XMLHttpRequest|sendBeacon|WebSocket|EventSource|\bimport\(/, file);
+    // A string that names a host, with its scheme or without.
+    assert.doesNotMatch(script, /['"`](?:[a-z]+:)?\/\//i, file);
+    return [...script.matchAll(/\.(?:src|href)\s*=\s*([^;]+);|\bfrom\s+('[^']+')/g)].map((m) => m[1] ?? m[2]);
+  });
+  assert.deepEqual(addresses, ["'./year.js'", "`/img/year/${String(week).padStart(2, '0')}.webp`"]);
+});
+
+const yearOf = (page) => readPage(page).split('<figure class="year">')[1].split('</figure>')[0];
+
+test('the year has a picture for each of its weeks, as large as its canvas', () => {
+  assert.equal(WEEKS, 51);
+  for (const page of pages) {
+    assert.match(yearOf(page), /<canvas width="800" height="550" aria-hidden="true" hidden>/, page);
+  }
+  for (let week = 0; week < WEEKS; week += 1) {
+    assert.deepEqual(imageSize(`img/year/${String(week).padStart(2, '0')}.webp`), [800, 550], `week ${week}`);
+  }
+  assert.ok(!existsSync(new URL(`img/year/${WEEKS}.webp`, root)));
+});
+
+test('a day of the year stands between the pictures of its week', () => {
+  const near = (actual, expected) => assert.ok(Math.abs(actual - expected) < 1e-9, `${actual} is not ${expected}`);
+  // The first of January is in the week that began on December 28.
+  assert.equal(placeOf(0, 1, false), 0);
+  assert.equal(weekAt(0), 0);
+  assert.equal(mixAt(0), 0);
+  // Week 30 begins on July 26: its picture stands 209.5 days into the year.
+  near(at[30], 209.5 / 365);
+  assert.equal(weekAt(209.5 / 365), 30);
+  assert.equal(weekAt(209.4 / 365), 29);
+  near(mixAt(213 / 365), 0.5);
+  // The last picture is of December 13, and the year closes on the first again.
+  assert.equal(at.length, WEEKS + 1);
+  assert.equal(at[WEEKS], 1);
+  const last = placeOf(11, 31, false);
+  assert.ok(last > 0.99 && last < 1);
+  assert.equal(weekAt(last), 50);
+  assert.ok(mixAt(last) > 0.9 && mixAt(last) < 1);
+  assert.equal(weekAt(0.999), 50);
+  for (let k = 0; k <= 1000; k += 1) {
+    const week = weekAt(k / 1000);
+    assert.ok(at[week] <= k / 1000 && k / 1000 <= at[week + 1], `place ${k / 1000}`);
+  }
+});
+
+test('the months are those of the visitor, half a year on south of the equator', () => {
+  for (const zone of ['Australia/Adelaide', 'Pacific/Auckland', 'Pacific/Chatham', 'Antarctica/Casey']) {
+    assert.ok(isSouth(zone), zone);
+  }
+  for (const zone of ['Europe/Minsk', 'America/New_York', 'Pacific/Honolulu', 'Asia/Tokyo', '', undefined]) {
+    assert.ok(!isSouth(zone), String(zone));
+  }
+  // The first of January in Adelaide is the garden's first of July, and is named January.
+  assert.equal(placeOf(0, 1, true), 0.5);
+  assert.equal(monthAt(0.5), 6);
+  assert.equal(monthNamed(6, true), 0);
+  // The first of July there is the garden's first of January.
+  assert.equal(placeOf(6, 1, true), 0);
+  assert.equal(monthNamed(0, true), 6);
+  assert.equal(monthNamed(11, true), 5);
+  assert.equal(monthNamed(6, false), 6);
+  assert.equal(monthAt(0), 0);
+  assert.equal(monthAt(0.999), 11);
+  assert.equal(monthAt(1), 11);
+});
+
+test('the seasons of a place add up to one, each the most in its own months', () => {
+  const most = (place) => {
+    const weights = seasons(place);
+    assert.ok(Math.abs(weights.reduce((a, b) => a + b, 0) - 1) < 1e-9, `place ${place}`);
+    return ['winter', 'spring', 'summer', 'autumn'][weights.indexOf(Math.max(...weights))];
+  };
+  assert.equal(most(0), 'winter');
+  assert.equal(most(0.999), 'winter');
+  assert.equal(most(1.5 / 12), 'winter');
+  assert.equal(most(4 / 12), 'spring');
+  assert.equal(most(6.5 / 12), 'summer');
+  assert.equal(most(9.5 / 12), 'autumn');
+  assert.equal(most(11.5 / 12), 'winter');
+});
+
+test('the year of both pages has its twelve months, and July stands before the script runs', () => {
+  for (const page of pages) {
+    const year = yearOf(page);
+    const words = [...year.matchAll(/<li data-month="([^"]+)">([^<]+)<\/li>/g)];
+    assert.equal(words.length, 12, page);
+    assert.equal(year.match(/<div class="year-ticks"[^>]*>(.*)<\/div>/)[1].split('</span></span>').length - 1, 12, page);
+    const [, month, work] = year.match(/<p class="year-now"><b>([^<]+)<\/b><span>([^<]+)<\/span><\/p>/);
+    assert.deepEqual([month, work], [words[6][1], words[6][2]], page);
+    assert.match(year, /<img src="\/img\/year\/30\.webp" width="800" height="550" alt="[^"]{20,}"/, page);
+    // What only the script can work stays hidden until it runs.
+    assert.match(year, /<div class="year-ruler" hidden>/, page);
+    assert.match(year, /<canvas [^>]*hidden>/, page);
+    assert.match(year, /<span class="year-hint" hidden>/, page);
+    for (const label of ['aria-label', 'data-pause', 'data-play']) {
+      assert.match(year, new RegExp(`<button class="year-toggle"[^>]* ${label}="[^"]+"`), page);
+    }
+    // The script counts the ruler in thousandths of the year.
+    const [, value] = year.match(/<input type="range" min="0" max="1000" value="(\d+)" aria-label="[^"]+">/);
+    assert.equal(Number(value), JULY * 1000, page);
+    // The picture of the page is the nearer of the two the year stands between there.
+    assert.equal(weekAt(JULY), 29);
+    assert.ok(mixAt(JULY) > 0.5);
+    // What the script takes from the page: without one of them it would stop.
+    const html = readPage(page);
+    for (const name of ['sky sky-winter', 'sky sky-spring', 'sky sky-summer', 'sky sky-autumn', 'sun', 'line-winter', 'line-summer', 'year-now', 'year-plot', 'year-track', 'year-words']) {
+      assert.ok(html.includes(`class="${name}"`), `${page} ${name}`);
+    }
+    assert.match(html, /<canvas class="weather" aria-hidden="true">/, page);
+    assert.match(html, /<link rel="modulepreload" href="\/year\.js">/, page);
+  }
 });
 
 test('body text is at least 16px and targets at least 48px', () => {
@@ -187,7 +310,7 @@ test('the home pages offer the app at the top and after the tour', () => {
 
 test('both pages show the same screens, each in its own language, with a description', () => {
   const shots = (page, lang) =>
-    [...readPage(page).matchAll(/<img [^>]*src="\/img\/(\w+)\/(\w+)\.webp"[^>]* alt="([^"]+)"/g)].map(
+    [...readPage(page).matchAll(/<img class="phone" [^>]*src="\/img\/(\w+)\/(\w+)\.webp"[^>]* alt="([^"]+)"/g)].map(
       ([, folder, name, alt]) => {
         assert.equal(folder, lang, page);
         assert.ok(alt.length > 20, `${page} ${name}`);
@@ -196,7 +319,7 @@ test('both pages show the same screens, each in its own language, with a descrip
       },
     );
   const en = shots('index.html', 'en');
-  assert.deepEqual(en, ['today', 'plan', 'planting', 'year']);
+  assert.deepEqual(en, ['plan', 'planting', 'today']);
   assert.deepEqual(shots('ru/index.html', 'ru'), en);
 });
 

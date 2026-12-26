@@ -1,0 +1,85 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>The year's pictures</title>
+<style>body{margin:0;background:#c98a4a}canvas{display:block;margin:8px;background:repeating-conic-gradient(#d9a36a 0 25%,#b9763a 0 50%) 0 0/40px 40px}</style>
+<div id="out"></div>
+<script>
+// Makes img/year/ from frames of a screen recording of the app's Year screen as it plays, one a
+// week, 1080×1920, named 0.png to 50.png in art/weeks/ (README). It cuts the garden out of each:
+// the sky behind it becomes transparent, the soft shadows on the sky become a dark colour with
+// their own opacity, and the stop button goes. Opened as it is, it shows weeks 2 and 30 on a
+// chequered ground, or those named in ?k=; with ?export every week is put in the page as WebP.
+const q = new URLSearchParams(location.search);
+const CROP = [80, 472, 920, 632], OUT = [800, 550];
+const GLOW = [10, 5, -6], G2 = 10 * 10 + 5 * 5 + 6 * 6;
+const SHADE = [96, 84, 58];
+
+function key(img) {
+  const [cx, cy, w, h] = CROP;
+  const a = document.createElement('canvas'); a.width = w; a.height = h;
+  const g = a.getContext('2d', { willReadFrequently: true });
+  g.drawImage(img, -cx, -cy);
+  const im = g.getImageData(0, 0, w, h), d = im.data;
+  const was = d.slice();
+  for (let y = 0; y < h; y++) {
+    // The sky of this row, read at its left end, where nothing is drawn.
+    const e = y * w * 4 + 8, er = d[e], eg = d[e + 1], eb = d[e + 2];
+    const sr = SHADE[0] - er, sg = SHADE[1] - eg, sb = SHADE[2] - eb, s2 = sr * sr + sg * sg + sb * sb;
+    for (let x = 0; x < w; x++) {
+      const i = (y * w + x) * 4;
+      let r = d[i] - er, gg = d[i + 1] - eg, b = d[i + 2] - eb;
+      // The sun's glow lightens the middle of the sky along one direction of colour.
+      const t = Math.min(1.8, Math.max(0, (r * GLOW[0] + gg * GLOW[1] + b * GLOW[2]) / G2));
+      r -= t * GLOW[0]; gg -= t * GLOW[1]; b -= t * GLOW[2];
+      const dist = Math.hypot(r, gg, b);
+      if (dist < 5) { d[i + 3] = 0; continue; }
+      const sa = (r * sr + gg * sg + b * sb) / s2;
+      const rest = Math.hypot(r - sa * sr, gg - sa * sg, b - sa * sb);
+      if (sa > 0 && sa < 0.62 && rest < 7 + sa * 16) {
+        d[i] = SHADE[0]; d[i + 1] = SHADE[1]; d[i + 2] = SHADE[2]; d[i + 3] = Math.round(255 * sa);
+      } else if (dist < 12) {
+        d[i + 3] = Math.round((255 * (dist - 5)) / 7);
+      }
+    }
+  }
+  // Only what the sky reaches from the picture's edge is cut out: a pale patch of snow or the
+  // glass of the greenhouse, inside the plot, stays as it was.
+  const open = new Uint8Array(w * h), todo = [];
+  const reach = (j) => { if (!open[j] && d[j * 4 + 3] < 255) { open[j] = 1; todo.push(j); } };
+  for (let x = 0; x < w; x++) { reach(x); reach((h - 1) * w + x); }
+  for (let y = 0; y < h; y++) { reach(y * w); reach(y * w + w - 1); }
+  while (todo.length) {
+    const j = todo.pop(), x = j % w;
+    if (x > 0) reach(j - 1);
+    if (x < w - 1) reach(j + 1);
+    if (j >= w) reach(j - w);
+    if (j < w * (h - 1)) reach(j + w);
+  }
+  for (let j = 0; j < w * h; j++) if (!open[j] && d[j * 4 + 3] < 255) { d.set(was.subarray(j * 4, j * 4 + 3), j * 4); d[j * 4 + 3] = 255; }
+  // The stop button of the Year screen.
+  for (let y = 440; y < h; y++) for (let x = 750; x < w; x++) {
+    const k = Math.hypot(x - 870, y - 562);
+    if (k < 112) d[(y * w + x) * 4 + 3] = 0;
+  }
+  g.putImageData(im, 0, 0);
+  const o = document.createElement('canvas'); o.width = OUT[0]; o.height = OUT[1];
+  const og = o.getContext('2d'); og.imageSmoothingQuality = 'high';
+  og.drawImage(a, 0, 0, OUT[0], OUT[1]);
+  return o;
+}
+
+const load = (k) => new Promise((ok) => { const im = new Image(); im.onload = () => ok(im); im.src = 'weeks/' + k + '.png'; });
+(async () => {
+  const out = document.getElementById('out');
+  if (q.has('export')) {
+    for (let k = 0; k < 51; k++) {
+      const c = key(await load(k));
+      const el = document.createElement('data'); el.id = 'f' + k; el.value = c.toDataURL('image/webp', Number(q.get('q') || 0.82));
+      out.append(el);
+    }
+    document.title = 'done';
+  } else {
+    for (const k of (q.get('k') || '2,30').split(',')) out.append(key(await load(k)));
+  }
+})();
+</script>

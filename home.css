@@ -18,21 +18,126 @@
   gap: 24px clamp(40px, 8vw, 120px);
 }
 
-/* The opening: a garden seen from above, drawn with the app's own crops, running off the edges. */
-.opening-stage {
+/* The opening: the sky of the app's Today, and its garden going through the year. */
+.home-page .top {
   position: relative;
   overflow: clip;
+  background: linear-gradient(180deg, #cde2eb 0, #dae6e7 34%, #ecede2 62%, var(--sky-foot) 82%);
+  color: var(--forest);
+  --sky-foot: #f3efe0;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
 }
 
-.garden {
+.home-page .top :focus-visible {
+  outline-color: var(--forest);
+}
+
+/* One layer a season, shown by home.js as much as the week on screen belongs to it. A season
+   colours the upper sky only, so the foot of the header meets the page in one colour all year. */
+.sky {
   position: absolute;
-  top: 440px;
+  inset: 0;
+  opacity: 0;
+  mask-image: linear-gradient(180deg, #000 8%, transparent 46%);
+}
+
+.sky-winter {
+  background: #c3d0de;
+}
+
+.sky-spring {
+  background: #c4e3ee;
+}
+
+.sky-summer {
+  background: #b5dcf0;
+}
+
+.sky-autumn {
+  background: #e3d5b4;
+}
+
+.sun {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 44vmax;
+  aspect-ratio: 1;
+  margin: -22vmax 0 0 -22vmax;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(255 244 200 / 0.95), rgb(255 244 200 / 0.5) 34%, rgb(255 244 200 / 0));
+  /* Where it stands in July, for a page whose script has not run. */
+  transform: translate(84vw, 4vh);
+}
+
+.cloud {
+  position: absolute;
+  height: 54px;
+  border-radius: 27px;
+  background: #fff;
+  opacity: 0.5;
+  filter: blur(2px);
+}
+
+.cloud::before,
+.cloud::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.cloud::before {
+  bottom: 40%;
+  left: 16%;
+  width: 42%;
+  aspect-ratio: 1;
+}
+
+.cloud::after {
+  right: 14%;
+  bottom: 30%;
+  width: 34%;
+  aspect-ratio: 1;
+}
+
+.cloud-1 {
+  top: 96px;
+  left: -6%;
+  width: 210px;
+  animation-duration: 95s;
+}
+
+.cloud-2 {
+  top: 150px;
   left: 50%;
-  width: 900px;
-  height: auto;
-  max-width: none;
-  translate: -50% 0;
-  rotate: -9deg;
+  width: 150px;
+  height: 40px;
+  opacity: 0.38;
+  animation-duration: 130s;
+}
+
+.cloud-3 {
+  top: 70px;
+  left: 82%;
+  width: 240px;
+  animation-duration: 110s;
+}
+
+/* Snow, petals and leaves, drawn by home.js in front of the garden and behind the text. */
+.weather {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.menu,
+.opening {
+  position: relative;
+  z-index: 2;
 }
 
 .menu-links {
@@ -52,16 +157,87 @@
   text-underline-offset: 6px;
 }
 
-.home-page h1 {
-  margin: 0 0 20px;
-  font-size: clamp(38px, 11vw, 48px);
-  line-height: 1.04;
+/* On a phone the button comes right under the heading and the garden under the button, so both
+   are on the first screen. */
+.opening {
+  display: grid;
+  padding-block: clamp(20px, 4vw, 48px) clamp(28px, 4vw, 48px);
+}
+
+.opening-text {
+  display: contents;
+}
+
+.opening-go {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 28px;
+  order: 1;
+  margin-bottom: 18px;
+}
+
+.year {
+  order: 2;
 }
 
 .home-page .lead {
+  order: 3;
   max-width: 30em;
-  margin-bottom: 32px;
+  margin: 22px 0 20px;
+  color: var(--ink);
   font-size: 19px;
+}
+
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 20px;
+  order: 4;
+  margin: 0;
+  padding: 0;
+  color: var(--ink-soft);
+  font-size: 16px;
+  font-weight: 700;
+  list-style: none;
+}
+
+.facts li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.facts li::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #6c8f5e;
+}
+
+.home-page h1 {
+  margin: 0 0 14px;
+  font-size: clamp(38px, 5vw, 68px);
+  line-height: 1.08;
+}
+
+/* Each sentence on its own line; the one of the season on screen is underlined by home.js, with
+   a stroke drawn from its left end. */
+.home-page h1 span {
+  display: block;
+  width: fit-content;
+  padding-bottom: 4px;
+  background: linear-gradient(currentColor, currentColor) no-repeat 0 100% / 0 3px;
+  transition: background-size 0.7s var(--ease-out);
+}
+
+.home-page h1 .line-summer {
+  color: #a4532c;
+}
+
+.home-page h1 .line-on {
+  background-size: 100% 3px;
 }
 
 .home-page .chip {
@@ -73,13 +249,283 @@
   transition: background-color 0.15s;
 }
 
-.home-page .top .chip:hover {
-  background: #f9e7bb;
+.home-page .top .chip {
+  gap: 12px;
+  min-height: 60px;
+  padding-inline: 30px;
+  border-radius: 30px;
+  background: var(--forest);
+  color: var(--forest-text);
+  font-size: 19px;
+  box-shadow: 0 10px 24px -12px rgb(47 74 52 / 0.7);
+  transition:
+    transform 0.16s var(--ease-out),
+    box-shadow 0.16s var(--ease-out);
 }
 
-.opening {
+.home-page .top .chip:active {
+  transform: scale(0.97);
+}
+
+.opening-more {
+  display: none;
+  align-items: center;
+  min-height: var(--target);
+  text-underline-offset: 6px;
+}
+
+/* The year: the app's garden week by week. Without home.js it is the garden in July; with it the
+   year plays, and the ruler under it moves through the months. */
+.year {
   position: relative;
-  padding-top: 40px;
+  justify-self: center;
+  width: min(100%, 640px);
+  margin: 0;
+}
+
+.year-now {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  /* Room for a work of two lines, so that the garden under it stands still from month to month. */
+  min-height: 90px;
+  width: fit-content;
+  min-width: min(300px, 84%);
+  margin: 0 auto 4px;
+  padding: 10px 28px 12px;
+  border-radius: 40px;
+  background: rgb(251 247 238 / 0.82);
+  box-shadow:
+    0 0 0 1px rgb(47 74 52 / 0.08),
+    0 14px 30px -18px rgb(47 74 52 / 0.55);
+  text-align: center;
+}
+
+.year-now b {
+  color: var(--forest);
+  font-family: 'Frostwise Serif', Georgia, serif;
+  font-weight: 600;
+  font-size: clamp(22px, 2.2vw, 28px);
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+}
+
+.year-now span {
+  color: var(--ink-soft);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.year-now b,
+.year-now span {
+  transition: opacity 0.18s ease;
+}
+
+.year-swap b,
+.year-swap span {
+  opacity: 0;
+}
+
+.year-plot {
+  position: relative;
+  aspect-ratio: 800 / 550;
+}
+
+.year-plot img,
+.year-plot canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* The canvas fades in over the picture once the script has drawn its first week; the picture
+   stays for those who hear its description. */
+.year-plot img,
+.year-plot canvas {
+  transition: opacity 0.5s ease;
+}
+
+.year-plot canvas {
+  opacity: 0;
+}
+
+.year-live .year-plot canvas {
+  opacity: 1;
+}
+
+.year-live .year-plot img {
+  opacity: 0;
+}
+
+.year-ruler {
+  display: grid;
+  grid-template-columns: var(--target) 1fr;
+  align-items: center;
+  gap: 8px;
+  margin-top: -2%;
+}
+
+/* What only the script can work keeps its room while hidden, so that nothing under it moves when
+   it is shown. */
+.year-ruler[hidden] {
+  display: grid;
+  visibility: hidden;
+}
+
+/* A line of its own, so that the sentence before it is centred the same with it and without. */
+.year-hint {
+  display: block;
+}
+
+.year-hint[hidden] {
+  visibility: hidden;
+}
+
+.year-toggle {
+  display: grid;
+  place-items: center;
+  width: var(--target);
+  height: var(--target);
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--paper);
+  color: var(--forest);
+  box-shadow: 0 0 0 1px rgb(47 74 52 / 0.14);
+  cursor: pointer;
+  transition: transform 0.14s var(--ease-out);
+}
+
+.year-toggle:active {
+  transform: scale(0.94);
+}
+
+.year-toggle svg:last-child,
+.year-paused .year-toggle svg:first-child {
+  display: none;
+}
+
+.year-paused .year-toggle svg:last-child {
+  display: block;
+}
+
+.year-track {
+  --thumb: 32px;
+  position: relative;
+  height: 56px;
+}
+
+/* The line and the months are inset by half the thumb, whose centre stops that far from each
+   end, so the thumb stands over the month it shows. */
+.year-track::before {
+  content: '';
+  position: absolute;
+  inset: 14px calc(var(--thumb) / 2) auto;
+  height: 4px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #9fb3c8 0, #9fb3c8 14%, #8fb07a 30%, #6c8f5e 55%, #d19a4a 76%, #c0703f 86%, #9fb3c8 100%);
+  opacity: 0.8;
+}
+
+.year-ticks {
+  position: absolute;
+  inset: auto calc(var(--thumb) / 2) 0;
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  color: var(--ink-soft);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.year-ticks > span {
+  padding-top: 4px;
+  border-left: 1px solid rgb(47 74 52 / 0.22);
+}
+
+.year-ticks > span:last-child {
+  border-right: 1px solid rgb(47 74 52 / 0.22);
+}
+
+/* A month is its first letter until the ruler is wide enough for three. */
+.year-ticks span span {
+  display: none;
+}
+
+.year-track input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: var(--target);
+  margin: 0;
+  background: none;
+  appearance: none;
+  cursor: grab;
+  /* A finger that moves down the page over the ruler scrolls it. */
+  touch-action: pan-y;
+}
+
+/* The ring goes round the whole ruler: round the input alone it would cross the months. A browser
+   that cannot tell the ruler of a focused input keeps the ring on the input. */
+@supports selector(:has(*)) {
+  .year-track input:focus-visible {
+    outline: none;
+  }
+
+  .year-track:has(input:focus-visible) {
+    border-radius: 12px;
+    outline: 3px solid var(--forest);
+    outline-offset: 4px;
+  }
+}
+
+.year-track input:active {
+  cursor: grabbing;
+}
+
+.year-track input::-webkit-slider-runnable-track {
+  height: var(--thumb);
+  margin-top: -16px;
+  background: none;
+}
+
+.year-track input::-moz-range-track {
+  height: var(--thumb);
+  background: none;
+}
+
+.year-track input::-webkit-slider-thumb {
+  width: var(--thumb);
+  height: var(--thumb);
+  border: 4px solid var(--paper);
+  border-radius: 50%;
+  background: var(--forest);
+  box-shadow: 0 3px 8px -2px rgb(38 51 42 / 0.6);
+  appearance: none;
+}
+
+.year-track input::-moz-range-thumb {
+  width: 24px;
+  height: 24px;
+  border: 4px solid var(--paper);
+  border-radius: 50%;
+  background: var(--forest);
+  box-shadow: 0 3px 8px -2px rgb(38 51 42 / 0.6);
+  translate: 0 -8px;
+}
+
+.year figcaption {
+  margin-top: 10px;
+  hyphens: manual;
+  color: var(--ink-soft);
+  font-size: 16px;
+  text-align: center;
+  text-wrap: balance;
 }
 
 /* A phone: the screen in a thin dark body, with the shadow of something lying on the page. */
@@ -94,10 +540,6 @@
     0 0 0 1px #3f4a42,
     0 4px 10px rgb(20 28 20 / 0.18),
     0 36px 64px -12px rgb(20 28 20 / 0.45);
-}
-
-.opening-phone {
-  margin: 72px auto 72px;
 }
 
 /* The plan and the planting: two tall tiles whose phones run off the bottom. */
@@ -355,7 +797,7 @@
   letter-spacing: 0;
 }
 
-/* What the app does after planting: the year on a phone, and a line for each kind of work. */
+/* What the app does after planting: Today on a phone, and a line for each kind of work. */
 #care .phone {
   margin: 40px auto 24px;
 }
@@ -456,6 +898,72 @@
   }
 }
 
+/* Side by side: the words on the left, the year on the right. */
+@media (min-width: 800px) {
+  .year-now {
+    min-height: 0;
+  }
+
+  .opening {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+    align-items: center;
+    gap: 16px;
+    padding-block: 16px 40px;
+  }
+
+  .opening-text {
+    display: block;
+  }
+
+  .opening-go {
+    margin-bottom: 0;
+  }
+
+  .opening-more {
+    display: inline-flex;
+  }
+
+  .year {
+    justify-self: end;
+    width: 100%;
+  }
+
+  .home-page h1 {
+    margin-bottom: 0;
+    font-size: clamp(30px, 4.1vw, 60px);
+  }
+
+  /* A sentence to a line: broken in two, the pair would read as three or four. */
+  .home-page h1 span {
+    white-space: nowrap;
+  }
+
+  .home-page .lead {
+    margin-bottom: 28px;
+    font-size: clamp(19px, 1.6vw, 21px);
+  }
+
+  .facts {
+    margin-top: 22px;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .home-page .top .chip:hover {
+    background: var(--forest);
+    transform: translateY(-2px);
+    box-shadow: 0 16px 28px -12px rgb(47 74 52 / 0.75);
+  }
+
+  .home-page .top .chip:hover:active {
+    transform: scale(0.97);
+  }
+
+  .year-toggle:hover {
+    background: #fff;
+  }
+}
+
 @media (min-width: 900px) {
   .menu-links {
     display: flex;
@@ -469,39 +977,6 @@
 
   .frost b span {
     display: inline;
-  }
-
-  .garden {
-    top: -150px;
-    left: max(48%, 610px);
-    width: max(1120px, 82vw);
-    translate: none;
-    rotate: -11deg;
-  }
-
-  .opening {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 330px;
-    align-items: center;
-    gap: 48px;
-    padding-block: 32px 96px;
-  }
-
-  .opening-text {
-    max-width: 560px;
-  }
-
-  .home-page h1 {
-    font-size: clamp(52px, 5.8vw, 84px);
-  }
-
-  .home-page .lead {
-    font-size: 21px;
-  }
-
-  .home-page .opening-phone {
-    width: 330px;
-    margin: 0;
   }
 
   .pair {
@@ -520,6 +995,71 @@
   .split,
   .yield-body {
     grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  }
+}
+
+/* The opening comes in once, and the clouds drift, for those who have not asked for less motion. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  @keyframes enter {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+  }
+
+  @keyframes settle {
+    from {
+      opacity: 0;
+      transform: scale(0.96);
+    }
+  }
+
+  @keyframes drift {
+    to {
+      transform: translateX(36vw);
+    }
+  }
+
+  .home-page h1 span,
+  .home-page .lead,
+  .opening-go,
+  .facts {
+    animation: enter 0.7s var(--ease-out) backwards;
+  }
+
+  .home-page h1 span:first-child {
+    animation-delay: 0.05s;
+  }
+
+  .home-page h1 span:last-child {
+    animation-delay: 0.12s;
+  }
+
+  .home-page .lead {
+    animation-delay: 0.2s;
+  }
+
+  .opening-go {
+    animation-delay: 0.27s;
+  }
+
+  .facts {
+    animation-delay: 0.34s;
+  }
+
+  /* The picture itself stands from the first paint: it is the largest thing on the screen. */
+  .year-now {
+    animation: settle 0.9s var(--ease-out) 0.1s backwards;
+  }
+
+  .cloud {
+    animation-name: drift;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+  }
+
+  .year-paused .cloud {
+    animation-play-state: paused;
   }
 }
 
@@ -565,5 +1105,11 @@
       animation-timeline: --row;
       animation-range: cover 4% cover 26%;
     }
+  }
+}
+
+@media (min-width: 1280px) {
+  .year-ticks span span {
+    display: inline;
   }
 }
