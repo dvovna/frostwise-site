@@ -132,6 +132,10 @@
   border-left: 2px dashed var(--frost-text);
 }
 
+.track.no-frost::after {
+  content: none;
+}
+
 .track i {
   position: absolute;
   inset-block: 0;
@@ -142,6 +146,7 @@
 
 /* Only the first day is said, so the bar has no end. */
 .track .on {
+  min-width: 8%;
   border-radius: 9px 0 0 9px;
   background: linear-gradient(90deg, #5e8459 45%, #5e845900);
 }
@@ -241,7 +246,7 @@
 
 @media (min-width: 700px) {
   .steps {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(3, 1fr);
   }
 }
 
@@ -265,10 +270,6 @@
 }
 
 @media (min-width: 1000px) {
-  .steps {
-    grid-template-columns: repeat(4, 1fr);
-  }
-
   .group-head {
     display: grid;
     grid-template-columns: minmax(0, 604px) 1fr;

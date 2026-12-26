@@ -1,56 +1,46 @@
 // The words every city's page shares, in both languages.
-const NUMBERS = {
-  en: ['none', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'],
-  // "в одной весне", "в двух вёснах".
-  ru: ['', 'одной', 'двух', 'трёх', 'четырёх', 'пяти', 'шести', 'семи', 'восьми', 'девяти', 'десяти'],
-};
-const springsRu = (n) => `${NUMBERS.ru[n]} ${n === 1 ? 'весне' : 'вёснах'} из&nbsp;десяти`;
-
 export const WORDS = {
   ru: {
     title: (c) => `Когда сажать томаты и другие овощи ${c.in}`,
     description: (c, d) =>
-      `Томаты ${c.in} высаживают с ${d.tomatoes}, если есть чем укрыть. Сроки посадки ещё ${d.others} культур и заморозки за десять лет.`,
+      `Томаты ${c.in} высаживают с ${d.tomatoes}. Сроки посадки ещё ${d.others} культур и заморозки последних десяти лет.`,
     lead: (d) =>
-      `Томаты&nbsp;— с&nbsp;${d.tomatoes}, если есть чем укрыть их в&nbsp;холодную ночь. Огурцы&nbsp;— с&nbsp;${d.cucumbers}. Морковь и картофель&nbsp;— раньше, с&nbsp;${d.carrots} и ${d.potatoes}.`,
+      `Томаты&nbsp;— с&nbsp;${d.tomatoes}, огурцы&nbsp;— с&nbsp;${d.cucumbers}. Морковь и картофель&nbsp;— раньше, с&nbsp;${d.carrots} и ${d.potatoes}.`,
     tomatoHead: (c) => `Томаты ${c.in}`,
     sowIndoors: 'Посев на рассаду',
-    plantCovered: 'Высадка в грунт, если есть укрытие',
-    plantOpen: 'Высадка в грунт без укрытия',
+    indoors: 'На рассаду',
+    plantFrom: 'Высадка в грунт',
     ripe: 'Первые спелые томаты',
     from: (day) => `с&nbsp;${day}`,
-    noFrostAfter: (d) =>
-      `За десять лет заморозков после ${d.latest} не было, но холодные ночи случались: ${d.cold} было всего ${d.degrees}.`,
-    frostAfter: (d) =>
-      `Заморозок может прийти и после высадки: в&nbsp;${springsRu(d.count)} он был позже ${d.tomatoes}. Самая холодная ночь&nbsp;— ${d.cold}: ${d.degrees}.`,
-    ground:
-      'Это температура на высоте двух метров, а у&nbsp;самой земли бывает холоднее, поэтому держите наготове укрывной материал.',
-    sowLater: (span) => `Собираетесь высаживать без укрытия? Тогда сейте на рассаду позже: ${span}.`,
+    whyThen: (d) =>
+      `Самый поздний заморозок за десять лет метеостанция отметила ${d.latest}, поэтому раньше ${d.tomatoes} томаты высаживать рискованно.`,
+    stillCold: (d) =>
+      `Холодные ночи бывают и потом: ${d.cold} было ${d.degrees}. Это температура на высоте двух метров, а у&nbsp;самой земли в&nbsp;такую ночь возможен заморозок. Держите наготове укрывной материал.`,
+    noCold: 'Холоднее +2&nbsp;°C после этого не было. Но у&nbsp;самой земли бывает холоднее, чем на метеостанции, поэтому следите за прогнозом.',
     calendarHead: (c) => `Календарь посадок для ${c.of}`,
     basis: 'По погоде за <span class="nowrap">2016–2025&nbsp;годы</span>.',
     basisLink: 'Откуда эти данные',
     keys: ['Рассада дома', 'В грунт', 'Первый урожай'],
-    keyFrost: (d) => `${d.last}: позже заморозки были в&nbsp;${springsRu(d.after)}`,
+    keyFrost: (day) => `Самый поздний заморозок за десять лет, ${day}`,
     groups: {
-      cool: ['Холод им не страшен', 'Сажайте, не дожидаясь последнего заморозка.'],
-      warm: ['Ждут тепла', 'В&nbsp;первые недели укрывайте их, если ночью обещают холод.'],
+      cool: ['Их сажают раньше', 'Небольшой холод им не страшен. Всходы картофеля перед заморозком окучьте или укройте.'],
+      warm: ['Ждут тепла', 'Если ночью обещают холод, укройте их.'],
       autumn: ['Сажают осенью', 'Урожай будет следующим летом.'],
     },
-    plantOut: 'Высадка в грунт',
-    sowOutside: { potato: 'Посадка клубней', garlic: 'Посадка зубков', other: 'Посев в грунт' },
+    plantOut: 'Высадка',
+    sowOutside: { potato: 'Посадка', garlic: 'Посадка', other: 'Посев в грунт' },
     harvest: 'Первый урожай',
     openGround: 'Сроки посчитаны для открытого грунта. В&nbsp;теплице теплолюбивые культуры сажают раньше.',
     appLink: 'Рассчитать сроки для своего участка в&nbsp;приложении',
     springsHead: (often) => (often ? 'Заморозки в&nbsp;мае&nbsp;— обычное дело' : 'Когда бывает последний заморозок'),
-    springsIntro: (c) => `Последний день весны, когда ${c.in} было 0&nbsp;°C или ниже:`,
-    noFrost: 'заморозка не было',
+    springsIntro: (c) => `Когда весной ${c.in} в&nbsp;последний раз было 0&nbsp;°C или ниже:`,
     springsAfter: (d) =>
-      `Зелёная линия&nbsp;— ${d.tomatoes}, с&nbsp;этого дня можно высаживать томаты, если есть чем укрыть. В&nbsp;${springsRu(d.by)} последний заморозок был не позже ${d.last}, в&nbsp;остальных&nbsp;— позже, вплоть до ${d.latest}.`,
+      `Зелёная линия&nbsp;— ${d.tomatoes}, с&nbsp;этого дня высаживают томаты. Последний заморозок приходил в&nbsp;разные дни: от ${d.first} до ${d.latest}.`,
     autumnHead: 'Когда ждать холодов осенью',
     autumn: (d) =>
-      `Первый осенний заморозок приходил в&nbsp;разное время: от ${d.earliest} до ${d.latest}. Раньше ${d.usual} он был в&nbsp;${NUMBERS.ru[d.before]} ${d.before === 1 ? 'году' : 'годах'} из&nbsp;десяти.`,
+      `Первый осенний заморозок приходил в&nbsp;разное время: самый ранний&nbsp;— ${d.earliest}, самый поздний&nbsp;— ${d.latest}.`,
     autumnWatch: (d) =>
-      `С&nbsp;${d.watch} следите за прогнозом: первый же заморозок может погубить томаты, огурцы, кабачки, перец и фасоль.`,
+      `С&nbsp;${d.watch} следите за прогнозом: первый же заморозок может погубить томаты, огурцы, кабачки и фасоль. Но чаще холода приходят позже.`,
     plotHead: 'Если дача за городом',
     plot: 'В&nbsp;городе теплее, чем за его пределами. На даче, особенно в&nbsp;низине, заморозок может случиться и тогда, когда в&nbsp;городе его нет. Если на вашем участке обычно холоднее, высаживайте теплолюбивые культуры на неделю позже.',
     plotLink: 'Как узнать дату для своего участка',
@@ -61,8 +51,8 @@ export const WORDS = {
     allCities: 'Все города',
     sourcesHead: 'Откуда эти данные',
     sources: (c) => [
-      `<a href="https://cds.climate.copernicus.eu/datasets/reanalysis-era5-land-timeseries">Copernicus, ERA5-Land</a>: температура по часам для ${c.of} и окрестностей, <span class="nowrap">2016–2025&nbsp;годы</span>. Это расчёт по модели погоды, а не показания метеостанции. Из него взяты самые низкие температуры каждого дня; лицензия <a href="https://creativecommons.org/licenses/by/4.0/deed.ru">CC&nbsp;BY&nbsp;4.0</a>`,
-      'Сроки посадки рассчитаны так же, как в&nbsp;приложении Frostwise. Дата высадки без укрытия&nbsp;— не расчёт, а запас на поздние холода',
+      `<a href="https://cds.climate.copernicus.eu/datasets/reanalysis-era5-land-timeseries">Copernicus, ERA5-Land</a>: температура по часам для ${c.of} и окрестностей, <span class="nowrap">2016–2025&nbsp;годы</span>. Это расчёт по модели погоды, а не показания метеостанции. По нему рассчитаны сроки посадки; лицензия <a href="https://creativecommons.org/licenses/by/4.0/deed.ru">CC&nbsp;BY&nbsp;4.0</a>`,
+      'Сроки посадки рассчитаны так же, как в&nbsp;приложении Frostwise',
     ],
     credit:
       'Contains modified Copernicus Climate Change Service information 2026. Neither the European Commission nor ECMWF is responsible for any use that may be made of the Copernicus information or data it contains.',
@@ -71,56 +61,53 @@ export const WORDS = {
     indexDescription: 'Сроки посадки томатов, огурцов, картофеля и других культур по городам, посчитанные по заморозкам последних десяти лет.',
     indexLead: 'Сроки посадки посчитаны по заморозкам последних десяти лет в&nbsp;каждом городе.',
     indexHead: 'Выберите город',
-    indexColumns: ['Город', 'Последний заморозок', 'Томаты с укрытием'],
-    indexUsual: (day) => `обычно до ${day}`,
+    indexColumns: ['Город', 'Самый поздний заморозок', 'Томаты'],
     indexNote: 'Вашего города нет? Посчитайте сроки от даты последнего заморозка:',
     indexNoteLink: 'шесть культур на одной странице',
   },
   en: {
     title: (c) => `When to plant tomatoes and other vegetables ${c.in}`,
     description: (c, d) =>
-      `Tomatoes can go out ${c.in} from ${d.tomatoes} with cover on cold nights. Planting dates for ${d.others} more crops, and ten years of frost dates.`,
+      `Tomatoes can go out ${c.in} from ${d.tomatoes}. Planting dates for ${d.others} more crops, and the frosts of the last ten years.`,
     lead: (d) =>
-      `Tomatoes: from ${d.tomatoes}, if you can cover them on a cold night. Cucumbers: from ${d.cucumbers}. Carrots and potatoes go in earlier, from ${d.carrots} and ${d.potatoes}.`,
+      `Tomatoes from ${d.tomatoes}, cucumbers from ${d.cucumbers}. Carrots and potatoes go in earlier, from ${d.carrots} and ${d.potatoes}.`,
     tomatoHead: (c) => `Tomatoes ${c.in}`,
     sowIndoors: 'Sow indoors',
-    plantCovered: 'Plant out, if you can cover them',
-    plantOpen: 'Plant out without cover',
+    indoors: 'Sow indoors',
+    plantFrom: 'Plant out',
     ripe: 'First ripe tomatoes',
     from: (day) => `from ${day}`,
-    noFrostAfter: (d) =>
-      `In ten years there was no frost after ${d.latest}, but there were cold nights: ${d.degrees} on ${d.cold}.`,
-    frostAfter: (d) =>
-      `Frost can come after planting: in ${NUMBERS.en[d.count]} of the last ten springs it came later than ${d.tomatoes}. The coldest night was ${d.cold}, at ${d.degrees}.`,
-    ground: 'That is the air at about 6&nbsp;feet. It can be colder at the ground, so keep a cover at hand.',
-    sowLater: (span) => `Planting without cover? Then sow indoors later, ${span}.`,
+    whyThen: (d) =>
+      `The latest frost the weather station had in ten springs came on ${d.latest}, so planting tomatoes before ${d.tomatoes} is a gamble.`,
+    stillCold: (d) =>
+      `There can still be cold nights: it was ${d.degrees} on ${d.cold}. That is the air at about 6&nbsp;feet; on such a night there can be frost at the ground, so keep a cover at hand.`,
+    noCold: 'After that no night was colder than 36&nbsp;°F. It can be colder at the ground than at the station, though, so watch the forecast.',
     calendarHead: (c) => `Planting calendar for ${c.of}`,
     basis: 'From the weather of <span class="nowrap">2016–2025</span>.',
     basisLink: 'Where the dates come from',
     keys: ['Indoors', 'In the garden', 'First harvest'],
-    keyFrost: (d) => `${d.last}: later frosts came in ${NUMBERS.en[d.after]} of ten springs`,
+    keyFrost: (day) => `The latest frost in ten years, ${day}`,
     groups: {
-      cool: ['These stand the cold', 'Plant them without waiting for the last frost.'],
-      warm: ['These wait for warmth', 'Cover them in their first weeks when a cold night is forecast.'],
-      autumn: ['Planted in fall', 'The harvest comes the next summer.'],
+      cool: ['These go in early', 'A little cold does them no harm. Hill soil over potato shoots, or cover them, before a frost.'],
+      warm: ['These wait for warmth', 'Cover them when a cold night is forecast.'],
+      autumn: ['Planted in fall', 'Harvest comes the following summer.'],
     },
     plantOut: 'Plant out',
-    sowOutside: { potato: 'Plant seed potatoes', garlic: 'Plant cloves', other: 'Sow outside' },
+    sowOutside: { potato: 'Plant', garlic: 'Plant', other: 'Direct sow' },
     harvest: 'First harvest',
     openGround: 'These dates are for open ground. In a greenhouse, crops that need warmth go in earlier.',
     appLink: 'Work out the dates for your own garden in the app',
-    springsHead: (often) => (often ? 'Frost in May is nothing unusual' : 'When the last frost comes'),
-    springsIntro: (c) => `The last day of spring at 32&nbsp;°F or below ${c.in}:`,
-    noFrost: 'no frost',
+    springsHead: (often) => (often ? 'Frost in May is common' : 'When the last frost comes'),
+    springsIntro: (c) => `The last spring day it dropped to 32&nbsp;°F or below ${c.in}:`,
     springsAfter: (d) =>
-      `The green line is ${d.tomatoes}, the first day for tomatoes you can cover. In ${NUMBERS.en[d.by]} of ten springs the last frost came by ${d.last}; in the others it was later, up to ${d.latest}.`,
+      `The green line is ${d.tomatoes}, when tomatoes can go out. The last frost came on very different days, from ${d.first} to ${d.latest}.`,
     autumnHead: 'When to expect the cold in fall',
     autumn: (d) =>
-      `The first frost of fall came anywhere from ${d.earliest} to ${d.latest}. In ${NUMBERS.en[d.before]} of ten years it was before ${d.usual}.`,
+      `The first frost of fall came as early as ${d.earliest} and as late as ${d.latest}.`,
     autumnWatch: (d) =>
       `Watch the forecast from ${d.watch}: the first frost can kill tomatoes, cucumbers, zucchini, peppers, beans and basil.`,
     plotHead: 'If you garden outside the city',
-    plot: 'A city is warmer than the land around it. Out of town, above all in a hollow, there can be frost on a night when the city has none. If your garden is usually colder, plant the crops that need warmth a week later.',
+    plot: 'A city is warmer than the land around it. Out of town, especially in a low spot, there can be frost on a night when the city has none. If your garden is usually colder, plant the crops that need warmth a week later.',
     plotLink: 'How to find the date for your garden',
     appHead: 'A calendar for your own garden',
     app: 'Draw your beds in Frostwise and choose what goes in them. The app works out the dates from the weather in your area, reminds you when to plant and warns you of frost. It is free.',
@@ -129,8 +116,8 @@ export const WORDS = {
     allCities: 'All cities',
     sourcesHead: 'Where the dates come from',
     sources: (c) => [
-      `<a href="https://cds.climate.copernicus.eu/datasets/reanalysis-era5-land-timeseries">Copernicus, ERA5-Land</a>: hourly temperatures for ${c.of} and around it, <span class="nowrap">2016–2025</span>. They are worked out by a weather model, not read at a weather station. This page uses the lowest of each day; the license is <a href="https://creativecommons.org/licenses/by/4.0/">CC&nbsp;BY&nbsp;4.0</a>`,
-      'The planting days are worked out as in the Frostwise app. The date for planting without cover is not: it leaves room for a late cold night',
+      `<a href="https://cds.climate.copernicus.eu/datasets/reanalysis-era5-land-timeseries">Copernicus, ERA5-Land</a>: hourly temperatures for ${c.of} and around it, <span class="nowrap">2016–2025</span>. They are worked out by a weather model, not read at a weather station. The planting days are counted from them; the license is <a href="https://creativecommons.org/licenses/by/4.0/">CC&nbsp;BY&nbsp;4.0</a>`,
+      'The planting days are worked out as in the Frostwise app',
     ],
     credit:
       'Contains modified Copernicus Climate Change Service information 2026. Neither the European Commission nor ECMWF is responsible for any use that may be made of the Copernicus information or data it contains.',
@@ -139,9 +126,8 @@ export const WORDS = {
     indexDescription: 'Planting dates for tomatoes, cucumbers, potatoes and other crops, city by city, worked out from the frosts of the last ten years.',
     indexLead: 'Planting dates worked out from the frosts of the last ten years in each city.',
     indexHead: 'Choose your city',
-    indexColumns: ['City', 'Last frost', 'Tomatoes with cover'],
-    indexUsual: (day) => `usually by ${day}`,
-    indexNote: 'Your city is not here? Count from your last frost date:',
+    indexColumns: ['City', 'Latest frost in ten years', 'Tomatoes'],
+    indexNote: 'Don’t see your city? Count from your last frost date:',
     indexNoteLink: 'six crops on one page',
   },
 };

@@ -1,4 +1,4 @@
-import { number, plus, say, sayRoughly, saySpan, sayWithYear, SHORT_MONTHS } from './dates.mjs';
+import { number, plus, say, saySpan, sayWithYear, SHORT_MONTHS } from './dates.mjs';
 import { CROPS, WORDS } from './words.mjs';
 
 const FOLDER = { en: '/when-to-plant/in/', ru: '/ru/when-to-plant/v/' };
@@ -95,11 +95,11 @@ const bar = (kind, [from, to]) =>
 function cropRow({ id, indoors, plantOut, sowOutside, harvestFrom }, lang) {
   const t = WORDS[lang];
   const { group, page, [lang]: name } = CROPS[id];
-  // A crop that waits for warmth may go in long after the window the app advises, and garlic's last
-  // days are not checked against the frost, so only the first day is given.
+  // A crop that waits for warmth may go in long after the days the app advises, and garlic is planted
+  // until the ground freezes, so only the first day is given.
   const outside = (span) => (group === 'cool' ? saySpan(span, lang) : t.from(say(span[0], lang)));
   const steps = [
-    indoors && ['sow', t.sowIndoors, saySpan(indoors, lang)],
+    indoors && ['sow', t.indoors, saySpan(indoors, lang)],
     plantOut && ['plant', t.plantOut, outside(plantOut)],
     sowOutside && ['plant', t.sowOutside[id] ?? t.sowOutside.other, outside(sowOutside)],
     harvestFrom && ['ripe', t.harvest, t.from(say(harvestFrom, lang))],
@@ -114,7 +114,7 @@ function cropRow({ id, indoors, plantOut, sowOutside, harvestFrom }, lang) {
     `<li data-crop="${id}">`,
     `  <h4><img src="/img/crops/${id}.svg" width="44" height="44" alt="">${label}</h4>`,
     `  <dl>${steps.map(([, what, when]) => `<div><dt>${what}</dt><dd>${when}</dd></div>`).join('')}</dl>`,
-    `  <div class="track" aria-hidden="true">${indoors ? bar('sow', indoors) : ''}${bar(group === 'cool' ? 'plant' : 'plant on', span)}${harvestFrom ? `<i class="ripe" style="left:${inYear(harvestFrom)}"></i>` : ''}</div>`,
+    `  <div class="track${group === 'autumn' ? ' no-frost' : ''}" aria-hidden="true">${indoors ? bar('sow', indoors) : ''}${bar(group === 'cool' ? 'plant' : 'plant on', span)}${harvestFrom ? `<i class="ripe" style="left:${inYear(harvestFrom)}"></i>` : ''}</div>`,
     '</li>',
   ];
 }
@@ -134,26 +134,23 @@ export function cityPage(city, all, texts) {
 
   const tomato = cropOf('tomato');
   const [out] = tomato.plantOut;
-  // Two weeks more than the app's first day, unless a local source asks for longer.
-  const open = text.withoutCover?.day ?? plus(out, 14);
-  const wait = number(open) - number(out);
-  const lasts = city.springs.map(({ last }) => last?.slice(5) ?? null);
-  const latest = lasts.filter(Boolean).sort().at(-1);
-  const after = (day) => lasts.filter((last) => last && last > day).length;
-  const { lastSpring, firstAutumn } = city.frost;
-  const firsts = city.autumns.map(({ first }) => first).filter(Boolean);
-  const byDay = firsts.toSorted((a, b) => (a.slice(5) < b.slice(5) ? -1 : 1));
-  const tomatoes = say(out, lang);
-  const cold = {
-    tomatoes,
-    latest: say(latest, lang),
-    count: after(out),
-    cold: sayWithYear(city.coldestAfterTomatoes.date, lang),
-    degrees: degrees(city.coldestAfterTomatoes.min),
+  const { lastFrosts, firstFrosts, coldestAfterTomatoes: cold } = city.station ?? {};
+  // The sentences below count on ten springs and ten autumns, each with a frost.
+  if (lastFrosts?.length !== 10 || firstFrosts?.length !== 10) {
+    throw new Error(`${city.id} has no ten years of a weather station`);
+  }
+  const byDay = (dates) => dates.toSorted((a, b) => (a.slice(5) < b.slice(5) ? -1 : 1));
+  const [springs, autumns] = [byDay(lastFrosts), byDay(firstFrosts)];
+  const lasts = springs.map((date) => date.slice(5));
+  const latest = lasts.at(-1);
+  if (latest >= out) throw new Error(`${city.id} had a frost after its first day for tomatoes`);
+  const tomatoes = say(out, lang, true);
+  const night = cold && {
+    cold: sayWithYear(cold.date, lang),
+    degrees: degrees(cold.min),
   };
 
-  const shown = { from: Math.min(...lasts.filter(Boolean).map(number), number(out)) - 6 };
-  shown.to = Math.max(number(latest), number(out)) + 10;
+  const shown = { from: number(lasts[0]) - 6, to: number(out) + 10 };
   const inSpring = (day) => percent((number(day) - shown.from) / (shown.to - shown.from));
   const ticks = ['02-01', '02-15', '03-01', '03-15', '04-01', '04-15', '05-01', '05-15', '06-01', '06-15']
     .filter((day) => number(day) >= shown.from && number(day) <= shown.to - 6)
@@ -179,7 +176,8 @@ export function cityPage(city, all, texts) {
   const neighbours = Object.entries(texts).filter(([id, one]) => one.lang === lang && id !== city.id);
   const store = play(address);
   const chip = `<p><a class="chip" href="${store}" target="_blank" rel="noopener">${t.get}</a></p>`;
-  const frostLine = `--frost:${inYear(lastSpring)}`;
+  const frostLine = `--frost:${inYear(latest)}`;
+  const inWords = (day) => say(day, lang, true);
 
   return frame({
     lang,
@@ -188,9 +186,9 @@ export function cityPage(city, all, texts) {
     description: t.description(text, { tomatoes, others: city.crops.length - 1 }),
     lead: t.lead({
       tomatoes,
-      cucumbers: say(cropOf('cucumber').plantOut[0], lang),
-      carrots: say(cropOf('carrot').sowOutside[0], lang),
-      potatoes: say(cropOf('potato').sowOutside[0], lang),
+      cucumbers: inWords(cropOf('cucumber').plantOut[0]),
+      carrots: inWords(cropOf('carrot').sowOutside[0]),
+      potatoes: inWords(cropOf('potato').sowOutside[0]),
     }),
     languages: [[lang, address]],
     sections: [
@@ -198,17 +196,15 @@ export function cityPage(city, all, texts) {
         `<h2>${t.tomatoHead(text)}</h2>`,
         '<ol class="steps" role="list">',
         `  <li><b>${saySpan(tomato.indoors, lang)}</b><span>${t.sowIndoors}</span></li>`,
-        `  <li><b>${t.from(tomatoes)}</b><span>${t.plantCovered}</span></li>`,
-        `  <li><b>${text.withoutCover?.words ?? sayRoughly(open, lang)}</b><span>${t.plantOpen}</span></li>`,
+        `  <li><b>${t.from(say(out, lang))}</b><span>${t.plantFrom}</span></li>`,
         `  <li><b>${t.from(say(tomato.harvestFrom, lang))}</b><span>${t.ripe}</span></li>`,
         '</ol>',
-        `<p>${cold.count === 0 ? t.noFrostAfter(cold) : t.frostAfter(cold)} ${t.ground}</p>`,
-        `<p>${t.sowLater(saySpan(tomato.indoors.map((day) => plus(day, wait)), lang))}</p>`,
+        `<p>${t.whyThen({ latest: sayWithYear(springs.at(-1), lang), tomatoes })} ${night ? t.stillCold(night) : t.noCold}</p>`,
       ]],
       ['calendar', [
         `<h2>${t.calendarHead(text)}</h2>`,
         `<p>${t.basis} <a href="${address}#sources">${t.basisLink}</a></p>`,
-        `<p class="keys"><span class="key sow">${t.keys[0]}</span><span class="key plant">${t.keys[1]}</span><span class="key ripe">${t.keys[2]}</span><span class="key frost">${t.keyFrost({ last: say(lastSpring, lang), after: after(lastSpring) })}</span></p>`,
+        `<p class="keys"><span class="key sow">${t.keys[0]}</span><span class="key plant">${t.keys[1]}</span><span class="key ripe">${t.keys[2]}</span><span class="key frost">${t.keyFrost(say(latest, lang))}</span></p>`,
         `<div class="year" style="${frostLine}">`,
         ...groups.map((line) => `  ${line}`),
         '</div>',
@@ -216,29 +212,23 @@ export function cityPage(city, all, texts) {
         `<p><a href="${store}" target="_blank" rel="noopener">${t.appLink}</a></p>`,
       ]],
       ['springs', [
-        `<h2>${t.springsHead(lasts.filter((last) => last && last >= '05-01').length >= 4)}</h2>`,
+        `<h2>${t.springsHead(lasts.filter((last) => last >= '05-01').length >= 4)}</h2>`,
         `<p>${t.springsIntro(text)}</p>`,
         `<div class="last" style="--tomatoes:${inSpring(out)}">`,
         `  <div class="axis" aria-hidden="true">${ticks.join('')}</div>`,
         '  <ol role="list">',
-        ...city.springs.map(({ year, last }) =>
-          last
-            ? `    <li><b>${year}</b> <span>${say(last, lang)}</span><div><i style="left:${inSpring(last)}"></i></div></li>`
-            : `    <li><b>${year}</b> <span>${t.noFrost}</span><div></div></li>`,
+        ...lastFrosts.map(
+          (date) =>
+            `    <li><b>${date.slice(0, 4)}</b> <span>${say(date, lang)}</span><div><i style="left:${inSpring(date.slice(5))}"></i></div></li>`,
         ),
         '  </ol>',
         '</div>',
-        `<p>${t.springsAfter({ tomatoes, by: 10 - after(lastSpring), last: say(lastSpring, lang), latest: cold.latest })}</p>`,
+        `<p>${t.springsAfter({ tomatoes, first: inWords(lasts[0]), latest: inWords(latest) })}</p>`,
       ]],
       ['autumn', [
         `<h2>${t.autumnHead}</h2>`,
-        `<p>${t.autumn({
-          earliest: sayWithYear(byDay[0], lang),
-          latest: sayWithYear(byDay.at(-1), lang),
-          before: firsts.filter((first) => first.slice(5) < firstAutumn).length,
-          usual: say(firstAutumn, lang),
-        })}</p>`,
-        `<p>${t.autumnWatch({ watch: say(plus(byDay[0], -7), lang) })}</p>`,
+        `<p>${t.autumn({ earliest: sayWithYear(autumns[0], lang), latest: sayWithYear(autumns.at(-1), lang) })}</p>`,
+        `<p>${t.autumnWatch({ watch: inWords(plus(autumns[0].slice(5), -7)) })}</p>`,
       ]],
       ['about', [`<h2>${text.aboutHead}</h2>`, ...text.about(city, (id) => all.find((one) => one.id === id)).map((line) => `<p>${line}</p>`)]],
       ['plot', [
@@ -247,17 +237,18 @@ export function cityPage(city, all, texts) {
         `<p><a href="${under(lang)}/last-frost/">${t.plotLink}</a></p>`,
       ]],
       ['app', [`<h2>${t.appHead}</h2>`, `<p>${t.app}</p>`, chip]],
-      ['cities', [
+      // With no other city in this language yet there is nothing to choose from.
+      ...(neighbours.length === 0 ? [] : [['cities', [
         `<h2>${t.citiesHead}</h2>`,
         '<ul class="crop-links" role="list">',
         ...neighbours.map(([id, one]) => `  <li><a href="${cityAddress(id, one)}">${one.name}</a></li>`),
         `  <li><a href="${indexAddress(lang)}">${t.allCities}</a></li>`,
         '</ul>',
-      ]],
+      ]]]),
       ['sources', [
         `<h2>${t.sourcesHead}</h2>`,
         '<ul>',
-        ...[...t.sources(text), ...text.sources].map((line) => `  <li>${line}</li>`),
+        ...[text.station, ...t.sources(text), ...text.sources].map((line) => `  <li>${line}</li>`),
         '</ul>',
         `<p class="note" lang="en">${t.credit}</p>`,
       ]],
@@ -274,7 +265,7 @@ export function indexPage(lang, all, texts) {
     .map(([id, text]) => {
       const city = all.find((one) => one.id === id);
       const [out] = city.crops.find((crop) => crop.id === 'tomato').plantOut;
-      return `    <tr role="row"><th role="rowheader" scope="row"><a href="${cityAddress(id, text)}">${text.name}</a></th><td role="cell" data-step="${last}">${t.indexUsual(say(city.frost.lastSpring, lang))}</td><td role="cell" data-step="${tomatoes}">${t.from(say(out, lang))}</td></tr>`;
+      return `    <tr role="row"><th role="rowheader" scope="row"><a href="${cityAddress(id, text)}">${text.name}</a></th><td role="cell" data-step="${last}">${say(city.station.lastFrosts.map((date) => date.slice(5)).toSorted().at(-1), lang)}</td><td role="cell" data-step="${tomatoes}">${t.from(say(out, lang))}</td></tr>`;
     });
   return frame({
     lang,

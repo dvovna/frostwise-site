@@ -1,9 +1,8 @@
-// The words of each city's page that are its own. A date in them comes from cities.json through
-// the functions they are given; `city` finds another city there.
-import { number, say } from './dates.mjs';
+// The words of each city's page that are its own. A day the app works out comes from cities.json
+// through the functions they are given; `city` finds another city there.
+import { say } from './dates.mjs';
 
 const of = (city, id) => city.crops.find((crop) => crop.id === id);
-const daysBetween = (from, to) => number(to) - number(from);
 
 export const TEXTS = {
   minsk: {
@@ -13,15 +12,14 @@ export const TEXTS = {
     in: 'в&nbsp;Минске',
     units: 'C',
     aboutHead: 'Что учесть в&nbsp;Минске',
-    about: (minsk, city) => {
-      const [gomel, vitebsk] = [city('gomel'), city('vitebsk')];
-      return [
-        `Между последним весенним и первым осенним заморозком в&nbsp;Минске обычно проходит около ${minsk.frostFreeDays}&nbsp;дней. Томатам и огурцам этого хватает, а сладкий перец без теплицы начинает созревать только к&nbsp;${say(of(minsk, 'sweet-pepper').harvestFrom, 'ru')}, поэтому берите ранние сорта.`,
-        `В&nbsp;Гомеле теплее: рассаду томатов там можно высаживать с&nbsp;${say(of(gomel, 'tomato').plantOut[0], 'ru')}, если есть чем её укрыть. В&nbsp;Витебске весенние сроки почти такие же, как в&nbsp;Минске, а первый осенний заморозок обычно приходит на ${daysBetween(vitebsk.frost.firstAutumn, minsk.frost.firstAutumn)}&nbsp;дней раньше.`,
-      ];
-    },
+    about: (minsk, city) => [
+      `Тёплый сезон здесь длится около ${Math.round(minsk.frostFreeDays / 30)}&nbsp;месяцев. Томатам и огурцам этого хватает, а сладкий перец без теплицы начинает созревать только с&nbsp;${say(of(minsk, 'sweet-pepper').harvestFrom, 'ru')}, поэтому берите ранние сорта.`,
+      `В&nbsp;Гомеле и Витебске сажают почти в&nbsp;те же дни, что и в&nbsp;Минске. Разница видна летом: в&nbsp;Гомеле теплее, и первые томаты там созревают примерно с&nbsp;${say(of(city('gomel'), 'tomato').harvestFrom, 'ru')}, а в&nbsp;Минске&nbsp;— с&nbsp;${say(of(minsk, 'tomato').harvestFrom, 'ru')}.`,
+    ],
+    station:
+      '<a href="http://www.pogodaiklimat.ru/monitor.php?id=26850">Погода и климат</a>: заморозки и холодные ночи по метеостанции Минска, <span class="nowrap">2016–2025&nbsp;годы</span>',
     sources: [
-      '<a href="https://veget.belal.by/jour/article/download/6/6">Институт овощеводства НАН Беларуси</a>: в опыте лучший урожай дала рассада томатов, высаженная в середине мая',
+      '<a href="https://veget.belal.by/jour/article/download/6/6">Институт овощеводства НАН Беларуси</a>: в опыте лучший урожай дала 60-дневная рассада томатов, высаженная в середине мая',
     ],
   },
   'columbus-ohio': {
@@ -30,15 +28,15 @@ export const TEXTS = {
     of: 'Columbus',
     in: 'in&nbsp;Columbus',
     units: 'F',
-    aboutHead: 'Why Ohio State says May&nbsp;20',
-    // The local extension service is more careful than two weeks after the first day.
-    withoutCover: { day: '05-20', words: 'after May&nbsp;20' },
+    aboutHead: 'What Ohio State recommends',
     about: (columbus) => [
-      `Ohio State University Extension puts the last spring frost in central Ohio around May&nbsp;20, a month later than the ${say(columbus.frost.lastSpring, 'en')} on this page. The two dates answer different questions. Ours is the day by which frost was over in six of the last ten springs; theirs leaves room for a late one.`,
-      `Its advice on tomatoes fits both: wait until May&nbsp;20, or plant earlier and be ready to protect them. Once they are in, the season is long. About ${columbus.frostFreeDays}&nbsp;days pass between the last frost and the first one of fall, so peppers planted out in May can ripen from ${say(of(columbus, 'sweet-pepper').harvestFrom, 'en')}.`,
+      `Ohio State University Extension puts the last spring frost in central Ohio around May&nbsp;20 and says tomatoes can go out after that. The date on this page, ${say(of(columbus, 'tomato').plantOut[0], 'en', true)}, is worked out from the weather and comes to nearly the same.`,
+      `Some gardeners plant earlier. Ohio State’s advice to them is to be ready to protect the plants if frost is forecast.`,
     ],
+    station:
+      '<a href="https://www.ncei.noaa.gov/products/land-based-station/global-historical-climatology-network-daily">NOAA, GHCN-Daily</a>: frosts and cold nights at John Glenn International Airport, <span class="nowrap">2016–2025</span>',
     sources: [
-      '<a href="https://cfaes.osu.edu/fact-sheet/growing-tomatoes-ohio">Ohio State University Extension</a>: May&nbsp;20 for tomatoes in central Ohio, and protecting those planted earlier',
+      '<a href="https://cfaes.osu.edu/fact-sheet/growing-tomatoes-ohio">Ohio State University Extension</a>: when to plant tomatoes in central Ohio',
     ],
   },
 };
