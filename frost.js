@@ -68,7 +68,7 @@ const centre = (value, from) => from + (Math.floor((value - from) / CLIMATE_CELL
  */
 export function frostOf(table, place) {
   const latitude = Math.min(centre(place.latitude, -90), 90 - CLIMATE_CELL / 2);
-  const longitude = centre(place.longitude, -180);
+  const longitude = centre(((((place.longitude + 180) % 360) + 360) % 360) - 180, -180);
   const row = Math.floor((table.north - latitude) / TABLE_CELL);
   const column = Math.floor((longitude + 180) / TABLE_CELL) % COLUMNS;
   const found = landAt(row, column, table) ?? nearestLand({ latitude, longitude }, row, column, table);
@@ -106,7 +106,8 @@ const LEAD = 3;
  * the month it starts with (0 for January), how many months it shows, where the last spring frost
  * stands and its bars, all in percent of its width. Every bar moves by as many days as the last
  * frost does; the chart starts with the month of its earliest bar; a harvest ends at the first
- * autumn frost. `first` is null without that frost and past 100 when it comes after the chart ends.
+ * autumn frost, the one after the last spring frost. `first` is null without that frost and past
+ * 100 when it comes after the chart ends.
  */
 export function movedChart(example, frost) {
   const days = daysOf(example.start, example.months);
@@ -120,8 +121,9 @@ export function movedChart(example, frost) {
   // Days from the chart's start, which a bar may begin a little before.
   const since = (day) => ((((day - origin + 2 * LEAD) % YEAR) + YEAR) % YEAR) - 2 * LEAD;
   const at = (percent) => (since(dayAt(percent) + by) / width) * 100;
-  const first =
-    frost.first === null ? null : (((((dayOf(frost.first) - origin) % YEAR) + YEAR) % YEAR) / width) * 100;
+  // The first autumn frost is the one after the last spring frost, however early the chart starts.
+  const frostFree = (((dayOf(frost.first ?? frost.last) - dayOf(frost.last)) % YEAR) + YEAR) % YEAR;
+  const first = frost.first === null ? null : at(example.last) + (frostFree / width) * 100;
   const spans = example.spans.map((span) => {
     const left = round(Math.max(0, at(span.left)));
     let right = Math.min(100, at(span.left + span.width));

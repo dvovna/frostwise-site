@@ -60,11 +60,15 @@ function sentence(words, values) {
   });
 }
 
-function drawLine(line, left, date) {
+// Two frosts nearer than this, in percent of the chart, have their dates on the outer sides of
+// their lines: side by side the two would overlap.
+const NEAR = 40;
+
+function drawLine(line, left, date, near) {
   // Past the chart's end the date stands at its edge without a line.
   line.classList.toggle('frost-beyond', left > 100);
-  line.classList.toggle('frost-late', left > 80);
-  line.classList.toggle('frost-early', left < 14);
+  line.classList.toggle('frost-late', left > 80 || (near && line === lastLine));
+  line.classList.toggle('frost-early', left < 14 || (near && line === firstLine && left <= 80));
   line.style.left = `${Math.min(100, left)}%`;
   line.querySelector('b').lastChild.data = `≈ ${named(date, names.short)}`;
 }
@@ -95,9 +99,10 @@ function drawPlace(frost, name) {
     bar.style.left = `${moved.spans[k].left}%`;
     bar.style.width = `${moved.spans[k].width}%`;
   });
-  drawLine(lastLine, moved.last, frost.last);
+  const near = moved.first !== null && moved.first - moved.last < NEAR;
+  drawLine(lastLine, moved.last, frost.last, near);
   firstLine.hidden = moved.first === null;
-  if (moved.first !== null) drawLine(firstLine, moved.first, frost.first);
+  if (moved.first !== null) drawLine(firstLine, moved.first, frost.first, near);
   caption.textContent = filled(say.caption, { name });
   chart.setAttribute('aria-label', filled(say.label, { name }));
 }
@@ -153,9 +158,15 @@ function offer(places, table) {
   status.textContent = filled(say.found, { n: places.length });
 }
 
-// The table is asked for once, with the first search.
+// The table is asked for with the first search, and again only if it did not come.
 let table;
-const tableOnce = () => (table ??= fetch(say.table).then((answer) => (answer.ok ? answer.json() : Promise.reject())));
+const tableOnce = () =>
+  (table ??= fetch(say.table)
+    .then((answer) => (answer.ok ? answer.json() : Promise.reject(new Error('No table'))))
+    .catch((error) => {
+      table = undefined;
+      throw error;
+    }));
 
 /** The places the server finds: a list, which may be empty, or `busy`. Throws when it does not answer. */
 async function placesFor(text, signal) {
@@ -165,7 +176,8 @@ async function placesFor(text, signal) {
     body: JSON.stringify({ query: text, language: document.documentElement.lang }),
     signal,
   });
-  if (answer.status === 503) return 'busy';
+  // Busy, or too many searches from this address: a minute's and a day's.
+  if (answer.status === 503 || answer.status === 429) return 'busy';
   if (!answer.ok) throw new Error('The search failed');
   return (await answer.json()).places ?? [];
 }
@@ -180,6 +192,11 @@ async function search() {
   // What a choice wrote into the field is that place, not a new search.
   if (shown?.text === text && !result.hidden) return;
   asking?.abort();
+  asking = null;
+  go.disabled = false;
+  // The chart is the example again until a place is chosen: nothing stays of the place before.
+  drawExample();
+  shown = null;
   list.hidden = true;
   result.hidden = true;
   examples.hidden = false;
@@ -197,7 +214,7 @@ async function search() {
   try {
     [places, frosts] = await Promise.all([placesFor(text, mine.signal), tableOnce()]);
   } catch {
-    table = undefined;
+    // Said below, unless a newer search has taken over.
   }
   clearTimeout(late);
   // A newer search has taken over the field.

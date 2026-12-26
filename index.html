@@ -114,10 +114,10 @@
           data-months="Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec" data-months-short="Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec" data-months-long="January February March April May June July August September October November December"
           data-short="Type at least two letters." data-searching="Searching…" data-found="Places found: {n}. Choose yours."
           data-nothing="We couldn't find that place. Check the spelling or try the nearest town."
-          data-busy="The search is busy right now. Try again in a minute."
+          data-busy="The search is unavailable right now. Try again later."
           data-failed="We couldn't look that up. Check your connection and try again."
-          data-both="{place}. The last spring frost here usually comes around {last}, the first autumn frost around {first}. Below is the season by these dates."
-          data-spring="{place}. The last spring frost here usually comes around {last}, and there is usually no frost again before winter. Below is the season by these dates."
+          data-both="{place}. Spring frosts here are usually over by about {last}, and the first autumn frost comes around {first}. Below is the season by these dates."
+          data-spring="{place}. Spring frosts here are usually over by about {last}, and there is usually no frost again before winter. Below is the season by these dates."
           data-none="{place}. There is usually no frost here. For places like this the app has its own calendar of what to plant each month. The chart below is still the example."
           data-unknown="{place}. We have no frost estimate for this place. In the app you can enter the dates yourself. The chart below is still the example."
           data-caption="{name}: estimated dates, from ten years of weather. The chart is the example garden moved to your frost dates. The app works out each crop for your place, and you can correct the dates."
@@ -133,8 +133,8 @@
           </form>
           <div class="place-side">
             <p class="place-examples">For example: <button type="button">Columbus</button><button type="button">Toronto</button><button type="button">London</button></p>
-            <div class="place-result" tabindex="-1" hidden>
-              <p class="place-dates"></p>
+            <div class="place-result" role="group" aria-labelledby="place-dates" tabindex="-1" hidden>
+              <p class="place-dates" id="place-dates"></p>
               <p class="place-app"><span>The app works out dates like these for every crop you grow. It's free.</span><a class="chip" href="https://play.google.com/store/apps/details?id=com.dvovna.gardenplanner&amp;utm_source=frostwise-site&amp;utm_campaign=home&amp;referrer=utm_source%3Dfrostwise-site%26utm_campaign%3Dhome" target="_blank" rel="noopener">Get it on Google Play</a></p>
               <button class="place-back" type="button">Back to the example</button>
             </div>

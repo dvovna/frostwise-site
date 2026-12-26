@@ -1032,10 +1032,12 @@
   flex: 1 1 220px;
 }
 
+/* On the narrowest phones the button's words take two lines, in the middle. */
 .place-app .chip {
+  justify-content: center;
   background: var(--forest);
   color: var(--forest-text);
-  white-space: nowrap;
+  text-align: center;
 }
 
 .place-back {
@@ -1057,8 +1059,9 @@
   color: var(--ink-soft);
 }
 
+/* Empty, it stays in the page, or a screen reader would miss its first words; only the gap goes. */
 .place-status:empty {
-  display: none;
+  margin-top: -16px;
 }
 
 /* A place's caption is long: it takes the row under the keys whole. */
@@ -1066,7 +1069,8 @@
   flex: 1 1 420px;
 }
 
-/* A frost near an edge of the chart keeps its date inside; past the end it has no line. */
+/* A frost near an edge of the chart keeps its date inside, and two frosts near each other have
+   their dates on their outer sides; past the chart's end a frost has no line. */
 .frost-late b {
   right: -1px;
   left: auto;

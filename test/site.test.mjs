@@ -181,7 +181,7 @@ test('the place field stands over the calendar with what its script looks for', 
       /<button class="chip" type="submit">/,
       /<ul class="place-list" role="list" hidden><\/ul>/,
       /<p class="place-examples">[^<]+(<button type="button">[^<]+<\/button>){3}<\/p>/,
-      /<div class="place-result" tabindex="-1" hidden>\s*<p class="place-dates"><\/p>/,
+      /<div class="place-result" role="group" aria-labelledby="place-dates" tabindex="-1" hidden>\s*<p class="place-dates" id="place-dates"><\/p>/,
       /<button class="place-back" type="button">/,
       /<p class="place-status" aria-live="polite"><\/p>/,
     ]) {
@@ -218,6 +218,8 @@ test('the frost dates of a place are those the app estimates for it', () => {
   assert.deepEqual(at(-45.87, 170.5), { last: '11-26', first: '03-09' }, 'Dunedin');
   assert.equal(at(21.31, -157.86), null, 'Honolulu');
   assert.equal(at(30, -40), null, 'the middle of the Atlantic');
+  // On the 180th meridian, over sea: the land beside it is measured from 180° W, as the app does.
+  assert.deepEqual(at(69.2, 180), { last: '07-30', first: '08-05' }, 'north of Chukotka');
 });
 
 test('a day of the year is counted without a 29 February', () => {
@@ -271,6 +273,60 @@ test('the example chart moves to the frost dates of a place', () => {
   assert.deepEqual([christchurch.start, christchurch.first], [7, null]);
   assert.equal(christchurch.spans[1].width, 17);
   for (const span of christchurch.spans) assert.ok(span.left >= 0 && span.left + span.width <= 100);
+
+  // Where winter is short the first bar begins in November, days before the date of the autumn
+  // frost: the frost drawn is the one after the spring's, nine months on and past the chart's end.
+  const houston = movedChart(EXAMPLE, { last: '02-19', first: '11-15' });
+  assert.equal(houston.start, 10);
+  assert.ok(houston.first > 100);
+  assert.equal(houston.spans[1].width, 17.1);
+});
+
+// The chart of a page as its script reads it.
+function chartOf(page) {
+  const chart = section(page, 'dates').split('<figure class="calendar">')[1];
+  const months = wordsOf(page).months.split(' ');
+  const shown = [...chart.split('<div class="crop-row">')[0].matchAll(/<span>([^<]+)<\/span>/g)].map((m) => m[1]);
+  return {
+    start: months.indexOf(shown[0]),
+    months: shown.length,
+    last: Number(chart.match(/<span class="frost" style="left:([\d.]+)%"/)[1]),
+    spans: [...chart.matchAll(/<i class="span span-(\w+)" style="left:([\d.]+)%;width:([\d.]+)%">/g)].map((m) => ({
+      left: Number(m[2]),
+      width: Number(m[3]),
+      harvest: m[1] === 'harvest',
+    })),
+  };
+}
+
+test("each page's chart stays whole for every pair of frost dates in the table", () => {
+  const table = JSON.parse(readPage('data/frost.json'));
+  const pairs = new Map();
+  for (let latitude = 89.875; latitude > -90; latitude -= 0.5) {
+    for (let longitude = -179.875; longitude < 180; longitude += 0.5) {
+      const frost = frostOf(table, { latitude, longitude });
+      if (frost?.last) pairs.set(`${frost.last} ${frost.first}`, frost);
+    }
+  }
+  assert.ok(pairs.size > 1000);
+  for (const page of pages) {
+    const example = chartOf(page);
+    assert.deepEqual([example.months, example.spans.length], [page === 'index.html' ? 11 : 10, 19], page);
+    for (const [pair, frost] of pairs) {
+      const moved = movedChart(example, frost);
+      const where = `${page} ${pair}`;
+      assert.ok(moved.last >= 0 && moved.last <= 100, where);
+      assert.ok(moved.first === null || moved.first > moved.last, where);
+      moved.spans.forEach((span, k) => {
+        assert.ok(span.left >= 0 && span.width >= 0 && span.left + span.width <= 100.05, where);
+        // Only a harvest is ever shortened, and only by a frost that comes before its end.
+        const cut = example.spans[k].harvest && moved.first !== null && moved.first < span.left + example.spans[k].width;
+        // Its width in percent changes a little with the days of the months the chart shows, and
+        // the earliest bar may lose the three days it begins before the chart: a percent in all.
+        if (!cut) assert.ok(Math.abs(span.width - example.spans[k].width) <= 1, `${where} bar ${k}`);
+      });
+    }
+  }
 });
 
 const yearOf = (page) => readPage(page).split('<figure class="year">')[1].split('</figure>')[0];
