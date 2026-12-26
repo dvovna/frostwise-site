@@ -132,4 +132,24 @@
     <xhtml:link rel="alternate" hreflang="ru" href="https://frostwise.app/ru/privacy/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://frostwise.app/privacy/"/>
   </url>
+  <url>
+    <loc>https://frostwise.app/ru/when-to-plant/v/minsk/</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://frostwise.app/ru/when-to-plant/v/minsk/"/>
+  </url>
+  <url>
+    <loc>https://frostwise.app/when-to-plant/in/columbus-ohio/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frostwise.app/when-to-plant/in/columbus-ohio/"/>
+  </url>
+  <url>
+    <loc>https://frostwise.app/when-to-plant/in/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frostwise.app/when-to-plant/in/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://frostwise.app/ru/when-to-plant/v/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://frostwise.app/when-to-plant/in/"/>
+  </url>
+  <url>
+    <loc>https://frostwise.app/ru/when-to-plant/v/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frostwise.app/when-to-plant/in/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://frostwise.app/ru/when-to-plant/v/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://frostwise.app/when-to-plant/in/"/>
+  </url>
 </urlset>
