@@ -16,7 +16,7 @@ export const WORDS = {
       `Самый поздний заморозок за десять лет метеостанция отметила ${d.latest}, поэтому раньше ${d.tomatoes} томаты высаживать рискованно.`,
     stillCold: (d) =>
       `Холодные ночи бывают и потом: ${d.cold} было ${d.degrees}. Это температура на высоте двух метров, а у&nbsp;самой земли в&nbsp;такую ночь возможен заморозок. Держите наготове укрывной материал.`,
-    noCold: 'Холоднее +2&nbsp;°C после этого не было. Но у&nbsp;самой земли бывает холоднее, чем на метеостанции, поэтому следите за прогнозом.',
+    noCold: 'Ночей с&nbsp;+2&nbsp;°C и ниже после этой даты за десять лет не было. Но у&nbsp;самой земли бывает холоднее, чем на метеостанции, поэтому следите за прогнозом.',
     calendarHead: (c) => `Календарь посадок для ${c.of}`,
     basis: 'По погоде за <span class="nowrap">2016–2025&nbsp;годы</span>.',
     basisLink: 'Откуда эти данные',
@@ -81,7 +81,7 @@ export const WORDS = {
       `The latest frost the weather station had in ten springs came on ${d.latest}, so planting tomatoes before ${d.tomatoes} is a gamble.`,
     stillCold: (d) =>
       `There can still be cold nights: it was ${d.degrees} on ${d.cold}. That is the air at about 6&nbsp;feet; on such a night there can be frost at the ground, so keep a cover at hand.`,
-    noCold: 'After that no night was colder than 36&nbsp;°F. It can be colder at the ground than at the station, though, so watch the forecast.',
+    noCold: 'After that date no night in ten years was as cold as 36&nbsp;°F. It can be colder at the ground than at the station, though, so watch the forecast.',
     calendarHead: (c) => `Planting calendar for ${c.of}`,
     basis: 'From the weather of <span class="nowrap">2016–2025</span>.',
     basisLink: 'Where the dates come from',
