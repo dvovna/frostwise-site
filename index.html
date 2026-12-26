@@ -24,6 +24,7 @@
     <link rel="stylesheet" href="/home.css">
     <link rel="modulepreload" href="/year.js">
     <script type="module" src="/home.js"></script>
+    <script type="module" src="/dates.js"></script>
   </head>
   <body class="home-page">
     <header class="top">
@@ -109,6 +110,37 @@
           <p class="all-crops"><a href="/when-to-plant/">All six crops on one page</a></p>
           <p><a href="/last-frost/">How to find your last frost date</a></p>
         </div>
+        <div class="place" hidden data-api="https://api.frostwise.app/v1/places" data-table="/data/frost.json"
+          data-months="Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec" data-months-short="Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec" data-months-long="January February March April May June July August September October November December"
+          data-short="Type at least two letters." data-searching="Searching…" data-found="Places found: {n}. Choose yours."
+          data-nothing="We couldn't find that place. Check the spelling or try the nearest town."
+          data-busy="The search is unavailable right now. Try again later."
+          data-failed="We couldn't look that up. Check your connection and try again."
+          data-both="{place}. Spring frosts here are usually over by about {last}, and the first autumn frost comes around {first}. Below is the season by these dates."
+          data-spring="{place}. Spring frosts here are usually over by about {last}, and there is usually no frost again before winter. Below is the season by these dates."
+          data-none="{place}. There is usually no frost here. For places like this the app has its own calendar of what to plant each month. The chart below is still the example."
+          data-unknown="{place}. We have no frost estimate for this place. In the app you can enter the dates yourself. The chart below is still the example."
+          data-caption="{name}: estimated dates, from ten years of weather. The chart is the example garden moved to your frost dates. The app works out each crop for your place, and you can correct the dates."
+          data-label="The season of the example garden, moved to the frost dates of {name}.">
+          <form>
+            <label for="place">Where is your garden?</label>
+            <p class="place-hint" id="place-hint">Type your town to see your frost dates and when to plant.</p>
+            <div class="place-row">
+              <input id="place" type="search" autocomplete="off" enterkeyhint="search" maxlength="100" aria-describedby="place-hint" placeholder="City, town or village">
+              <button class="chip" type="submit">Show my dates</button>
+              <ul class="place-list" role="list" hidden></ul>
+            </div>
+          </form>
+          <div class="place-side">
+            <p class="place-examples">For example: <button type="button">Columbus</button><button type="button">Toronto</button><button type="button">London</button></p>
+            <div class="place-result" role="group" aria-labelledby="place-dates" tabindex="-1" hidden>
+              <p class="place-dates" id="place-dates"></p>
+              <p class="place-app"><span>The app works out dates like these for every crop you grow. It's free.</span><a class="chip" href="https://play.google.com/store/apps/details?id=com.dvovna.gardenplanner&amp;utm_source=frostwise-site&amp;utm_campaign=home&amp;referrer=utm_source%3Dfrostwise-site%26utm_campaign%3Dhome" target="_blank" rel="noopener">Get it on Google Play</a></p>
+              <button class="place-back" type="button">Back to the example</button>
+            </div>
+          </div>
+          <p class="place-status" aria-live="polite"></p>
+        </div>
         <figure class="calendar">
           <div class="calendar-chart" role="img" aria-label="The season of seven crops in an example garden: onion, sweet pepper, lettuce, tomato and basil start indoors in winter and spring and move to the garden; pea and arugula are sown outdoors. All are harvested between April and August, before the first autumn frost.">
             <div class="crop-row months"><span class="crop-name"></span><span class="track"><span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span><span>Jul</span><span>Aug</span><span>Sep</span><span>Oct</span><span>Nov</span></span></div>
@@ -142,7 +174,7 @@
             </div>
             <div class="frosts"><span class="frost" style="left:32.1%"><b><span>Last frost </span>≈ Apr 18</b></span><span class="frost" style="left:88.6%"><b><span>First frost </span>≈ Oct 24</b></span></div>
           </div>
-          <figcaption><span class="keys" aria-hidden="true"><span class="key key-indoors">Indoors</span><span class="key key-garden">In the garden</span><span class="key key-harvest">Harvest</span></span>An example garden from the app: the last frost comes around April 18, the first around October 24.</figcaption>
+          <figcaption><span class="keys" aria-hidden="true"><span class="key key-indoors">Indoors</span><span class="key key-garden">In the garden</span><span class="key key-harvest">Harvest</span></span><span class="calendar-says">An example garden from the app: the last frost comes around April 18, the first around October 24.</span></figcaption>
         </figure>
       </section>
       <section id="care" class="frame split">
