@@ -103,6 +103,7 @@ shows which pages bring gardeners: `utm_source=frostwise-site` and the page's ad
 `npm test` checks them. A page with few visitors is counted there under Other.
 
 `sitemap.xml` lists every page with its other language; `robots.txt` points to it.
+Each page names its own address as canonical, since GitHub Pages also serves it at `index.html`.
 
 `reachability/256k.bin` is fetched by the app's `server/scripts/reachability.mjs frostwise.app`
 to check the site opens from Russia and Belarus.
