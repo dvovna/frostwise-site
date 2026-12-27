@@ -1001,6 +1001,14 @@ test('every image is as large as the page says', () => {
   }
 });
 
+// GitHub Pages also answers /free/index.html and any address with a query, with the same page.
+test('every page names its own address as the one to index', () => {
+  for (const page of all) {
+    const canonicals = [...readPage(page).matchAll(/<link rel="canonical" href="([^"]+)">/g)].map((m) => m[1]);
+    assert.deepEqual(canonicals, [`https://frostwise.app/${page.replace(/index\.html$/, '')}`], page);
+  }
+});
+
 test('the sitemap lists every page with its other language', () => {
   const sitemap = readPage('sitemap.xml');
   const entries = [...sitemap.matchAll(/<url>([\s\S]*?)<\/url>/g)].map(([, url]) => url);

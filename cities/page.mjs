@@ -40,6 +40,7 @@ function frame({ lang, address, title, description, lead, languages, sections })
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:locale" content="${lang === 'ru' ? 'ru_RU' : 'en_US'}">
+    <link rel="canonical" href="${SITE}${address}">
 ${languages.map(([name, to]) => `    <link rel="alternate" hreflang="${name}" href="${SITE}${to}">`).join('\n')}
     <link rel="icon" href="/icon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/icons/icon-180.png">
