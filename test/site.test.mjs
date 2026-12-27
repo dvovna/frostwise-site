@@ -3,6 +3,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { test } from 'node:test';
 
 import { TEXTS } from '../cities/texts.mjs';
+import { SHOWN } from '../problem-pages/shown.mjs';
 import { dateSides, dayOf, frostOf, movedChart } from '../frost.js';
 import { JULY, WEEKS, at, isSouth, mixAt, monthAt, monthNamed, placeOf, seasons, weekAt } from '../year.js';
 
@@ -35,7 +36,11 @@ const cityPages = [
     lang === 'ru' ? `ru/when-to-plant/v/${id}/index.html` : `when-to-plant/in/${id}/index.html`,
   ),
 ];
-const all = [...pages, ...policies, ...promises, ...seasonPages, ...cropPages, ...frostPages, ...cityPages];
+// Written by problem-pages/build.mjs and checked in problems.test.mjs.
+const problemPages = ['en', 'ru'].flatMap((lang) =>
+  ['', ...SHOWN[lang].map((id) => `${id}/`)].map((id) => `${lang === 'ru' ? 'ru/' : ''}problems/${id}index.html`),
+);
+const all = [...pages, ...policies, ...promises, ...seasonPages, ...cropPages, ...frostPages, ...cityPages, ...problemPages];
 // GitHub Pages answers any missing address with it; it shares nothing and is not indexed.
 const notFound = '404.html';
 
@@ -490,7 +495,7 @@ test('body text is at least 16px and targets at least 48px', () => {
   const css = readPage('styles.css');
   assert.match(css, /body\s*{[^}]*font-size:\s*(1[6-9]|2\d)px/);
   assert.match(css, /--target:\s*48px/);
-  for (const file of ['styles.css', 'home.css', 'crop.css', 'city.css']) {
+  for (const file of ['styles.css', 'home.css', 'crop.css', 'city.css', 'problem.css']) {
     const sizes = [...readPage(file).matchAll(/font-size:\s*(\d+)px/g)].map((m) => Number(m[1]));
     assert.ok(Math.min(...sizes) >= 16, file);
   }
@@ -498,7 +503,7 @@ test('body text is at least 16px and targets at least 48px', () => {
 
 // \b knows only ASCII word characters, so the Russian words are bounded by \p{L} instead.
 const beyondBeta =
-  /\bAI\b|(?<!\p{L})ИИ(?!\p{L})|нейросет|искусственн|iPhone|iOS|premium|подписк[аиу] за/iu;
+  /\bAI\b|(?<!\p{L})ИИ(?!\p{L})|нейросет|искусственн|iPhone|\biOS\b|premium|подписк[аиу] за/iu;
 
 test('the beta check catches promises in either language', () => {
   for (const claim of ['an AI helper', 'помощник на ИИ.', 'нейросеть подскажет', 'on iPhone']) {
@@ -666,7 +671,7 @@ test('both free-for-good pages carry the same sections and lead home in their la
 test("a crop's two pages carry the same sections, its name and drawing, and leads to the app", () => {
   for (const { slug, drawing, en, ru } of crops) {
     assert.deepEqual(ids(readPage(cropPage(slug, 'en'))), [
-      'rule', 'dates', 'warmth', 'spacing', 'neighbours', 'app', 'crops', 'sources',
+      'rule', 'dates', 'warmth', 'spacing', 'neighbours', 'problems', 'app', 'crops', 'sources',
     ]);
     assert.deepEqual(ids(readPage(cropPage(slug, 'ru'))), ids(readPage(cropPage(slug, 'en'))));
     for (const [lang, other, start] of [

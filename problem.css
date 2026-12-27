@@ -1,0 +1,648 @@
+/* The pages of the problems. problem-pages/build.mjs writes them, problem-pages/draw.mjs draws their pictures. */
+
+.problem-page {
+  --sage: #dfe8cd;
+  --sky: #dce6ec;
+  --clay: #efdcc6;
+  --sand: #f4e3b4;
+}
+
+.problem-page :is(h1, h2) {
+  overflow-wrap: break-word;
+}
+
+/* The picture stands on a light in the green, with the signs numbered as in the list under it. */
+.problem-page .top {
+  background: radial-gradient(circle at 74% 58%, #4b6d4c 0, #2f4a34 46%);
+}
+
+.plate {
+  position: relative;
+  width: min(100% - 32px, 440px);
+  margin: -12px auto 0;
+  padding-bottom: 28px;
+}
+
+.plate img,
+.plate svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.plate img {
+  filter: drop-shadow(0 14px 18px rgb(12 24 14 / 0.38));
+}
+
+.plate svg {
+  position: absolute;
+  inset: 0 0 auto;
+}
+
+.plate path {
+  stroke: var(--butter);
+  stroke-width: 2;
+}
+
+.plate .under {
+  stroke: rgb(38 51 42 / 0.55);
+  stroke-width: 5;
+}
+
+.plate circle {
+  fill: var(--butter);
+  stroke: #2f4a34;
+  stroke-width: 2;
+}
+
+.plate > b {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--butter);
+  color: var(--ink);
+  font-weight: 800;
+  font-size: 18px;
+  line-height: 1;
+  translate: -50% -50%;
+}
+
+/* The numbers stand by the picture's own height, not by the room under it. */
+.plate {
+  padding: 0;
+}
+
+.problem-page .page-head {
+  padding-bottom: 24px;
+}
+
+.jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 20px 0 0;
+}
+
+.jump > b {
+  width: 100%;
+}
+
+.jump .chip {
+  line-height: 1.25;
+}
+
+.which {
+  padding-top: clamp(32px, 4vw, 56px);
+}
+
+.which > b {
+  display: block;
+  margin-bottom: 12px;
+  font-size: 20px;
+}
+
+.policy .plants {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.policy .plants li {
+  margin: 0;
+}
+
+.plants a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: var(--target);
+  padding: 6px 18px 6px 10px;
+  border: 1px solid #b9ab88;
+  border-radius: 24px;
+  color: var(--ink);
+  line-height: 1.25;
+  text-decoration: none;
+}
+
+.plants a:hover {
+  border-color: var(--forest);
+  background: var(--sage);
+}
+
+.case,
+#now {
+  scroll-margin-top: 16px;
+}
+
+.policy .case h2:not(.ask-head) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 18px;
+}
+
+.case h2 > span:last-child {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.icons {
+  display: inline-flex;
+  flex-wrap: wrap;
+}
+
+.icons img + img {
+  margin-left: -14px;
+}
+
+.answer {
+  display: grid;
+  gap: 32px;
+}
+
+.policy h2.ask-head,
+.policy h3.ask-head {
+  margin: 0 0 16px;
+  font-family: 'Frostwise Serif', Georgia, serif;
+  font-size: clamp(28px, 2.9vw, 38px);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.signs ol,
+.now ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.policy .signs li {
+  position: relative;
+  min-height: 60px;
+  margin: 0;
+  padding: 15px 0 15px 50px;
+  border-top: 1px solid var(--hairline);
+}
+
+.signs li::before {
+  content: '';
+  position: absolute;
+  top: 25px;
+  left: 11px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #b08a5c;
+  forced-color-adjust: none;
+}
+
+.signs .pinned::before {
+  content: attr(data-n);
+  top: 13px;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  background: var(--butter);
+  font-weight: 800;
+  line-height: 1;
+}
+
+.now {
+  align-self: start;
+  padding: clamp(22px, 3.2vw, 44px);
+  border-radius: 24px;
+  background: var(--sage);
+}
+
+.now > ul {
+  margin-bottom: 0;
+}
+
+.policy .now .ask {
+  margin: 0 0 14px;
+}
+
+.policy .now .yes {
+  margin: 0 0 10px;
+  padding-top: 14px;
+  border-top: 1px solid #b8c79c;
+  font-weight: 800;
+}
+
+/* The works go down a line, from today on. */
+.policy .now ol li {
+  position: relative;
+  margin: 0;
+  padding: 0 0 22px 32px;
+}
+
+.now ol li::before {
+  content: '';
+  position: absolute;
+  top: 7px;
+  left: 0;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--forest);
+  forced-color-adjust: none;
+}
+
+.now ol li:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  top: 26px;
+  bottom: -2px;
+  left: 6px;
+  border-left: 2px solid #a9bb8a;
+}
+
+.policy .now ol li:last-child {
+  padding-bottom: 0;
+}
+
+.now li p {
+  margin: 0;
+}
+
+.when {
+  display: block;
+  font-weight: 800;
+  font-size: 20px;
+  line-height: 1.4;
+}
+
+/* What is to be known before the advice. */
+.notices {
+  padding-top: clamp(28px, 4vw, 48px);
+}
+
+.notices p {
+  margin: 0;
+  padding: 18px 22px;
+  border-radius: 20px;
+  background: var(--sand);
+}
+
+.notices p + p {
+  margin-top: 12px;
+}
+
+.policy .now ol + .yes {
+  margin-top: 22px;
+}
+
+.more {
+  display: grid;
+  gap: 24px clamp(32px, 5vw, 72px);
+  margin-top: 40px;
+}
+
+.policy .more h3 {
+  margin: 0 0 8px;
+  font-size: 22px;
+}
+
+.policy .answer h3.ask-head {
+  font-size: 26px;
+}
+
+/* The list's own header: three of its pictures. */
+.trio {
+  display: flex;
+  justify-content: center;
+  margin: 4px 0 0;
+  padding-inline: 12px;
+}
+
+.trio img {
+  width: 34%;
+  max-width: 200px;
+  height: auto;
+  filter: drop-shadow(0 10px 14px rgb(12 24 14 / 0.38));
+}
+
+/* One disease beside another. */
+.policy .like ul {
+  display: grid;
+  gap: 16px;
+  margin: 24px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.policy .like li {
+  display: grid;
+  grid-template-columns: 112px 1fr;
+  gap: 2px 18px;
+  align-content: center;
+  margin: 0;
+  padding: 16px 18px;
+  border-radius: 20px;
+  background: #f1e8d3;
+}
+
+.policy .like .this {
+  background: var(--sand);
+}
+
+.like img {
+  grid-row: 1 / span 2;
+  width: 100%;
+  height: auto;
+}
+
+.like b {
+  align-self: end;
+  font-size: 20px;
+  line-height: 1.25;
+}
+
+/* A problem as its picture, the sign and the name. */
+.policy .cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+  gap: 20px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.policy .cards li {
+  margin: 0;
+}
+
+.card a {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 14px 20px 20px;
+  border-radius: 24px;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.sage a {
+  background: var(--sage);
+}
+
+.sky a {
+  background: var(--sky);
+}
+
+.clay a {
+  background: var(--clay);
+}
+
+.butter a {
+  background: var(--sand);
+}
+
+.card img {
+  width: min(100%, 250px);
+  height: auto;
+  margin: 0 auto 12px;
+  transition: scale 0.25s ease-out;
+}
+
+.card .say {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+.card span {
+  margin-bottom: 8px;
+  font-size: 20px;
+  line-height: 1.3;
+}
+
+.card b {
+  margin-top: auto;
+  color: var(--forest);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .card a:hover img {
+    scale: 1.05;
+  }
+}
+
+.card a:hover b {
+  text-decoration-thickness: 2px;
+}
+
+.finder {
+  padding-block: clamp(32px, 4vw, 56px);
+}
+
+.finder fieldset {
+  min-width: 0;
+  margin: 0 0 32px;
+  padding: 0;
+  border: 0;
+}
+
+.finder legend {
+  margin-bottom: 12px;
+  padding: 0;
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.finder .picks label {
+  padding: 6px 18px 6px 12px;
+  border-color: #b9ab88;
+}
+
+/* The chosen plant is told by its ground and border; the dot would only take room. */
+.finder .picks input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.finder .picks label:has(:checked) {
+  background: var(--forest);
+  color: var(--forest-text);
+}
+
+.finder details {
+  border: 0;
+}
+
+.finder summary {
+  justify-content: flex-start;
+  width: fit-content;
+  color: var(--forest);
+}
+
+.problem-list .page-head .frame > * {
+  max-width: 720px;
+}
+
+.policy .app {
+  border: 0;
+}
+
+.policy section.app + section {
+  border: 0;
+}
+
+.app > div {
+  padding: clamp(24px, 4vw, 52px);
+  border-radius: 24px;
+  background: var(--forest);
+  color: var(--forest-text);
+}
+
+.policy .app .chip {
+  background: var(--butter);
+  color: var(--ink);
+}
+
+@media (max-width: 899px) {
+  .problem-list .cards {
+    gap: 14px;
+  }
+
+  /* On a phone a card is a row, so more of them are seen at once. */
+  .problem-page .card a {
+    display: flex;
+    flex-flow: row wrap;
+    gap: 0 16px;
+    align-items: center;
+    padding: 12px 18px 12px 12px;
+  }
+
+  .problem-page .card img {
+    flex: none;
+    width: 124px;
+    margin: 0;
+  }
+
+  .card .say {
+    flex: 1 1 8.5em;
+    min-width: 0;
+  }
+
+  .card span {
+    margin-bottom: 4px;
+    font-size: 18px;
+  }
+}
+
+@media (min-width: 900px) {
+  .problem-page:not(.problem-list) .page-head .frame {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 560px;
+    padding-block: 24px 56px;
+  }
+
+  .problem-page:not(.problem-list) .page-head .frame > * {
+    max-width: min(480px, 40%);
+  }
+
+  /* The longest name, of twelve letters, stays on one line beside the picture. */
+  .problem-page:not(.problem-list) .page-head h1 {
+    max-width: 46%;
+    font-size: clamp(46px, 5.4vw, 72px);
+  }
+
+  .problem-page .page-head {
+    padding-bottom: 0;
+  }
+
+  .plate {
+    position: absolute;
+    top: -34px;
+    right: max(4vw, calc(50% - 620px));
+    width: min(47vw, 600px);
+    margin: 0;
+  }
+
+  .problem-list .page-head .frame > * {
+    max-width: min(520px, 42%);
+  }
+
+  .problem-list .page-head .frame {
+    padding-block: 56px 96px;
+  }
+
+  .trio {
+    position: absolute;
+    top: 8px;
+    right: max(2vw, calc(50% - 640px));
+    width: min(48vw, 640px);
+    margin: 0;
+    padding: 0;
+  }
+
+  .trio img {
+    width: 32%;
+    max-width: none;
+  }
+
+  .trio img:nth-child(2) {
+    width: 36%;
+    margin-top: -12px;
+  }
+
+  .policy section.wide {
+    display: block;
+  }
+
+  .answer {
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(32px, 5vw, 72px);
+  }
+
+  .more:not(.n1) {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .more.n1 ul {
+    columns: 2;
+    column-gap: clamp(32px, 5vw, 72px);
+  }
+
+  .more.n1 li {
+    break-inside: avoid;
+  }
+
+  .policy .like ul {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+
+  .policy .like li {
+    grid-template-columns: 1fr;
+    align-content: start;
+    justify-items: start;
+    padding: 24px 28px 28px;
+  }
+
+  .like img {
+    grid-row: auto;
+    width: 220px;
+    margin: 0 auto 12px;
+  }
+
+  .app p {
+    max-width: 720px;
+  }
+}
