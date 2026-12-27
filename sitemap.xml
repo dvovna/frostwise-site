@@ -133,6 +133,153 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://frostwise.app/privacy/"/>
   </url>
   <url>
+    <loc>https://frostwise.app/problems/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frostwise.app/problems/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://frostwise.app/ru/problems/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://frostwise.app/problems/"/>
+  </url>
+  <url>
+    <loc>https://frostwise.app/problems/late-blight/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frostwise.app/problems/late-blight/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://frostwise.app/ru/problems/late-blight/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://frostwise.app/problems/late-blight/"/>
+  </url>
+  <url>
+    <loc>https://frostwise.app/problems/powdery-mildew/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frostwise.app/problems/powdery-mildew/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://frostwise.app/ru/problems/powdery-mildew/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://frostwise.app/problems/powdery-mildew/"/>
+  </url>
+  <url>
+    <loc>https://frostwise.app/problems/blossom-end-rot/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frostwise.app/problems/blossom-end-rot/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://frostwise.app/ru/problems/blossom-end-rot/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://frostwise.app/problems/blossom-end-rot/"/>
+  </url>
+  <url>
+    <loc>https://frostwise.app/problems/colorado-potato-beetle/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frostwise.app/problems/colorado-potato-beetle/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://frostwise.app/ru/problems/colorado-potato-beetle/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://frostwise.app/problems/colorado-potato-beetle/"/>
+  </url>
+  <url>
+    <loc>https://frostwise.app/problems/wireworms/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frostwise.app/problems/wireworms/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://frostwise.app/ru/problems/wireworms/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://frostwise.app/problems/wireworms/"/>
+  </url>
+  <url>
+    <loc>https://frostwise.app/problems/cabbage-caterpillars/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frostwise.app/problems/cabbage-caterpillars/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://frostwise.app/ru/problems/cabbage-caterpillars/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://frostwise.app/problems/cabbage-caterpillars/"/>
+  </url>
+  <url>
+    <loc>https://frostwise.app/problems/onion-fly/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frostwise.app/problems/onion-fly/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://frostwise.app/ru/problems/onion-fly/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://frostwise.app/problems/onion-fly/"/>
+  </url>
+  <url>
+    <loc>https://frostwise.app/problems/carrot-fly/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frostwise.app/problems/carrot-fly/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://frostwise.app/ru/problems/carrot-fly/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://frostwise.app/problems/carrot-fly/"/>
+  </url>
+  <url>
+    <loc>https://frostwise.app/problems/glasshouse-whitefly/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frostwise.app/problems/glasshouse-whitefly/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://frostwise.app/ru/problems/glasshouse-whitefly/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://frostwise.app/problems/glasshouse-whitefly/"/>
+  </url>
+  <url>
+    <loc>https://frostwise.app/problems/cherry-fruit-fly/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frostwise.app/problems/cherry-fruit-fly/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://frostwise.app/ru/problems/cherry-fruit-fly/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://frostwise.app/problems/cherry-fruit-fly/"/>
+  </url>
+  <url>
+    <loc>https://frostwise.app/problems/codling-moth/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frostwise.app/problems/codling-moth/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://frostwise.app/ru/problems/codling-moth/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://frostwise.app/problems/codling-moth/"/>
+  </url>
+  <url>
+    <loc>https://frostwise.app/ru/problems/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frostwise.app/problems/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://frostwise.app/ru/problems/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://frostwise.app/problems/"/>
+  </url>
+  <url>
+    <loc>https://frostwise.app/ru/problems/late-blight/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frostwise.app/problems/late-blight/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://frostwise.app/ru/problems/late-blight/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://frostwise.app/problems/late-blight/"/>
+  </url>
+  <url>
+    <loc>https://frostwise.app/ru/problems/powdery-mildew/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frostwise.app/problems/powdery-mildew/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://frostwise.app/ru/problems/powdery-mildew/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://frostwise.app/problems/powdery-mildew/"/>
+  </url>
+  <url>
+    <loc>https://frostwise.app/ru/problems/blossom-end-rot/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frostwise.app/problems/blossom-end-rot/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://frostwise.app/ru/problems/blossom-end-rot/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://frostwise.app/problems/blossom-end-rot/"/>
+  </url>
+  <url>
+    <loc>https://frostwise.app/ru/problems/colorado-potato-beetle/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frostwise.app/problems/colorado-potato-beetle/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://frostwise.app/ru/problems/colorado-potato-beetle/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://frostwise.app/problems/colorado-potato-beetle/"/>
+  </url>
+  <url>
+    <loc>https://frostwise.app/ru/problems/wireworms/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frostwise.app/problems/wireworms/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://frostwise.app/ru/problems/wireworms/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://frostwise.app/problems/wireworms/"/>
+  </url>
+  <url>
+    <loc>https://frostwise.app/ru/problems/mole-cricket/</loc>
+  </url>
+  <url>
+    <loc>https://frostwise.app/ru/problems/cabbage-caterpillars/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frostwise.app/problems/cabbage-caterpillars/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://frostwise.app/ru/problems/cabbage-caterpillars/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://frostwise.app/problems/cabbage-caterpillars/"/>
+  </url>
+  <url>
+    <loc>https://frostwise.app/ru/problems/onion-fly/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frostwise.app/problems/onion-fly/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://frostwise.app/ru/problems/onion-fly/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://frostwise.app/problems/onion-fly/"/>
+  </url>
+  <url>
+    <loc>https://frostwise.app/ru/problems/carrot-fly/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frostwise.app/problems/carrot-fly/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://frostwise.app/ru/problems/carrot-fly/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://frostwise.app/problems/carrot-fly/"/>
+  </url>
+  <url>
+    <loc>https://frostwise.app/ru/problems/glasshouse-whitefly/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frostwise.app/problems/glasshouse-whitefly/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://frostwise.app/ru/problems/glasshouse-whitefly/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://frostwise.app/problems/glasshouse-whitefly/"/>
+  </url>
+  <url>
+    <loc>https://frostwise.app/ru/problems/cherry-fruit-fly/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frostwise.app/problems/cherry-fruit-fly/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://frostwise.app/ru/problems/cherry-fruit-fly/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://frostwise.app/problems/cherry-fruit-fly/"/>
+  </url>
+  <url>
+    <loc>https://frostwise.app/ru/problems/codling-moth/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frostwise.app/problems/codling-moth/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://frostwise.app/ru/problems/codling-moth/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://frostwise.app/problems/codling-moth/"/>
+  </url>
+  <url>
     <loc>https://frostwise.app/ru/when-to-plant/v/minsk/</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://frostwise.app/ru/when-to-plant/v/minsk/"/>
   </url>

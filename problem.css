@@ -1,4 +1,4 @@
-/* The pages of the problems. problems/build.mjs writes them, problems/draw.mjs draws their pictures. */
+/* The pages of the problems. problem-pages/build.mjs writes them, problem-pages/draw.mjs draws their pictures. */
 
 .problem-page {
   --sage: #dfe8cd;
@@ -279,6 +279,19 @@
   font-weight: 800;
   font-size: 20px;
   line-height: 1.4;
+}
+
+/* What the law asks for comes before the work. */
+.policy .notice {
+  margin: 0 0 28px;
+  padding: 18px 22px;
+  border-radius: 20px;
+  background: var(--sand);
+  font-weight: 700;
+}
+
+.now ol + .yes {
+  margin-top: 22px;
 }
 
 .more {

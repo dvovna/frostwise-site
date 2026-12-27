@@ -18,6 +18,14 @@ the language spoken there; their folders hold the list of the cities. `node citi
 pages and their part of the sitemap from `cities/cities.json`, the days worked out in the app repository
 (`scripts/cities/`), `cities/words.mjs`, what every city says, and `cities/texts.mjs`, a city's own words.
 Never edit the pages by hand. Before a city gets its words, compare its days with a local source.
+`/problems/<problem>/` and `/ru/problems/<problem>/` tell a disease or a pest by a picture with its signs
+numbered, and what to do about it; their folders hold the list, where a plant is chosen without a script.
+`node problem-pages/build.mjs` writes these pages and their part of the sitemap from
+`problem-pages/data/problems.json`, the app's guides (`problem-pages/take.mjs` takes them from the app
+repository, which checks them against their sources), and `problem-pages/words.mjs`, what the pages say
+around them. `node problem-pages/draw.mjs` draws the pictures into `img/problems/`; `problem-pages/pins.mjs`
+says where each sign is on them. Never edit the pages by hand. The Russian pages give the advice for Belarus
+and Russia; the English ones say in which country an advice holds. No product is named.
 `/last-frost/` and `/ru/last-frost/` say how to find the date those pages count from. Their charts
 show the last spring night at 0 °C or colder in 2017–2026 at Chicago O'Hare (NOAA, 32 °F) and in
 Moscow (pogodaiklimat.ru, station 27612), and mark the date by the app's own rule
