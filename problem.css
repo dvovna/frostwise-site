@@ -281,16 +281,23 @@
   line-height: 1.4;
 }
 
-/* What the law asks for comes before the work. */
-.policy .notice {
-  margin: 0 0 28px;
+/* What is to be known before the advice. */
+.notices {
+  padding-top: clamp(28px, 4vw, 48px);
+}
+
+.notices p {
+  margin: 0;
   padding: 18px 22px;
   border-radius: 20px;
   background: var(--sand);
-  font-weight: 700;
 }
 
-.now ol + .yes {
+.notices p + p {
+  margin-top: 12px;
+}
+
+.policy .now ol + .yes {
   margin-top: 22px;
 }
 

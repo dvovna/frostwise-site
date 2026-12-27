@@ -68,11 +68,11 @@ const versions = (id) =>
     .map((lang) => [lang, `${baseIn(lang)}${id === null ? '' : `${id}/`}`]);
 
 /** What no longer works stands with what may be used, not as two pieces of advice that disagree. */
-function joinProducts(advice, lang) {
+function joinProducts(advice, lang, said) {
   const find = (word) => advice.findIndex(({ text: said }) => said.ru.includes(word));
   const [fails, may] = [find('уже не действуют'), find('разрешённ')];
   if (fails < 0 || may < 0) return advice;
-  const both = { ...advice[fails], text: { ...advice[fails].text, [lang]: `${advice[fails].text[lang]} ${advice[may].text[lang]}` } };
+  const both = { ...advice[fails], text: { ...advice[fails].text, [lang]: `${advice[fails].text[lang]} ${said(advice[may].text)}` } };
   return advice.flatMap((one, at) => (at === may ? [] : [at === fails ? both : one]));
 }
 
@@ -92,7 +92,15 @@ function pagesIn(lang) {
   /** The Russian pages are for Belarus and Russia; the English ones say what is advised in which country. */
   const isForAll = ({ part }) => part === null || (lang === 'ru' && part === 'BY-RU');
   const isOfPlace = ({ part }) => lang === 'en' && part !== null && part !== 'BY-RU';
-  const notices = ({ report }) => (lang === 'en' ? report.filter(({ place }) => place === 'GB') : []);
+
+  /** Before all advice: where the law asks to report the problem, and for whom the advice is not. */
+  function notices(id) {
+    if (lang === 'ru') return '';
+    const byText = new Map(guidesTo(id).flatMap(({ report }) => report.map((one) => [one.text[lang], one.text])));
+    const first = t.report[id] ? `<b>${t.report[id]}</b> ` : '';
+    const all = [...[...byText.values()].map((words) => `${first}${text(said(words))}`), ...(t.notFor[id] ? [t.notFor[id]] : [])];
+    return all.length === 0 ? '' : `      <aside class="notices">${all.map((one) => `<p>${one}</p>`).join('')}</aside>\n`;
+  }
 
   function page({ id = null, address, className = '', title, description, h1, lead, jump = '', plate, body }) {
     const there = versions(id);
@@ -165,15 +173,14 @@ ${body}
       </section>`;
 
   /** What is advised in some countries only, each under its name. */
-  function places({ advice, products, noProduct, report }) {
+  function places({ advice, products, noProduct }) {
     if (lang === 'ru') return '';
     const blocks = Object.entries(t.places).flatMap(([place, heading]) => {
-      const here = [
-        ...[products, noProduct, advice].flatMap((all) => all.filter(({ part }) => part === place)),
-        ...report.filter((one) => one.place === place && place !== 'GB'),
-      ];
+      const here = [...[products, noProduct, advice].flatMap((all) => all.filter(({ part }) => part === place))];
       if (here.length === 0) return [];
-      return [`<div><h3>${heading}</h3><ul>${here.map((one) => `<li>${text(said(one.text))}</li>`).join('')}</ul></div>`];
+      return [
+        `<div><h3>${heading}</h3><ul>${here.map((one) => `<li>${text(capital(said(one.text).replace(t.NEXT, '')))}</li>`).join('')}</ul></div>`,
+      ];
     });
     return blocks.length === 0 ? '' : `<div class="more n${blocks.length}">${blocks.join('')}</div>`;
   }
@@ -185,7 +192,6 @@ ${body}
       guide.now.map((one) => [one.text[lang], one.when]),
       [...guide.advice, ...guide.products].filter(isForAll).map((one) => one.text[lang]),
       places(guide),
-      notices(guide).length,
     ]);
 
   /** Guides that say to do the same become one, with a sign of only some of the crops under their names. */
@@ -213,7 +219,7 @@ ${body}
 
   /** One plant of a problem, or several that need the same. */
   function section(id, guide, at, count) {
-    const advice = joinProducts([...guide.advice, ...guide.products].filter(isForAll), lang);
+    const advice = joinProducts([...guide.advice, ...guide.products].filter(isForAll), lang, said);
     const next = advice.filter((one) => t.NEXT.test(one.text[lang]));
     const rest = advice.filter((one) => !next.includes(one));
     const know = rest.filter(({ growing }) => !growing);
@@ -248,11 +254,7 @@ ${body}
     const h = count > 1 ? 'h3' : 'h2';
     const heading = IN_SOIL.has(id) ? names(guide.crops) : `${t.onThe} ${on(guide.crops)}`;
     return `      <section class="wide case" id="${guide.crops[0]}">
-${count > 1 ? `        <h2><span class="icons">${guide.crops.map((one) => icon(one, 56)).join('')}</span><span>${text(heading)}</span></h2>\n` : ''}${notices(
-      guide,
-    )
-      .map((one) => `        <p class="notice">${text(said(one.text))}</p>\n`)
-      .join('')}        <div class="answer">
+${count > 1 ? `        <h2><span class="icons">${guide.crops.map((one) => icon(one, 56)).join('')}</span><span>${text(heading)}</span></h2>\n` : ''}        <div class="answer">
           <div class="signs">
             <${h} class="ask-head">${t.signs}</${h}>
             <ol>${signs.join('')}</ol>
@@ -351,13 +353,13 @@ ${count > 1 ? `        <h2><span class="icons">${guide.crops.map((one) => icon(o
       title: `${called}: ${t.howTo}`,
       description: `${called}. ${line}. ${t.about}`,
       h1: name[lang],
-      lead: `${text(line)}.${kind === 'disorder' ? ` ${text(t.kind.disorder)}.` : ''}`,
+      lead: `${text(line)}.${t.alsoCalled[id] ? ` ${t.alsoCalled[id]}` : ''}${kind === 'disorder' ? ` ${text(t.kind.disorder)}.` : ''}`,
       jump:
         sections.length === 1
           ? `<p class="jump"><a class="chip" href="#now">${t.jump}</a></p>`
           : `<nav class="jump" aria-label="${t.whichHere}"><b>${t.whichHere}</b>${choice.join('')}</nav>`,
       plate: picture(id),
-      body: `${sections.map((one, at) => section(id, one, at, sections.length)).join('\n')}
+      body: `${notices(id)}${sections.map((one, at) => section(id, one, at, sections.length)).join('\n')}
 ${alike(id)}${app(address)}
       <section class="wide" id="others">
         <h2>${t.others}</h2>
@@ -368,7 +370,6 @@ ${alike(id)}${app(address)}
       </section>
       <section id="sources">
         <h2>${t.sources}</h2>
-        ${t.notFor[id] ? `<p>${t.notFor[id]}</p>` : ''}
         <p>${t.sourcesText}</p>
         <ul>${sourcesOf(guidesTo(id), id).join('')}</ul>
       </section>`,

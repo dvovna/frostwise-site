@@ -107,6 +107,8 @@ export const WORDS = {
     },
     // The title where the plants do not follow the name.
     notFor: {},
+    report: {},
+    alsoCalled: {},
     called: {
       'cabbage-caterpillars': 'Гусеницы на капусте',
       'carrot-fly': 'Морковная муха',
@@ -123,6 +125,8 @@ export const WORDS = {
     },
     // Sentences of the app that read otherwise beside each other on a page.
     said: {
+      'Обработайте средством от насекомых, разрешённым для картофеля. Как применять, написано на этикетке.':
+        'Если обрабатываете, берите разрешённое для картофеля и применяйте, как написано на этикетке.',
       'Корнеплоды или клубни обгрызены, рядом ходы': 'Клубни и корнеплоды обгрызены, в земле ходы',
       'Соберите все ягоды быстро и не оставляйте их на дереве.': 'Поскорее соберите все ягоды, не оставляйте их на дереве.',
       'В открытом грунте она вредит редко: ей нужно тепло.': 'Белокрылка вредит здесь редко: ей нужно тепло.',
@@ -149,11 +153,11 @@ export const WORDS = {
   },
   en: {
     h1: 'What is wrong with your plant?',
-    lead: 'Choose the plant and find the sign that looks like yours. We tell you what to do today and how to protect your plants next year.',
+    lead: 'Choose the plant and find the sign that matches what you see. We tell you what to do today and how to protect your plants next year.',
     listTitle: 'Garden pests and diseases: find them by the signs',
     description:
       'Find a disease or a pest by what you see on the plant, and what to do about it today. From the advice of universities and research institutes.',
-    which: 'Which plant is ill?',
+    which: 'Which plant has a problem?',
     more: (count) => `${count} more crops`,
     whichHere: 'Which plant is it?',
     signs: 'How to tell',
@@ -171,11 +175,11 @@ export const WORDS = {
     know: 'Good to know',
     next: 'Next year',
     cover: 'In a greenhouse',
-    open: 'In the open ground',
+    open: 'Outdoors',
     others: 'Other pests and diseases',
     all: 'All pests and diseases',
     app: 'Found it in your garden?',
-    appText: 'Note it in the Frostwise app: it puts the work in your calendar and reminds you of it. The app is free.',
+    appText: 'Record it in the Frostwise app: it adds the jobs to your calendar and reminds you about them. The app is free.',
     get: 'Get it on Google Play',
     sources: 'Where this advice comes from',
     sourcesText: 'Every piece of advice is taken from universities, research institutes and horticultural societies:',
@@ -185,7 +189,7 @@ export const WORDS = {
     and: 'and',
     onThe: 'On',
     howTo: 'how to tell and what to do',
-    about: 'The signs on a picture, and what to do.',
+    about: 'The signs shown in a picture, and what to do.',
     kind: { disorder: 'This is not a disease: the fruit lacks calcium, mostly because of uneven watering' },
     NEXT: /^For next year: /,
     // The day is said beside the work.
@@ -197,17 +201,29 @@ export const WORDS = {
       'late-blight potato':
         'Leave the tops for now and keep looking them over. You can pick off the few leaves that are affected: it slows the disease only very slightly and does not get rid of it.',
     },
-    places: { 'US-CA': 'In the US and Canada', GB: 'In the UK', AU: 'In Australia', 'AU-WA': 'In Western Australia' },
+    places: { 'US-CA': 'In the US and Canada', GB: 'In the UK', AU: 'In Australia' },
+    // Said before the law's own words, since the steps under them are for other countries.
+    report: {
+      'late-blight': 'In Western Australia you must report it.',
+      'codling-moth': 'In Western Australia you must report it.',
+      'colorado-potato-beetle': 'In England and Wales: report it, and do not follow the steps below.',
+    },
+    alsoCalled: {
+      'carrot-fly': 'Also called carrot rust fly.',
+      'onion-fly': 'Its larvae are called onion maggots.',
+      'glasshouse-whitefly': 'Also called greenhouse whitefly.',
+      'cabbage-caterpillars': 'Among them are cabbageworms and loopers.',
+    },
     notFor: {
-      'cherry-fruit-fly': 'This page does not cover the UK and Australia: our sources say nothing of what to do there.',
-      'colorado-potato-beetle': 'This page does not cover Australia: our sources say nothing of what to do there.',
+      'cherry-fruit-fly': 'This advice is not for the UK or Australia: our sources do not say what to do there.',
+      'colorado-potato-beetle': 'This advice is not for Australia: our sources do not say what to do there.',
     },
     crops: {
       tomato: 'Tomatoes',
       cucumber: 'Cucumbers',
       'sweet-pepper': 'Sweet peppers',
       'hot-pepper': 'Hot peppers',
-      eggplant: 'Eggplants',
+      eggplant: 'Eggplants (aubergines)',
       potato: 'Potatoes',
       carrot: 'Carrots',
       beetroot: 'Beets',
@@ -219,7 +235,7 @@ export const WORDS = {
       cauliflower: 'Cauliflower',
       kale: 'Kale',
       kohlrabi: 'Kohlrabi',
-      zucchini: 'Zucchini',
+      zucchini: 'Zucchini (courgettes)',
       pumpkin: 'Pumpkins',
       watermelon: 'Watermelons',
       melon: 'Melons',
@@ -229,7 +245,7 @@ export const WORDS = {
       cherry: 'Sour cherries',
       'sweet-cherry': 'Sweet cherries',
     },
-    on: {},
+    on: { zucchini: 'zucchini', eggplant: 'eggplants' },
     called: {
       'blossom-end-rot': 'Blossom end rot on tomatoes and peppers',
       wireworms: 'Wireworms in potatoes and carrots',
@@ -240,11 +256,29 @@ export const WORDS = {
       'codling-moth': 'Codling moth in apples and pears',
     },
     short: {
-      'tomato,sweet-pepper,hot-pepper,eggplant': 'Tomatoes, peppers, eggplants',
-      'zucchini,pumpkin,watermelon': 'Zucchini, pumpkins, watermelons',
+      'tomato,sweet-pepper,hot-pepper,eggplant': 'Tomatoes, peppers, eggplants (aubergines)',
+      'zucchini,pumpkin,watermelon': 'Zucchini (courgettes), pumpkins, watermelons',
     },
     said: {
-      'Pick all the cherries quickly, and leave none on the tree.': 'Pick all the cherries soon, and leave none on the tree.',
+      'The fruit lacks calcium. For calcium to reach it, the plant needs plenty of water. If the soil has enough of it, regular deep watering helps.':
+        'The fruit lacks calcium. For calcium to reach it, the plant needs plenty of water. If the soil has enough calcium, regular deep watering helps.',
+      'Outdoors it is seldom a problem: it likes warmth.': 'Whitefly is seldom a problem here: it likes warmth.',
+      'Take the plants you do not need out of the greenhouse: whiteflies live on them too.':
+        'Clear out of the greenhouse any plants you do not need: whiteflies live on them too.',
+      'There are most of them where grass was dug up for the bed. As the soil is worked, there are usually fewer within two years.':
+        'They are most common in beds made where grass grew. Once the soil is worked, their numbers usually fall within two years.',
+      'For next year: do not grow potatoes, carrots or beetroot here, and dig the bed over in spring before planting.':
+        'For next year: do not grow potatoes, carrots or beets here, and dig the bed over in spring before planting.',
+      'Pick all the cherries quickly, and leave none on the tree.': 'Pick all the cherries as soon as you can, and leave none on the tree.',
+      'A white maggot in the flesh by the stone': 'A white maggot in the flesh near the pit',
+      'White maggots in the flesh around the stone': 'White maggots in the flesh around the pit',
+      'For next year: loosen the soil under the tree in autumn or early spring, no deeper than 8 cm (3 in) by the trunk and 10–12 cm (4–5 in) further out, so as not to hurt the roots. The pupae winter only 2–5 cm deep.':
+        'For next year: loosen the soil under the tree in autumn or early spring, no deeper than 8 cm (3 in) by the trunk and 10–12 cm (4–5 in) further out, so as not to hurt the roots. The pupae winter only 2–5 cm (1–2 in) deep.',
+      'When you cut the fruit open, a tunnel to an eaten core': 'Inside the cut fruit, a tunnel leading to an eaten core',
+      'For next year: in the UK, carrots sown after mid-May escape the first generation of the fly, and carrots dug before late August escape the second.':
+        'For next year: carrots sown after mid-May escape the first generation of the fly, and carrots dug before late August escape the second.',
+      'In the UK gardeners currently have no fungicide to use against blight.':
+        'Gardeners currently have no fungicide to use against blight.',
     },
     publishers: {},
   },

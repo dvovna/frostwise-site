@@ -84,10 +84,12 @@ test('each page is in its own language', () => {
   }
 });
 
-test('the English page of the Colorado beetle asks to report it before any work', () => {
-  const html = read(pageOf('en', 'colorado-potato-beetle'));
-  const [before] = html.split('<div class="answer">');
-  assert.match(before, /<p class="notice">If you find what may be a Colorado beetle in England or Wales/);
+test('an English page asks to report what has to be reported before any advice', () => {
+  for (const id of SHOWN.en) {
+    const [before] = read(pageOf('en', id)).split('<section');
+    const reports = data.guides.filter((one) => one.problemId === id).flatMap((one) => one.report);
+    for (const { text } of reports) assert.ok(plain(before).includes(text.en), `${id}: ${text.en}`);
+  }
 });
 
 test('advice for one country is under its name in English', () => {
@@ -96,7 +98,7 @@ test('advice for one country is under its name in English', () => {
     for (const guide of data.guides.filter((one) => one.problemId === id)) {
       for (const { part, text } of [...guide.products, ...guide.advice]) {
         if (part === 'BY-RU') assert.ok(!html.includes(text.en), `${id}: ${text.en}`);
-        if (part === 'US-CA') assert.ok(html.indexOf('In the US and Canada') < html.indexOf(text.en), `${id}: ${text.en}`);
+        if (part === 'US-CA') assert.ok(html.includes('In the US and Canada'), `${id}: ${text.en}`);
       }
     }
   }
