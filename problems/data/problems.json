@@ -1,0 +1,3772 @@
+{
+ "order": [
+  "late-blight",
+  "powdery-mildew",
+  "blossom-end-rot",
+  "colorado-potato-beetle",
+  "wireworms",
+  "mole-cricket",
+  "cabbage-caterpillars",
+  "onion-fly",
+  "carrot-fly",
+  "glasshouse-whitefly",
+  "cherry-fruit-fly",
+  "codling-moth"
+ ],
+ "problems": [
+  {
+   "id": "blossom-end-rot",
+   "name": {
+    "en": "Blossom end rot",
+    "ru": "Вершинная гниль"
+   },
+   "kind": "disorder"
+  },
+  {
+   "id": "cabbage-caterpillars",
+   "name": {
+    "en": "Cabbage caterpillars",
+    "ru": "Гусеницы на капусте"
+   },
+   "kind": "pest"
+  },
+  {
+   "id": "carrot-fly",
+   "name": {
+    "en": "Carrot fly",
+    "ru": "Морковная муха"
+   },
+   "kind": "pest"
+  },
+  {
+   "id": "cherry-fruit-fly",
+   "name": {
+    "en": "Cherry fruit fly",
+    "ru": "Вишнёвая муха"
+   },
+   "kind": "pest"
+  },
+  {
+   "id": "codling-moth",
+   "name": {
+    "en": "Codling moth",
+    "ru": "Яблонная плодожорка"
+   },
+   "kind": "pest"
+  },
+  {
+   "id": "colorado-potato-beetle",
+   "name": {
+    "en": "Colorado potato beetle",
+    "ru": "Колорадский жук"
+   },
+   "kind": "pest"
+  },
+  {
+   "id": "glasshouse-whitefly",
+   "name": {
+    "en": "Glasshouse whitefly",
+    "ru": "Тепличная белокрылка"
+   },
+   "kind": "pest"
+  },
+  {
+   "id": "late-blight",
+   "name": {
+    "en": "Late blight",
+    "ru": "Фитофтороз"
+   },
+   "kind": "disease"
+  },
+  {
+   "id": "mole-cricket",
+   "name": {
+    "en": "Mole cricket",
+    "ru": "Медведка"
+   },
+   "kind": "pest"
+  },
+  {
+   "id": "onion-fly",
+   "name": {
+    "en": "Onion fly",
+    "ru": "Луковая муха"
+   },
+   "kind": "pest"
+  },
+  {
+   "id": "powdery-mildew",
+   "name": {
+    "en": "Powdery mildew",
+    "ru": "Мучнистая роса"
+   },
+   "kind": "disease"
+  },
+  {
+   "id": "wireworms",
+   "name": {
+    "en": "Wireworms",
+    "ru": "Проволочник"
+   },
+   "kind": "pest"
+  }
+ ],
+ "guides": [
+  {
+   "problemId": "blossom-end-rot",
+   "crops": [
+    "tomato",
+    "sweet-pepper",
+    "hot-pepper",
+    "eggplant"
+   ],
+   "line": {
+    "en": "A dark patch at the end away from the stem",
+    "ru": "Тёмное пятно на конце плода, где был цветок",
+    "sourceIds": [
+     "umd-blossom-end-rot"
+    ]
+   },
+   "signs": [
+    {
+     "en": "A dark patch at the end where the flower was",
+     "ru": "Тёмное пятно на том конце, где был цветок",
+     "sourceIds": [
+      "umd-blossom-end-rot"
+     ]
+    },
+    {
+     "en": "The patch grows and sinks in, and the end of the fruit looks flat",
+     "ru": "Пятно растёт и вдавливается, конец плода выглядит приплюснутым",
+     "sourceIds": [
+      "rhs-blossom-end-rot"
+     ]
+    },
+    {
+     "en": "The patch may spread over the whole bottom of the fruit, which turns dark, shrunken and leathery",
+     "ru": "Пятно может разрастись на весь низ плода: он темнеет, сморщивается и становится кожистым",
+     "sourceIds": [
+      "umd-blossom-end-rot"
+     ]
+    },
+    {
+     "en": "The first fruits are often the ones affected",
+     "ru": "Часто страдают именно первые плоды",
+     "sourceIds": [
+      "umd-blossom-end-rot"
+     ]
+    }
+   ],
+   "ask": null,
+   "now": [
+    {
+     "id": "removeFruits",
+     "text": {
+      "en": "Take off the fruits with dark patches. They will not recover.",
+      "ru": "Снимите плоды с тёмными пятнами. Они уже не поправятся.",
+      "sourceIds": [
+       "umd-blossom-end-rot",
+       "rhs-blossom-end-rot"
+      ]
+     },
+     "task": {
+      "en": "Take off the fruits with dark patches",
+      "ru": "Снять плоды с тёмными пятнами"
+     },
+     "when": "today",
+     "growing": null
+    },
+    {
+     "id": "water",
+     "text": {
+      "en": "Keep the soil evenly moist, and do not let it dry out. If there is no rain, water at least once a week so that the water goes deep, and more often in the heat.",
+      "ru": "Следите, чтобы почва была равномерно влажной и не пересыхала. Если дождей нет, поливайте обильно, чтобы промокла вглубь, не реже раза в неделю, в жару чаще.",
+      "sourceIds": [
+       "umd-blossom-end-rot",
+       "rhs-blossom-end-rot",
+       "oregonstate-fs139-blossom-end-rot"
+      ]
+     },
+     "task": {
+      "en": "Water well if the soil is dry",
+      "ru": "Обильно полить, если почва сухая"
+     },
+     "when": "today",
+     "growing": null
+    },
+    {
+     "id": "mulch",
+     "text": {
+      "en": "Cover the soil around the plants with mulch.",
+      "ru": "Укройте почву вокруг растений мульчей.",
+      "sourceIds": [
+       "umd-blossom-end-rot"
+      ]
+     },
+     "task": {
+      "en": "Mulch around the plants",
+      "ru": "Замульчировать почву у растений"
+     },
+     "when": "today",
+     "growing": null
+    }
+   ],
+   "endsCrop": false,
+   "products": [],
+   "noProduct": [],
+   "advice": [
+    {
+     "text": {
+      "en": "The fruit lacks calcium. For calcium to reach it, the plant needs plenty of water. If the soil has enough of it, regular deep watering helps.",
+      "ru": "Плоду не хватает кальция. Чтобы кальций дошёл до плода, растению нужно много воды. Если в почве кальция достаточно, помогает регулярный обильный полив.",
+      "sourceIds": [
+       "umd-blossom-end-rot",
+       "rhs-blossom-end-rot"
+      ]
+     },
+     "part": null,
+     "northernMonths": false
+    },
+    {
+     "text": {
+      "en": "Plants in pots and growing bags are most at risk: water them more often.",
+      "ru": "Сильнее всего рискуют растения в горшках и мешках с грунтом: их поливайте чаще.",
+      "sourceIds": [
+       "rhs-blossom-end-rot"
+      ]
+     },
+     "part": null,
+     "northernMonths": false
+    },
+    {
+     "text": {
+      "en": "Avoid fertilizers high in nitrogen, such as urea.",
+      "ru": "Не вносите удобрения, в которых много азота, например мочевину.",
+      "sourceIds": [
+       "umd-blossom-end-rot"
+      ]
+     },
+     "part": null,
+     "northernMonths": false
+    },
+    {
+     "text": {
+      "en": "Sources disagree about spraying with calcium: some say it helps for a time, others that it does not work. Even watering matters more.",
+      "ru": "Об опрыскивании кальцием источники расходятся: одни пишут, что оно на время помогает, другие, что не действует. Важнее ровный полив.",
+      "sourceIds": [
+       "umd-blossom-end-rot",
+       "rhs-blossom-end-rot",
+       "by-autko-2012"
+      ]
+     },
+     "part": null,
+     "northernMonths": false
+    },
+    {
+     "text": {
+      "en": "For next year: check how acid the soil is. This problem is more common in acid soil.",
+      "ru": "На будущее: проверьте кислотность почвы. На кислой почве вершинная гниль бывает чаще.",
+      "sourceIds": [
+       "umd-blossom-end-rot"
+      ]
+     },
+     "part": null,
+     "northernMonths": false
+    }
+   ],
+   "report": [],
+   "heldIn": []
+  },
+  {
+   "problemId": "blossom-end-rot",
+   "crops": [
+    "zucchini",
+    "pumpkin",
+    "watermelon"
+   ],
+   "line": {
+    "en": "A dark patch at the end away from the stem",
+    "ru": "Тёмное пятно на конце плода, где был цветок",
+    "sourceIds": [
+     "umd-blossom-end-rot"
+    ]
+   },
+   "signs": [
+    {
+     "en": "A dark patch at the end where the flower was",
+     "ru": "Тёмное пятно на том конце, где был цветок",
+     "sourceIds": [
+      "umd-blossom-end-rot"
+     ]
+    },
+    {
+     "en": "The patch may spread over the whole bottom of the fruit, which turns dark, shrunken and leathery",
+     "ru": "Пятно может разрастись на весь низ плода: он темнеет, сморщивается и становится кожистым",
+     "sourceIds": [
+      "umd-blossom-end-rot"
+     ]
+    },
+    {
+     "en": "The first fruits are often the ones affected",
+     "ru": "Часто страдают именно первые плоды",
+     "sourceIds": [
+      "umd-blossom-end-rot"
+     ]
+    }
+   ],
+   "ask": null,
+   "now": [
+    {
+     "id": "removeFruits",
+     "text": {
+      "en": "Take off the fruits with dark patches.",
+      "ru": "Снимите плоды с тёмными пятнами.",
+      "sourceIds": [
+       "umd-blossom-end-rot"
+      ]
+     },
+     "task": {
+      "en": "Take off the fruits with dark patches",
+      "ru": "Снять плоды с тёмными пятнами"
+     },
+     "when": "today",
+     "growing": null
+    },
+    {
+     "id": "water",
+     "text": {
+      "en": "If there is no rain, water at least once a week so that the water goes deep.",
+      "ru": "Если дождей нет, поливайте обильно не реже раза в неделю, чтобы почва промокла вглубь.",
+      "sourceIds": [
+       "umd-blossom-end-rot"
+      ]
+     },
+     "task": {
+      "en": "Water well if the soil is dry",
+      "ru": "Обильно полить, если почва сухая"
+     },
+     "when": "today",
+     "growing": null
+    },
+    {
+     "id": "mulch",
+     "text": {
+      "en": "Cover the soil around the plants with mulch.",
+      "ru": "Укройте почву вокруг растений мульчей.",
+      "sourceIds": [
+       "umd-blossom-end-rot"
+      ]
+     },
+     "task": {
+      "en": "Mulch around the plants",
+      "ru": "Замульчировать почву у растений"
+     },
+     "when": "today",
+     "growing": null
+    }
+   ],
+   "endsCrop": false,
+   "products": [],
+   "noProduct": [],
+   "advice": [
+    {
+     "text": {
+      "en": "If the soil has enough calcium, regular deep watering helps.",
+      "ru": "Если в почве хватает кальция, помогает регулярный обильный полив.",
+      "sourceIds": [
+       "umd-blossom-end-rot"
+      ]
+     },
+     "part": null,
+     "northernMonths": false
+    },
+    {
+     "text": {
+      "en": "Avoid fertilizers high in nitrogen, such as urea.",
+      "ru": "Не вносите удобрения, в которых много азота, например мочевину.",
+      "sourceIds": [
+       "umd-blossom-end-rot"
+      ]
+     },
+     "part": null,
+     "northernMonths": false
+    },
+    {
+     "text": {
+      "en": "Spraying with calcium may help for a time, but regular watering matters more.",
+      "ru": "Опрыскивание кальцием может помочь на время, но важнее регулярный полив.",
+      "sourceIds": [
+       "umd-blossom-end-rot"
+      ]
+     },
+     "part": "US-CA",
+     "northernMonths": false
+    },
+    {
+     "text": {
+      "en": "For next year: check how acid the soil is. This problem is more common in acid soil.",
+      "ru": "На будущее: проверьте кислотность почвы. На кислой почве вершинная гниль бывает чаще.",
+      "sourceIds": [
+       "umd-blossom-end-rot"
+      ]
+     },
+     "part": null,
+     "northernMonths": false
+    }
+   ],
+   "report": [],
+   "heldIn": []
+  },
+  {
+   "problemId": "cabbage-caterpillars",
+   "crops": [
+    "cabbage",
+    "broccoli",
+    "cauliflower"
+   ],
+   "line": {
+    "en": "Large ragged holes in leaves, caterpillars on the plants",
+    "ru": "Большие рваные дыры в листьях, на растениях гусеницы",
+    "sourceIds": [
+     "umn-caterpillars-cole-crops"
+    ]
+   },
+   "signs": [
+    {
+     "en": "Large ragged holes in the leaves, with the big veins left",
+     "ru": "Большие рваные дыры в листьях, крупные жилки целы",
+     "sourceIds": [
+      "umn-caterpillars-cole-crops"
+     ]
+    },
+    {
+     "en": "Green caterpillars, some of them velvety with faint yellow stripes",
+     "ru": "Зелёные гусеницы, часть из них бархатистые, с бледно-жёлтыми полосками",
+     "sourceIds": [
+      "umn-caterpillars-cole-crops",
+      "usu-cabbage-in-the-garden",
+      "usu-broccoli-in-the-garden",
+      "usu-cauliflower-in-the-garden"
+     ]
+    },
+    {
+     "en": "See-through “windows” in the leaves, where only the upper skin is left",
+     "ru": "Прозрачные «окошки» в листьях: осталась только верхняя кожица",
+     "sourceIds": [
+      "umn-caterpillars-cole-crops"
+     ]
+    },
+    {
+     "en": "White butterflies with black spots on their wings",
+     "ru": "Белые бабочки с чёрными пятнами на крыльях",
+     "sourceIds": [
+      "umn-caterpillars-cole-crops"
+     ]
+    },
+    {
+     "en": "Caterpillars and their droppings inside the heads",
+     "ru": "Гусеницы и их помёт внутри кочанов и головок",
+     "sourceIds": [
+      "umn-caterpillars-cole-crops",
+      "usu-cabbage-in-the-garden",
+      "usu-broccoli-in-the-garden",
+      "usu-cauliflower-in-the-garden",
+      "by-autko-2012"
+     ]
+    }
+   ],
+   "ask": null,
+   "now": [
+    {
+     "id": "pick",
+     "text": {
+      "en": "Look at both sides of the leaves. Pick off the caterpillars and drop them into a bucket of soapy water.",
+      "ru": "Осмотрите листья с обеих сторон. Соберите гусениц в ведро с мыльной водой.",
+      "sourceIds": [
+       "umn-caterpillars-cole-crops"
+      ]
+     },
+     "task": {
+      "en": "Pick off cabbage caterpillars",
+      "ru": "Собрать гусениц с капусты"
+     },
+     "when": "today",
+     "growing": null
+    }
+   ],
+   "endsCrop": false,
+   "products": [
+    {
+     "part": "US-CA",
+     "text": {
+      "en": "Use an insecticide approved for this crop and follow its label. The best time is while the caterpillars are still small.",
+      "ru": "Обработайте средством от насекомых, разрешённым для этой культуры. Как применять, написано на этикетке. Лучше всего это делать, пока гусеницы ещё мелкие.",
+      "sourceIds": [
+       "usu-cabbage-in-the-garden",
+       "usu-broccoli-in-the-garden",
+       "usu-cauliflower-in-the-garden",
+       "umn-caterpillars-cole-crops"
+      ]
+     },
+     "task": {
+      "en": "Treat for cabbage caterpillars",
+      "ru": "Обработать капусту от гусениц"
+     }
+    }
+   ],
+   "noProduct": [],
+   "advice": [
+    {
+     "text": {
+      "en": "From planting on, check the plants at least once a week, and more often as the season goes on.",
+      "ru": "Осматривайте растения с самой посадки хотя бы раз в неделю, а по ходу сезона чаще.",
+      "sourceIds": [
+       "umn-caterpillars-cole-crops",
+       "agvic-diamondback-moth"
+      ]
+     },
+     "part": null,
+     "northernMonths": false
+    },
+    {
+     "text": {
+      "en": "Seedlings and newly planted plants suffer most. Older plants can lose some of their leaves with little effect on the crop, but not more than 30%.",
+      "ru": "Сильнее всего страдают всходы и недавно высаженная рассада. Взрослые растения могут потерять часть листьев почти без ущерба для урожая, но не больше 30%.",
+      "sourceIds": [
+       "umn-caterpillars-cole-crops"
+      ]
+     },
+     "part": null,
+     "northernMonths": false
+    },
+    {
+     "text": {
+      "en": "For next year: start with clean, healthy seedlings. Cover the plants with insect-proof mesh, fleece or row cover as soon as you sow or plant out, so that butterflies and moths cannot lay eggs on them.",
+      "ru": "На будущее: сажайте чистую, здоровую рассаду. Сразу после посева или высадки накройте растения сеткой от насекомых или укрывным материалом, чтобы бабочки не отложили на них яйца.",
+      "sourceIds": [
+       "agvic-diamondback-moth",
+       "umn-caterpillars-cole-crops",
+       "rhs-cabbages"
+      ]
+     },
+     "part": null,
+     "northernMonths": false
+    },
+    {
+     "text": {
+      "en": "After the harvest, destroy what is left of the plants at once: some of the pests may survive the winter there. Pull out weeds of the cabbage family too, such as wild mustard and shepherd’s purse.",
+      "ru": "После уборки сразу уничтожьте остатки растений: в них часть вредителей может перезимовать. Удаляйте и сорняки из семейства капустных, например дикую горчицу и пастушью сумку.",
+      "sourceIds": [
+       "umn-caterpillars-cole-crops",
+       "agvic-diamondback-moth"
+      ]
+     },
+     "part": null,
+     "northernMonths": false
+    },
+    {
+     "text": {
+      "en": "One of these pests, the diamondback moth, has become resistant to many insecticides. Chemicals alone will not solve the problem.",
+      "ru": "Один из этих вредителей, капустная моль, стал устойчив ко многим средствам от насекомых. Одной химией с ним не справиться.",
+      "sourceIds": [
+       "agvic-diamondback-moth"
+      ]
+     },
+     "part": "AU",
+     "northernMonths": false
+    }
+   ],
+   "report": [],
+   "heldIn": []
+  },
+  {
+   "problemId": "cabbage-caterpillars",
+   "crops": [
+    "kale",
+    "kohlrabi"
+   ],
+   "line": {
+    "en": "Large ragged holes in leaves, caterpillars on the plants",
+    "ru": "Большие рваные дыры в листьях, на растениях гусеницы",
+    "sourceIds": [
+     "umn-caterpillars-cole-crops"
+    ]
+   },
+   "signs": [
+    {
+     "en": "Large ragged holes in the leaves, with the big veins left",
+     "ru": "Большие рваные дыры в листьях, крупные жилки целы",
+     "sourceIds": [
+      "umn-caterpillars-cole-crops"
+     ]
+    },
+    {
+     "en": "Green caterpillars, some of them velvety with faint yellow stripes",
+     "ru": "Зелёные гусеницы, часть из них бархатистые, с бледно-жёлтыми полосками",
+     "sourceIds": [
+      "umn-caterpillars-cole-crops",
+      "usu-kale-in-the-garden",
+      "usu-kohlrabi-in-the-garden"
+     ]
+    },
+    {
+     "en": "See-through “windows” in the leaves, where only the upper skin is left",
+     "ru": "Прозрачные «окошки» в листьях: осталась только верхняя кожица",
+     "sourceIds": [
+      "umn-caterpillars-cole-crops"
+     ]
+    },
+    {
+     "en": "White butterflies with black spots on their wings",
+     "ru": "Белые бабочки с чёрными пятнами на крыльях",
+     "sourceIds": [
+      "umn-caterpillars-cole-crops"
+     ]
+    }
+   ],
+   "ask": null,
+   "now": [
+    {
+     "id": "pick",
+     "text": {
+      "en": "Look at both sides of the leaves. Pick off the caterpillars and drop them into a bucket of soapy water.",
+      "ru": "Осмотрите листья с обеих сторон. Соберите гусениц в ведро с мыльной водой.",
+      "sourceIds": [
+       "umn-caterpillars-cole-crops"
+      ]
+     },
+     "task": {
+      "en": "Pick off cabbage caterpillars",
+      "ru": "Собрать гусениц с капусты"
+     },
+     "when": "today",
+     "growing": null
+    }
+   ],
+   "endsCrop": false,
+   "products": [
+    {
+     "part": "US-CA",
+     "text": {
+      "en": "Use an insecticide approved for this crop and follow its label. The best time is while the caterpillars are still small.",
+      "ru": "Обработайте средством от насекомых, разрешённым для этой культуры. Как применять, написано на этикетке. Лучше всего это делать, пока гусеницы ещё мелкие.",
+      "sourceIds": [
+       "usu-kale-in-the-garden",
+       "usu-kohlrabi-in-the-garden",
+       "umn-caterpillars-cole-crops"
+      ]
+     },
+     "task": {
+      "en": "Treat for cabbage caterpillars",
+      "ru": "Обработать капусту от гусениц"
+     }
+    }
+   ],
+   "noProduct": [],
+   "advice": [
+    {
+     "text": {
+      "en": "From planting on, check the plants at least once a week, and more often as the season goes on.",
+      "ru": "Осматривайте растения с самой посадки хотя бы раз в неделю, а по ходу сезона чаще.",
+      "sourceIds": [
+       "umn-caterpillars-cole-crops",
+       "agvic-diamondback-moth",
+       "rhs-kohl-rabi"
+      ]
+     },
+     "part": null,
+     "northernMonths": false
+    },
+    {
+     "text": {
+      "en": "Seedlings and newly planted plants suffer most. Older plants can lose some of their leaves with little effect on the crop, but not more than 30%.",
+      "ru": "Сильнее всего страдают всходы и недавно высаженная рассада. Взрослые растения могут потерять часть листьев почти без ущерба для урожая, но не больше 30%.",
+      "sourceIds": [
+       "umn-caterpillars-cole-crops"
+      ]
+     },
+     "part": null,
+     "northernMonths": false
+    },
+    {
+     "text": {
+      "en": "For next year: start with clean, healthy seedlings. Cover the plants with insect-proof mesh, fleece or row cover as soon as you sow or plant out, so that butterflies and moths cannot lay eggs on them.",
+      "ru": "На будущее: сажайте чистую, здоровую рассаду. Сразу после посева или высадки накройте растения сеткой от насекомых или укрывным материалом, чтобы бабочки не отложили на них яйца.",
+      "sourceIds": [
+       "agvic-diamondback-moth",
+       "umn-caterpillars-cole-crops",
+       "rhs-kohl-rabi"
+      ]
+     },
+     "part": null,
+     "northernMonths": false
+    },
+    {
+     "text": {
+      "en": "After the harvest, destroy what is left of the plants at once: some of the pests may survive the winter there. Pull out weeds of the cabbage family too, such as wild mustard and shepherd’s purse.",
+      "ru": "После уборки сразу уничтожьте остатки растений: в них часть вредителей может перезимовать. Удаляйте и сорняки из семейства капустных, например дикую горчицу и пастушью сумку.",
+      "sourceIds": [
+       "umn-caterpillars-cole-crops",
+       "agvic-diamondback-moth"
+      ]
+     },
+     "part": null,
+     "northernMonths": false
+    },
+    {
+     "text": {
+      "en": "One of these pests, the diamondback moth, has become resistant to many insecticides. Chemicals alone will not solve the problem.",
+      "ru": "Один из этих вредителей, капустная моль, стал устойчив ко многим средствам от насекомых. Одной химией с ним не справиться.",
+      "sourceIds": [
+       "agvic-diamondback-moth"
+      ]
+     },
+     "part": "AU",
+     "northernMonths": false
+    }
+   ],
+   "report": [],
+   "heldIn": []
+  },
+  {
+   "problemId": "carrot-fly",
+   "crops": [
+    "carrot"
+   ],
+   "line": {
+    "en": "Rusty tunnels and small white maggots in the roots",
+    "ru": "Ржавые ходы и мелкие белые личинки в корнеплодах",
+    "sourceIds": [
+     "zr-carrot-fly-olgovskoe-2025",
+     "usu-carrots-in-the-garden"
+    ]
+   },
+   "signs": [
+    {
+     "en": "Small white maggots inside the roots",
+     "ru": "Мелкие белые личинки внутри корнеплодов",
+     "sourceIds": [
+      "usu-carrots-in-the-garden"
+     ]
+    },
+    {
+     "en": "Rust-coloured tunnels and holes in the roots, which may then rot",
+     "ru": "Ржавые ходы и дыры в корнеплодах, которые потом могут загнить",
+     "sourceIds": [
+      "zr-carrot-fly-olgovskoe-2025",
+      "rhs-carrots"
+     ]
+    },
+    {
+     "en": "Leaves turn reddish purple, then yellow, and dry up",
+     "ru": "Листья становятся красновато-фиолетовыми, потом желтеют и сохнут",
+     "sourceIds": [
+      "zr-carrot-fly-olgovskoe-2025"
+     ]
+    }
+   ],
+   "ask": null,
+   "now": [],
+   "endsCrop": false,
+   "products": [],
+   "noProduct": [],
+   "advice": [
+    {
+     "text": {
+      "en": "In storage the maggots crawl from one carrot to another, so keep damaged carrots away from sound ones.",
+      "ru": "При хранении личинки переползают из одной моркови в другую, поэтому не кладите повреждённую морковь к здоровой.",
+      "sourceIds": [
+       "zr-carrot-fly-olgovskoe-2025"
+      ]
+     },
+     "part": null,
+     "northernMonths": false
+    },
+    {
+     "text": {
+      "en": "When you weed, try not to touch the leaves: their smell attracts the fly.",
+      "ru": "Когда пропалываете, старайтесь не задевать ботву: её запах привлекает муху.",
+      "sourceIds": [
+       "rhs-carrots"
+      ]
+     },
+     "part": null,
+     "northernMonths": false
+    },
+    {
+     "text": {
+      "en": "For next year: sow carrots where none have grown recently. As soon as the seedlings come up, cover the whole crop with insect-proof mesh: this is the best protection.",
+      "ru": "На будущее: сейте морковь там, где её недавно не было. Как только появятся всходы, полностью накройте посевы сеткой от насекомых: она бережёт морковь лучше всего.",
+      "sourceIds": [
+       "rhs-carrots",
+       "usu-carrots-in-the-garden"
+      ]
+     },
+     "part": null,
+     "northernMonths": false
+    },
+    {
+     "text": {
+      "en": "For next year: in the UK, carrots sown after mid-May escape the first generation of the fly, and carrots dug before late August escape the second.",
+      "ru": "На будущее: в Великобритании морковь, посеянная после середины мая, уходит от первого поколения мухи, а выкопанная до конца августа — от второго.",
+      "sourceIds": [
+       "rhs-carrots"
+      ]
+     },
+     "part": "GB",
+     "northernMonths": true
+    },
+    {
+     "text": {
+      "en": "For next year: instead of a cover, you can use a soil insecticide when you sow. Choose one approved for carrots and follow its label.",
+      "ru": "На будущее: вместо укрытия можно при посеве внести в почву средство от насекомых. Выбирайте разрешённое для моркови. Как применять, написано на этикетке.",
+      "sourceIds": [
+       "usu-carrots-in-the-garden"
+      ]
+     },
+     "part": "US-CA",
+     "northernMonths": false
+    }
+   ],
+   "report": [],
+   "heldIn": []
+  },
+  {
+   "problemId": "cherry-fruit-fly",
+   "crops": [
+    "sweet-cherry",
+    "cherry"
+   ],
+   "line": {
+    "en": "A white maggot in the flesh by the stone",
+    "ru": "В мякоти у косточки белая личинка",
+    "sourceIds": [
+     "usu-backyard-cherry-pests",
+     "bgsha-kozlov-entomology-2023"
+    ]
+   },
+   "signs": [
+    {
+     "en": "White maggots in the flesh around the stone",
+     "ru": "В мякоти вокруг косточки белые личинки",
+     "sourceIds": [
+      "usu-backyard-cherry-pests",
+      "bgsha-kozlov-entomology-2023"
+     ]
+    },
+    {
+     "en": "Dents in the fruit, and the flesh under them is soft",
+     "ru": "На ягодах вмятины, мякоть под ними мягкая",
+     "sourceIds": [
+      "bgsha-kozlov-entomology-2023"
+     ]
+    },
+    {
+     "en": "Damaged fruit rots and falls",
+     "ru": "Повреждённые ягоды загнивают и опадают",
+     "sourceIds": [
+      "bgsha-kozlov-entomology-2023"
+     ]
+    }
+   ],
+   "ask": null,
+   "now": [
+    {
+     "id": "pick",
+     "text": {
+      "en": "Pick all the cherries quickly, and leave none on the tree.",
+      "ru": "Соберите все ягоды быстро и не оставляйте их на дереве.",
+      "sourceIds": [
+       "bgsha-kozlov-entomology-2023"
+      ]
+     },
+     "task": {
+      "en": "Pick all the cherries",
+      "ru": "Собрать все ягоды"
+     },
+     "when": "today",
+     "growing": null,
+     "ofFruit": true
+    }
+   ],
+   "endsCrop": false,
+   "products": [],
+   "noProduct": [],
+   "advice": [
+    {
+     "text": {
+      "en": "Damage differs a lot from year to year. If it is slight, it may be easier to accept some loss than to try to prevent it.",
+      "ru": "Вред от мухи год от года очень разный. Если он невелик, бывает проще смириться с потерей части ягод, чем пытаться её предотвратить.",
+      "sourceIds": [
+       "isu-cherries"
+      ]
+     },
+     "part": null,
+     "northernMonths": false
+    },
+    {
+     "text": {
+      "en": "For next year: loosen the soil under the tree in autumn or early spring, no deeper than 8 cm (3 in) by the trunk and 10–12 cm (4–5 in) further out, so as not to hurt the roots. The pupae winter only 2–5 cm deep.",
+      "ru": "На будущее: осенью или ранней весной взрыхлите почву под деревом: у ствола не глубже 8 см, дальше от него на 10–12 см, чтобы не повредить корни. Куколки зимуют на глубине 2–5 см.",
+      "sourceIds": [
+       "bgsha-kozlov-entomology-2023",
+       "belsad-cherry-home"
+      ]
+     },
+     "part": null,
+     "northernMonths": false
+    },
+    {
+     "text": {
+      "en": "For a new tree choose an early variety: middle and late ones suffer more.",
+      "ru": "Для нового дерева выбирайте ранний сорт: средние и поздние страдают сильнее.",
+      "sourceIds": [
+       "bgsha-kozlov-entomology-2023"
+      ]
+     },
+     "part": null,
+     "northernMonths": false
+    },
+    {
+     "text": {
+      "en": "For next year: use an insecticide approved for cherries when the fruits on the sunniest side begin to blush. Follow its label.",
+      "ru": "На будущее: когда ягоды на самой солнечной стороне начнут розоветь, обработайте дерево средством от насекомых, разрешённым для этой культуры. Как применять, написано на этикетке.",
+      "sourceIds": [
+       "usu-backyard-cherry-pests"
+      ]
+     },
+     "part": "US-CA",
+     "northernMonths": false
+    },
+    {
+     "text": {
+      "en": "For next year: hang yellow sticky traps in the tree in early May. They show when the flies appear. One treatment may not be enough.",
+      "ru": "На будущее: в начале мая повесьте на дерево жёлтые клеевые ловушки. Они покажут, когда появились мухи. Одной обработки может не хватить.",
+      "sourceIds": [
+       "isu-cherries"
+      ]
+     },
+     "part": "US-CA",
+     "northernMonths": true
+    },
+    {
+     "text": {
+      "en": "For next year: the first flies come out as the fruit sets. Treat the tree soon after, when many of them are about. Use an insecticide approved for this crop and follow its label.",
+      "ru": "На будущее: первые мухи вылетают, когда образуются завязи. Обработайте дерево вскоре после этого, в начале массового лёта. Используйте средство от насекомых, разрешённое для этой культуры. Как применять, написано на этикетке.",
+      "sourceIds": [
+       "bgsha-kozlov-entomology-2023"
+      ]
+     },
+     "part": "BY-RU",
+     "northernMonths": false
+    }
+   ],
+   "report": [],
+   "heldIn": [
+    "GB",
+    "AU"
+   ]
+  },
+  {
+   "problemId": "codling-moth",
+   "crops": [
+    "apple",
+    "pear"
+   ],
+   "line": {
+    "en": "A hole with brown crumbs, a tunnel to the core",
+    "ru": "Дырка с бурой трухой и ход до сердцевины",
+    "sourceIds": [
+     "dpird-codling-moth",
+     "nswdpird-codling-moth",
+     "rhs-codling-moth"
+    ]
+   },
+   "signs": [
+    {
+     "en": "One or more holes in the fruit, plugged with reddish-brown droppings",
+     "ru": "В плоде одна или несколько дырок, забитых красновато-бурой трухой",
+     "sourceIds": [
+      "dpird-codling-moth",
+      "nswdpird-codling-moth"
+     ]
+    },
+    {
+     "en": "When you cut the fruit open, a tunnel to an eaten core",
+     "ru": "Если разрезать плод, видны ход и изъеденная сердцевина",
+     "sourceIds": [
+      "rhs-codling-moth"
+     ]
+    },
+    {
+     "en": "Sometimes a small white caterpillar with a brown head near the core",
+     "ru": "У сердцевины иногда есть мелкая белая гусеница с коричневой головой",
+     "sourceIds": [
+      "rhs-codling-moth"
+     ]
+    },
+    {
+     "en": "Damaged fruits ripen and drop early",
+     "ru": "Повреждённые плоды рано созревают и опадают",
+     "sourceIds": [
+      "rhs-codling-moth"
+     ]
+    }
+   ],
+   "ask": null,
+   "now": [
+    {
+     "id": "gather",
+     "text": {
+      "en": "Where you can, remove all wormy fruit from the tree and the ground. Burn it or feed it to chickens.",
+      "ru": "По возможности уберите все червивые плоды с дерева и с земли. Сожгите их или скормите курам.",
+      "sourceIds": [
+       "nswdpird-codling-moth",
+       "pirsa-codling-moth",
+       "usu-backyard-pear-pests",
+       "isu-apple-pests"
+      ]
+     },
+     "task": {
+      "en": "Remove fruit with codling moth",
+      "ru": "Убрать плоды с плодожоркой"
+     },
+     "when": "today",
+     "growing": null
+    }
+   ],
+   "endsCrop": false,
+   "products": [],
+   "noProduct": [],
+   "advice": [
+    {
+     "text": {
+      "en": "Often only a small part of the fruit is affected. If you can, put up with that.",
+      "ru": "Часто поражена лишь небольшая часть плодов. С этим можно и смириться.",
+      "sourceIds": [
+       "rhs-codling-moth"
+      ]
+     },
+     "part": "GB",
+     "northernMonths": false
+    },
+    {
+     "text": {
+      "en": "For next year: scrape loose bark off the tree, as caterpillars winter under it. Wrap bands of corrugated cardboard around the trunk and large branches. Take them off and burn them every 3 weeks: if this is not done properly, more caterpillars can survive.",
+      "ru": "На будущее: соскребите с дерева отставшую кору, под ней зимуют гусеницы. Оберните ствол и толстые ветки поясами из гофрированного картона. Каждые 3 недели снимайте их и сжигайте: если делать это неправильно, гусениц может выжить даже больше.",
+      "sourceIds": [
+       "nswdpird-codling-moth",
+       "agvic-codling-moth",
+       "pirsa-codling-moth"
+      ]
+     },
+     "part": null,
+     "northernMonths": false
+    },
+    {
+     "text": {
+      "en": "For next year: hang a pheromone trap for codling moth in the tree in spring. It shows when the moths fly, but is rarely enough alone. On a tree that stands apart it may also reduce the number of eggs.",
+      "ru": "На будущее: весной повесьте на дерево феромонную ловушку для плодожорки. Она покажет, когда летают бабочки, но одной её обычно мало. На дереве, которое стоит отдельно, яиц из-за неё может стать меньше.",
+      "sourceIds": [
+       "rhs-codling-moth"
+      ]
+     },
+     "part": null,
+     "northernMonths": false
+    },
+    {
+     "text": {
+      "en": "For next year: thin the young fruit and put bags on the rest.",
+      "ru": "На будущее: проредите завязи, а на оставшиеся плоды наденьте мешочки.",
+      "sourceIds": [
+       "usu-backyard-pear-pests"
+      ]
+     },
+     "part": null,
+     "northernMonths": false
+    },
+    {
+     "text": {
+      "en": "For next year: insecticide sprays have to be timed accurately to work well. In the US, ask your county Extension office when codling moth is active near you and what to use.",
+      "ru": "На будущее: чтобы обработки от насекомых помогли, нужно точно выбрать срок. В США спросите в окружной службе Extension, когда плодожорка активна в вашей местности и чем обрабатывать.",
+      "sourceIds": [
+       "usu-backyard-pear-pests"
+      ]
+     },
+     "part": "US-CA",
+     "northernMonths": false
+    },
+    {
+     "text": {
+      "en": "For next year: nematodes, tiny worms sold by mail order, may help somewhat. Spray them on the trunk, the branches and the soil under the branches in autumn, when the caterpillars have left the fruit. They do not stop moths that fly in from nearby gardens the year after.",
+      "ru": "На будущее: отчасти могут помочь нематоды, крошечные черви, которых продают по почте. Осенью, когда гусеницы уйдут из плодов, опрыскайте ими ствол, ветки и почву под ветками. От бабочек, которые на следующий год прилетят из соседних садов, они не защитят.",
+      "sourceIds": [
+       "rhs-codling-moth"
+      ]
+     },
+     "part": "GB",
+     "northernMonths": false
+    }
+   ],
+   "report": [
+    {
+     "place": "AU-WA",
+     "text": {
+      "en": "Codling moth is not known in Western Australia. If you find or suspect it, you must report it to the state agriculture department, DPIRD: through its MyPestGuide Reporter app or its Pest and Disease Information Service.",
+      "ru": "В Западной Австралии яблонной плодожорки, насколько известно, нет. Если вы её нашли или заподозрили, об этом обязательно нужно сообщить в департамент штата DPIRD: через его приложение MyPestGuide Reporter или в его службу информации о вредителях и болезнях.",
+      "sourceIds": [
+       "dpird-codling-moth"
+      ]
+     },
+     "task": {
+      "en": "Report suspected codling moth",
+      "ru": "Сообщить о яблонной плодожорке"
+     }
+    }
+   ],
+   "heldIn": []
+  },
+  {
+   "problemId": "colorado-potato-beetle",
+   "crops": [
+    "eggplant"
+   ],
+   "line": {
+    "en": "Striped beetles, eaten leaves",
+    "ru": "Полосатые жуки, листья объедены",
+    "sourceIds": [
+     "umn-colorado-potato-beetle"
+    ]
+   },
+   "signs": [
+    {
+     "en": "Yellowish beetles with 10 black stripes",
+     "ru": "Жуки желтоватые, с 10 чёрными полосами",
+     "sourceIds": [
+      "umn-colorado-potato-beetle",
+      "apha-colorado-beetle-2025"
+     ]
+    },
+    {
+     "en": "Clusters of bright yellow-orange eggs on the undersides of leaves",
+     "ru": "Кучки ярких жёлто-оранжевых яиц на нижней стороне листьев",
+     "sourceIds": [
+      "umn-colorado-potato-beetle"
+     ]
+    },
+    {
+     "en": "Older larvae are pink with black heads",
+     "ru": "Подросшие личинки розовые, с чёрной головой",
+     "sourceIds": [
+      "umn-colorado-potato-beetle"
+     ]
+    },
+    {
+     "en": "Leaves eaten, sometimes completely",
+     "ru": "Листья объедены, иногда полностью",
+     "sourceIds": [
+      "umn-colorado-potato-beetle",
+      "umn-eggplant"
+     ]
+    }
+   ],
+   "ask": null,
+   "now": [
+    {
+     "id": "pick",
+     "text": {
+      "en": "Pick off beetles and larvae into a bucket of soapy water. Crush the eggs on the undersides of the leaves. In a small garden this can be effective.",
+      "ru": "Соберите жуков и личинок в ведро с мыльной водой. Яйца на нижней стороне листьев раздавите. На небольшом участке это может хорошо помочь.",
+      "sourceIds": [
+       "umn-colorado-potato-beetle"
+      ]
+     },
+     "task": {
+      "en": "Pick off Colorado potato beetles",
+      "ru": "Собрать колорадского жука"
+     },
+     "when": "today",
+     "growing": null
+    }
+   ],
+   "endsCrop": false,
+   "products": [],
+   "noProduct": [],
+   "advice": [
+    {
+     "text": {
+      "en": "Many insecticides no longer work on this beetle.",
+      "ru": "Многие средства от насекомых на этого жука уже не действуют.",
+      "sourceIds": [
+       "umn-colorado-potato-beetle"
+      ]
+     },
+     "part": null,
+     "northernMonths": false
+    },
+    {
+     "text": {
+      "en": "Pull out nightshade and ground cherry growing as weeds nearby: the beetles can feed on them too.",
+      "ru": "Удалите растущие рядом сорняки: паслён и дикий физалис. Жуки могут кормиться и на них.",
+      "sourceIds": [
+       "umn-colorado-potato-beetle"
+      ]
+     },
+     "part": null,
+     "northernMonths": false
+    },
+    {
+     "text": {
+      "en": "For next year: start picking early. It works best when the beetles have just come out after winter.",
+      "ru": "На будущее: начинайте собирать жуков рано. Лучше всего это помогает, когда они только вышли после зимовки.",
+      "sourceIds": [
+       "umn-colorado-potato-beetle"
+      ]
+     },
+     "part": null,
+     "northernMonths": false
+    },
+    {
+     "text": {
+      "en": "For next year: cover the plants with fleece or row cover before you see any beetles. This works if you plant them in a different spot from last year. Take the cover off when it gets warm and humid, because it then encourages disease.",
+      "ru": "На будущее: накройте растения укрывным материалом, пока жуков ещё нет. Это помогает, если сажать не там, где в прошлом году. Когда станет тепло и влажно, укрытие снимите: под ним растения чаще болеют.",
+      "sourceIds": [
+       "umn-colorado-potato-beetle"
+      ]
+     },
+     "part": null,
+     "northernMonths": false
+    }
+   ],
+   "report": [
+    {
+     "place": "GB",
+     "text": {
+      "en": "If you find what may be a Colorado beetle in England or Wales, do not let it go. Catch it in a closed container and report it to the plant health agency, APHA, as soon as you can: 0300 1000 313 or planthealth.info@apha.gov.uk. Send a photo and say where you found it.",
+      "ru": "Если в Англии или Уэльсе вы нашли жука, похожего на колорадского, не отпускайте его. Поймайте его в закрытую ёмкость и как можно скорее сообщите в службу защиты растений APHA: 0300 1000 313 или planthealth.info@apha.gov.uk. Пришлите фотографию и укажите, где нашли.",
+      "sourceIds": [
+       "apha-colorado-beetle-2025"
+      ]
+     },
+     "task": {
+      "en": "Report a Colorado potato beetle",
+      "ru": "Сообщить о колорадском жуке"
+     }
+    }
+   ],
+   "heldIn": [
+    "AU"
+   ]
+  },
+  {
+   "problemId": "colorado-potato-beetle",
+   "crops": [
+    "potato"
+   ],
+   "line": {
+    "en": "Striped beetles, eaten leaves",
+    "ru": "Полосатые жуки, листья объедены",
+    "sourceIds": [
+     "umn-colorado-potato-beetle"
+    ]
+   },
+   "signs": [
+    {
+     "en": "Yellowish beetles with 10 black stripes",
+     "ru": "Жуки желтоватые, с 10 чёрными полосами",
+     "sourceIds": [
+      "umn-colorado-potato-beetle",
+      "apha-colorado-beetle-2025"
+     ]
+    },
+    {
+     "en": "Clusters of bright yellow-orange eggs on the undersides of leaves",
+     "ru": "Кучки ярких жёлто-оранжевых яиц на нижней стороне листьев",
+     "sourceIds": [
+      "umn-colorado-potato-beetle"
+     ]
+    },
+    {
+     "en": "Larvae with black heads, brick red when young, then pink",
+     "ru": "Личинки с чёрной головой: молодые кирпично-красные, потом розовые",
+     "sourceIds": [
+      "umn-colorado-potato-beetle"
+     ]
+    },
+    {
+     "en": "Leaves eaten, sometimes completely",
+     "ru": "Листья объедены, иногда полностью",
+     "sourceIds": [
+      "umn-colorado-potato-beetle"
+     ]
+    }
+   ],
+   "ask": null,
+   "now": [
+    {
+     "id": "pick",
+     "text": {
+      "en": "Pick off beetles and larvae into a bucket of soapy water. Crush the eggs on the undersides of the leaves. In a small garden this can be effective.",
+      "ru": "Соберите жуков и личинок в ведро с мыльной водой. Яйца на нижней стороне листьев раздавите. На небольшом участке это может хорошо помочь.",
+      "sourceIds": [
+       "umn-colorado-potato-beetle"
+      ]
+     },
+     "task": {
+      "en": "Pick off Colorado potato beetles",
+      "ru": "Собрать колорадского жука"
+     },
+     "when": "today",
+     "growing": null
+    }
+   ],
+   "endsCrop": false,
+   "products": [
+    {
+     "part": "BY-RU",
+     "text": {
+      "en": "Use an insecticide approved for potatoes and follow its label.",
+      "ru": "Обработайте средством от насекомых, разрешённым для картофеля. Как применять, написано на этикетке.",
+      "sourceIds": [
+       "bsatu-lobunov-potato"
+      ]
+     },
+     "task": {
+      "en": "Treat for Colorado potato beetle",
+      "ru": "Обработать от колорадского жука"
+     }
+    }
+   ],
+   "noProduct": [],
+   "advice": [
+    {
+     "text": {
+      "en": "Many insecticides no longer work on this beetle.",
+      "ru": "Многие средства от насекомых на этого жука уже не действуют.",
+      "sourceIds": [
+       "umn-colorado-potato-beetle"
+      ]
+     },
+     "part": null,
+     "northernMonths": false
+    },
+    {
+     "text": {
+      "en": "Before flowering, potatoes can stand losing up to 30% of their leaves. When tubers begin to form, only 10%.",
+      "ru": "До цветения картофель выдерживает потерю до 30% листьев. Когда начинают завязываться клубни, только 10%.",
+      "sourceIds": [
+       "umn-colorado-potato-beetle"
+      ]
+     },
+     "part": null,
+     "northernMonths": false
+    },
+    {
+     "text": {
+      "en": "For next year: watch for the first beetles in spring. Picking them off works best then.",
+      "ru": "На будущее: высматривайте первых жуков весной. Собирать их лучше всего именно тогда.",
+      "sourceIds": [
+       "umn-colorado-potato-beetle"
+      ]
+     },
+     "part": null,
+     "northernMonths": false
+    },
+    {
+     "text": {
+      "en": "For next year: cover the rows with fleece or row cover before you see any beetles. This works if potatoes did not grow there last year. Take the cover off when it gets warm and humid, because it then encourages disease.",
+      "ru": "На будущее: накройте ряды укрывным материалом, пока жуков ещё нет. Это помогает, если в прошлом году картофель рос в другом месте. Когда станет тепло и влажно, укрытие снимите: под ним растения чаще болеют.",
+      "sourceIds": [
+       "umn-colorado-potato-beetle"
+      ]
+     },
+     "part": null,
+     "northernMonths": false
+    }
+   ],
+   "report": [
+    {
+     "place": "GB",
+     "text": {
+      "en": "If you find what may be a Colorado beetle in England or Wales, do not let it go. Catch it in a closed container and report it to the plant health agency, APHA, as soon as you can: 0300 1000 313 or planthealth.info@apha.gov.uk. Send a photo and say where you found it.",
+      "ru": "Если в Англии или Уэльсе вы нашли жука, похожего на колорадского, не отпускайте его. Поймайте его в закрытую ёмкость и как можно скорее сообщите в службу защиты растений APHA: 0300 1000 313 или planthealth.info@apha.gov.uk. Пришлите фотографию и укажите, где нашли.",
+      "sourceIds": [
+       "apha-colorado-beetle-2025"
+      ]
+     },
+     "task": {
+      "en": "Report a Colorado potato beetle",
+      "ru": "Сообщить о колорадском жуке"
+     }
+    }
+   ],
+   "heldIn": [
+    "AU"
+   ]
+  },
+  {
+   "problemId": "glasshouse-whitefly",
+   "crops": [
+    "cucumber",
+    "tomato",
+    "eggplant"
+   ],
+   "line": {
+    "en": "A cloud of tiny white insects when touched",
+    "ru": "Тронешь растение, и взлетают белые мошки",
+    "sourceIds": [
+     "rhs-glasshouse-whitefly"
+    ]
+   },
+   "signs": [
+    {
+     "en": "Small white insects fly up in a cloud when you touch the plant",
+     "ru": "Тронешь растение, и взлетает облако мелких белых насекомых",
+     "sourceIds": [
+      "rhs-glasshouse-whitefly"
+     ]
+    },
+    {
+     "en": "Sticky leaves, stems and fruits, with a black sooty coating on them",
+     "ru": "Листья, стебли и плоды липкие, на них чёрный сажистый налёт",
+     "sourceIds": [
+      "rhs-glasshouse-whitefly"
+     ]
+    },
+    {
+     "en": "The insects sit on the underside of the leaves",
+     "ru": "Насекомые сидят на нижней стороне листьев",
+     "sourceIds": [
+      "rhs-glasshouse-whitefly"
+     ]
+    },
+    {
+     "en": "Leaves get pale dots, then turn yellow",
+     "ru": "На листьях появляются светлые крапинки, потом листья желтеют",
+     "sourceIds": [
+      "umd-whiteflies-vegetables"
+     ]
+    }
+   ],
+   "ask": null,
+   "now": [
+    {
+     "id": "sticky",
+     "text": {
+      "en": "Hang yellow sticky sheets among the plants. They show how many whiteflies there are, but will not get rid of them. They catch useful insects too.",
+      "ru": "Повесьте среди растений жёлтые липкие ловушки. Они покажут, много ли белокрылки, но от неё не избавят. Попадаются на них и полезные насекомые.",
+      "sourceIds": [
+       "rhs-glasshouse-whitefly"
+      ]
+     },
+     "task": {
+      "en": "Hang yellow sticky sheets",
+      "ru": "Повесить жёлтые липкие ловушки"
+     },
+     "when": "today",
+     "growing": null
+    },
+    {
+     "id": "clear",
+     "text": {
+      "en": "Take the plants you do not need out of the greenhouse: whiteflies live on them too.",
+      "ru": "Уберите из теплицы лишние растения: белокрылка живёт и на них.",
+      "sourceIds": [
+       "rhs-glasshouse-whitefly"
+      ]
+     },
+     "task": {
+      "en": "Clear the greenhouse of extra plants",
+      "ru": "Убрать из теплицы лишние растения"
+     },
+     "when": "today",
+     "growing": "underCover"
+    }
+   ],
+   "endsCrop": false,
+   "products": [
+    {
+     "part": "US-CA",
+     "text": {
+      "en": "If there are many, spray the underside of the leaves with an insecticidal soap approved for the crop and follow its label. Repeat if needed. Do not spray in very hot weather or on weakened plants.",
+      "ru": "Если белокрылки много, опрыскайте листья снизу инсектицидным мылом, разрешённым для этой культуры. При необходимости повторите. Не опрыскивайте в сильную жару и не обрабатывайте ослабленные растения. Как применять, написано на этикетке.",
+      "sourceIds": [
+       "umd-whiteflies-vegetables"
+      ]
+     },
+     "task": {
+      "en": "Treat for whitefly",
+      "ru": "Обработать от белокрылки"
+     }
+    }
+   ],
+   "noProduct": [],
+   "advice": [
+    {
+     "text": {
+      "en": "Look over new plants before you bring them in: whiteflies often come with them.",
+      "ru": "Осматривайте новые растения, прежде чем занести их в теплицу: белокрылку часто приносят с ними.",
+      "sourceIds": [
+       "rhs-glasshouse-whitefly"
+      ]
+     },
+     "part": null,
+     "northernMonths": false,
+     "growing": "underCover"
+    },
+    {
+     "text": {
+      "en": "Clean the greenhouse in winter: fewer whiteflies will survive until spring.",
+      "ru": "Зимой вымойте и вычистите теплицу: перезимует меньше белокрылки.",
+      "sourceIds": [
+       "rhs-glasshouse-whitefly"
+      ]
+     },
+     "part": null,
+     "northernMonths": false,
+     "growing": "underCover"
+    },
+    {
+     "text": {
+      "en": "You can order Encarsia, tiny wasps that live on whiteflies. Let them out early, while there are few whiteflies: they do not work at once. Yellow sticky sheets catch them too.",
+      "ru": "Можно заказать энкарзию, крошечных наездников, которые живут за счёт белокрылки. Выпускайте их рано, пока её мало: сразу они не помогут. На жёлтые ловушки попадаются и они.",
+      "sourceIds": [
+       "rhs-glasshouse-whitefly"
+      ]
+     },
+     "part": "GB",
+     "northernMonths": false,
+     "growing": "underCover"
+    },
+    {
+     "text": {
+      "en": "Outdoors it is seldom a problem: it likes warmth.",
+      "ru": "В открытом грунте она вредит редко: ей нужно тепло.",
+      "sourceIds": [
+       "rhs-glasshouse-whitefly"
+      ]
+     },
+     "part": null,
+     "northernMonths": false,
+     "growing": "openGround"
+    },
+    {
+     "text": {
+      "en": "Whiteflies have many natural enemies, and an early outbreak may pass by itself.",
+      "ru": "У белокрылки много естественных врагов, и ранняя вспышка может пройти сама.",
+      "sourceIds": [
+       "umd-whiteflies-vegetables"
+      ]
+     },
+     "part": null,
+     "northernMonths": false,
+     "growing": "openGround"
+    }
+   ],
+   "report": [],
+   "heldIn": []
+  },
+  {
+   "problemId": "glasshouse-whitefly",
+   "crops": [
+    "sweet-pepper",
+    "hot-pepper",
+    "melon"
+   ],
+   "line": {
+    "en": "A cloud of tiny white insects when touched",
+    "ru": "Тронешь растение, и взлетают белые мошки",
+    "sourceIds": [
+     "rhs-glasshouse-whitefly"
+    ]
+   },
+   "signs": [
+    {
+     "en": "Small white insects fly up in a cloud when you touch the plant",
+     "ru": "Тронешь растение, и взлетает облако мелких белых насекомых",
+     "sourceIds": [
+      "rhs-glasshouse-whitefly"
+     ]
+    },
+    {
+     "en": "Sticky leaves, stems and fruits, with a black sooty coating on them",
+     "ru": "Листья, стебли и плоды липкие, на них чёрный сажистый налёт",
+     "sourceIds": [
+      "rhs-glasshouse-whitefly"
+     ]
+    },
+    {
+     "en": "The insects sit on the underside of the leaves",
+     "ru": "Насекомые сидят на нижней стороне листьев",
+     "sourceIds": [
+      "rhs-glasshouse-whitefly"
+     ]
+    }
+   ],
+   "ask": null,
+   "now": [
+    {
+     "id": "sticky",
+     "text": {
+      "en": "Hang yellow sticky sheets among the plants. They show how many whiteflies there are, but will not get rid of them. They catch useful insects too.",
+      "ru": "Повесьте среди растений жёлтые липкие ловушки. Они покажут, много ли белокрылки, но от неё не избавят. Попадаются на них и полезные насекомые.",
+      "sourceIds": [
+       "rhs-glasshouse-whitefly"
+      ]
+     },
+     "task": {
+      "en": "Hang yellow sticky sheets",
+      "ru": "Повесить жёлтые липкие ловушки"
+     },
+     "when": "today",
+     "growing": null
+    },
+    {
+     "id": "clear",
+     "text": {
+      "en": "Take the plants you do not need out of the greenhouse: whiteflies live on them too.",
+      "ru": "Уберите из теплицы лишние растения: белокрылка живёт и на них.",
+      "sourceIds": [
+       "rhs-glasshouse-whitefly"
+      ]
+     },
+     "task": {
+      "en": "Clear the greenhouse of extra plants",
+      "ru": "Убрать из теплицы лишние растения"
+     },
+     "when": "today",
+     "growing": "underCover"
+    }
+   ],
+   "endsCrop": false,
+   "products": [],
+   "noProduct": [],
+   "advice": [
+    {
+     "text": {
+      "en": "Look over new plants before you bring them in: whiteflies often come with them.",
+      "ru": "Осматривайте новые растения, прежде чем занести их в теплицу: белокрылку часто приносят с ними.",
+      "sourceIds": [
+       "rhs-glasshouse-whitefly"
+      ]
+     },
+     "part": null,
+     "northernMonths": false,
+     "growing": "underCover"
+    },
+    {
+     "text": {
+      "en": "Clean the greenhouse in winter: fewer whiteflies will survive until spring.",
+      "ru": "Зимой вымойте и вычистите теплицу: перезимует меньше белокрылки.",
+      "sourceIds": [
+       "rhs-glasshouse-whitefly"
+      ]
+     },
+     "part": null,
+     "northernMonths": false,
+     "growing": "underCover"
+    },
+    {
+     "text": {
+      "en": "You can order Encarsia, tiny wasps that live on whiteflies. Let them out early, while there are few whiteflies: they do not work at once. Yellow sticky sheets catch them too.",
+      "ru": "Можно заказать энкарзию, крошечных наездников, которые живут за счёт белокрылки. Выпускайте их рано, пока её мало: сразу они не помогут. На жёлтые ловушки попадаются и они.",
+      "sourceIds": [
+       "rhs-glasshouse-whitefly"
+      ]
+     },
+     "part": "GB",
+     "northernMonths": false,
+     "growing": "underCover"
+    },
+    {
+     "text": {
+      "en": "Outdoors it is seldom a problem: it likes warmth.",
+      "ru": "В открытом грунте она вредит редко: ей нужно тепло.",
+      "sourceIds": [
+       "rhs-glasshouse-whitefly"
+      ]
+     },
+     "part": null,
+     "northernMonths": false,
+     "growing": "openGround"
+    }
+   ],
+   "report": [],
+   "heldIn": []
+  },
+  {
+   "problemId": "late-blight",
+   "crops": [
+    "potato"
+   ],
+   "line": {
+    "en": "Leaves quickly rot and turn brown",
+    "ru": "Листья быстро гниют и буреют",
+    "sourceIds": [
+     "rhs-potato-blight"
+    ]
+   },
+   "signs": [
+    {
+     "en": "Leaves quickly go watery and rot, then collapse and turn brown",
+     "ru": "Листья быстро становятся водянистыми и гниют, потом никнут и буреют",
+     "sourceIds": [
+      "rhs-potato-blight"
+     ]
+    },
+    {
+     "en": "Brown patches on the stems",
+     "ru": "Бурые пятна на стеблях",
+     "sourceIds": [
+      "rhs-potato-blight"
+     ]
+    },
+    {
+     "en": "Fine white mould on the undersides of leaves",
+     "ru": "Тонкий белый налёт на нижней стороне листьев",
+     "sourceIds": [
+      "rhs-potato-blight"
+     ]
+    },
+    {
+     "en": "Reddish-brown rot under the skin of the tubers",
+     "ru": "У клубней под кожурой красновато-бурая гниль",
+     "sourceIds": [
+      "rhs-potato-blight"
+     ]
+    }
+   ],
+   "ask": {
+    "en": "Are about a quarter of the leaves or more affected, or are there blight patches on the stems?",
+    "ru": "Поражена примерно четверть листьев или больше, или на стеблях есть пятна фитофтороза?",
+    "sourceIds": [
+     "rhs-potato-blight"
+    ]
+   },
+   "now": [
+    {
+     "id": "cut",
+     "text": {
+      "en": "Cut the tops near soil level and rake up the remains. Do not compost them: burn them or bury them deeper than you dig the soil.",
+      "ru": "Срежьте ботву у самой земли и сгребите остатки. В компост их не кладите: сожгите или закопайте глубже, чем перекапываете землю.",
+      "sourceIds": [
+       "rhs-potato-blight"
+      ]
+     },
+     "task": {
+      "en": "Cut off the potato tops",
+      "ru": "Срезать ботву картофеля"
+     },
+     "when": "today",
+     "growing": null
+    },
+    {
+     "id": "dig",
+     "text": {
+      "en": "Dig up the tubers once the skin has hardened, about two weeks after cutting. Use them soon and avoid storing them if possible. Check any you do store regularly for rot.",
+      "ru": "Выкопайте клубни, когда окрепнет кожура, примерно через две недели после того, как срезали ботву. Съешьте их поскорее и по возможности не храните. Если храните, регулярно проверяйте, не гниют ли.",
+      "sourceIds": [
+       "rhs-potato-blight"
+      ]
+     },
+     "task": {
+      "en": "Dig up the potatoes",
+      "ru": "Выкопать картофель"
+     },
+     "when": {
+      "afterDays": 14
+     },
+     "growing": null
+    }
+   ],
+   "endsCrop": true,
+   "products": [],
+   "noProduct": [
+    {
+     "part": "GB",
+     "text": {
+      "en": "In the UK gardeners currently have no fungicide to use against blight.",
+      "ru": "В Великобритании у садоводов сейчас нет средств от фитофтороза.",
+      "sourceIds": [
+       "rhs-potato-blight"
+      ]
+     }
+    }
+   ],
+   "advice": [
+    {
+     "text": {
+      "en": "Before spring, destroy any potatoes left in the soil and any waste from storage.",
+      "ru": "До весны уничтожьте все клубни, оставшиеся в почве, и всё, что отбраковали при хранении.",
+      "sourceIds": [
+       "rhs-potato-blight"
+      ]
+     },
+     "part": null,
+     "northernMonths": false
+    },
+    {
+     "text": {
+      "en": "Ideally, grow no potatoes or tomatoes in this spot for at least four years.",
+      "ru": "Лучше не сажать на этом месте картофель и томаты хотя бы четыре года.",
+      "sourceIds": [
+       "rhs-potato-blight"
+      ]
+     },
+     "part": null,
+     "northernMonths": false
+    }
+   ],
+   "report": [
+    {
+     "place": "AU-WA",
+     "text": {
+      "en": "Late blight is not known in Western Australia. If you find it or suspect it there, you must report it to the state agriculture department, DPIRD: +61 8 9368 3080 or padis@dpird.wa.gov.au. You can also use the MyPestGuide Reporter app.",
+      "ru": "В Западной Австралии фитофтороза, насколько известно, нет. Если вы нашли его там или подозреваете, вы обязаны сообщить в департамент сельского хозяйства штата, DPIRD: +61 8 9368 3080 или padis@dpird.wa.gov.au. Можно и через приложение MyPestGuide Reporter.",
+      "sourceIds": [
+       "dpird-late-blight"
+      ]
+     },
+     "task": {
+      "en": "Report late blight to DPIRD",
+      "ru": "Сообщить о фитофторозе в DPIRD"
+     }
+    }
+   ],
+   "heldIn": []
+  },
+  {
+   "problemId": "late-blight",
+   "crops": [
+    "tomato"
+   ],
+   "line": {
+    "en": "Blurred brown patches grow fast, leaves and fruit rot",
+    "ru": "Бурые размытые пятна быстро растут, листья и плоды гниют",
+    "sourceIds": [
+     "umd-tomato-problems",
+     "by-autko-2012",
+     "rhs-tomato-blight"
+    ]
+   },
+   "signs": [
+    {
+     "en": "Leaves quickly go watery and rot, then collapse and turn brown",
+     "ru": "Листья быстро становятся водянистыми и гниют, потом никнут и буреют",
+     "sourceIds": [
+      "rhs-tomato-blight"
+     ]
+    },
+    {
+     "en": "Dark brown blurred patches without rings, mostly at the leaf edges",
+     "ru": "Тёмно-бурые расплывчатые пятна без колец, чаще по краям листьев",
+     "sourceIds": [
+      "by-autko-2012",
+      "umd-tomato-problems"
+     ]
+    },
+    {
+     "en": "White cobwebby coating on the undersides of leaves",
+     "ru": "Белый паутинистый налёт на нижней стороне листьев",
+     "sourceIds": [
+      "by-autko-2012"
+     ]
+    },
+    {
+     "en": "Brown patches on the stems",
+     "ru": "Бурые пятна на стеблях",
+     "sourceIds": [
+      "rhs-tomato-blight"
+     ]
+    },
+    {
+     "en": "Watery patches that turn brown on green fruit; ripe fruit rots quickly",
+     "ru": "На зелёных плодах водянистые буреющие пятна, зрелые быстро гниют",
+     "sourceIds": [
+      "rhs-tomato-blight"
+     ]
+    }
+   ],
+   "ask": null,
+   "now": [
+    {
+     "id": "fruit",
+     "text": {
+      "en": "Pick the fruit from affected plants and use it as soon as possible. If the leaves and stems are badly affected, many fruits are probably infected too, even if they look healthy. Green ones may rot while they ripen indoors, so it can be better to cook them at once.",
+      "ru": "Соберите плоды с больных кустов и поскорее пустите их в дело. Если листья и стебли сильно поражены, многие плоды, скорее всего, тоже заражены, даже если выглядят здоровыми. Зелёные могут сгнить, пока дозревают дома, поэтому их бывает лучше сразу приготовить.",
+      "sourceIds": [
+       "rhs-tomato-blight"
+      ]
+     },
+     "task": {
+      "en": "Pick the fruit from blighted tomatoes",
+      "ru": "Собрать томаты с кустов с фитофторозом"
+     },
+     "when": "today",
+     "growing": null,
+     "ofFruit": true
+    },
+    {
+     "id": "clear",
+     "text": {
+      "en": "Remove the diseased leaves and, outdoors, the diseased plants. Bury them deeper than you dig the soil, burn them or give them to your local waste collection. Do not compost them.",
+      "ru": "Уберите больные листья, а в открытом грунте и заболевшие кусты. Закопайте их глубже, чем перекапываете землю, сожгите или отдайте на вывоз мусора. В компост не кладите.",
+      "sourceIds": [
+       "by-autko-2012",
+       "rhs-tomato-blight"
+      ]
+     },
+     "task": {
+      "en": "Clear away tomato leaves with blight",
+      "ru": "Убрать листья томата с фитофторозом"
+     },
+     "when": "today",
+     "growing": null
+    }
+   ],
+   "endsCrop": false,
+   "products": [],
+   "noProduct": [
+    {
+     "part": "GB",
+     "text": {
+      "en": "In the UK gardeners currently have no fungicide to use against blight.",
+      "ru": "В Великобритании у садоводов сейчас нет средств от фитофтороза.",
+      "sourceIds": [
+       "rhs-tomato-blight"
+      ]
+     }
+    }
+   ],
+   "advice": [
+    {
+     "text": {
+      "en": "Picking off the first few affected leaves may slow the disease only very slightly and will not get rid of it.",
+      "ru": "Если оборвать первые больные листья, болезнь может замедлиться, но совсем немного. Избавиться от неё так не получится.",
+      "sourceIds": [
+       "rhs-tomato-blight"
+      ]
+     },
+     "part": null,
+     "northernMonths": false
+    },
+    {
+     "text": {
+      "en": "In a greenhouse, keep the leaves as dry as possible. Another disease, leaf mould, looks very similar there, but its coating is greyish brown, and it does not cause patches on the stems or much fruit rot.",
+      "ru": "В теплице следите, чтобы листья были как можно суше. Там бывает очень похожая болезнь, кладоспориоз, но налёт у неё серовато-бурый, пятен на стеблях нет, и плоды почти не гниют.",
+      "sourceIds": [
+       "rhs-tomato-blight"
+      ]
+     },
+     "part": null,
+     "northernMonths": false
+    },
+    {
+     "text": {
+      "en": "Outdoors, ideally grow no tomatoes or potatoes in this spot for at least four years. After blight in a greenhouse, it is best not to grow tomatoes in the same soil the next year.",
+      "ru": "В открытом грунте лучше не сажать на этом месте томаты и картофель хотя бы четыре года. Если фитофтороз был в теплице, на следующий год лучше не выращивать томаты в той же земле.",
+      "sourceIds": [
+       "rhs-tomato-blight"
+      ]
+     },
+     "part": null,
+     "northernMonths": false
+    },
+    {
+     "text": {
+      "en": "Clean plant supports and tools that have been in contact with blight with a disinfectant before you use them again.",
+      "ru": "Опоры и инструменты, которые касались больных растений, продезинфицируйте, прежде чем снова ими пользоваться.",
+      "sourceIds": [
+       "rhs-tomato-blight"
+      ]
+     },
+     "part": null,
+     "northernMonths": false
+    },
+    {
+     "text": {
+      "en": "For next year: choose a variety sold as resistant to blight. It can still get blight in long spells of bad weather, but may give a good crop where others die.",
+      "ru": "На будущее: выберите сорт, который продают как устойчивый к фитофторозу. В долгую неблагоприятную погоду заболеет и он, но может дать хороший урожай там, где другие погибнут.",
+      "sourceIds": [
+       "rhs-tomato-blight"
+      ]
+     },
+     "part": null,
+     "northernMonths": false
+    },
+    {
+     "text": {
+      "en": "For next year: a fungicide is first used as prevention, before the disease appears, and the treatment is then repeated. Use one approved for tomatoes and follow its label.",
+      "ru": "На будущее: средством от грибных болезней первый раз обрабатывают заранее, пока болезни ещё нет, а потом обработку повторяют. Возьмите разрешённое для томатов. Как применять, написано на этикетке.",
+      "sourceIds": [
+       "by-autko-2012"
+      ]
+     },
+     "part": "BY-RU",
+     "northernMonths": false
+    }
+   ],
+   "report": [
+    {
+     "place": "AU-WA",
+     "text": {
+      "en": "Late blight is not known in Western Australia. If you find it or suspect it there, you must report it to the state agriculture department, DPIRD: +61 8 9368 3080 or padis@dpird.wa.gov.au. You can also use the MyPestGuide Reporter app.",
+      "ru": "В Западной Австралии фитофтороза, насколько известно, нет. Если вы нашли его там или подозреваете, вы обязаны сообщить в департамент сельского хозяйства штата, DPIRD: +61 8 9368 3080 или padis@dpird.wa.gov.au. Можно и через приложение MyPestGuide Reporter.",
+      "sourceIds": [
+       "dpird-late-blight"
+      ]
+     },
+     "task": {
+      "en": "Report late blight to DPIRD",
+      "ru": "Сообщить о фитофторозе в DPIRD"
+     }
+    }
+   ],
+   "heldIn": []
+  },
+  {
+   "problemId": "mole-cricket",
+   "crops": [
+    "cabbage"
+   ],
+   "line": {
+    "en": "Young plants gnawed through under the ground",
+    "ru": "Молодые растения перегрызены под землёй",
+    "sourceIds": [
+     "bgsha-kozlov-entomology-2023"
+    ]
+   },
+   "signs": [
+    {
+     "en": "Roots and stems of young plants gnawed through under the ground",
+     "ru": "У молодых растений под землёй перегрызены корни и стебли",
+     "sourceIds": [
+      "bgsha-kozlov-entomology-2023"
+     ]
+    },
+    {
+     "en": "Many tunnels just under the surface of the soil",
+     "ru": "Много ходов у самой поверхности почвы",
+     "sourceIds": [
+      "bgsha-kozlov-entomology-2023"
+     ]
+    },
+    {
+     "en": "A large insect, 35–50 mm long, with broad, toothed front legs",
+     "ru": "Крупное насекомое длиной 35–50 мм, передние лапы широкие и зубчатые",
+     "sourceIds": [
+      "bgsha-kozlov-entomology-2023"
+     ]
+    },
+    {
+     "en": "Sometimes a bare patch about 1 m across around the nest",
+     "ru": "Иногда вокруг гнезда голое пятно около 1 м в поперечнике",
+     "sourceIds": [
+      "bgsha-kozlov-entomology-2023"
+     ]
+    },
+    {
+     "en": "Damaged plants grow poorly or die",
+     "ru": "Повреждённые растения отстают в росте или гибнут",
+     "sourceIds": [
+      "bgsha-kozlov-entomology-2023"
+     ]
+    }
+   ],
+   "ask": null,
+   "now": [
+    {
+     "id": "loosen",
+     "text": {
+      "en": "Loosen the soil deeply between the rows: this destroys the nests and tunnels.",
+      "ru": "Глубоко взрыхлите почву между рядами: это разрушает гнёзда и ходы.",
+      "sourceIds": [
+       "bgsha-kozlov-entomology-2023"
+      ]
+     },
+     "task": {
+      "en": "Loosen deeply against mole crickets",
+      "ru": "Глубоко взрыхлить от медведки"
+     },
+     "when": "today",
+     "growing": null
+    }
+   ],
+   "endsCrop": false,
+   "products": [],
+   "noProduct": [],
+   "advice": [
+    {
+     "text": {
+      "en": "Mole crickets mostly do harm in low, damp places.",
+      "ru": "Медведка вредит в основном в низких сырых местах.",
+      "sourceIds": [
+       "bgsha-kozlov-entomology-2023"
+      ]
+     },
+     "part": null,
+     "northernMonths": false
+    },
+    {
+     "text": {
+      "en": "For next year: in autumn dig a pit 70 × 70 × 70 cm and fill it ⅔ full of manure. With the first frosts scatter the manure and destroy the mole crickets in it.",
+      "ru": "На будущее: осенью выкопайте яму 70 × 70 × 70 см и заложите её навозом на ⅔. С первыми заморозками разбросайте навоз и уничтожьте медведок в нём.",
+      "sourceIds": [
+       "bgsha-kozlov-entomology-2023"
+      ]
+     },
+     "part": null,
+     "northernMonths": false
+    },
+    {
+     "text": {
+      "en": "For next year: before cabbage is planted out, a product against mole crickets can go into the soil. Choose one approved for this and follow its label.",
+      "ru": "На будущее: прежде чем высаживать рассаду капусты, можно внести в почву средство от медведки. Выбирайте разрешённое для этого. Как применять, написано на этикетке.",
+      "sourceIds": [
+       "bgsha-kozlov-entomology-2023"
+      ]
+     },
+     "part": "BY-RU",
+     "northernMonths": false
+    }
+   ],
+   "report": [],
+   "heldIn": [
+    "US",
+    "GB",
+    "CA",
+    "AU"
+   ]
+  },
+  {
+   "problemId": "mole-cricket",
+   "crops": [
+    "potato",
+    "beetroot",
+    "carrot"
+   ],
+   "line": {
+    "en": "Gnawed roots or tubers, tunnels under the surface",
+    "ru": "Корнеплоды или клубни обгрызены, рядом ходы",
+    "sourceIds": [
+     "bgsha-kozlov-entomology-2023"
+    ]
+   },
+   "signs": [
+    {
+     "en": "Gnawed roots and tubers",
+     "ru": "Корнеплоды и клубни обгрызены",
+     "sourceIds": [
+      "bgsha-kozlov-entomology-2023"
+     ]
+    },
+    {
+     "en": "Many tunnels just under the surface of the soil",
+     "ru": "Много ходов у самой поверхности почвы",
+     "sourceIds": [
+      "bgsha-kozlov-entomology-2023"
+     ]
+    },
+    {
+     "en": "A large insect, 35–50 mm long, with broad, toothed front legs",
+     "ru": "Крупное насекомое длиной 35–50 мм, передние лапы широкие и зубчатые",
+     "sourceIds": [
+      "bgsha-kozlov-entomology-2023"
+     ]
+    },
+    {
+     "en": "Sometimes a bare patch about 1 m across around the nest",
+     "ru": "Иногда вокруг гнезда голое пятно около 1 м в поперечнике",
+     "sourceIds": [
+      "bgsha-kozlov-entomology-2023"
+     ]
+    },
+    {
+     "en": "Damaged plants grow poorly or die",
+     "ru": "Повреждённые растения отстают в росте или гибнут",
+     "sourceIds": [
+      "bgsha-kozlov-entomology-2023"
+     ]
+    }
+   ],
+   "ask": null,
+   "now": [
+    {
+     "id": "loosen",
+     "text": {
+      "en": "Loosen the soil deeply between the rows: this destroys the nests and tunnels.",
+      "ru": "Глубоко взрыхлите почву между рядами: это разрушает гнёзда и ходы.",
+      "sourceIds": [
+       "bgsha-kozlov-entomology-2023"
+      ]
+     },
+     "task": {
+      "en": "Loosen deeply against mole crickets",
+      "ru": "Глубоко взрыхлить от медведки"
+     },
+     "when": "today",
+     "growing": null
+    }
+   ],
+   "endsCrop": false,
+   "products": [],
+   "noProduct": [],
+   "advice": [
+    {
+     "text": {
+      "en": "Mole crickets mostly do harm in low, damp places.",
+      "ru": "Медведка вредит в основном в низких сырых местах.",
+      "sourceIds": [
+       "bgsha-kozlov-entomology-2023"
+      ]
+     },
+     "part": null,
+     "northernMonths": false
+    },
+    {
+     "text": {
+      "en": "For next year: in autumn dig a pit 70 × 70 × 70 cm and fill it ⅔ full of manure. With the first frosts scatter the manure and destroy the mole crickets in it.",
+      "ru": "На будущее: осенью выкопайте яму 70 × 70 × 70 см и заложите её навозом на ⅔. С первыми заморозками разбросайте навоз и уничтожьте медведок в нём.",
+      "sourceIds": [
+       "bgsha-kozlov-entomology-2023"
+      ]
+     },
+     "part": null,
+     "northernMonths": false
+    }
+   ],
+   "report": [],
+   "heldIn": [
+    "US",
+    "GB",
+    "CA",
+    "AU"
+   ]
+  },
+  {
+   "problemId": "onion-fly",
+   "crops": [
+    "chives"
+   ],
+   "line": {
+    "en": "White maggots in the roots or bulbs",
+    "ru": "Белые личинки в корнях или луковицах",
+    "sourceIds": [
+     "usu-chives-in-the-garden"
+    ]
+   },
+   "signs": [
+    {
+     "en": "White maggots in seedlings, roots or bulbs",
+     "ru": "Белые личинки во всходах, корнях или луковицах",
+     "sourceIds": [
+      "usu-chives-in-the-garden"
+     ]
+    },
+    {
+     "en": "Leaves wilt, turn yellowish and dry up",
+     "ru": "Листья вянут, желтеют и засыхают",
+     "sourceIds": [
+      "by-autko-2012"
+     ]
+    },
+    {
+     "en": "Bulbs turn soft and rot",
+     "ru": "Луковицы размягчаются и загнивают",
+     "sourceIds": [
+      "by-autko-2012"
+     ]
+    }
+   ],
+   "ask": null,
+   "now": [],
+   "endsCrop": false,
+   "products": [],
+   "noProduct": [],
+   "advice": [
+    {
+     "text": {
+      "en": "For next year: plant chives in another spot. The fly does more harm where onions and their relatives grow in the same place all the time.",
+      "ru": "На будущее: сажайте шнитт-лук в другом месте. Муха вредит сильнее там, где лук и его родственников растят на одном месте без смены.",
+      "sourceIds": [
+       "by-autko-2012"
+      ]
+     },
+     "part": null,
+     "northernMonths": false
+    },
+    {
+     "text": {
+      "en": "For next year: if you have had these maggots before, use an insecticide when you plant. Choose one approved for chives and follow its label.",
+      "ru": "На будущее: если эти личинки у вас уже были, при посадке используйте средство от насекомых. Выбирайте разрешённое для шнитт-лука. Как применять, написано на этикетке.",
+      "sourceIds": [
+       "usu-chives-in-the-garden"
+      ]
+     },
+     "part": "US-CA",
+     "northernMonths": false
+    }
+   ],
+   "report": [],
+   "heldIn": []
+  },
+  {
+   "problemId": "onion-fly",
+   "crops": [
+    "onion",
+    "garlic"
+   ],
+   "line": {
+    "en": "White maggots in the roots or bulbs",
+    "ru": "Белые личинки в корнях или луковицах",
+    "sourceIds": [
+     "usu-onions-in-the-garden",
+     "usu-garlic-in-the-garden"
+    ]
+   },
+   "signs": [
+    {
+     "en": "White maggots in seedlings, roots or bulbs",
+     "ru": "Белые личинки во всходах, корнях или луковицах",
+     "sourceIds": [
+      "usu-onions-in-the-garden",
+      "usu-garlic-in-the-garden"
+     ]
+    },
+    {
+     "en": "Leaves wilt, turn yellowish and dry up",
+     "ru": "Листья вянут, желтеют и засыхают",
+     "sourceIds": [
+      "by-autko-2012",
+      "umn-garlic"
+     ]
+    },
+    {
+     "en": "Bulbs turn soft and rot",
+     "ru": "Луковицы размягчаются и загнивают",
+     "sourceIds": [
+      "by-autko-2012"
+     ]
+    }
+   ],
+   "ask": null,
+   "now": [
+    {
+     "id": "destroy",
+     "text": {
+      "en": "Remove the plants with maggots and destroy them.",
+      "ru": "Уберите растения с личинками и уничтожьте их.",
+      "sourceIds": [
+       "usu-onions-in-the-garden",
+       "usu-garlic-in-the-garden"
+      ]
+     },
+     "task": {
+      "en": "Destroy plants with onion fly maggots",
+      "ru": "Уничтожить растения с луковой мухой"
+     },
+     "when": "today",
+     "growing": null
+    }
+   ],
+   "endsCrop": false,
+   "products": [],
+   "noProduct": [],
+   "advice": [
+    {
+     "text": {
+      "en": "For next year: plant onions and garlic in another spot. The fly does more harm where they grow in the same place all the time.",
+      "ru": "На будущее: сажайте лук и чеснок в другом месте. Муха вредит сильнее там, где их растят на одном месте без смены.",
+      "sourceIds": [
+       "usu-onions-in-the-garden",
+       "usu-garlic-in-the-garden",
+       "by-autko-2012"
+      ]
+     },
+     "part": null,
+     "northernMonths": false
+    },
+    {
+     "text": {
+      "en": "Do not add too much organic matter to the soil.",
+      "ru": "Не вносите в почву слишком много органики.",
+      "sourceIds": [
+       "usu-onions-in-the-garden",
+       "usu-garlic-in-the-garden"
+      ]
+     },
+     "part": null,
+     "northernMonths": false
+    },
+    {
+     "text": {
+      "en": "For next year: if you have had these maggots before, use an insecticide when you plant. Choose one approved for this crop and follow its label.",
+      "ru": "На будущее: если эти личинки у вас уже были, при посадке используйте средство от насекомых. Выбирайте разрешённое для этой культуры. Как применять, написано на этикетке.",
+      "sourceIds": [
+       "usu-onions-in-the-garden",
+       "usu-garlic-in-the-garden"
+      ]
+     },
+     "part": "US-CA",
+     "northernMonths": false
+    }
+   ],
+   "report": [],
+   "heldIn": []
+  },
+  {
+   "problemId": "powdery-mildew",
+   "crops": [
+    "celery"
+   ],
+   "line": {
+    "en": "White patches, first on the older leaves",
+    "ru": "Белые пятна, сначала на старых листьях",
+    "sourceIds": [
+     "usu-celery-in-the-garden"
+    ]
+   },
+   "signs": [
+    {
+     "en": "White patches on the older leaves, which die in the end",
+     "ru": "Белые пятна на старых листьях, которые со временем отмирают",
+     "sourceIds": [
+      "usu-celery-in-the-garden"
+     ]
+    },
+    {
+     "en": "Later the patches spread to the whole plant",
+     "ru": "Позже пятна появляются на всём растении",
+     "sourceIds": [
+      "usu-celery-in-the-garden"
+     ]
+    }
+   ],
+   "ask": null,
+   "now": [],
+   "endsCrop": false,
+   "products": [
+    {
+     "part": "US-CA",
+     "text": {
+      "en": "Use a fungicide approved for celery and follow its label.",
+      "ru": "Обработайте средством от грибных болезней, разрешённым для сельдерея. Как применять, написано на этикетке.",
+      "sourceIds": [
+       "usu-celery-in-the-garden"
+      ]
+     },
+     "task": {
+      "en": "Treat celery for powdery mildew",
+      "ru": "Обработать сельдерей от мучнистой росы"
+     }
+    }
+   ],
+   "noProduct": [],
+   "advice": [
+    {
+     "text": {
+      "en": "Water so that the leaves have time to dry during the day.",
+      "ru": "Поливайте так, чтобы листья успевали обсохнуть за день.",
+      "sourceIds": [
+       "usu-celery-in-the-garden"
+      ]
+     },
+     "part": null,
+     "northernMonths": false
+    },
+    {
+     "text": {
+      "en": "After the harvest, remove and destroy all affected parts of the plants. Do not compost them. The fungus survives the winter on plant remains.",
+      "ru": "После сбора урожая уберите и уничтожьте все поражённые части растений. В компост их не кладите. Грибок зимует на растительных остатках.",
+      "sourceIds": [
+       "usu-powdery-mildew-vegetables"
+      ]
+     },
+     "part": null,
+     "northernMonths": false
+    },
+    {
+     "text": {
+      "en": "For next year: choose varieties resistant to powdery mildew.",
+      "ru": "На будущее: выберите сорта, устойчивые к мучнистой росе.",
+      "sourceIds": [
+       "usu-celery-in-the-garden"
+      ]
+     },
+     "part": null,
+     "northernMonths": false
+    }
+   ],
+   "report": [],
+   "heldIn": []
+  },
+  {
+   "problemId": "powdery-mildew",
+   "crops": [
+    "cucumber"
+   ],
+   "line": {
+    "en": "White powdery patches on the leaves",
+    "ru": "Белые мучнистые пятна на листьях",
+    "sourceIds": [
+     "usu-powdery-mildew-vegetables"
+    ]
+   },
+   "signs": [
+    {
+     "en": "White or grey-white powdery patches on either side of the leaves",
+     "ru": "Белые или серовато-белые мучнистые пятна на верхней или нижней стороне листьев",
+     "sourceIds": [
+      "usu-powdery-mildew-vegetables"
+     ]
+    },
+    {
+     "en": "Older leaves are the first to be affected",
+     "ru": "Сначала болеют старые листья",
+     "sourceIds": [
+      "usu-cucumber-in-the-garden"
+     ]
+    },
+    {
+     "en": "Badly affected leaves curl upwards, turn brittle and crumble",
+     "ru": "Сильно поражённые листья закручиваются кверху, становятся хрупкими и крошатся",
+     "sourceIds": [
+      "by-autko-2012"
+     ]
+    },
+    {
+     "en": "Sometimes a white coating on the skin of the cucumbers",
+     "ru": "Иногда белый налёт на кожице огурцов",
+     "sourceIds": [
+      "usu-powdery-mildew-vegetables"
+     ]
+    }
+   ],
+   "ask": null,
+   "now": [],
+   "endsCrop": false,
+   "products": [
+    {
+     "part": "US-CA",
+     "text": {
+      "en": "Consider a fungicide at the first signs. Choose one approved for this crop and follow its label.",
+      "ru": "При первых признаках можно обработать средством от грибных болезней, разрешённым для огурцов. Как применять, написано на этикетке.",
+      "sourceIds": [
+       "usu-powdery-mildew-vegetables"
+      ]
+     },
+     "task": {
+      "en": "Treat for powdery mildew",
+      "ru": "Обработать от мучнистой росы"
+     }
+    }
+   ],
+   "noProduct": [],
+   "advice": [
+    {
+     "text": {
+      "en": "Water in the morning at the base of the plants and try not to wet the leaves.",
+      "ru": "Поливайте утром, под корень, и старайтесь не мочить листья.",
+      "sourceIds": [
+       "rhs-cucumbers",
+       "usu-powdery-mildew-vegetables"
+      ]
+     },
+     "part": null,
+     "northernMonths": false
+    },
+    {
+     "text": {
+      "en": "In a greenhouse, keep the air moist in hot weather: pour a full watering can over the concrete floor or the path. This deters powdery mildew.",
+      "ru": "В теплице в жару увлажняйте воздух: вылейте полную лейку воды на бетонный пол или дорожку. Это сдерживает мучнистую росу.",
+      "sourceIds": [
+       "rhs-cucumbers"
+      ]
+     },
+     "part": null,
+     "northernMonths": false
+    },
+    {
+     "text": {
+      "en": "After the harvest, remove and destroy all affected parts of the plants. Do not compost them. The fungus survives the winter on plant remains.",
+      "ru": "После сбора урожая уберите и уничтожьте все поражённые части растений. В компост их не кладите. Грибок зимует на растительных остатках.",
+      "sourceIds": [
+       "usu-powdery-mildew-vegetables"
+      ]
+     },
+     "part": null,
+     "northernMonths": false
+    },
+    {
+     "text": {
+      "en": "For next year: choose varieties resistant to powdery mildew and space the plants more widely, so that air can move between them.",
+      "ru": "На будущее: выберите сорта, устойчивые к мучнистой росе, и сажайте реже, чтобы растения проветривались.",
+      "sourceIds": [
+       "rhs-cucumbers",
+       "usu-powdery-mildew-vegetables"
+      ]
+     },
+     "part": null,
+     "northernMonths": false
+    }
+   ],
+   "report": [],
+   "heldIn": []
+  },
+  {
+   "problemId": "powdery-mildew",
+   "crops": [
+    "pumpkin"
+   ],
+   "line": {
+    "en": "White powdery patches on the leaves",
+    "ru": "Белые мучнистые пятна на листьях",
+    "sourceIds": [
+     "usu-powdery-mildew-vegetables"
+    ]
+   },
+   "signs": [
+    {
+     "en": "White or grey-white powdery patches on either side of the leaves",
+     "ru": "Белые или серовато-белые мучнистые пятна на верхней или нижней стороне листьев",
+     "sourceIds": [
+      "usu-powdery-mildew-vegetables"
+     ]
+    },
+    {
+     "en": "The patches start on older leaves, then spread to the whole plant",
+     "ru": "Пятна появляются сначала на старых листьях, потом на всём растении",
+     "sourceIds": [
+      "usu-summer-and-winter-squash-in-the-garden"
+     ]
+    },
+    {
+     "en": "Leaves die and leave the fruits exposed to the sun",
+     "ru": "Листья отмирают, и плоды остаются на открытом солнце",
+     "sourceIds": [
+      "usu-summer-and-winter-squash-in-the-garden"
+     ]
+    }
+   ],
+   "ask": null,
+   "now": [],
+   "endsCrop": false,
+   "products": [
+    {
+     "part": "US-CA",
+     "text": {
+      "en": "Consider a fungicide at the first signs. Choose one approved for this crop and follow its label.",
+      "ru": "При первых признаках можно обработать средством от грибных болезней, разрешённым для тыквы. Как применять, написано на этикетке.",
+      "sourceIds": [
+       "usu-powdery-mildew-vegetables"
+      ]
+     },
+     "task": {
+      "en": "Treat for powdery mildew",
+      "ru": "Обработать от мучнистой росы"
+     }
+    }
+   ],
+   "noProduct": [],
+   "advice": [
+    {
+     "text": {
+      "en": "Give the plants plenty of water, especially while they are fruiting. A shortage of water encourages powdery mildew.",
+      "ru": "Поливайте обильно, особенно когда растут плоды. Когда воды не хватает, мучнистая роса развивается легче.",
+      "sourceIds": [
+       "rhs-pumpkins"
+      ]
+     },
+     "part": null,
+     "northernMonths": false
+    },
+    {
+     "text": {
+      "en": "Water in the morning, so that the leaves and the soil can dry.",
+      "ru": "Поливайте утром, чтобы листья и почва успевали обсохнуть.",
+      "sourceIds": [
+       "usu-powdery-mildew-vegetables"
+      ]
+     },
+     "part": null,
+     "northernMonths": false
+    },
+    {
+     "text": {
+      "en": "After the harvest, remove and destroy all affected parts of the plants. Do not compost them. The fungus survives the winter on plant remains.",
+      "ru": "После сбора урожая уберите и уничтожьте все поражённые части растений. В компост их не кладите. Грибок зимует на растительных остатках.",
+      "sourceIds": [
+       "usu-powdery-mildew-vegetables"
+      ]
+     },
+     "part": null,
+     "northernMonths": false
+    },
+    {
+     "text": {
+      "en": "For next year: choose varieties resistant to powdery mildew and space the plants more widely, so that air can move between them.",
+      "ru": "На будущее: выберите сорта, устойчивые к мучнистой росе, и сажайте реже, чтобы растения проветривались.",
+      "sourceIds": [
+       "usu-summer-and-winter-squash-in-the-garden",
+       "usu-powdery-mildew-vegetables"
+      ]
+     },
+     "part": null,
+     "northernMonths": false
+    }
+   ],
+   "report": [],
+   "heldIn": []
+  },
+  {
+   "problemId": "powdery-mildew",
+   "crops": [
+    "zucchini"
+   ],
+   "line": {
+    "en": "White powdery patches on the leaves",
+    "ru": "Белые мучнистые пятна на листьях",
+    "sourceIds": [
+     "usu-powdery-mildew-vegetables"
+    ]
+   },
+   "signs": [
+    {
+     "en": "White or grey-white powdery patches on either side of the leaves",
+     "ru": "Белые или серовато-белые мучнистые пятна на верхней или нижней стороне листьев",
+     "sourceIds": [
+      "usu-powdery-mildew-vegetables"
+     ]
+    },
+    {
+     "en": "The patches start on older leaves, then spread to the whole plant",
+     "ru": "Пятна появляются сначала на старых листьях, потом на всём растении",
+     "sourceIds": [
+      "usu-summer-and-winter-squash-in-the-garden"
+     ]
+    },
+    {
+     "en": "Leaves die and leave the fruits exposed to the sun",
+     "ru": "Листья отмирают, и плоды остаются на открытом солнце",
+     "sourceIds": [
+      "usu-summer-and-winter-squash-in-the-garden"
+     ]
+    }
+   ],
+   "ask": null,
+   "now": [
+    {
+     "id": "leaves",
+     "text": {
+      "en": "Remove the affected leaves. This also lets the sun reach the fruits and makes them easier to find.",
+      "ru": "Удалите поражённые листья. Так к плодам попадёт больше солнца, и их будет легче найти.",
+      "sourceIds": [
+       "rhs-courgettes"
+      ]
+     },
+     "task": {
+      "en": "Remove leaves with powdery mildew",
+      "ru": "Удалить листья с мучнистой росой"
+     },
+     "when": "today",
+     "growing": null
+    }
+   ],
+   "endsCrop": false,
+   "products": [
+    {
+     "part": "US-CA",
+     "text": {
+      "en": "Consider a fungicide at the first signs. Choose one approved for this crop and follow its label.",
+      "ru": "При первых признаках можно обработать средством от грибных болезней, разрешённым для кабачков. Как применять, написано на этикетке.",
+      "sourceIds": [
+       "usu-powdery-mildew-vegetables"
+      ]
+     },
+     "task": {
+      "en": "Treat for powdery mildew",
+      "ru": "Обработать от мучнистой росы"
+     }
+    }
+   ],
+   "noProduct": [],
+   "advice": [
+    {
+     "text": {
+      "en": "Water in the morning and try not to wet the leaves.",
+      "ru": "Поливайте утром и старайтесь не мочить листья.",
+      "sourceIds": [
+       "rhs-courgettes",
+       "usu-powdery-mildew-vegetables"
+      ]
+     },
+     "part": null,
+     "northernMonths": false
+    },
+    {
+     "text": {
+      "en": "After the harvest, remove and destroy all affected parts of the plants. Do not compost them. The fungus survives the winter on plant remains.",
+      "ru": "После сбора урожая уберите и уничтожьте все поражённые части растений. В компост их не кладите. Грибок зимует на растительных остатках.",
+      "sourceIds": [
+       "usu-powdery-mildew-vegetables"
+      ]
+     },
+     "part": null,
+     "northernMonths": false
+    },
+    {
+     "text": {
+      "en": "For next year: choose varieties resistant to powdery mildew and space the plants more widely, so that air can move between them.",
+      "ru": "На будущее: выберите сорта, устойчивые к мучнистой росе, и сажайте реже, чтобы растения проветривались.",
+      "sourceIds": [
+       "usu-summer-and-winter-squash-in-the-garden",
+       "usu-powdery-mildew-vegetables"
+      ]
+     },
+     "part": null,
+     "northernMonths": false
+    }
+   ],
+   "report": [],
+   "heldIn": []
+  },
+  {
+   "problemId": "wireworms",
+   "crops": [
+    "potato"
+   ],
+   "line": {
+    "en": "Narrow holes in the tubers, as if made by a nail",
+    "ru": "В клубнях узкие дырки, как от гвоздя",
+    "sourceIds": [
+     "umd-wireworms-maggots"
+    ]
+   },
+   "signs": [
+    {
+     "en": "Narrow holes in the tubers, as if made by a nail",
+     "ru": "В клубнях узкие дырки, как от гвоздя",
+     "sourceIds": [
+      "umd-wireworms-maggots"
+     ]
+    },
+    {
+     "en": "Usually straight tunnels inside, with no hollow. Slugs leave a small hole with a hollow behind it",
+     "ru": "Внутри обычно прямые ходы без полости. У слизней за маленькой дыркой полость",
+     "sourceIds": [
+      "rhs-wireworms"
+     ]
+    },
+    {
+     "en": "The tubers rot where they are tunnelled",
+     "ru": "Клубни с ходами загнивают",
+     "sourceIds": [
+      "bgsha-kozlov-entomology-2023"
+     ]
+    },
+    {
+     "en": "Long, firm, yellow or yellow-brown larvae like a worm in the soil",
+     "ru": "В почве длинные плотные личинки, похожие на червя, жёлтые или жёлто-коричневые",
+     "sourceIds": [
+      "bgsha-kozlov-entomology-2023"
+     ]
+    }
+   ],
+   "ask": null,
+   "now": [
+    {
+     "id": "bait",
+     "text": {
+      "en": "Put pieces of potato or carrot on sticks and bury them 5–10 cm (2–4 in) deep, 1–3 m (3–10 ft) apart. The larvae gather in them.",
+      "ru": "Наколите кусочки картофеля или моркови на палочки и закопайте на глубину 5–10 см, в 1–3 м друг от друга. Личинки соберутся в них.",
+      "sourceIds": [
+       "umd-wireworms-maggots"
+      ]
+     },
+     "task": {
+      "en": "Bury potato pieces to trap wireworms",
+      "ru": "Закопать приманку для проволочника"
+     },
+     "when": "today",
+     "growing": null
+    },
+    {
+     "id": "digBait",
+     "text": {
+      "en": "Dig up the pieces after a week and destroy them together with the larvae inside.",
+      "ru": "Через неделю выкопайте приманку и уничтожьте вместе с личинками внутри.",
+      "sourceIds": [
+       "umd-wireworms-maggots"
+      ]
+     },
+     "task": {
+      "en": "Dig up the pieces with wireworms",
+      "ru": "Выкопать приманку с проволочником"
+     },
+     "when": {
+      "afterDays": 7
+     },
+     "growing": null
+    }
+   ],
+   "endsCrop": false,
+   "products": [],
+   "noProduct": [],
+   "advice": [
+    {
+     "text": {
+      "en": "Dig and eat the potatoes young instead of growing them to store.",
+      "ru": "Выкапывайте и ешьте картофель молодым, а не растите его на хранение.",
+      "sourceIds": [
+       "umd-wireworms-maggots"
+      ]
+     },
+     "part": null,
+     "northernMonths": false
+    },
+    {
+     "text": {
+      "en": "When you dig, remove the larvae you find.",
+      "ru": "Когда копаете, убирайте личинок, которые попадаются.",
+      "sourceIds": [
+       "rhs-wireworms"
+      ]
+     },
+     "part": null,
+     "northernMonths": false
+    },
+    {
+     "text": {
+      "en": "Hoe between the rows and dig out couch grass: the larvae gather under its roots.",
+      "ru": "Рыхлите междурядья и выкапывайте пырей: личинки держатся под его корнями.",
+      "sourceIds": [
+       "bgsha-kozlov-entomology-2023"
+      ]
+     },
+     "part": null,
+     "northernMonths": false
+    },
+    {
+     "text": {
+      "en": "There are most of them where grass was dug up for the bed. As the soil is worked, there are usually fewer within two years.",
+      "ru": "Больше всего их там, где грядку сделали на месте дёрна. Когда землю обрабатывают, за два года их обычно становится меньше.",
+      "sourceIds": [
+       "rhs-wireworms"
+      ]
+     },
+     "part": null,
+     "northernMonths": false
+    },
+    {
+     "text": {
+      "en": "You can buy nematodes, tiny worms that work against wireworms. They are watered into moist soil when the soil is at 12–20 °C. Follow the supplier’s instructions.",
+      "ru": "Против проволочника продают полезных нематод, крошечных червей. Их вносят с поливом во влажную почву, когда она прогрета до 12–20 °C. Следуйте инструкции продавца.",
+      "sourceIds": [
+       "rhs-wireworms"
+      ]
+     },
+     "part": "GB",
+     "northernMonths": false
+    },
+    {
+     "text": {
+      "en": "For next year: do not grow potatoes, carrots or beetroot here, and dig the bed over in spring before planting.",
+      "ru": "На будущее: не сажайте здесь картофель, морковь и свёклу, а весной перед посадкой перекопайте грядку.",
+      "sourceIds": [
+       "umd-wireworms-maggots"
+      ]
+     },
+     "part": null,
+     "northernMonths": false
+    }
+   ],
+   "report": [],
+   "heldIn": []
+  },
+  {
+   "problemId": "wireworms",
+   "crops": [
+    "carrot",
+    "beetroot"
+   ],
+   "line": {
+    "en": "Tunnels in the roots, firm yellow larvae in the soil",
+    "ru": "Ходы в корнеплодах, в почве плотные жёлтые личинки",
+    "sourceIds": [
+     "bgsha-kozlov-entomology-2023"
+    ]
+   },
+   "signs": [
+    {
+     "en": "Tunnels inside the roots, which then rot",
+     "ru": "Внутри корнеплодов ходы, потом они загнивают",
+     "sourceIds": [
+      "bgsha-kozlov-entomology-2023"
+     ]
+    },
+    {
+     "en": "Long, firm, yellow or yellow-brown larvae like a worm in the soil",
+     "ru": "В почве длинные плотные личинки, похожие на червя, жёлтые или жёлто-коричневые",
+     "sourceIds": [
+      "bgsha-kozlov-entomology-2023"
+     ]
+    }
+   ],
+   "ask": null,
+   "now": [
+    {
+     "id": "bait",
+     "text": {
+      "en": "Put pieces of potato or carrot on sticks and bury them 5–10 cm (2–4 in) deep, 1–3 m (3–10 ft) apart. The larvae gather in them.",
+      "ru": "Наколите кусочки картофеля или моркови на палочки и закопайте на глубину 5–10 см, в 1–3 м друг от друга. Личинки соберутся в них.",
+      "sourceIds": [
+       "umd-wireworms-maggots"
+      ]
+     },
+     "task": {
+      "en": "Bury potato pieces to trap wireworms",
+      "ru": "Закопать приманку для проволочника"
+     },
+     "when": "today",
+     "growing": null
+    },
+    {
+     "id": "digBait",
+     "text": {
+      "en": "Dig up the pieces after a week and destroy them together with the larvae inside.",
+      "ru": "Через неделю выкопайте приманку и уничтожьте вместе с личинками внутри.",
+      "sourceIds": [
+       "umd-wireworms-maggots"
+      ]
+     },
+     "task": {
+      "en": "Dig up the pieces with wireworms",
+      "ru": "Выкопать приманку с проволочником"
+     },
+     "when": {
+      "afterDays": 7
+     },
+     "growing": null
+    }
+   ],
+   "endsCrop": false,
+   "products": [],
+   "noProduct": [],
+   "advice": [
+    {
+     "text": {
+      "en": "When you dig, remove the larvae you find.",
+      "ru": "Когда копаете, убирайте личинок, которые попадаются.",
+      "sourceIds": [
+       "rhs-wireworms"
+      ]
+     },
+     "part": null,
+     "northernMonths": false
+    },
+    {
+     "text": {
+      "en": "Hoe between the rows and dig out couch grass: the larvae gather under its roots.",
+      "ru": "Рыхлите междурядья и выкапывайте пырей: личинки держатся под его корнями.",
+      "sourceIds": [
+       "bgsha-kozlov-entomology-2023"
+      ]
+     },
+     "part": null,
+     "northernMonths": false
+    },
+    {
+     "text": {
+      "en": "There are most of them where grass was dug up for the bed. As the soil is worked, there are usually fewer within two years.",
+      "ru": "Больше всего их там, где грядку сделали на месте дёрна. Когда землю обрабатывают, за два года их обычно становится меньше.",
+      "sourceIds": [
+       "rhs-wireworms"
+      ]
+     },
+     "part": null,
+     "northernMonths": false
+    },
+    {
+     "text": {
+      "en": "You can buy nematodes, tiny worms that work against wireworms. They are watered into moist soil when the soil is at 12–20 °C. Follow the supplier’s instructions.",
+      "ru": "Против проволочника продают полезных нематод, крошечных червей. Их вносят с поливом во влажную почву, когда она прогрета до 12–20 °C. Следуйте инструкции продавца.",
+      "sourceIds": [
+       "rhs-wireworms"
+      ]
+     },
+     "part": "GB",
+     "northernMonths": false
+    },
+    {
+     "text": {
+      "en": "For next year: do not grow potatoes, carrots or beetroot here, and dig the bed over in spring before planting.",
+      "ru": "На будущее: не сажайте здесь картофель, морковь и свёклу, а весной перед посадкой перекопайте грядку.",
+      "sourceIds": [
+       "umd-wireworms-maggots"
+      ]
+     },
+     "part": null,
+     "northernMonths": false
+    }
+   ],
+   "report": [],
+   "heldIn": []
+  }
+ ],
+ "crops": [
+  {
+   "id": "tomato",
+   "name": {
+    "en": "Tomato",
+    "ru": "Томат"
+   }
+  },
+  {
+   "id": "cucumber",
+   "name": {
+    "en": "Cucumber",
+    "ru": "Огурец"
+   }
+  },
+  {
+   "id": "sweet-pepper",
+   "name": {
+    "en": "Sweet pepper",
+    "ru": "Сладкий перец",
+    "en-AU": "Capsicum"
+   }
+  },
+  {
+   "id": "hot-pepper",
+   "name": {
+    "en": "Hot pepper",
+    "ru": "Острый перец",
+    "en-GB": "Chilli pepper",
+    "en-AU": "Chilli"
+   }
+  },
+  {
+   "id": "eggplant",
+   "name": {
+    "en": "Eggplant",
+    "ru": "Баклажан",
+    "en-GB": "Aubergine"
+   }
+  },
+  {
+   "id": "potato",
+   "name": {
+    "en": "Potato",
+    "ru": "Картофель"
+   }
+  },
+  {
+   "id": "carrot",
+   "name": {
+    "en": "Carrot",
+    "ru": "Морковь"
+   }
+  },
+  {
+   "id": "beetroot",
+   "name": {
+    "en": "Beet",
+    "ru": "Свёкла",
+    "en-GB": "Beetroot",
+    "en-AU": "Beetroot"
+   }
+  },
+  {
+   "id": "onion",
+   "name": {
+    "en": "Onion",
+    "ru": "Лук репчатый"
+   }
+  },
+  {
+   "id": "garlic",
+   "name": {
+    "en": "Garlic",
+    "ru": "Чеснок"
+   }
+  },
+  {
+   "id": "chives",
+   "name": {
+    "en": "Chives",
+    "ru": "Шнитт-лук"
+   }
+  },
+  {
+   "id": "cabbage",
+   "name": {
+    "en": "Cabbage",
+    "ru": "Капуста белокочанная"
+   }
+  },
+  {
+   "id": "broccoli",
+   "name": {
+    "en": "Broccoli",
+    "ru": "Брокколи"
+   }
+  },
+  {
+   "id": "cauliflower",
+   "name": {
+    "en": "Cauliflower",
+    "ru": "Цветная капуста"
+   }
+  },
+  {
+   "id": "kale",
+   "name": {
+    "en": "Kale",
+    "ru": "Капуста кале"
+   }
+  },
+  {
+   "id": "kohlrabi",
+   "name": {
+    "en": "Kohlrabi",
+    "ru": "Кольраби"
+   }
+  },
+  {
+   "id": "zucchini",
+   "name": {
+    "en": "Zucchini",
+    "ru": "Кабачок",
+    "en-GB": "Courgette"
+   }
+  },
+  {
+   "id": "pumpkin",
+   "name": {
+    "en": "Pumpkin",
+    "ru": "Тыква"
+   }
+  },
+  {
+   "id": "watermelon",
+   "name": {
+    "en": "Watermelon",
+    "ru": "Арбуз"
+   }
+  },
+  {
+   "id": "melon",
+   "name": {
+    "en": "Melon",
+    "ru": "Дыня",
+    "en-AU": "Rockmelon"
+   }
+  },
+  {
+   "id": "celery",
+   "name": {
+    "en": "Celery",
+    "ru": "Сельдерей"
+   }
+  },
+  {
+   "id": "apple",
+   "name": {
+    "en": "Apple",
+    "ru": "Яблоня"
+   }
+  },
+  {
+   "id": "pear",
+   "name": {
+    "en": "Pear",
+    "ru": "Груша"
+   }
+  },
+  {
+   "id": "cherry",
+   "name": {
+    "en": "Sour cherry",
+    "ru": "Вишня"
+   }
+  },
+  {
+   "id": "sweet-cherry",
+   "name": {
+    "en": "Sweet cherry",
+    "ru": "Черешня"
+   }
+  }
+ ],
+ "sources": [
+  {
+   "id": "rhs-cabbages",
+   "title": "How to grow Cabbages",
+   "publisher": "Royal Horticultural Society",
+   "region": "GB",
+   "url": "https://www.rhs.org.uk/vegetables/cabbages/grow-your-own",
+   "read": "2026-11-30"
+  },
+  {
+   "id": "rhs-courgettes",
+   "title": "How to grow courgettes",
+   "publisher": "Royal Horticultural Society",
+   "region": "GB",
+   "url": "https://www.rhs.org.uk/vegetables/courgettes/grow-your-own",
+   "read": "2026-11-30"
+  },
+  {
+   "id": "rhs-cucumbers",
+   "title": "How to grow cucumbers",
+   "publisher": "Royal Horticultural Society",
+   "region": "GB",
+   "url": "https://www.rhs.org.uk/vegetables/cucumbers/grow-your-own",
+   "read": "2026-11-30"
+  },
+  {
+   "id": "rhs-pumpkins",
+   "title": "How to grow pumpkins",
+   "publisher": "Royal Horticultural Society",
+   "region": "GB",
+   "url": "https://www.rhs.org.uk/vegetables/pumpkins/grow-your-own",
+   "read": "2026-11-30"
+  },
+  {
+   "id": "usu-cabbage-in-the-garden",
+   "title": "Cabbage in the Garden",
+   "publisher": "Utah State University Extension",
+   "region": "US",
+   "edition": "March 2020",
+   "url": "https://extension.usu.edu/yardandgarden/research/cabbage-in-the-garden.php",
+   "read": "2026-11-30"
+  },
+  {
+   "id": "usu-carrots-in-the-garden",
+   "title": "Carrots in the Garden",
+   "publisher": "Utah State University Extension",
+   "region": "US",
+   "edition": "May 2020",
+   "url": "https://extension.usu.edu/yardandgarden/research/carrots-in-the-garden.php",
+   "read": "2026-11-30"
+  },
+  {
+   "id": "usu-cucumber-in-the-garden",
+   "title": "Cucumber in the Garden",
+   "publisher": "Utah State University Extension",
+   "region": "US",
+   "edition": "April 2020",
+   "url": "https://extension.usu.edu/yardandgarden/research/cucumber-in-the-garden.php",
+   "read": "2026-11-30"
+  },
+  {
+   "id": "usu-garlic-in-the-garden",
+   "title": "Garlic in the Garden",
+   "publisher": "Utah State University Extension",
+   "region": "US",
+   "edition": "May 2020",
+   "url": "https://extension.usu.edu/yardandgarden/research/garlic-in-the-garden.php",
+   "read": "2026-11-30"
+  },
+  {
+   "id": "usu-onions-in-the-garden",
+   "title": "Onions in the Garden",
+   "publisher": "Utah State University Extension",
+   "region": "US",
+   "edition": "May 2020",
+   "url": "https://extension.usu.edu/yardandgarden/research/onions-in-the-garden.php",
+   "read": "2026-11-30"
+  },
+  {
+   "id": "usu-summer-and-winter-squash-in-the-garden",
+   "title": "Summer and Winter Squash in the Garden",
+   "publisher": "Utah State University Extension",
+   "region": "US",
+   "edition": "May 2020",
+   "url": "https://extension.usu.edu/yardandgarden/research/summer-and-winter-squash-in-the-garden.php",
+   "read": "2026-11-30"
+  },
+  {
+   "id": "rhs-carrots",
+   "title": "How to grow Carrots",
+   "publisher": "Royal Horticultural Society",
+   "region": "GB",
+   "url": "https://www.rhs.org.uk/vegetables/carrots/grow-your-own",
+   "read": "2026-11-30"
+  },
+  {
+   "id": "usu-broccoli-in-the-garden",
+   "title": "Broccoli in the Garden (D. Drost, M. Johnson)",
+   "publisher": "Utah State University Extension",
+   "region": "US",
+   "edition": "March 2020",
+   "url": "https://extension.usu.edu/yardandgarden/research/broccoli-in-the-garden",
+   "read": "2026-12-08"
+  },
+  {
+   "id": "usu-cauliflower-in-the-garden",
+   "title": "How to Grow Cauliflower in Your Garden",
+   "publisher": "Utah State University Extension",
+   "region": "US",
+   "edition": "March 2020",
+   "url": "https://extension.usu.edu/yardandgarden/research/cauliflower-in-the-garden.php",
+   "read": "2026-12-08"
+  },
+  {
+   "id": "usu-kale-in-the-garden",
+   "title": "How to Grow Kale in Your Garden",
+   "publisher": "Utah State University Extension",
+   "region": "US",
+   "edition": "published March 2020",
+   "url": "https://extension.usu.edu/yardandgarden/research/kale-in-the-garden",
+   "read": "2026-12-08"
+  },
+  {
+   "id": "rhs-kohl-rabi",
+   "title": "How to grow Kohl rabi",
+   "publisher": "Royal Horticultural Society",
+   "region": "GB",
+   "url": "https://www.rhs.org.uk/vegetables/kohl-rabi/grow-your-own",
+   "read": "2026-12-08"
+  },
+  {
+   "id": "usu-kohlrabi-in-the-garden",
+   "title": "Kohlrabi in the Garden",
+   "publisher": "Utah State University Extension",
+   "region": "US",
+   "edition": "March 2020",
+   "url": "https://extension.usu.edu/yardandgarden/research/kohlrabi-in-the-garden.php",
+   "read": "2026-12-08"
+  },
+  {
+   "id": "usu-celery-in-the-garden",
+   "title": "Celery in the Garden (B. West, D. Drost)",
+   "publisher": "Utah State University Extension",
+   "region": "US",
+   "edition": "April 2020",
+   "url": "https://extension.usu.edu/yardandgarden/research/celery-in-the-garden",
+   "read": "2026-12-08"
+  },
+  {
+   "id": "usu-chives-in-the-garden",
+   "title": "How to Grow Chives in Your Garden (D. Drost)",
+   "publisher": "Utah State University Extension",
+   "region": "US",
+   "edition": "March 2020",
+   "url": "https://extension.usu.edu/yardandgarden/research/chives-in-the-garden",
+   "read": "2026-12-08"
+  },
+  {
+   "id": "zr-carrot-fly-olgovskoe-2025",
+   "title": "Защита моркови столовой от морковной мухи в условиях производственного кооператива «Ольговское» (Е. В. Стрелкова, Н. В. Зык)",
+   "publisher": "Institute of Plant Protection of the National Academy of Sciences of Belarus",
+   "region": "BY",
+   "edition": "Защита растений, вып. 49 (2025), с. 162-170",
+   "url": "https://plants.belal.by/jour/article/download/330/328",
+   "read": "2026-12-10"
+  },
+  {
+   "id": "rhs-tomato-blight",
+   "title": "Tomato blight",
+   "publisher": "Royal Horticultural Society",
+   "region": "GB",
+   "url": "https://www.rhs.org.uk/disease/tomato-blight",
+   "read": "2026-12-20"
+  },
+  {
+   "id": "usu-powdery-mildew-vegetables",
+   "title": "Powdery Mildew on Vegetables",
+   "publisher": "Utah State University Extension",
+   "region": "US",
+   "edition": "April 2021",
+   "url": "https://extension.usu.edu/planthealth/research/powdery-mildew-vegetables",
+   "read": "2026-12-20"
+  },
+  {
+   "id": "umn-colorado-potato-beetle",
+   "title": "Colorado potato beetle",
+   "publisher": "University of Minnesota Extension",
+   "region": "US",
+   "edition": "reviewed 2026",
+   "url": "https://extension.umn.edu/garden-and-home/yard-and-garden/yard-and-garden-insects/colorado-potato-beetle",
+   "read": "2026-12-20"
+  },
+  {
+   "id": "rhs-potato-blight",
+   "title": "Potato blight",
+   "publisher": "Royal Horticultural Society",
+   "region": "GB",
+   "url": "https://www.rhs.org.uk/disease/potato-blight",
+   "read": "2026-12-20"
+  },
+  {
+   "id": "umn-caterpillars-cole-crops",
+   "title": "Caterpillars on cole crops",
+   "publisher": "University of Minnesota Extension",
+   "region": "US",
+   "edition": "reviewed 2022",
+   "url": "https://extension.umn.edu/garden-and-home/yard-and-garden/yard-and-garden-insects/caterpillars-on-cole-crops",
+   "read": "2026-12-20"
+  },
+  {
+   "id": "bsatu-lobunov-potato",
+   "title": "Высокие урожаи картофеля на индивидуальных участках (В. С. Лобунов)",
+   "publisher": "Belarusian State Agrarian Technical University",
+   "region": "BY",
+   "edition": "article, 2 p.",
+   "url": "https://rep.bsatu.by/bitstream/doc/10388/1/lobunov-v-s-vysokie-urozhai-kartofelya-na-individualnyh-uchastkah.pdf",
+   "read": "2026-12-20"
+  },
+  {
+   "id": "isu-apple-pests",
+   "title": "Pests and Diseases of Apples",
+   "publisher": "Iowa State University Extension and Outreach",
+   "region": "US",
+   "edition": "reviewed May 2026",
+   "url": "https://yardandgarden.extension.iastate.edu/how-to/pests-and-diseases-apples",
+   "read": "2026-12-20"
+  },
+  {
+   "id": "isu-cherries",
+   "title": "Growing Cherries in the Home Garden",
+   "publisher": "Iowa State University Extension and Outreach",
+   "region": "US",
+   "url": "https://yardandgarden.extension.iastate.edu/how-to/growing-cherries-home-garden",
+   "read": "2026-12-20"
+  },
+  {
+   "id": "umn-eggplant",
+   "title": "Growing eggplant in home gardens",
+   "publisher": "University of Minnesota Extension",
+   "region": "US",
+   "edition": "reviewed 2024",
+   "url": "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/growing-eggplant",
+   "read": "2026-12-20"
+  },
+  {
+   "id": "umn-garlic",
+   "title": "Growing garlic in home gardens",
+   "publisher": "University of Minnesota Extension",
+   "region": "US",
+   "edition": "reviewed 2026",
+   "url": "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/growing-garlic",
+   "read": "2026-12-20"
+  },
+  {
+   "id": "umd-tomato-problems",
+   "title": "Key to Common Problems of Tomatoes",
+   "publisher": "University of Maryland Extension",
+   "region": "US",
+   "edition": "updated 18 June 2025",
+   "url": "https://extension.umd.edu/resource/key-common-problems-tomatoes/",
+   "read": "2026-12-20"
+  },
+  {
+   "id": "by-autko-2012",
+   "title": "Современные технологии в овощеводстве (под ред. А. А. Аутко)",
+   "publisher": "Institute of Vegetable Growing, National Academy of Sciences of Belarus",
+   "region": "BY",
+   "edition": "Minsk: Belaruskaya navuka, 2012, 490 p., ISBN 978-985-08-1383-1",
+   "read": "2026-12-20"
+  },
+  {
+   "id": "usu-backyard-cherry-pests",
+   "title": "Fruit Pests: Cherry — The Backyard Orchardist (Jan 2020)",
+   "publisher": "Utah State University Extension",
+   "region": "US",
+   "edition": "web page",
+   "url": "https://extension.usu.edu/planthealth/research/backyard-cherry-pests",
+   "read": "2026-12-20"
+  },
+  {
+   "id": "usu-backyard-pear-pests",
+   "title": "Fruit Pests: Pear — The Backyard Orchardist (Jan 2020)",
+   "publisher": "Utah State University Extension",
+   "region": "US",
+   "edition": "web page",
+   "url": "https://extension.usu.edu/planthealth/research/backyard-pear-pests",
+   "read": "2026-12-20"
+  },
+  {
+   "id": "rhs-codling-moth",
+   "title": "Codling moth (RHS Advice Guide)",
+   "publisher": "Royal Horticultural Society",
+   "region": "GB",
+   "edition": "web page",
+   "url": "https://www.rhs.org.uk/biodiversity/codling-moth",
+   "read": "2026-12-20"
+  },
+  {
+   "id": "dpird-codling-moth",
+   "title": "Codling moth",
+   "publisher": "DPIRD Western Australia",
+   "region": "AU",
+   "edition": "web page",
+   "url": "https://web-prd.dpird.wa.gov.au/businesses/pests-weeds-and-diseases/animal-pests-diseases/pest-insects/codling-moth/",
+   "read": "2026-12-21"
+  },
+  {
+   "id": "pirsa-codling-moth",
+   "title": "Codling moth",
+   "publisher": "Primary Industries and Regions SA (PIRSA)",
+   "region": "AU",
+   "edition": "web page",
+   "url": "https://pir.sa.gov.au/crops-and-plants/weeds-and-plant-pests/plant-pests/common-seasonal-pests/codling-moth",
+   "read": "2026-12-21"
+  },
+  {
+   "id": "agvic-codling-moth",
+   "title": "Codling moth",
+   "publisher": "Agriculture Victoria",
+   "region": "AU",
+   "edition": "web page",
+   "url": "https://agriculture.vic.gov.au/biosecurity/pest-insects-and-mites/priority-pest-insects-and-mites/codling-moth",
+   "read": "2026-12-21"
+  },
+  {
+   "id": "dpird-late-blight",
+   "title": "Late blight of potato and tomato",
+   "publisher": "DPIRD Western Australia",
+   "region": "AU",
+   "edition": "web page",
+   "url": "https://www.dpird.wa.gov.au/businesses/pests-weeds-and-diseases/plant/plant-diseases/late-blight-of-potato-and-tomato/",
+   "read": "2026-12-21"
+  },
+  {
+   "id": "nswdpird-codling-moth",
+   "title": "Codling moth",
+   "publisher": "NSW Department of Primary Industries and Regional Development",
+   "region": "AU",
+   "edition": "web page",
+   "url": "https://www.dpird.nsw.gov.au/agriculture/horticulture/pomes/pests-etc/codling-moth",
+   "read": "2026-12-21"
+  },
+  {
+   "id": "agvic-diamondback-moth",
+   "title": "Diamondback moth",
+   "publisher": "Agriculture Victoria",
+   "region": "AU",
+   "edition": "web page",
+   "url": "https://agriculture.vic.gov.au/biosecurity/pest-insects-and-mites/priority-pest-insects-and-mites/diamondback-moth",
+   "read": "2026-12-21"
+  },
+  {
+   "id": "apha-colorado-beetle-2025",
+   "title": "Colorado beetle eradicated in the UK",
+   "publisher": "Animal and Plant Health Agency",
+   "region": "GB",
+   "edition": "web page, 22 December 2025",
+   "url": "https://aphascience.blog.gov.uk/2025/12/22/colorado-beetle-eradicated-in-the-uk/",
+   "read": "2026-12-23"
+  },
+  {
+   "id": "belsad-cherry-home",
+   "title": "Технология возделывания вишни и черешни на приусадебных участках",
+   "publisher": "Institute of Fruit Growing, National Academy of Sciences of Belarus",
+   "region": "BY",
+   "edition": "online 2022",
+   "url": "https://belsad.by/site/images/2022/Technologii/%D0%92%D0%B8%D1%88%D0%BD%D1%8F.pdf",
+   "read": "2026-12-24"
+  },
+  {
+   "id": "umd-blossom-end-rot",
+   "title": "Blossom End Rot on Vegetables",
+   "publisher": "University of Maryland Extension",
+   "region": "US",
+   "edition": "updated 27 June 2024",
+   "url": "https://extension.umd.edu/resource/blossom-end-rot-vegetables",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "oregonstate-fs139-blossom-end-rot",
+   "title": "Blossom-end Rot of Tomatoes (FS 139)",
+   "publisher": "Oregon State University Extension",
+   "region": "US",
+   "url": "https://extension.oregonstate.edu/catalog/fs-139-blossom-end-rot-tomatoes",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "rhs-blossom-end-rot",
+   "title": "Blossom end rot",
+   "publisher": "Royal Horticultural Society",
+   "region": "GB",
+   "url": "https://www.rhs.org.uk/problems/blossom-end-rot",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "umd-wireworms-maggots",
+   "title": "Wireworms and Maggots - Vegetables",
+   "publisher": "University of Maryland Extension",
+   "region": "US",
+   "edition": "updated 20 February 2023",
+   "url": "https://extension.umd.edu/resource/wireworms-and-maggots-vegetables",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "rhs-wireworms",
+   "title": "Wireworms",
+   "publisher": "Royal Horticultural Society",
+   "region": "GB",
+   "url": "https://www.rhs.org.uk/biodiversity/wireworms",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "rhs-glasshouse-whitefly",
+   "title": "Glasshouse whitefly",
+   "publisher": "Royal Horticultural Society",
+   "region": "GB",
+   "url": "https://www.rhs.org.uk/biodiversity/glasshouse-whitefly",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "umd-whiteflies-vegetables",
+   "title": "Whiteflies - Vegetables",
+   "publisher": "University of Maryland Extension",
+   "region": "US",
+   "edition": "updated 20 February 2023",
+   "url": "https://extension.umd.edu/resource/whiteflies-vegetables",
+   "read": "2026-12-27"
+  },
+  {
+   "id": "bgsha-kozlov-entomology-2023",
+   "title": "Энтомология. Многоядные вредители и вредители плодовых и ягодных культур (С. Н. Козлов)",
+   "publisher": "Belarusian State Agricultural Academy",
+   "region": "BY",
+   "edition": "Gorki, 2023, 100 p.",
+   "url": "https://elib.baa.by/xmlui/bitstream/handle/123456789/3706/ecd5674.pdf",
+   "read": "2026-12-27"
+  }
+ ],
+ "like": {
+  "late-blight": [
+   {
+    "id": "early-blight",
+    "name": {
+     "en": "Early blight",
+     "ru": "Альтернариоз"
+    },
+    "line": {
+     "en": "Brown spots with rings, like a target",
+     "ru": "Бурые пятна с кольцами, как мишень",
+     "sourceIds": [
+      "umd-tomato-problems"
+     ]
+    }
+   },
+   {
+    "id": "septoria-leaf-spot",
+    "name": {
+     "en": "Septoria leaf spot",
+     "ru": "Септориоз"
+    },
+    "line": {
+     "en": "Many small round grey spots with a dark rim",
+     "ru": "Много мелких круглых серых пятен с тёмной каймой",
+     "sourceIds": [
+      "umd-tomato-problems",
+      "umn-tomatoes"
+     ]
+    }
+   }
+  ]
+ }
+}
