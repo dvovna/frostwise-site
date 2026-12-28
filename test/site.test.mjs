@@ -513,13 +513,7 @@ test('the beta check catches promises in either language', () => {
 });
 
 test('the copy promises nothing beyond the beta', () => {
-  for (const page of all) {
-    // The policy has to cover the iPhone app from its first day, before any page offers it.
-    const html = page.endsWith('privacy/index.html')
-      ? readPage(page).replaceAll('iPhone', '')
-      : readPage(page);
-    assert.doesNotMatch(html, beyondBeta, page);
-  }
+  for (const page of all) assert.doesNotMatch(readPage(page), beyondBeta, page);
 });
 
 test('each page shares a title, a description and an image', () => {
@@ -561,7 +555,7 @@ const APP_STORE = 'https://apps.apple.com/app/id6853134671';
 test('every page leads to the app in the App Store too, beside each link to Google Play', () => {
   for (const page of [...all, notFound]) {
     const html = readPage(page);
-    const apple = [...html.matchAll(/href="(https:\/\/[^"]*apple\.com[^"]*)"/g)].map((m) => m[1]);
+    const apple = [...html.matchAll(/href="(https:\/\/(?:apps|itunes)\.apple\.com[^"]*)"/g)].map((m) => m[1]);
     assert.equal(apple.length, html.split(`href="${play(page)}"`).length - 1, page);
     for (const href of apple) assert.equal(href, APP_STORE, page);
     if (page !== notFound) assert.ok(footer(page).includes(`href="${APP_STORE}"`), page);
