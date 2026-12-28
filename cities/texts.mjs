@@ -23,7 +23,16 @@ const byDay = (dates) => dates.toSorted((a, b) => (a.slice(5) < b.slice(5) ? -1 
 const latestFrost = ({ station }) => byDay(station.lastFrosts).at(-1);
 const earliestFrost = ({ station }) => byDay(station.firstFrosts)[0];
 
+/** How many of the ten springs had a frost in May, in words. */
+const inMay = ({ station }) =>
+  ['none', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'][
+    station.lastFrosts.filter((date) => date.slice(5, 7) === '05').length
+  ];
+const WISCONSIN =
+  '<a href="https://barron.extension.wisc.edu/files/2023/02/The-Vegetable-Garden.pdf">University of Wisconsin Extension, The Vegetable Garden (A1989)</a>: planting days for southern Wisconsin and the lakeshore';
+
 // Cities whose words wait for a local source: Gomel, Vitebsk, Minneapolis. London waits for a station too.
+// Oklahoma City waits for the app: its spring sowing runs up to eleven weeks past Oklahoma State's last day.
 export const TEXTS = {
   minsk: {
     lang: 'ru',
@@ -99,6 +108,26 @@ export const TEXTS = {
       '<a href="https://weekend.rambler.ru/read/56450283-sneg-zhara-i-zamorozki-agronom-iz-sibiri-nazval-luchshie-sroki-posadki-ovoschey-v-2026-godu/">Интервью агронома Ильи Воробьёва изданию «Сиб.фм», на «Рамблере», май 2026</a>: томаты, картофель, капуста и последние заморозки в&nbsp;Новосибирске',
     ],
   },
+  chicago: {
+    lang: 'en',
+    name: 'Chicago, Illinois',
+    of: 'Chicago',
+    in: 'in&nbsp;Chicago',
+    inFull: 'in&nbsp;Chicago, Illinois',
+    units: 'F',
+    aboutHead: 'What Illinois Extension recommends',
+    about: (chicago) => [
+      `University of Illinois Extension has a planting table for Cook County. It has tomato plants going out from May&nbsp;10 to June&nbsp;5. This page starts on ${day(chicago, 'tomato', 'en')}, because O’Hare still had a frost on ${sayWithYear(latestFrost(chicago), 'en')}.`,
+      'Lake Michigan makes a difference. Extension puts the average last frost at April&nbsp;30, and up to five days earlier close to the lake. Farther inland, don’t count on that head start.',
+      'Extension waits longer with the crops that need more warmth: cucumber seed goes in from May&nbsp;15, pepper plants from May&nbsp;20. If you can’t cover yours, use those dates.',
+      `For the early crops, Extension recommends sowing peas from April&nbsp;1 and planting potatoes on April&nbsp;10–15. Here peas start on ${day(chicago, 'pea', 'en')} and potatoes on ${day(chicago, 'potato', 'en')}, a few days later.`,
+    ],
+    quoted: ['05-10', '06-05', '04-30', '05-15', '05-20', '04-01', '04-10', '04-15'],
+    station: STATION_EN('O’Hare International Airport'),
+    sources: [
+      '<a href="https://extension.illinois.edu/sites/default/files/planting_dates_for_vegetables_and_annual_flowers.pdf">University of Illinois Extension, Vegetable Planting Dates</a>: planting days and frost dates for Cook County',
+    ],
+  },
   'columbus-ohio': {
     lang: 'en',
     name: 'Columbus, Ohio',
@@ -136,6 +165,140 @@ export const TEXTS = {
     station: STATION_EN('Denver’s former Stapleton airport'),
     sources: [
       '<a href="https://extension.colostate.edu/resource/vegetable-planting-guide">Colorado State University Extension, Vegetable Planting Guide</a>: when to plant tomatoes, peas and potatoes',
+    ],
+  },
+  'des-moines': {
+    lang: 'en',
+    name: 'Des Moines, Iowa',
+    of: 'Des Moines',
+    in: 'in&nbsp;Des Moines',
+    inFull: 'in&nbsp;Des Moines, Iowa',
+    units: 'F',
+    aboutHead: 'What Iowa State recommends',
+    about: (desMoines) => [
+      `Iowa State University Extension says it is usually safe to plant tomatoes in central Iowa around May&nbsp;10. The date on this page, ${day(desMoines, 'tomato', 'en')}, is a few days earlier: the latest frost at the airport in ten springs was on ${sayWithYear(latestFrost(desMoines), 'en')}. If cold nights are forecast, wait until they have passed, even if that is after May&nbsp;10.`,
+      'Extension also says that southern Iowa can plant tomatoes a week earlier, and that the north of the state should wait an extra week.',
+      `For the early crops Iowa State goes by the soil: sow once it reaches 50&nbsp;°F, which is typically early to mid-April. Lettuce from ${day(desMoines, 'lettuce', 'en')} fits that. Our first day for peas and kale, ${day(desMoines, 'pea', 'en')}, is about two weeks earlier. Seed comes up poorly in cold soil, so in most years wait until April.`,
+    ],
+    quoted: ['05-10'],
+    station: STATION_EN('Des Moines International Airport'),
+    sources: [
+      '<a href="https://yardandgarden.extension.iastate.edu/faq/when-can-i-plant-tomatoes-iowa">Iowa State University Extension, When can I plant tomatoes in Iowa?</a>: tomatoes in central, southern and northern Iowa',
+      '<a href="https://yardandgarden.extension.iastate.edu/how-to/early-spring-planting-vegetables">Iowa State University Extension, Early Spring Planting of Vegetables</a>: when the soil is warm enough for the early crops',
+    ],
+  },
+  'kansas-city': {
+    lang: 'en',
+    name: 'Kansas City, Missouri',
+    of: 'Kansas City',
+    in: 'in&nbsp;Kansas City',
+    inFull: 'in&nbsp;Kansas City, Missouri',
+    units: 'F',
+    aboutHead: 'What Kansas City’s community gardens do',
+    about: (kansasCity) => [
+      `Kansas City Community Gardens recommends planting tomatoes from May&nbsp;1 to May&nbsp;25. Our first day, ${day(kansasCity, 'tomato', 'en')}, is close to that, and the latest frost at the airport in ten springs was on ${sayWithYear(latestFrost(kansasCity), 'en')}.`,
+      'Across the state line, K-State’s Johnson County office gives April&nbsp;15 as the average last frost. In about half of all years there is still a frost after that day, so it is too early for tomatoes.',
+      `Spring is short here, so get the early crops in on time. The community gardens plant potatoes from March&nbsp;15 to April&nbsp;10, peas on the same days, and carrots until April&nbsp;5. Our calendar runs later: potatoes start on ${day(kansasCity, 'potato', 'en')} and carrots on ${day(kansasCity, 'carrot', 'en')}. Plant near the start of our dates, not the end.`,
+      'Garlic is not in this calendar. The community gardens plant it from November&nbsp;15 to December&nbsp;15, later than our calculation gives.',
+    ],
+    quoted: ['05-01', '05-25', '04-15', '03-15', '04-10', '04-05', '11-15', '12-15'],
+    station: STATION_EN('Kansas City International Airport'),
+    sources: [
+      '<a href="https://kccg.org/wp-content/uploads/2026/07/KCCG-Planting-Calendar-2026.pdf">Kansas City Community Gardens, Planting Calendar</a>: tomatoes, potatoes, peas, carrots and garlic',
+      '<a href="https://www.johnson.k-state.edu/lawn-garden/gardening-calendar/index.html">K-State Research and Extension, Johnson County, Gardening Calendar</a>: the average last frost',
+    ],
+  },
+  louisville: {
+    lang: 'en',
+    name: 'Louisville, Kentucky',
+    of: 'Louisville',
+    in: 'in&nbsp;Louisville',
+    inFull: 'in&nbsp;Louisville, Kentucky',
+    units: 'F',
+    aboutHead: 'What the University of Kentucky recommends',
+    about: (louisville) => [
+      `The University of Kentucky’s gardening guide gives May&nbsp;5 as the earliest safe day for tomatoes in the central part of the state, and April&nbsp;20 in the west. Our date, ${day(louisville, 'tomato', 'en')}, is a few days before the first, because the latest frost at the airport in ten springs was on ${sayWithYear(latestFrost(louisville), 'en')}. If you can’t cover your plants, wait until May&nbsp;5 or later.`,
+      `The early crops can go in sooner than our calendar has them if the soil is dry enough to work. For central Kentucky the guide allows peas from March&nbsp;1, potatoes from March&nbsp;15 and carrots from March&nbsp;20. Our days are ${day(louisville, 'pea', 'en')}, ${day(louisville, 'potato', 'en')} and ${day(louisville, 'carrot', 'en')}.`,
+      `Garlic is best planted in October and early November, the guide says. Here that starts on ${day(louisville, 'garlic', 'en')}.`,
+    ],
+    quoted: ['04-20', '05-05', '03-01', '03-15', '03-20'],
+    station: STATION_EN('Louisville Muhammad Ali International Airport'),
+    sources: [
+      '<a href="https://publications.ca.uky.edu/files/ID128.pdf">University of Kentucky Cooperative Extension, Home Vegetable Gardening in Kentucky (ID-128)</a>: the earliest safe planting days by part of the state',
+    ],
+  },
+  madison: {
+    lang: 'en',
+    name: 'Madison, Wisconsin',
+    of: 'Madison',
+    in: 'in&nbsp;Madison',
+    inFull: 'in&nbsp;Madison, Wisconsin',
+    units: 'F',
+    aboutHead: 'Frost stays later than in Milwaukee',
+    about: (madison, city) => [
+      `Madison’s airport had a frost in May in ${inMay(madison)} of the last ten springs. In Milwaukee, beside the lake, it happened once. The latest in Madison was on ${sayWithYear(latestFrost(madison), 'en')}, so tomatoes wait until ${day(madison, 'tomato', 'en')}.`,
+      `That is one day earlier than in the University of Wisconsin’s garden guide, which sets tomatoes out on May&nbsp;20 in southern Wisconsin. The guide starts peas, carrots and potatoes on April&nbsp;15. Here carrots and potatoes start on ${day(madison, 'carrot', 'en')}, and peas can go in from ${day(madison, 'pea', 'en')} if the soil is dry enough.`,
+      `Fall comes early too: in 2020 the first frost was on ${say(earliestFrost(madison), 'en', true)}. In Milwaukee the earliest in ten years was on ${say(earliestFrost(city('milwaukee')), 'en', true)}.`,
+    ],
+    quoted: ['05-20', '04-15', '10-13'],
+    station: STATION_EN('Dane County Regional Airport'),
+    sources: [WISCONSIN],
+  },
+  milwaukee: {
+    lang: 'en',
+    name: 'Milwaukee, Wisconsin',
+    of: 'Milwaukee',
+    in: 'in&nbsp;Milwaukee',
+    inFull: 'in&nbsp;Milwaukee, Wisconsin',
+    units: 'F',
+    aboutHead: 'The lake holds spring back',
+    about: (milwaukee) => [
+      `The University of Wisconsin’s garden guide sets tomatoes out on May&nbsp;20 in southern Wisconsin, and tells gardeners along the lower lakeshore to wait about a week longer. The date on this page, ${day(milwaukee, 'tomato', 'en')}, falls between the two.`,
+      `Frost is not the reason to wait: the latest one at the airport in ten springs came on ${say(latestFrost(milwaukee), 'en', true)}. Tomatoes and cucumbers also need warm days, and near the lake those come later.`,
+      `Cucumbers and peppers need even more warmth. The guide has them out on May&nbsp;27 and June&nbsp;1 in southern Wisconsin, and about a week later by the lake. Take ${day(milwaukee, 'cucumber', 'en')} as the earliest day for them, in a warm spring or with covers.`,
+      `The guide starts peas, carrots and potatoes on April&nbsp;15, again about a week later by the lake. Here peas start on ${day(milwaukee, 'pea', 'en')}, but carrots and potatoes wait until ${day(milwaukee, 'carrot', 'en')}, when the soil is warmer.`,
+    ],
+    quoted: ['05-20', '05-27', '06-01', '04-15'],
+    station: STATION_EN('Milwaukee Mitchell International Airport'),
+    sources: [WISCONSIN],
+  },
+  'salt-lake-city': {
+    lang: 'en',
+    name: 'Salt Lake City, Utah',
+    of: 'Salt Lake City',
+    in: 'in&nbsp;Salt Lake City',
+    inFull: 'in&nbsp;Salt Lake City, Utah',
+    units: 'F',
+    aboutHead: 'In this valley the last frost depends on where you are',
+    about: (saltLake) => [
+      `Utah State University Extension lists average last frosts along the Wasatch Front, and they are far apart: April&nbsp;26 at the Salt Lake City airport, May&nbsp;1 at the University of Utah and May&nbsp;13 in Midvale. They cover an earlier 30&nbsp;years; the last ten springs were milder at the airport.`,
+      `Extension recommends planting tomatoes from May&nbsp;20 to June&nbsp;10 in an average year. This page starts on ${day(saltLake, 'tomato', 'en')}. The airport had no frost after ${say(latestFrost(saltLake), 'en', true)} in ten springs, but other places in the valley are colder. If yours is one of them, count about two weeks from its average last frost. In Midvale that means about May&nbsp;27.`,
+      `For the early crops our first days fall within Extension’s. It recommends planting peas from March&nbsp;1 to April&nbsp;15, and carrots and potatoes from March&nbsp;20 to May&nbsp;1; here peas start on ${day(saltLake, 'pea', 'en')}, carrots and potatoes on ${day(saltLake, 'potato', 'en')}.`,
+    ],
+    quoted: ['04-26', '05-01', '05-13', '05-20', '05-27', '06-10', '03-01', '04-15', '03-20'],
+    station: STATION_EN('Salt Lake City International Airport'),
+    sources: [
+      '<a href="https://extension.usu.edu/yardandgarden/research/wasatch-front-planting-dates">Utah State University Extension, Suggested Vegetable Planting Dates for the Wasatch Front</a>: average last frosts and planting days',
+    ],
+  },
+  'st-louis': {
+    lang: 'en',
+    name: 'St. Louis, Missouri',
+    of: 'St.&nbsp;Louis',
+    in: 'in&nbsp;St.&nbsp;Louis',
+    inFull: 'in&nbsp;St.&nbsp;Louis, Missouri',
+    units: 'F',
+    aboutHead: 'The Botanical Garden waits a little longer',
+    about: (stLouis) => [
+      `The Missouri Botanical Garden sets tomatoes out around May&nbsp;1, and cucumbers, peppers and zucchini around May&nbsp;10. Our days are about a week earlier: ${day(stLouis, 'tomato', 'en')} for tomatoes and ${day(stLouis, 'cucumber', 'en')} for cucumbers.`,
+      `They come from the last ten years, when the latest frost at the airport was on ${sayWithYear(latestFrost(stLouis), 'en')}. The Garden looks further back and gives May&nbsp;10 as the latest spring frost on record, and another of its pages advises waiting until after that day with all warm-season vegetables. If you have nothing to cover the plants with, wait too.`,
+      `Hardy crops such as peas, lettuce, carrots and potatoes go in around March&nbsp;20, the Garden says. Here peas start on ${day(stLouis, 'pea', 'en')}, carrots on ${day(stLouis, 'carrot', 'en')} and potatoes on ${day(stLouis, 'potato', 'en')}.`,
+    ],
+    quoted: ['05-01', '05-10', '03-20'],
+    station: STATION_EN('St.&nbsp;Louis Lambert International Airport'),
+    sources: [
+      '<a href="https://www.missouribotanicalgarden.org/gardens-gardening/your-garden/help-for-the-home-gardener/advice-tips-resources/gardening-help-faqs/question/1644/when-can-i-plant-in-st-louis">Missouri Botanical Garden, When can I plant in St.&nbsp;Louis?</a>: hardy crops, tomatoes and cucumbers',
+      '<a href="https://www.missouribotanicalgarden.org/gardens-gardening/your-garden/help-for-the-home-gardener/advice-tips-resources/gardening-help-faqs/question/1298/when-can-i-plant-warm-season-vegetables">Missouri Botanical Garden, When can I plant warm season vegetables?</a>: the latest spring frost',
     ],
   },
 };
