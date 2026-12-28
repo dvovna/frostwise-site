@@ -42,10 +42,10 @@
         "indoors": null,
         "plantOut": null,
         "sowOutside": [
-          "04-04",
-          "05-02"
+          "04-15",
+          "05-13"
         ],
-        "harvestFrom": "06-15"
+        "harvestFrom": "06-16"
       },
       {
         "id": "lettuce",
@@ -78,10 +78,10 @@
         "indoors": null,
         "plantOut": null,
         "sowOutside": [
-          "04-23",
+          "04-20",
           "05-21"
         ],
-        "harvestFrom": "07-22"
+        "harvestFrom": "07-21"
       },
       {
         "id": "beetroot",
@@ -246,10 +246,10 @@
         "indoors": null,
         "plantOut": null,
         "sowOutside": [
-          "03-29",
-          "04-26"
+          "04-08",
+          "05-06"
         ],
-        "harvestFrom": "06-07"
+        "harvestFrom": "06-08"
       },
       {
         "id": "lettuce",
@@ -282,7 +282,7 @@
         "indoors": null,
         "plantOut": null,
         "sowOutside": [
-          "04-14",
+          "04-13",
           "05-12"
         ],
         "harvestFrom": "07-11"
@@ -450,10 +450,10 @@
         "indoors": null,
         "plantOut": null,
         "sowOutside": [
-          "04-07",
-          "05-05"
+          "04-18",
+          "05-16"
         ],
-        "harvestFrom": "06-17"
+        "harvestFrom": "06-18"
       },
       {
         "id": "lettuce",
@@ -486,10 +486,10 @@
         "indoors": null,
         "plantOut": null,
         "sowOutside": [
-          "04-26",
+          "04-23",
           "05-24"
         ],
-        "harvestFrom": "07-24"
+        "harvestFrom": "07-23"
       },
       {
         "id": "beetroot",
@@ -657,10 +657,10 @@
         "indoors": null,
         "plantOut": null,
         "sowOutside": [
-          "04-12",
-          "05-10"
+          "04-21",
+          "05-19"
         ],
-        "harvestFrom": "06-19"
+        "harvestFrom": "06-20"
       },
       {
         "id": "lettuce",
@@ -851,10 +851,10 @@
         "indoors": null,
         "plantOut": null,
         "sowOutside": [
-          "04-20",
-          "05-18"
+          "04-29",
+          "05-27"
         ],
-        "harvestFrom": "06-26"
+        "harvestFrom": "06-28"
       },
       {
         "id": "lettuce",
@@ -887,10 +887,10 @@
         "indoors": null,
         "plantOut": null,
         "sowOutside": [
-          "05-10",
+          "05-03",
           "06-07"
         ],
-        "harvestFrom": "08-04"
+        "harvestFrom": "08-01"
       },
       {
         "id": "beetroot",
@@ -1035,10 +1035,10 @@
         "indoors": null,
         "plantOut": null,
         "sowOutside": [
-          "04-21",
-          "05-19"
+          "04-29",
+          "05-27"
         ],
-        "harvestFrom": "06-23"
+        "harvestFrom": "06-24"
       },
       {
         "id": "carrot",
@@ -1055,7 +1055,7 @@
         "indoors": null,
         "plantOut": null,
         "sowOutside": [
-          "05-05",
+          "05-04",
           "06-02"
         ],
         "harvestFrom": "07-27"
@@ -1223,10 +1223,10 @@
         "indoors": null,
         "plantOut": null,
         "sowOutside": [
-          "04-11",
+          "03-28",
           "05-09"
         ],
-        "harvestFrom": "06-26"
+        "harvestFrom": "06-22"
       },
       {
         "id": "beetroot",
@@ -1394,10 +1394,10 @@
         "indoors": null,
         "plantOut": null,
         "sowOutside": [
-          "04-08",
-          "05-06"
+          "04-18",
+          "05-16"
         ],
-        "harvestFrom": "06-09"
+        "harvestFrom": "06-12"
       },
       {
         "id": "lettuce",
@@ -1460,10 +1460,10 @@
         "indoors": null,
         "plantOut": null,
         "sowOutside": [
-          "04-08",
-          "04-22"
+          "04-18",
+          "05-02"
         ],
-        "harvestFrom": "05-31"
+        "harvestFrom": "06-07"
       },
       {
         "id": "tomato",
@@ -1598,10 +1598,10 @@
         "indoors": null,
         "plantOut": null,
         "sowOutside": [
-          "04-08",
-          "05-06"
+          "04-16",
+          "05-14"
         ],
-        "harvestFrom": "06-15"
+        "harvestFrom": "06-16"
       },
       {
         "id": "lettuce",
@@ -1625,7 +1625,7 @@
         "plantOut": null,
         "sowOutside": [
           "04-22",
-          "07-12"
+          "05-13"
         ],
         "harvestFrom": "07-25"
       },
@@ -1634,10 +1634,10 @@
         "indoors": null,
         "plantOut": null,
         "sowOutside": [
-          "04-29",
-          "05-27"
+          "04-22",
+          "05-13"
         ],
-        "harvestFrom": "07-17"
+        "harvestFrom": "07-15"
       },
       {
         "id": "beetroot",
@@ -1645,7 +1645,7 @@
         "plantOut": null,
         "sowOutside": [
           "04-29",
-          "07-12"
+          "05-21"
         ],
         "harvestFrom": "07-07"
       },
@@ -1664,10 +1664,10 @@
         "indoors": null,
         "plantOut": null,
         "sowOutside": [
-          "04-08",
-          "04-22"
+          "04-16",
+          "04-30"
         ],
-        "harvestFrom": "06-05"
+        "harvestFrom": "06-06"
       },
       {
         "id": "tomato",
@@ -1805,10 +1805,10 @@
         "indoors": null,
         "plantOut": null,
         "sowOutside": [
-          "03-30",
-          "04-27"
+          "04-14",
+          "05-12"
         ],
-        "harvestFrom": "06-11"
+        "harvestFrom": "06-13"
       },
       {
         "id": "lettuce",
@@ -1871,10 +1871,10 @@
         "indoors": null,
         "plantOut": null,
         "sowOutside": [
-          "03-30",
-          "04-13"
+          "04-14",
+          "04-28"
         ],
-        "harvestFrom": "06-01"
+        "harvestFrom": "06-03"
       },
       {
         "id": "tomato",
@@ -2009,10 +2009,10 @@
         "indoors": null,
         "plantOut": null,
         "sowOutside": [
-          "04-12",
-          "05-10"
+          "04-25",
+          "05-23"
         ],
-        "harvestFrom": "06-22"
+        "harvestFrom": "06-24"
       },
       {
         "id": "lettuce",
@@ -2075,10 +2075,10 @@
         "indoors": null,
         "plantOut": null,
         "sowOutside": [
-          "04-12",
-          "04-26"
+          "04-25",
+          "05-09"
         ],
-        "harvestFrom": "06-12"
+        "harvestFrom": "06-14"
       },
       {
         "id": "tomato",
@@ -2240,7 +2240,7 @@
         "plantOut": null,
         "sowOutside": [
           "03-25",
-          "06-14"
+          "04-15"
         ],
         "harvestFrom": "06-21"
       },
@@ -2249,10 +2249,10 @@
         "indoors": null,
         "plantOut": null,
         "sowOutside": [
-          "04-01",
-          "04-29"
+          "03-18",
+          "04-15"
         ],
-        "harvestFrom": "06-14"
+        "harvestFrom": "06-10"
       },
       {
         "id": "beetroot",
@@ -2260,7 +2260,7 @@
         "plantOut": null,
         "sowOutside": [
           "04-01",
-          "06-14"
+          "04-24"
         ],
         "harvestFrom": "06-06"
       },
@@ -2407,8 +2407,8 @@
         "indoors": null,
         "plantOut": null,
         "sowOutside": [
-          "03-05",
-          "04-02"
+          "03-06",
+          "04-03"
         ],
         "harvestFrom": "05-07"
       },
@@ -2434,7 +2434,7 @@
         "plantOut": null,
         "sowOutside": [
           "03-19",
-          "06-08"
+          "04-09"
         ],
         "harvestFrom": "06-16"
       },
@@ -2443,10 +2443,10 @@
         "indoors": null,
         "plantOut": null,
         "sowOutside": [
-          "03-26",
-          "04-23"
+          "03-12",
+          "04-09"
         ],
-        "harvestFrom": "06-10"
+        "harvestFrom": "06-06"
       },
       {
         "id": "beetroot",
@@ -2454,7 +2454,7 @@
         "plantOut": null,
         "sowOutside": [
           "03-26",
-          "06-08"
+          "04-24"
         ],
         "harvestFrom": "06-01"
       },
@@ -2473,8 +2473,8 @@
         "indoors": null,
         "plantOut": null,
         "sowOutside": [
-          "03-05",
-          "03-19"
+          "03-06",
+          "03-20"
         ],
         "harvestFrom": "04-26"
       },
@@ -2614,10 +2614,10 @@
         "indoors": null,
         "plantOut": null,
         "sowOutside": [
-          "03-18",
-          "04-15"
+          "03-29",
+          "04-26"
         ],
-        "harvestFrom": "05-26"
+        "harvestFrom": "05-27"
       },
       {
         "id": "lettuce",
@@ -2650,10 +2650,10 @@
         "indoors": null,
         "plantOut": null,
         "sowOutside": [
-          "04-08",
+          "04-03",
           "05-06"
         ],
-        "harvestFrom": "06-25"
+        "harvestFrom": "06-24"
       },
       {
         "id": "beetroot",
@@ -2680,10 +2680,10 @@
         "indoors": null,
         "plantOut": null,
         "sowOutside": [
-          "03-18",
-          "04-01"
+          "03-29",
+          "04-12"
         ],
-        "harvestFrom": "05-16"
+        "harvestFrom": "05-18"
       },
       {
         "id": "tomato",
@@ -2821,10 +2821,10 @@
         "indoors": null,
         "plantOut": null,
         "sowOutside": [
-          "03-26",
-          "04-23"
+          "04-08",
+          "05-06"
         ],
-        "harvestFrom": "06-06"
+        "harvestFrom": "06-08"
       },
       {
         "id": "lettuce",
@@ -2848,7 +2848,7 @@
         "plantOut": null,
         "sowOutside": [
           "04-15",
-          "06-27"
+          "04-28"
         ],
         "harvestFrom": "07-14"
       },
@@ -2858,7 +2858,7 @@
         "plantOut": null,
         "sowOutside": [
           "04-15",
-          "05-13"
+          "04-28"
         ],
         "harvestFrom": "07-06"
       },
@@ -2868,7 +2868,7 @@
         "plantOut": null,
         "sowOutside": [
           "04-15",
-          "06-27"
+          "05-08"
         ],
         "harvestFrom": "06-27"
       },
@@ -2887,10 +2887,10 @@
         "indoors": null,
         "plantOut": null,
         "sowOutside": [
-          "03-26",
-          "04-09"
+          "04-08",
+          "04-22"
         ],
-        "harvestFrom": "05-27"
+        "harvestFrom": "05-29"
       },
       {
         "id": "tomato",
@@ -3028,10 +3028,10 @@
         "indoors": null,
         "plantOut": null,
         "sowOutside": [
-          "03-31",
-          "04-28"
+          "04-11",
+          "05-09"
         ],
-        "harvestFrom": "06-05"
+        "harvestFrom": "06-07"
       },
       {
         "id": "lettuce",
@@ -3094,10 +3094,10 @@
         "indoors": null,
         "plantOut": null,
         "sowOutside": [
-          "03-31",
-          "04-14"
+          "04-11",
+          "04-25"
         ],
-        "harvestFrom": "05-27"
+        "harvestFrom": "05-31"
       },
       {
         "id": "tomato",
@@ -3259,7 +3259,7 @@
         "plantOut": null,
         "sowOutside": [
           "03-29",
-          "06-18"
+          "05-04"
         ],
         "harvestFrom": "06-25"
       },
@@ -3268,10 +3268,10 @@
         "indoors": null,
         "plantOut": null,
         "sowOutside": [
-          "04-05",
+          "03-22",
           "05-03"
         ],
-        "harvestFrom": "06-18"
+        "harvestFrom": "06-14"
       },
       {
         "id": "beetroot",
@@ -3279,7 +3279,7 @@
         "plantOut": null,
         "sowOutside": [
           "04-05",
-          "06-18"
+          "05-24"
         ],
         "harvestFrom": "06-09"
       },
@@ -3463,7 +3463,7 @@
         "plantOut": null,
         "sowOutside": [
           "03-10",
-          "05-30"
+          "03-31"
         ],
         "harvestFrom": "06-04"
       },
@@ -3472,10 +3472,10 @@
         "indoors": null,
         "plantOut": null,
         "sowOutside": [
-          "03-17",
-          "04-14"
+          "03-03",
+          "03-31"
         ],
-        "harvestFrom": "05-29"
+        "harvestFrom": "05-24"
       },
       {
         "id": "beetroot",
@@ -3483,7 +3483,7 @@
         "plantOut": null,
         "sowOutside": [
           "03-17",
-          "05-30"
+          "04-15"
         ],
         "harvestFrom": "05-20"
       },
@@ -3614,10 +3614,10 @@
         "indoors": null,
         "plantOut": null,
         "sowOutside": [
-          "03-05",
-          "04-02"
+          "03-15",
+          "04-12"
         ],
-        "harvestFrom": "06-02"
+        "harvestFrom": "06-04"
       },
       {
         "id": "lettuce",
@@ -3680,10 +3680,10 @@
         "indoors": null,
         "plantOut": null,
         "sowOutside": [
-          "03-05",
-          "03-19"
+          "03-15",
+          "03-29"
         ],
-        "harvestFrom": "05-19"
+        "harvestFrom": "05-22"
       },
       {
         "id": "tomato",

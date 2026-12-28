@@ -8,6 +8,8 @@ const day = (city, id, lang = 'ru') => {
   const { plantOut, sowOutside } = of(city, id);
   return say((plantOut ?? sowOutside)[0], lang, true);
 };
+/** The last spring day a crop is sown or planted in place. */
+const last = (city, id, lang = 'ru') => say(of(city, id).sowOutside[1], lang, true);
 const ripe = (city, id, lang = 'ru') => say(of(city, id).harvestFrom, lang, true);
 
 const STATION_RU = (id, place) =>
@@ -32,7 +34,7 @@ const WISCONSIN =
   '<a href="https://barron.extension.wisc.edu/files/2023/02/The-Vegetable-Garden.pdf">University of Wisconsin Extension, The Vegetable Garden (A1989)</a>: planting days for southern Wisconsin and the lakeshore';
 
 // Cities whose words wait for a local source: Gomel, Vitebsk, Minneapolis. London waits for a station too.
-// Oklahoma City waits for the app: its spring sowing runs up to eleven weeks past Oklahoma State's last day.
+// Oklahoma City is not decided: its spring sowing still runs three weeks past Oklahoma State's last day.
 export const TEXTS = {
   minsk: {
     lang: 'ru',
@@ -120,7 +122,7 @@ export const TEXTS = {
       `University of Illinois Extension has a planting table for Cook County. It has tomato plants going out from May&nbsp;10 to June&nbsp;5. This page starts on ${day(chicago, 'tomato', 'en')}, because O’Hare still had a frost on ${sayWithYear(latestFrost(chicago), 'en')}.`,
       'Lake Michigan makes a difference. Extension puts the average last frost at April&nbsp;30, and up to five days earlier close to the lake. Farther inland, don’t count on that head start.',
       'Extension waits longer with the crops that need more warmth: cucumber seed goes in from May&nbsp;15, pepper plants from May&nbsp;20. If you can’t cover yours, use those dates.',
-      `For the early crops, Extension recommends sowing peas from April&nbsp;1 and planting potatoes on April&nbsp;10–15. Here peas start on ${day(chicago, 'pea', 'en')} and potatoes on ${day(chicago, 'potato', 'en')}, a few days later.`,
+      `For the early crops, Extension recommends sowing peas from April&nbsp;1 and planting potatoes on April&nbsp;10–15. Here peas start on ${day(chicago, 'pea', 'en')} and potatoes on ${day(chicago, 'potato', 'en')}: peas about two weeks later, potatoes a few days. If your soil is dry enough to work and feels warm, you can follow Extension.`,
     ],
     quoted: ['05-10', '06-05', '04-30', '05-15', '05-20', '04-01', '04-10', '04-15'],
     station: STATION_EN('O’Hare International Airport'),
@@ -178,7 +180,7 @@ export const TEXTS = {
     about: (desMoines) => [
       `Iowa State University Extension says it is usually safe to plant tomatoes in central Iowa around May&nbsp;10. The date on this page, ${day(desMoines, 'tomato', 'en')}, is a few days earlier: the latest frost at the airport in ten springs was on ${sayWithYear(latestFrost(desMoines), 'en')}. If cold nights are forecast, wait until they have passed, even if that is after May&nbsp;10.`,
       'Extension also says that southern Iowa can plant tomatoes a week earlier, and that the north of the state should wait an extra week.',
-      `For the early crops Iowa State goes by the soil: sow once it reaches 50&nbsp;°F, which is typically early to mid-April. Lettuce from ${day(desMoines, 'lettuce', 'en')} fits that. Our first day for peas and kale, ${day(desMoines, 'pea', 'en')}, is about two weeks earlier. Seed comes up poorly in cold soil, so in most years wait until April.`,
+      `For the early crops Iowa State goes by the soil: sow once it reaches 50&nbsp;°F, which is typically early to mid-April. Lettuce from ${day(desMoines, 'lettuce', 'en')} fits that. Our first day for peas and kale, ${day(desMoines, 'pea', 'en')}, is a few days earlier. Seed comes up poorly in cold soil, so in a late spring wait until April.`,
     ],
     quoted: ['05-10'],
     station: STATION_EN('Des Moines International Airport'),
@@ -198,7 +200,7 @@ export const TEXTS = {
     about: (kansasCity) => [
       `Kansas City Community Gardens recommends planting tomatoes from May&nbsp;1 to May&nbsp;25. Our first day, ${day(kansasCity, 'tomato', 'en')}, is close to that, and the latest frost at the airport in ten springs was on ${sayWithYear(latestFrost(kansasCity), 'en')}.`,
       'Across the state line, K-State’s Johnson County office gives April&nbsp;15 as the average last frost. In about half of all years there is still a frost after that day, so it is too early for tomatoes.',
-      `Spring is short here, so get the early crops in on time. The community gardens plant potatoes from March&nbsp;15 to April&nbsp;10, peas on the same days, and carrots until April&nbsp;5. Our calendar runs later: potatoes start on ${day(kansasCity, 'potato', 'en')} and carrots on ${day(kansasCity, 'carrot', 'en')}. Plant near the start of our dates, not the end.`,
+      `Spring is short here, so get the early crops in on time. The community gardens plant potatoes from March&nbsp;15 to April&nbsp;10, peas on the same days, and carrots until April&nbsp;5. Our calendar runs up to ten days later: potatoes go in from ${day(kansasCity, 'potato', 'en')} and carrots from ${day(kansasCity, 'carrot', 'en')}, both until ${last(kansasCity, 'potato', 'en')}. Plant near the start of our dates, not the end.`,
       'Garlic is not in this calendar. The community gardens plant it from November&nbsp;15 to December&nbsp;15, later than our calculation gives.',
     ],
     quoted: ['05-01', '05-25', '04-15', '03-15', '04-10', '04-05', '11-15', '12-15'],
@@ -256,7 +258,7 @@ export const TEXTS = {
       `The University of Wisconsin’s garden guide sets tomatoes out on May&nbsp;20 in southern Wisconsin, and tells gardeners along the lower lakeshore to wait about a week longer. The date on this page, ${day(milwaukee, 'tomato', 'en')}, falls between the two.`,
       `Frost is not the reason to wait: the latest one at the airport in ten springs came on ${say(latestFrost(milwaukee), 'en', true)}. Tomatoes and cucumbers also need warm days, and near the lake those come later.`,
       `Cucumbers and peppers need even more warmth. The guide has them out on May&nbsp;27 and June&nbsp;1 in southern Wisconsin, and about a week later by the lake. Take ${day(milwaukee, 'cucumber', 'en')} as the earliest day for them, in a warm spring or with covers.`,
-      `The guide starts peas, carrots and potatoes on April&nbsp;15, again about a week later by the lake. Here peas start on ${day(milwaukee, 'pea', 'en')}, but carrots and potatoes wait until ${day(milwaukee, 'carrot', 'en')}, when the soil is warmer.`,
+      `The guide starts peas, carrots and potatoes on April&nbsp;15, again about a week later by the lake. Here peas start on ${day(milwaukee, 'pea', 'en')}, and carrots and potatoes wait until ${day(milwaukee, 'carrot', 'en')}, when the soil is warmer.`,
     ],
     quoted: ['05-20', '05-27', '06-01', '04-15'],
     station: STATION_EN('Milwaukee Mitchell International Airport'),
