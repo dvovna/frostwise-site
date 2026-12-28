@@ -135,7 +135,7 @@ test('only the home pages run a script, and it is the site\'s own', () => {
   for (const page of pages) {
     const field = fieldOf(page);
     assert.match(field, / data-api="https:\/\/api\.frostwise\.app\/v1\/places" data-table="\/data\/frost\.json"/, page);
-    assert.doesNotMatch(field.replace(/ data-api="[^"]+"/, '').replace(play(page), ''), /https?:|\/\//, page);
+    assert.doesNotMatch(field.replace(/ data-api="[^"]+"/, '').replace(play(page), '').replace(APP_STORE, ''), /https?:|\/\//, page);
   }
   assert.ok(existsSync(new URL('data/frost.json', root)));
 });
@@ -503,10 +503,10 @@ test('body text is at least 16px and targets at least 48px', () => {
 
 // \b knows only ASCII word characters, so the Russian words are bounded by \p{L} instead.
 const beyondBeta =
-  /\bAI\b|(?<!\p{L})ИИ(?!\p{L})|нейросет|искусственн|iPhone|\biOS\b|premium|подписк[аиу] за/iu;
+  /\bAI\b|(?<!\p{L})ИИ(?!\p{L})|нейросет|искусственн|premium|подписк[аиу] за/iu;
 
 test('the beta check catches promises in either language', () => {
-  for (const claim of ['an AI helper', 'помощник на ИИ.', 'нейросеть подскажет', 'on iPhone']) {
+  for (const claim of ['an AI helper', 'помощник на ИИ.', 'нейросеть подскажет', 'go premium']) {
     assert.match(claim, beyondBeta, claim);
   }
   assert.doesNotMatch('Detailed plan, без подписок', beyondBeta);
@@ -551,6 +551,18 @@ test('a page is named in Play Console by its address', () => {
 });
 
 // Everywhere the app is offered, the link is its store page itself, and nothing sends to the test.
+const APP_STORE = 'https://apps.apple.com/app/id6853134671';
+
+test('every page leads to the app in the App Store too, beside each link to Google Play', () => {
+  for (const page of [...all, notFound]) {
+    const html = readPage(page);
+    const apple = [...html.matchAll(/href="(https:\/\/[^"]*apple\.com[^"]*)"/g)].map((m) => m[1]);
+    assert.equal(apple.length, html.split(`href="${play(page)}"`).length - 1, page);
+    for (const href of apple) assert.equal(href, APP_STORE, page);
+    if (page !== notFound) assert.ok(footer(page).includes(`href="${APP_STORE}"`), page);
+  }
+});
+
 test('every page leads to the app on Google Play, and none to the closed test', () => {
   for (const page of [...all, notFound]) {
     const html = readPage(page);

@@ -25,7 +25,7 @@ const plain = (html) =>
 test('the pages and the sitemap are what problem-pages/build.mjs writes, the pictures what draw.mjs draws', () => {
   const copy = mkdtempSync(path.join(tmpdir(), 'frostwise-problems-'));
   try {
-    for (const one of ['problem-pages', 'sitemap.xml', 'package.json'])
+    for (const one of ['problem-pages', 'stores.mjs', 'sitemap.xml', 'package.json'])
       cpSync(path.join(root, one), path.join(copy, one), { recursive: true });
     for (const script of ['draw', 'build']) execFileSync(process.execPath, [path.join(copy, `problem-pages/${script}.mjs`)]);
     const files = [
@@ -80,7 +80,7 @@ test('each page is in its own language', () => {
   for (const [lang, id, html] of pages) {
     const said = plain(html.split('<main class="frame policy">')[1].split('<section id="sources">')[0]);
     if (lang === 'en') assert.doesNotMatch(said, /[а-яё]/i, id);
-    else assert.doesNotMatch(said.replaceAll(/Frostwise|Google Play/g, ''), /[a-z]{3,}/i, id);
+    else assert.doesNotMatch(said.replaceAll(/Frostwise|App Store|Google Play|iPhone|Android/g, ''), /[a-z]{3,}/i, id);
   }
 });
 

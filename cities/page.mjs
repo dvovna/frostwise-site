@@ -1,4 +1,5 @@
 import { number, plus, say, saySpan, sayWithYear, SHORT_MONTHS } from './dates.mjs';
+import { storeButtons, storeLinks } from '../stores.mjs';
 import { CROPS, WORDS } from './words.mjs';
 
 const FOLDER = { en: '/when-to-plant/in/', ru: '/ru/when-to-plant/v/' };
@@ -14,11 +15,6 @@ const percent = (value) => `${Math.round(value * 1000) / 10}%`;
 /** The part of the year the calendar draws: from the first sowing indoors to the last garlic. */
 const YEAR = { from: number('01-15'), to: number('12-15') };
 const inYear = (day) => percent((number(day) - YEAR.from) / (YEAR.to - YEAR.from));
-
-const play = (address) => {
-  const tags = `utm_source=frostwise-site&utm_campaign=${address.replace(/^\/|\/$/g, '').replaceAll('/', '-')}`;
-  return `https://play.google.com/store/apps/details?id=com.dvovna.gardenplanner&${tags}&referrer=${encodeURIComponent(tags)}`.replaceAll('&', '&amp;');
-};
 
 /** Everything of a page but its header's words and its sections. */
 function frame({ lang, address, title, description, lead, languages, sections }) {
@@ -70,7 +66,7 @@ ${sections.map(([id, body]) => `      <section id="${id}">\n${body.map((line) =>
     <footer class="base">
       <div class="frame">
         <a class="brand" href="${under(lang)}/"><img src="/mark.svg" width="40" height="40" alt="">Frostwise</a>
-        <a href="${play(address)}" target="_blank" rel="noopener">Google Play</a>
+        ${storeLinks(address).join('\n        ')}
         <a href="mailto:support@frostwise.app">support@frostwise.app</a>
         <a href="${under(lang)}/">${t.home}</a>
         <a href="${elsewhere}" hreflang="${other[lang]}" lang="${other[lang]}">${LANGUAGE[other[lang]]}</a>
@@ -178,8 +174,7 @@ export function cityPage(city, all, texts) {
   });
 
   const neighbours = Object.entries(texts).filter(([id, one]) => one.lang === lang && id !== city.id);
-  const store = play(address);
-  const chip = `<p><a class="chip" href="${store}" target="_blank" rel="noopener">${t.get}</a></p>`;
+  const chip = storeButtons(lang, address);
   const frostLine = `--frost:${inYear(latest)}`;
   const inWords = (day) => say(day, lang, true);
 
@@ -215,7 +210,7 @@ export function cityPage(city, all, texts) {
         ...groups.map((line) => `  ${line}`),
         '</div>',
         `<p class="note">${t.openGround}${text.onlyCovered ? ` ${t.untilSafe}` : ''}</p>`,
-        `<p><a href="${store}" target="_blank" rel="noopener">${t.appLink}</a></p>`,
+        `<p><a href="${address}#app">${t.appLink}</a></p>`,
       ]],
       ['springs', [
         `<h2>${t.springsHead(lasts.filter((last) => last >= '05-01').length >= 4)}</h2>`,
@@ -293,7 +288,7 @@ export function indexPage(lang, all, texts) {
       ['app', [
         `<h2>${t.appHead}</h2>`,
         `<p>${t.app}</p>`,
-        `<p><a class="chip" href="${play(indexAddress(lang))}" target="_blank" rel="noopener">${t.get}</a></p>`,
+        storeButtons(lang, indexAddress(lang)),
       ]],
     ],
   });

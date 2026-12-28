@@ -1032,7 +1032,7 @@
   color: var(--ink);
 }
 
-.place-app span {
+.place-app > span {
   flex: 1 1 220px;
 }
 
@@ -1290,6 +1290,7 @@
 
   .home-page h1 span,
   .home-page .lead,
+  .top .stores,
   .opening-go,
   .facts {
     animation: enter 0.7s var(--ease-out) backwards;
@@ -1307,6 +1308,7 @@
     animation-delay: 0.2s;
   }
 
+  .top .stores,
   .opening-go {
     animation-delay: 0.27s;
   }
@@ -1380,4 +1382,22 @@
   .year-ticks span span {
     display: inline;
   }
+}
+
+.home-page .top .stores {
+  order: 1;
+  margin-bottom: 14px;
+}
+
+.home-page .stores .chip {
+  padding: 8px;
+  line-height: 1.15;
+}
+
+.home-page .top .stores .chip {
+  padding-inline: 8px;
+}
+
+.place-app .stores {
+  flex: 1 1 300px;
 }

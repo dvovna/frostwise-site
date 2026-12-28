@@ -2,6 +2,7 @@
 // app's own guides, and problem-pages/words.mjs, what the pages say around them.
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 
+import { storeButtons, storeLinks } from '../stores.mjs';
 import { PINS } from './pins.mjs';
 import { SHOWN } from './shown.mjs';
 import { WORDS } from './words.mjs';
@@ -42,10 +43,6 @@ const text = (s) =>
 const capital = (s) => s[0].toUpperCase() + s.slice(1);
 const lower = (s) => s[0].toLowerCase() + s.slice(1);
 const icon = (id, size) => `<img src="/img/crops/${id}.svg" width="${size}" height="${size}" alt="">`;
-const play = (address) => {
-  const tags = `utm_source=frostwise-site&utm_campaign=${address.replace(/^\/|\/$/g, '').replaceAll('/', '-')}`;
-  return escape(`https://play.google.com/store/apps/details?id=com.dvovna.gardenplanner&${tags}&referrer=${encodeURIComponent(tags)}`);
-};
 
 /** The box the pictures are drawn in, and a place in it. */
 const BOX = { x: -14, y: -22, size: 508 };
@@ -153,7 +150,7 @@ ${body}
     <footer class="base">
       <div class="frame">
         <a class="brand" href="${home}"><img src="/mark.svg" width="40" height="40" alt="">Frostwise</a>
-        <a href="${play(address)}" target="_blank" rel="noopener">Google Play</a>
+        ${storeLinks(address).join('\n        ')}
         <a href="mailto:support@frostwise.app">support@frostwise.app</a>
         <a href="${home}">${t.home}</a>
         <a href="${elsewhere}" hreflang="${other}" lang="${other}">${t.other}</a>
@@ -168,7 +165,7 @@ ${body}
         <div>
           <h2>${t.app}</h2>
           <p>${text(t.appText)}</p>
-          <p><a class="chip" href="${play(address)}" target="_blank" rel="noopener">${t.get}</a></p>
+          ${storeButtons(lang, address)}
         </div>
       </section>`;
 
