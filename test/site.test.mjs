@@ -513,7 +513,13 @@ test('the beta check catches promises in either language', () => {
 });
 
 test('the copy promises nothing beyond the beta', () => {
-  for (const page of all) assert.doesNotMatch(readPage(page), beyondBeta);
+  for (const page of all) {
+    // The policy has to cover the iPhone app from its first day, before any page offers it.
+    const html = page.endsWith('privacy/index.html')
+      ? readPage(page).replaceAll('iPhone', '')
+      : readPage(page);
+    assert.doesNotMatch(html, beyondBeta, page);
+  }
 });
 
 test('each page shares a title, a description and an image', () => {
