@@ -208,6 +208,12 @@ li {
   max-width: 420px;
 }
 
+/* The owners of the stores' names, on a line of their own. */
+.marks {
+  flex-basis: 100%;
+  margin: 0;
+}
+
 /* Below the dark header the light button would melt into the page. */
 main .chip {
   background: var(--forest);

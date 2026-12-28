@@ -550,7 +550,6 @@ test('a page is named in Play Console by its address', () => {
   );
 });
 
-// Everywhere the app is offered, the link is its store page itself, and nothing sends to the test.
 const APP_STORE = 'https://apps.apple.com/app/id6853134671';
 
 test('every page leads to the app in the App Store too, beside each link to Google Play', () => {
@@ -563,6 +562,7 @@ test('every page leads to the app in the App Store too, beside each link to Goog
   }
 });
 
+// Everywhere the app is offered, the link is its store page itself, and nothing sends to the test.
 test('every page leads to the app on Google Play, and none to the closed test', () => {
   for (const page of [...all, notFound]) {
     const html = readPage(page);

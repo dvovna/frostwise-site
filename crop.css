@@ -230,8 +230,13 @@
   margin-top: 4px;
 }
 
-.crop-page .policy .chip {
+.crop-page .policy .chip,
+.crop-page .policy .stores {
   margin-top: 8px;
+}
+
+.crop-page .policy .stores .chip {
+  margin-top: 0;
 }
 
 /* Four columns are too narrow on a phone: each frost date becomes a block with named dates. */
