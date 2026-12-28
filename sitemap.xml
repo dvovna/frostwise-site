@@ -296,12 +296,44 @@
     <xhtml:link rel="alternate" hreflang="ru" href="https://frostwise.app/ru/when-to-plant/v/novosibirsk/"/>
   </url>
   <url>
+    <loc>https://frostwise.app/when-to-plant/in/chicago/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frostwise.app/when-to-plant/in/chicago/"/>
+  </url>
+  <url>
     <loc>https://frostwise.app/when-to-plant/in/columbus-ohio/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://frostwise.app/when-to-plant/in/columbus-ohio/"/>
   </url>
   <url>
     <loc>https://frostwise.app/when-to-plant/in/denver/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://frostwise.app/when-to-plant/in/denver/"/>
+  </url>
+  <url>
+    <loc>https://frostwise.app/when-to-plant/in/des-moines/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frostwise.app/when-to-plant/in/des-moines/"/>
+  </url>
+  <url>
+    <loc>https://frostwise.app/when-to-plant/in/kansas-city/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frostwise.app/when-to-plant/in/kansas-city/"/>
+  </url>
+  <url>
+    <loc>https://frostwise.app/when-to-plant/in/louisville/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frostwise.app/when-to-plant/in/louisville/"/>
+  </url>
+  <url>
+    <loc>https://frostwise.app/when-to-plant/in/madison/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frostwise.app/when-to-plant/in/madison/"/>
+  </url>
+  <url>
+    <loc>https://frostwise.app/when-to-plant/in/milwaukee/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frostwise.app/when-to-plant/in/milwaukee/"/>
+  </url>
+  <url>
+    <loc>https://frostwise.app/when-to-plant/in/salt-lake-city/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frostwise.app/when-to-plant/in/salt-lake-city/"/>
+  </url>
+  <url>
+    <loc>https://frostwise.app/when-to-plant/in/st-louis/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frostwise.app/when-to-plant/in/st-louis/"/>
   </url>
   <url>
     <loc>https://frostwise.app/when-to-plant/in/</loc>

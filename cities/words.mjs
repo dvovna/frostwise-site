@@ -73,7 +73,7 @@ export const WORDS = {
     description: (c, d) =>
       `Tomatoes can go out ${c.inFull ?? c.in} from ${d.tomatoes}. Planting dates for ${d.others} more crops, and the frosts of the last ten years.`,
     lead: (d) =>
-      `Tomatoes from ${d.tomatoes}, cucumbers from ${d.cucumbers}. Carrots and potatoes go in earlier, from ${d.carrots} and ${d.potatoes}.`,
+      `${d.tomatoes === d.cucumbers ? `Tomatoes and cucumbers from ${d.tomatoes}` : `Tomatoes from ${d.tomatoes}, cucumbers from ${d.cucumbers}`}. ${d.carrots === d.potatoes ? `Carrots and potatoes go in earlier, from ${d.carrots}` : `Carrots go in earlier, from ${d.carrots}, and potatoes from ${d.potatoes}`}.`,
     tomatoHead: (c) => `Tomatoes ${c.in}`,
     sowIndoors: 'Sow indoors',
     indoors: 'Sow indoors',
@@ -86,15 +86,15 @@ export const WORDS = {
     whyThen: (d) =>
       `The latest frost the weather station recorded in ten springs was on ${d.latest}, so tomatoes planted before ${d.tomatoes} may need covering.`,
     stillCold: (d) =>
-      `There can still be cold nights: it was ${d.degrees} on ${d.cold}. That was measured about 6&nbsp;feet up; on a night like that there can be frost on the ground, so keep a cover at hand.`,
-    noCold: 'From then to the end of June no night in those years was at 35&nbsp;°F or below. It can be colder at the ground than at the station, though, so watch the forecast.',
+      `Nights can still turn cold after that: it was ${d.degrees} on ${d.cold}. That was measured about 6&nbsp;feet up; on a night like that there can be frost on the ground, so keep a cover at hand.`,
+    noCold: 'From the day tomatoes can go out to the end of June, no night in those years got down to 35&nbsp;°F. It can be colder at the ground than at the station, though, so watch the forecast.',
     calendarHead: (c) => `Planting calendar for ${c.of}`,
     basis: 'Based on the weather of <span class="nowrap">2016–2025</span>.',
     basisLink: 'Where the dates come from',
     keys: ['Indoors', 'In the garden', 'First harvest'],
     keyFrost: (day) => `The latest frost in ten years, ${day}`,
     groups: {
-      cool: ['These go in early', 'A little cold does them no harm, but wait until the soil has thawed and dried. Hill soil over potato shoots, or cover them, before a frost.'],
+      cool: ['These go in early', 'A little cold does them no harm, but wait until the soil has thawed and is dry enough to crumble in your hand. Hill soil over potato shoots, or cover them, before a frost.'],
       warm: ['These wait for warmth', 'Cover them when a cold night is forecast.'],
       autumn: ['Planted in fall', 'Harvest comes the following summer.'],
     },
@@ -123,7 +123,7 @@ export const WORDS = {
     sourcesHead: 'Where the dates come from',
     sources: (c) => [
       `<a href="https://cds.climate.copernicus.eu/datasets/reanalysis-era5-land-timeseries">Copernicus, ERA5-Land</a>: hourly temperatures for ${c.of} and the area around it, <span class="nowrap">2016–2025</span>. They are worked out by a weather model, not read at a weather station. The planting dates are calculated from them; the license is <a href="https://creativecommons.org/licenses/by/4.0/">CC&nbsp;BY&nbsp;4.0</a>`,
-      'The planting days are worked out as in the Frostwise app',
+      'The planting dates are worked out the same way as in the Frostwise app',
     ],
     credit:
       'Contains modified Copernicus Climate Change Service information 2026. Neither the European Commission nor ECMWF is responsible for any use that may be made of the Copernicus information or data it contains.',
