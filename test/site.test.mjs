@@ -130,14 +130,15 @@ test('nothing is loaded from another host', () => {
   }
 });
 
-// The home pages run three scripts of the site's own, two of them with the arithmetic they import: one
-// plays the year, one is the place field and one plays the app's screens and its film. No other page runs
+// The home pages run four scripts of the site's own, two of them with the arithmetic they import: one
+// plays the year, one is the place field, one plays the app's screens and its film, and one lets the day pass on
+// the cover's phone. None keeps anything in the browser, as the privacy policy says. No other page runs
 // any. None names another host; the year asks for nothing but its pictures, the screens for the recordings
 // their page names, and the field for the two addresses its page gives it: the frost table and the place
 // search of the app's server. The pages of all crops run one more,
 // which looks for a name among the packets and asks for nothing.
-const scripts = ['home.js', 'year.js', 'dates.js', 'frost.js', 'clips.js', 'crops.js'];
-const tags = ['<script type="module" src="/home.js">', '<script type="module" src="/dates.js">', '<script type="module" src="/clips.js">'];
+const scripts = ['home.js', 'year.js', 'dates.js', 'frost.js', 'clips.js', 'day.js', 'crops.js'];
+const tags = ['<script type="module" src="/home.js">', '<script type="module" src="/dates.js">', '<script type="module" src="/clips.js">', '<script type="module" src="/day.js">'];
 
 test('only the home pages and the pages of all crops run a script, and it is the site\'s own', () => {
   for (const page of [...all, notFound]) {
@@ -145,7 +146,7 @@ test('only the home pages and the pages of all crops run a script, and it is the
   }
   const addresses = scripts.flatMap((file) => {
     const script = readPage(file);
-    assert.doesNotMatch(script, /XMLHttpRequest|sendBeacon|WebSocket|EventSource|\bimport\(/, file);
+    assert.doesNotMatch(script, /XMLHttpRequest|sendBeacon|WebSocket|EventSource|\bimport\(|localStorage|sessionStorage|indexedDB|cookie/, file);
     assert.deepEqual(
       [...script.matchAll(/\bfetch\(([^,)]+)/g)].map((m) => m[1]),
       file === 'dates.js' ? ['say.table', 'say.api'] : [],
@@ -155,7 +156,7 @@ test('only the home pages and the pages of all crops run a script, and it is the
     assert.doesNotMatch(script, /['"`](?:[a-z]+:)?\/\//i, file);
     return [...script.matchAll(/\.(?:src|href)\s*=\s*([^;]+);|\bfrom\s+('[^']+')/g)].map((m) => m[1] ?? m[2]);
   });
-  assert.deepEqual(addresses, ["'./year.js'", "`/img/year/${String(week).padStart(2, '0')}.webp`", "'./frost.js'", 'picture.dataset.clip']);
+  assert.deepEqual(addresses, ["'./year.js'", "`/img/year/${String(week).padStart(2, '0')}.webp`", "'./frost.js'", 'picture.dataset.clip', 'phone.dataset[time]']);
   for (const page of pages) {
     const field = fieldOf(page);
     assert.match(field, / data-api="https:\/\/api\.frostwise\.app\/v1\/places" data-table="\/data\/frost\.json"/, page);
@@ -613,15 +614,23 @@ test('both pages show the same screens, each in its own language, with a descrip
       },
     );
   const en = shots('index.html', 'en');
-  assert.deepEqual(en, ['tasks', 'plan', 'planting']);
+  assert.deepEqual(en, ['day', 'plan', 'planting']);
   assert.deepEqual(shots('ru/index.html', 'ru'), en);
+});
+
+test('the cover has its phone by day, at dusk and at night, in the language of the page', () => {
+  for (const [page, lang] of [['index.html', 'en'], ['ru/index.html', 'ru']]) {
+    assert.ok(readPage(page).includes(`<div class="cover-phone" data-dusk="/img/${lang}/dusk.webp" data-night="/img/${lang}/night.webp">`), page);
+    for (const time of ['day', 'dusk', 'night']) assert.deepEqual(imageSize(`img/${lang}/${time}.webp`), [540, 960], `${lang} ${time}`);
+  }
+  assert.ok(existsSync(new URL('img/crow.webp', root)));
 });
 
 test('each screen that moves has its recording and a button, and the film is there in the language of the page', () => {
   for (const [page, lang] of [['index.html', 'en'], ['ru/index.html', 'ru']]) {
     const html = readPage(page);
     const moving = [...html.matchAll(/src="\/img\/(\w+)\/(\w+)\.webp" data-clip="([^"]+)" width="(\d+)" height="(\d+)"/g)];
-    assert.deepEqual(moving.map(([, , name]) => name), ['tasks', 'plan', 'planting'], page);
+    assert.deepEqual(moving.map(([, , name]) => name), ['plan', 'planting'], page);
     for (const [, folder, name, clip, width, height] of moving) {
       assert.equal(folder, lang, page);
       assert.equal(clip, `/video/${lang}/${name}.mp4`, page);

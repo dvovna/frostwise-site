@@ -133,6 +133,25 @@
   margin: 0 4px calc(-1 * var(--below));
 }
 
+/* The hours of the day over the phone's screen, inside its body (day.js). */
+.hours {
+  --body: 5px;
+  position: absolute;
+  /* A hair over the body, or the day would shine through at the edge. */
+  inset: calc(var(--body) - 0.5px);
+  overflow: hidden;
+  border-radius: calc(22px - var(--body));
+  container-type: inline-size;
+}
+
+.hours img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+}
+
 .home-page main > section:first-child {
   padding-top: calc(var(--below) + clamp(48px, 6vw, 84px));
 }
@@ -174,6 +193,11 @@
   .home-page .cover-phone .phone {
     border-width: 8px;
     border-radius: 32px;
+  }
+
+  .hours {
+    --body: 8px;
+    border-radius: calc(32px - var(--body));
   }
 }
 
@@ -1773,13 +1797,112 @@
   z-index: 1;
 }
 
-/* Beside the part of the phone that is over the cover's edge, on the empty page. */
-.cover-phone .clip-toggle {
-  right: auto;
-  bottom: -8px;
-  left: calc(100% + 12px);
-}
-
 .clip-toggle[hidden] {
   display: none;
+}
+
+/* A day of two minutes on the cover's phone: dusk comes by the 50th second, night by the 68th,
+   and it is day again by the last. day.js puts it there only where motion is welcome. */
+@keyframes dusk {
+  0%,
+  34% {
+    opacity: 0;
+  }
+
+  42%,
+  92% {
+    opacity: 1;
+  }
+}
+
+@keyframes night {
+  0%,
+  48% {
+    opacity: 0;
+  }
+
+  57%,
+  86% {
+    opacity: 1;
+  }
+
+  92%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* The bird is at home while it is dark. */
+@keyframes awake {
+  0%,
+  46% {
+    opacity: 1;
+  }
+
+  48%,
+  92% {
+    opacity: 0;
+  }
+
+  94%,
+  100% {
+    opacity: 1;
+  }
+}
+
+/* Across the screen from right to left in the first four of ten seconds. */
+@keyframes flight {
+  0% {
+    transform: translate(102cqw, 34cqw);
+  }
+
+  10% {
+    transform: translate(72cqw, 27cqw);
+  }
+
+  20% {
+    transform: translate(44cqw, 31cqw);
+  }
+
+  30% {
+    transform: translate(16cqw, 24cqw);
+  }
+
+  40%,
+  100% {
+    transform: translate(-14cqw, 14cqw);
+  }
+}
+
+@keyframes flap {
+  to {
+    background-position-x: 120%;
+  }
+}
+
+.hours .dusk {
+  animation: dusk 120s linear var(--begins) infinite both;
+}
+
+.hours .night {
+  animation: night 120s linear var(--begins) infinite both;
+}
+
+.crow {
+  position: absolute;
+  inset: 0;
+  animation: awake 120s linear var(--begins) infinite both;
+}
+
+/* Six places of its wings side by side in the picture. */
+.crow i {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 11cqw;
+  aspect-ratio: 80 / 115;
+  background: url('img/crow.webp') 0 0 / 600% 100%;
+  animation:
+    flight 10s linear var(--begins) infinite both,
+    flap 0.42s steps(6) infinite;
 }

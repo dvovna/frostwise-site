@@ -53,7 +53,7 @@ credited with its licence on its page. The home page, the frost page, the season
 
 Plain HTML and CSS served by GitHub Pages with the custom domain in `CNAME`: no build step and
 nothing loaded from another host. A page may run a script of the site's own; so far only the home
-page does (`home.js` with the arithmetic it imports from `year.js`, `dates.js` with `frost.js`, and `clips.js`),
+page does (`home.js` with the arithmetic it imports from `year.js`, `dates.js` with `frost.js`, `clips.js` and `day.js`),
 and `npm test` holds every other page of the site to none. One request leaves for another host, and
 only when a visitor asks: the place search of `dates.js`, to the app's server. `art/year.html` and `og/card.html` are tools, not pages: `robots.txt`
 keeps them out of search. Colours and fonts follow the app's
@@ -77,8 +77,14 @@ the Russian card. After a change, render both from `og/`:
 for l in en ru; do f=; [ $l = ru ] && f='#ru'; "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --hide-scrollbars --force-device-scale-factor=1 --window-size=1200,630 --virtual-time-budget=3000 --screenshot="$PWD/$l.png" "file://$PWD/card.html$f"; done
 ```
 
-The home page opens with the app's Today screen, where a task is ticked off, on a phone among old engravings, each a link to
-its plant's page. Further down the app's garden
+The home page opens with the app's Today screen on a phone among old engravings, each a link to its
+plant's page. `day.js` lets a day of two minutes pass over the garden there: dusk, night with a cat in a
+lit window, and a crow that flies over every ten seconds until it is dark. It keeps nothing in the browser:
+who comes from another page of the site finds the evening. The three pictures are drawn by the app's own
+scene code from the demo garden of the store pictures with a house added: copy `art/day/scene.ts` to
+the app's `src/scene/site.test.ts`, run it with `SITE_OUT` naming a folder with `spec.json`, `season-<language>.json`
+and `states-<language>.json` (the newest `season_versions.doc` and the rows of `task_state`), and then
+`art/day/ui.py`. The house is drawn taller than the app draws one, for its window to be seen. Further down the app's garden
 goes through its year. `home.js` plays it, once it is on the screen: a picture a
 week from `img/year/` (00 is the week of December 28), the sky and the weather of the season, the
 month and its work over the garden, and a ruler to move through the months. The words are in the
