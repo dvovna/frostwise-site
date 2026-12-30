@@ -409,6 +409,72 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://frostwise.app/when-to-plant/broad-bean/"/>
   </url>
   <url>
+    <loc>https://frostwise.app/when-to-plant/strawberry/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frostwise.app/when-to-plant/strawberry/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://frostwise.app/ru/when-to-plant/strawberry/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://frostwise.app/when-to-plant/strawberry/"/>
+  </url>
+  <url>
+    <loc>https://frostwise.app/when-to-plant/raspberry/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frostwise.app/when-to-plant/raspberry/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://frostwise.app/ru/when-to-plant/raspberry/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://frostwise.app/when-to-plant/raspberry/"/>
+  </url>
+  <url>
+    <loc>https://frostwise.app/when-to-plant/blackberry/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frostwise.app/when-to-plant/blackberry/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://frostwise.app/ru/when-to-plant/blackberry/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://frostwise.app/when-to-plant/blackberry/"/>
+  </url>
+  <url>
+    <loc>https://frostwise.app/when-to-plant/blackcurrant/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frostwise.app/when-to-plant/blackcurrant/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://frostwise.app/ru/when-to-plant/blackcurrant/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://frostwise.app/when-to-plant/blackcurrant/"/>
+  </url>
+  <url>
+    <loc>https://frostwise.app/when-to-plant/red-currant/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frostwise.app/when-to-plant/red-currant/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://frostwise.app/ru/when-to-plant/red-currant/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://frostwise.app/when-to-plant/red-currant/"/>
+  </url>
+  <url>
+    <loc>https://frostwise.app/when-to-plant/gooseberry/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frostwise.app/when-to-plant/gooseberry/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://frostwise.app/ru/when-to-plant/gooseberry/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://frostwise.app/when-to-plant/gooseberry/"/>
+  </url>
+  <url>
+    <loc>https://frostwise.app/when-to-plant/blueberry/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frostwise.app/when-to-plant/blueberry/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://frostwise.app/ru/when-to-plant/blueberry/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://frostwise.app/when-to-plant/blueberry/"/>
+  </url>
+  <url>
+    <loc>https://frostwise.app/when-to-plant/haskap/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frostwise.app/when-to-plant/haskap/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://frostwise.app/ru/when-to-plant/haskap/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://frostwise.app/when-to-plant/haskap/"/>
+  </url>
+  <url>
+    <loc>https://frostwise.app/when-to-plant/sea-buckthorn/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frostwise.app/when-to-plant/sea-buckthorn/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://frostwise.app/ru/when-to-plant/sea-buckthorn/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://frostwise.app/when-to-plant/sea-buckthorn/"/>
+  </url>
+  <url>
+    <loc>https://frostwise.app/when-to-plant/aronia/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frostwise.app/when-to-plant/aronia/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://frostwise.app/ru/when-to-plant/aronia/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://frostwise.app/when-to-plant/aronia/"/>
+  </url>
+  <url>
+    <loc>https://frostwise.app/when-to-plant/grape/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frostwise.app/when-to-plant/grape/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://frostwise.app/ru/when-to-plant/grape/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://frostwise.app/when-to-plant/grape/"/>
+  </url>
+  <url>
     <loc>https://frostwise.app/ru/crops/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://frostwise.app/crops/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://frostwise.app/ru/crops/"/>
@@ -683,6 +749,72 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://frostwise.app/when-to-plant/broad-bean/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://frostwise.app/ru/when-to-plant/broad-bean/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://frostwise.app/when-to-plant/broad-bean/"/>
+  </url>
+  <url>
+    <loc>https://frostwise.app/ru/when-to-plant/strawberry/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frostwise.app/when-to-plant/strawberry/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://frostwise.app/ru/when-to-plant/strawberry/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://frostwise.app/when-to-plant/strawberry/"/>
+  </url>
+  <url>
+    <loc>https://frostwise.app/ru/when-to-plant/raspberry/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frostwise.app/when-to-plant/raspberry/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://frostwise.app/ru/when-to-plant/raspberry/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://frostwise.app/when-to-plant/raspberry/"/>
+  </url>
+  <url>
+    <loc>https://frostwise.app/ru/when-to-plant/blackberry/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frostwise.app/when-to-plant/blackberry/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://frostwise.app/ru/when-to-plant/blackberry/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://frostwise.app/when-to-plant/blackberry/"/>
+  </url>
+  <url>
+    <loc>https://frostwise.app/ru/when-to-plant/blackcurrant/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frostwise.app/when-to-plant/blackcurrant/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://frostwise.app/ru/when-to-plant/blackcurrant/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://frostwise.app/when-to-plant/blackcurrant/"/>
+  </url>
+  <url>
+    <loc>https://frostwise.app/ru/when-to-plant/red-currant/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frostwise.app/when-to-plant/red-currant/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://frostwise.app/ru/when-to-plant/red-currant/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://frostwise.app/when-to-plant/red-currant/"/>
+  </url>
+  <url>
+    <loc>https://frostwise.app/ru/when-to-plant/gooseberry/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frostwise.app/when-to-plant/gooseberry/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://frostwise.app/ru/when-to-plant/gooseberry/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://frostwise.app/when-to-plant/gooseberry/"/>
+  </url>
+  <url>
+    <loc>https://frostwise.app/ru/when-to-plant/blueberry/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frostwise.app/when-to-plant/blueberry/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://frostwise.app/ru/when-to-plant/blueberry/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://frostwise.app/when-to-plant/blueberry/"/>
+  </url>
+  <url>
+    <loc>https://frostwise.app/ru/when-to-plant/haskap/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frostwise.app/when-to-plant/haskap/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://frostwise.app/ru/when-to-plant/haskap/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://frostwise.app/when-to-plant/haskap/"/>
+  </url>
+  <url>
+    <loc>https://frostwise.app/ru/when-to-plant/sea-buckthorn/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frostwise.app/when-to-plant/sea-buckthorn/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://frostwise.app/ru/when-to-plant/sea-buckthorn/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://frostwise.app/when-to-plant/sea-buckthorn/"/>
+  </url>
+  <url>
+    <loc>https://frostwise.app/ru/when-to-plant/aronia/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frostwise.app/when-to-plant/aronia/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://frostwise.app/ru/when-to-plant/aronia/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://frostwise.app/when-to-plant/aronia/"/>
+  </url>
+  <url>
+    <loc>https://frostwise.app/ru/when-to-plant/grape/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frostwise.app/when-to-plant/grape/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://frostwise.app/ru/when-to-plant/grape/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://frostwise.app/when-to-plant/grape/"/>
   </url>
   <url>
     <loc>https://frostwise.app/tips/</loc>

@@ -1,0 +1,2036 @@
+{
+ "aronia": {
+  "ru": {
+   "sources": [
+    {
+     "id": "umd-starting-home-fruit-garden",
+     "title": "Starting a Home Fruit Garden",
+     "publisher": "University of Maryland Extension",
+     "region": "US",
+     "url": "https://extension.umd.edu/resource/starting-home-fruit-garden"
+    },
+    {
+     "id": "uky-ccd-aronia-jujube",
+     "title": "Jujube and Aronia (CCD-CP-10; C. Kaiser, M. Ernst)",
+     "publisher": "University of Kentucky Cooperative Extension, Center for Crop Diversification",
+     "region": "US",
+     "url": "https://publications.ca.uky.edu/sites/publications.ca.uky.edu/files/jujube.pdf"
+    },
+    {
+     "id": "fruitgrowing-aronia-planting-material-2014",
+     "title": "Технологический регламент производства оздоровленного in vitro посадочного материала аронии черноплодной (Arónia melanocárpa) (Н.В. Кухарчик, М.С. Кастрицкая, А.М. Малиновская)",
+     "publisher": "Institute of Fruit Growing, National Academy of Sciences of Belarus",
+     "region": "BY",
+     "url": "https://fruit.belal.by/jour/article/download/370/369"
+    },
+    {
+     "id": "gossortrf-chernoplodnaya-aroniya",
+     "title": "Черноплодная (Арония). Государственный реестр селекционных достижений, допущенных к использованию. Том 1. Сорта растений",
+     "publisher": "State Commission for Variety Testing (Russia)",
+     "region": "RU",
+     "url": "https://gossortrf.ru/registry/gosudarstvennyy-reestr-selektsionnykh-dostizheniy-dopushchennykh-k-ispolzovaniyu-tom-1-sorta-rasteni/chernoplodnaya-aroniya-5201241/"
+    },
+    {
+     "id": "fruitgrowing-minor-berries-2012",
+     "title": "Генетические ресурсы малораспространенных ягодных культур в РУП «Институт плодоводства» (Л. А. Мурашкевич, Л. В. Легкая)",
+     "publisher": "Institute of Fruit Growing, National Academy of Sciences of Belarus",
+     "region": "BY",
+     "url": "https://fruit.belal.by/jour/article/download/493/492"
+    },
+    {
+     "id": "vniispk-aronia-2016",
+     "title": "Оценка гибридного фонда Aronia melanocarpa, полученного в ФГБНУ ВНИИС им. И.В. Мичурина (Н.В. Хромов)",
+     "publisher": "All-Russian Research Institute of Fruit Crop Breeding (VNIISPK)",
+     "region": "RU",
+     "url": "https://old.journal-vniispk.ru/pdf/2016/1/8.pdf"
+    },
+    {
+     "id": "iastate-aronia",
+     "title": "Growing Aronia in Iowa (Joe Hannan)",
+     "publisher": "Iowa State University Extension and Outreach",
+     "region": "US",
+     "url": "https://yardandgarden.extension.iastate.edu/article/2015/02-13/aronia.htm"
+    },
+    {
+     "id": "osu-anr-0157-aronia",
+     "title": "Growing Aronia (Aronia melanocarpa) in Ohio (Gary Y. Gao, M. Ryan Slaughter, Eric Barrett, Margaret Rivera)",
+     "publisher": "Ohio State University Extension",
+     "region": "US",
+     "url": "https://ohioline.osu.edu/factsheet/anr-0157"
+    },
+    {
+     "id": "ndsu-aronia-crec",
+     "title": "Aronia at CREC",
+     "publisher": "North Dakota State University, Carrington Research Extension Center",
+     "region": "US",
+     "url": "https://www.ndsu.edu/agriculture/sites/default/files/2024-04/Aronia%20are%20Easy.pdf"
+    },
+    {
+     "id": "ndsu-aronia-2015-2017",
+     "title": "Aronia Update 2015-17",
+     "publisher": "North Dakota State University, Carrington Research Extension Center",
+     "region": "US",
+     "url": "https://www.ag.ndsu.edu/carringtonrec/archive/documents/northernhardyfruitevaluationprojectrd/docs2018/aronia-update-2015-2017"
+    },
+    {
+     "id": "umd-aronia",
+     "title": "Aronia",
+     "publisher": "University of Maryland Extension",
+     "region": "US",
+     "url": "https://extension.umd.edu/programs/agriculture-food-systems/program-areas/fruit-vegetable-production/alternative-crops/aronia"
+    },
+    {
+     "id": "osu-coast-gooseberries-currants",
+     "title": "Growing Berries on the Oregon Coast: Gooseberries, Currants, and Other Minor Berry Crops (EM 9182, 2018, reviewed 2022)",
+     "publisher": "Oregon State University Extension Service",
+     "region": "US",
+     "url": "https://extension.oregonstate.edu/catalog/pub/em9182"
+    }
+   ],
+   "guides": {}
+  },
+  "en": {
+   "sources": [
+    {
+     "id": "umd-starting-home-fruit-garden",
+     "title": "Starting a Home Fruit Garden",
+     "publisher": "University of Maryland Extension",
+     "region": "US",
+     "url": "https://extension.umd.edu/resource/starting-home-fruit-garden"
+    },
+    {
+     "id": "uky-ccd-aronia-jujube",
+     "title": "Jujube and Aronia (CCD-CP-10; C. Kaiser, M. Ernst)",
+     "publisher": "University of Kentucky Cooperative Extension, Center for Crop Diversification",
+     "region": "US",
+     "url": "https://publications.ca.uky.edu/sites/publications.ca.uky.edu/files/jujube.pdf"
+    },
+    {
+     "id": "iastate-aronia",
+     "title": "Growing Aronia in Iowa (Joe Hannan)",
+     "publisher": "Iowa State University Extension and Outreach",
+     "region": "US",
+     "url": "https://yardandgarden.extension.iastate.edu/article/2015/02-13/aronia.htm"
+    },
+    {
+     "id": "osu-anr-0157-aronia",
+     "title": "Growing Aronia (Aronia melanocarpa) in Ohio (Gary Y. Gao, M. Ryan Slaughter, Eric Barrett, Margaret Rivera)",
+     "publisher": "Ohio State University Extension",
+     "region": "US",
+     "url": "https://ohioline.osu.edu/factsheet/anr-0157"
+    },
+    {
+     "id": "ndsu-aronia-crec",
+     "title": "Aronia at CREC",
+     "publisher": "North Dakota State University, Carrington Research Extension Center",
+     "region": "US",
+     "url": "https://www.ndsu.edu/agriculture/sites/default/files/2024-04/Aronia%20are%20Easy.pdf"
+    },
+    {
+     "id": "uwex-aronia-berries",
+     "title": "Aronia Berries",
+     "publisher": "University of Wisconsin–Madison Extension",
+     "region": "US",
+     "url": "https://cropsandsoils.extension.wisc.edu/aronia-berries"
+    },
+    {
+     "id": "osu-coast-gooseberries-currants",
+     "title": "Growing Berries on the Oregon Coast: Gooseberries, Currants, and Other Minor Berry Crops (EM 9182, 2018, reviewed 2022)",
+     "publisher": "Oregon State University Extension Service",
+     "region": "US",
+     "url": "https://extension.oregonstate.edu/catalog/pub/em9182"
+    },
+    {
+     "id": "ndsu-aronia-2015-2017",
+     "title": "Aronia Update 2015-17",
+     "publisher": "North Dakota State University, Carrington Research Extension Center",
+     "region": "US",
+     "url": "https://www.ag.ndsu.edu/carringtonrec/archive/documents/northernhardyfruitevaluationprojectrd/docs2018/aronia-update-2015-2017"
+    },
+    {
+     "id": "umd-aronia",
+     "title": "Aronia",
+     "publisher": "University of Maryland Extension",
+     "region": "US",
+     "url": "https://extension.umd.edu/programs/agriculture-food-systems/program-areas/fruit-vegetable-production/alternative-crops/aronia"
+    }
+   ],
+   "guides": {}
+  }
+ },
+ "blackberry": {
+  "ru": {
+   "sources": [
+    {
+     "id": "oregonstate-ec1303-blackberries-home",
+     "title": "Growing Blackberries in Your Home Garden (EC 1303)",
+     "publisher": "Oregon State University Extension Service",
+     "region": "US",
+     "url": "https://extension.oregonstate.edu/sites/extd8/files/catalog/auto/EC1303.pdf"
+    },
+    {
+     "id": "omafra-raspberries-home",
+     "title": "Growing raspberries and blackberries for home gardens (2022)",
+     "publisher": "Ontario Ministry of Agriculture, Food and Agribusiness (OMAFA)",
+     "region": "CA",
+     "url": "https://www.ontario.ca/page/growing-raspberries-and-blackberries-home-gardens"
+    },
+    {
+     "id": "ncsu-blackberries-for-the-home-garden",
+     "title": "Blackberries for the Home Garden",
+     "publisher": "NC State Extension",
+     "region": "US",
+     "url": "https://content.ces.ncsu.edu/blackberries-for-the-home-garden"
+    },
+    {
+     "id": "fruitgrowing-minor-berries-2012",
+     "title": "Генетические ресурсы малораспространенных ягодных культур в РУП «Институт плодоводства» (Л. А. Мурашкевич, Л. В. Легкая)",
+     "publisher": "Institute of Fruit Growing, National Academy of Sciences of Belarus",
+     "region": "BY",
+     "url": "https://fruit.belal.by/jour/article/download/493/492"
+    },
+    {
+     "id": "rhs-blackberries",
+     "title": "How to grow blackberries and hybrid berries",
+     "publisher": "Royal Horticultural Society",
+     "region": "GB",
+     "url": "https://www.rhs.org.uk/fruit/blackberries-and-hybrid-berries/grow-your-own"
+    },
+    {
+     "id": "vniispk-blackberry-straw-mulch-2020",
+     "title": "Результаты научной работы лабораторий ВНИИСПК (август 2020)",
+     "publisher": "All-Russian Research Institute of Fruit Crop Breeding (VNIISPK)",
+     "region": "RU",
+     "url": "https://vniispk.ru/articles/rezultaty-nauchnoi-raboty-laboratorii-vniispk-avgust-2020"
+    },
+    {
+     "id": "rshc-kchr-blackberry-training",
+     "title": "Как правильно формировать ежевику",
+     "publisher": "Russian Agricultural Centre (FGBU Rosselkhoztsentr, Ministry of Agriculture of Russia), Karachay-Cherkess Republic branch",
+     "region": "RU",
+     "url": "https://rosselhoscenter.ru/ob-uchrezhdenii/filialy/severo-kavkazskiy/karachaevo-cherkesskaya-respublika/kak-pravilno-formirovat-ezheviku/"
+    },
+    {
+     "id": "vniispk-blackberry-season-end",
+     "title": "Во ВНИИСПК завершен полевой сезон на ежевике",
+     "publisher": "All-Russian Research Institute of Fruit Crop Breeding (VNIISPK)",
+     "region": "RU",
+     "url": "https://vniispk.ru/articles/vo-vniispk-zavershen-polevoi-sezon-na-ezhevike"
+    }
+   ],
+   "guides": {
+    "usual ru-after-harvest": {
+     "when": "harvestDone",
+     "steps": [
+      {
+       "id": "berryFruitedAndNew",
+       "title": "Найдите старые стебли",
+       "pins": {
+        "fruited": "Старый: с бурой корой и веточками, на которых были ягоды.",
+        "young": "Новый: зелёный, вырос этим летом. На нём ягоды будут следующим летом."
+       },
+       "show": "signs",
+       "picture": "blackberryAfterHarvest-of-fruited",
+       "marks": [
+        {
+         "at": [
+          19.2,
+          70.3
+         ],
+         "tip": [
+          23.5,
+          51.4
+         ]
+        },
+        {
+         "at": [
+          74.4,
+          9.3
+         ],
+         "tip": [
+          57.3,
+          14.5
+         ]
+        }
+       ]
+      },
+      {
+       "id": "berryCutOld",
+       "title": "Срежьте старые у земли",
+       "text": "Вырежьте все старые стебли, на которых были ягоды, и унесите их. Стебли этого года не срезайте.",
+       "show": "cut",
+       "picture": "blackberryAfterHarvest-of-fruited-cut-fruited",
+       "marks": []
+      },
+      {
+       "id": "berryGreenLeft",
+       "title": "Что должно получиться",
+       "text": "Остались только зелёные стебли этого года. Разведите их по проволоке и подвяжите. Где зимы холодные, стебли стелющейся ежевики можно оставить на земле до конца зимы.",
+       "show": "result",
+       "picture": "blackberryAfterHarvest-of-fruited-without-fruited",
+       "marks": []
+      }
+     ]
+    },
+    "usual ru-autumn": {
+     "when": "leafFall",
+     "steps": [
+      {
+       "id": "berryWeakRu",
+       "title": "Уберите негодные стебли",
+       "text": "Вырежьте повреждённые, сломанные и больные стебли.",
+       "show": "cut",
+       "picture": "blackberryLateWinter-of-weak-tops-cut-weak",
+       "marks": []
+      },
+      {
+       "id": "berrySideRu",
+       "title": "Укоротите стебли и побеги",
+       "text": "Стебли укоротите до 1,5–1,8 м, боковые побеги до двух-трёх почек. Стелющуюся ежевику обрезайте весной.",
+       "show": "cut",
+       "picture": "blackberryLateWinter-of-weak-tops-cut-tops-without-weak",
+       "marks": []
+      },
+      {
+       "id": "berryShortRu",
+       "title": "Что должно получиться",
+       "text": "Здоровые стебли с короткими боковыми побегами. Подвязывайте их к опоре сразу при обрезке.",
+       "show": "result",
+       "picture": "blackberryLateWinter-of-weak-tops-without-weak-tops",
+       "marks": []
+      }
+     ]
+    }
+   }
+  },
+  "en": {
+   "sources": [
+    {
+     "id": "ncsu-blackberries-for-the-home-garden",
+     "title": "Blackberries for the Home Garden",
+     "publisher": "NC State Extension",
+     "region": "US",
+     "url": "https://content.ces.ncsu.edu/blackberries-for-the-home-garden"
+    },
+    {
+     "id": "rhs-blackberries",
+     "title": "How to grow blackberries and hybrid berries",
+     "publisher": "Royal Horticultural Society",
+     "region": "GB",
+     "url": "https://www.rhs.org.uk/fruit/blackberries-and-hybrid-berries/grow-your-own"
+    },
+    {
+     "id": "umd-raspberries-blackberries",
+     "title": "Growing Raspberries and Blackberries in a Home Garden",
+     "publisher": "University of Maryland Extension",
+     "region": "US",
+     "url": "https://extension.umd.edu/resource/growing-raspberries-and-blackberries-home-garden"
+    },
+    {
+     "id": "umaine-growing-raspberries-blackberries",
+     "title": "Bulletin #2066, Growing Raspberries and Blackberries",
+     "publisher": "University of Maine Cooperative Extension",
+     "region": "US",
+     "url": "https://extension.umaine.edu/publications/2066e/"
+    },
+    {
+     "id": "oregonstate-ec1303-blackberries-home",
+     "title": "Growing Blackberries in Your Home Garden (EC 1303)",
+     "publisher": "Oregon State University Extension Service",
+     "region": "US",
+     "url": "https://extension.oregonstate.edu/sites/extd8/files/catalog/auto/EC1303.pdf"
+    }
+   ],
+   "guides": {
+    "usual umaine-late-winter": {
+     "when": "lateWinter",
+     "steps": [
+      {
+       "id": "berryKeepFive",
+       "title": "Take out the weak canes",
+       "text": "Keep the five to seven sturdiest canes on each plant and cut out the rest at the ground.",
+       "show": "cut",
+       "picture": "blackberryLateWinter-of-weak-tops-cut-weak",
+       "marks": []
+      },
+      {
+       "id": "berrySideTwelve",
+       "title": "Shorten the side branches",
+       "text": "Cut each back to about 12 buds, some 30 cm (12 in).",
+       "show": "cut",
+       "picture": "blackberryLateWinter-of-weak-tops-cut-tops-without-weak",
+       "marks": []
+      },
+      {
+       "id": "berryTiedShort",
+       "title": "What you should have",
+       "text": "Sturdy canes tied to their support, with short side branches.",
+       "show": "result",
+       "picture": "blackberryLateWinter-of-weak-tops-without-weak-tops",
+       "marks": []
+      }
+     ]
+    },
+    "usual umaine-after-harvest": {
+     "when": "harvestDone",
+     "steps": [
+      {
+       "id": "berryFruitedAndNew",
+       "title": "Find the old canes",
+       "pins": {
+        "fruited": "Old: brown bark, with twigs where the berries were.",
+        "young": "New: green, grown this year. Next summer it bears."
+       },
+       "show": "signs",
+       "picture": "blackberryAfterHarvest-of-fruited",
+       "marks": [
+        {
+         "at": [
+          19.2,
+          70.3
+         ],
+         "tip": [
+          23.5,
+          51.4
+         ]
+        },
+        {
+         "at": [
+          74.4,
+          9.3
+         ],
+         "tip": [
+          57.3,
+          14.5
+         ]
+        }
+       ]
+      },
+      {
+       "id": "berryCutOld",
+       "title": "Cut the old ones at the ground",
+       "text": "Cut out all the old canes that bore berries and take them away. Do not cut this year’s.",
+       "show": "cut",
+       "picture": "blackberryAfterHarvest-of-fruited-cut-fruited",
+       "marks": []
+      },
+      {
+       "id": "berryGreenLeft",
+       "title": "What you should have",
+       "text": "Only this year’s green canes are left. Spread them along the wires and tie them in. Where winters are cold, you can leave trailing canes on the ground until the end of winter.",
+       "show": "result",
+       "picture": "blackberryAfterHarvest-of-fruited-without-fruited",
+       "marks": []
+      }
+     ]
+    }
+   }
+  }
+ },
+ "blackcurrant": {
+  "ru": {
+   "sources": [
+    {
+     "id": "belsad-reglament-sbornik-2010",
+     "title": "Возделывание плодовых и ягодных культур: сборник отраслевых регламентов",
+     "publisher": "Institute of Fruit Growing, National Academy of Sciences of Belarus",
+     "region": "BY",
+     "url": "https://belsad.by/site/images/2021/Reglament.pdf"
+    },
+    {
+     "id": "unh-growing-currants-gooseberries",
+     "title": "Growing Currants and Gooseberries",
+     "publisher": "University of New Hampshire Cooperative Extension",
+     "region": "US",
+     "url": "https://extension.unh.edu/sites/default/files/migrated_unmanaged_files/Resource000575_Rep597.pdf"
+    },
+    {
+     "id": "rhs-blackcurrants",
+     "title": "How to grow blackcurrants",
+     "publisher": "Royal Horticultural Society",
+     "region": "GB",
+     "url": "https://www.rhs.org.uk/fruit/blackcurrants/grow-your-own"
+    }
+   ],
+   "guides": {}
+  },
+  "en": {
+   "sources": [
+    {
+     "id": "rhs-blackcurrants",
+     "title": "How to grow blackcurrants",
+     "publisher": "Royal Horticultural Society",
+     "region": "GB",
+     "url": "https://www.rhs.org.uk/fruit/blackcurrants/grow-your-own"
+    },
+    {
+     "id": "umn-currants-gooseberries",
+     "title": "Growing currants and gooseberries in the home garden",
+     "publisher": "University of Minnesota Extension",
+     "region": "US",
+     "url": "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/growing-currants-and-gooseberries-in-the-home-garden"
+    },
+    {
+     "id": "omafra-currants-gooseberries-home",
+     "title": "Growing currants and gooseberries for home gardens (2022)",
+     "publisher": "Ontario Ministry of Agriculture, Food and Agribusiness (OMAFA)",
+     "region": "CA",
+     "url": "https://www.ontario.ca/page/growing-currants-and-gooseberries-home-gardens"
+    },
+    {
+     "id": "psu-home-fruit-plantings-gooseberries-currants",
+     "title": "Home Fruit Plantings: Gooseberries and Currants",
+     "publisher": "Penn State Extension",
+     "region": "US",
+     "url": "https://extension.psu.edu/home-fruit-plantings-gooseberries-and-currants"
+    },
+    {
+     "id": "unh-growing-currants-gooseberries",
+     "title": "Growing Currants and Gooseberries",
+     "publisher": "University of New Hampshire Cooperative Extension",
+     "region": "US",
+     "url": "https://extension.unh.edu/sites/default/files/migrated_unmanaged_files/Resource000575_Rep597.pdf"
+    }
+   ],
+   "guides": {
+    "usual rhs-winter": {
+     "when": "lateWinter",
+     "steps": [
+      {
+       "id": "oldBranches",
+       "title": "Find the old branches",
+       "pins": {
+        "old": "The oldest: thicker and darker than the rest.",
+        "young": "Young: thin and light."
+       },
+       "text": "You need loppers or a saw for the thick ones.",
+       "show": "signs",
+       "picture": "blackcurrant-of-old",
+       "marks": [
+        {
+         "at": [
+          12.8,
+          7.6
+         ],
+         "tip": [
+          30.8,
+          24.1
+         ]
+        },
+        {
+         "at": [
+          91.7,
+          61
+         ],
+         "tip": [
+          80.1,
+          50.8
+         ]
+        }
+       ]
+      },
+      {
+       "id": "cutThird",
+       "title": "Cut the old ones at the soil",
+       "text": "Cut out some of the oldest branches: no more than a third of all the branches.",
+       "why": "Blackcurrants fruit best on young branches.",
+       "show": "cut",
+       "picture": "blackcurrant-of-old-cut-old",
+       "marks": []
+      },
+      {
+       "id": "usuallySixToTen",
+       "title": "What you should have",
+       "text": "A blackcurrant usually has 6–10 upright branches. If yours has more, don't cut them all out in the same winter.",
+       "show": "result",
+       "picture": "blackcurrant-of-old-without-old",
+       "marks": []
+      }
+     ]
+    }
+   }
+  }
+ },
+ "blueberry": {
+  "ru": {
+   "sources": [
+    {
+     "id": "by-bruylo-blueberry",
+     "title": "Бруйло А. С., Шараев С. П. Голубика на садовом участке",
+     "publisher": "Belarusian State Agrarian Technical University",
+     "region": "BY",
+     "url": "https://rep.bsatu.by/bitstream/doc/10625/1/brujlo-a-s-golubika-na-sadovom-uchastke.pdf"
+    },
+    {
+     "id": "fruitgrowing-pavlovsky-highbush-blueberry-regulations-2025",
+     "title": "Технологический регламент возделывания голубики высокорослой (Н. Б. Павловский; Центральный ботанический сад НАН Беларуси)",
+     "publisher": "Institute of Fruit Growing, National Academy of Sciences of Belarus",
+     "region": "BY",
+     "url": "https://fruit.belal.by/jour/article/view/804"
+    },
+    {
+     "id": "umn-blueberries",
+     "title": "Growing blueberries in the home garden",
+     "publisher": "University of Minnesota Extension",
+     "region": "US",
+     "url": "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/growing-blueberries-in-the-home-garden"
+    },
+    {
+     "id": "rhs-blueberries",
+     "title": "How to grow blueberries",
+     "publisher": "Royal Horticultural Society",
+     "region": "GB",
+     "url": "https://www.rhs.org.uk/fruit/blueberries/grow-your-own"
+    }
+   ],
+   "guides": {
+    "usual bruylo-late-winter": {
+     "when": "lateWinter",
+     "steps": [
+      {
+       "id": "oldAndNewCanes",
+       "title": "Отличите старые ветви от молодых",
+       "pins": {
+        "old": "Старая: толстая, кора отслаивается.",
+        "young": "Молодая: крепкий прямой побег от земли."
+       },
+       "show": "signs",
+       "picture": "blueberryManyNew-of-weak-bushy-old",
+       "marks": [
+        {
+         "at": [
+          14.1,
+          9.3
+         ],
+         "tip": [
+          35.1,
+          19.1
+         ]
+        },
+        {
+         "at": [
+          91.7,
+          67.8
+         ],
+         "tip": [
+          85.5,
+          44.1
+         ]
+        }
+       ]
+      },
+      {
+       "id": "sickAndTwiggy",
+       "title": "Уберите слабое и мелкое",
+       "pins": {
+        "weak": "Больные и слабые ветви.",
+        "bushy": "Мелкие кустистые приросты."
+       },
+       "text": "Режьте на уровне почвы.",
+       "show": "cut",
+       "picture": "blueberryManyNew-of-weak-bushy-old-cut-weak-bushy",
+       "marks": [
+        {
+         "at": [
+          12.8,
+          37.3
+         ],
+         "tip": [
+          27,
+          57.2
+         ]
+        },
+        {
+         "at": [
+          16.7,
+          20.3
+         ],
+         "tip": [
+          35.4,
+          65.9
+         ]
+        }
+       ]
+      },
+      {
+       "id": "cutOverEight",
+       "title": "Срежьте старые у самой земли",
+       "text": "Вырежьте все ветви старше восьми лет, а на смену им оставьте новые. Если таких ещё нет, здесь ничего не срезайте.",
+       "why": "Ягоды на них мелкие, и их намного меньше.",
+       "show": "cut",
+       "picture": "blueberryManyNew-of-weak-bushy-old-cut-old-without-weak-bushy",
+       "marks": []
+      },
+      {
+       "id": "leftThreeToFiveNew",
+       "title": "Что должно получиться",
+       "text": "Рядом с более старыми ветвями оставьте 3–5 однолетних побегов. Лишние вырежьте.",
+       "show": "result",
+       "picture": "blueberryManyNew-of-weak-bushy-old-without-weak-bushy-old",
+       "marks": []
+      }
+     ]
+    }
+   }
+  },
+  "en": {
+   "sources": [
+    {
+     "id": "umn-blueberries",
+     "title": "Growing blueberries in the home garden",
+     "publisher": "University of Minnesota Extension",
+     "region": "US",
+     "url": "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/growing-blueberries-in-the-home-garden"
+    },
+    {
+     "id": "unh-growing-fruit-highbush-blueberries",
+     "title": "Growing Fruit: Highbush Blueberries [fact sheet]",
+     "publisher": "University of New Hampshire Cooperative Extension",
+     "region": "US",
+     "url": "https://extension.unh.edu/resource/growing-fruit-highbush-blueberries-fact-sheet"
+    },
+    {
+     "id": "rhs-blueberries",
+     "title": "How to grow blueberries",
+     "publisher": "Royal Horticultural Society",
+     "region": "GB",
+     "url": "https://www.rhs.org.uk/fruit/blueberries/grow-your-own"
+    },
+    {
+     "id": "umd-blueberries",
+     "title": "Growing Blueberries in a Home Garden",
+     "publisher": "University of Maryland Extension",
+     "region": "US",
+     "url": "https://extension.umd.edu/resource/growing-blueberries-home-garden/"
+    },
+    {
+     "id": "ncsu-growing-blueberries-in-the-home-garden",
+     "title": "Growing Blueberries in the Home Garden",
+     "publisher": "NC State Extension",
+     "region": "US",
+     "url": "https://content.ces.ncsu.edu/growing-blueberries-in-the-home-garden"
+    },
+    {
+     "id": "osu-blueberries-home",
+     "title": "Growing blueberries in your home garden (EC 1304, rev. May 2025)",
+     "publisher": "Oregon State University Extension Service",
+     "region": "US",
+     "url": "https://extension.oregonstate.edu/catalog/ec-1304-growing-blueberries-your-home-garden"
+    }
+   ],
+   "guides": {
+    "usual umn-early-spring": {
+     "when": "lateWinter",
+     "steps": [
+      {
+       "id": "oldAndNewCanes",
+       "title": "Tell the old branches from the new",
+       "pins": {
+        "old": "Old: thick, with peeling bark.",
+        "young": "New: a strong straight shoot from the base."
+       },
+       "show": "signs",
+       "picture": "blueberry-of-dead-old-weak",
+       "marks": [
+        {
+         "at": [
+          14.1,
+          9.3
+         ],
+         "tip": [
+          35.1,
+          19.1
+         ]
+        },
+        {
+         "at": [
+          91.7,
+          67.8
+         ],
+         "tip": [
+          85.5,
+          44.1
+         ]
+        }
+       ]
+      },
+      {
+       "id": "deadWood",
+       "title": "First cut out what is dead",
+       "text": "Cut out the dead, broken and sick branches.",
+       "show": "cut",
+       "picture": "blueberry-of-dead-old-weak-cut-dead",
+       "marks": []
+      },
+      {
+       "id": "oldWithoutGrowth",
+       "title": "Cut the old ones at the soil",
+       "text": "Cut out the weak old branches that no longer give strong new growth. If there are none yet, cut nothing here.",
+       "show": "cut",
+       "picture": "blueberry-of-dead-old-weak-cut-old-without-dead",
+       "marks": []
+      },
+      {
+       "id": "keepStrongNew",
+       "title": "Choose the new shoots",
+       "text": "On a mature bush keep one or two strong new shoots, and cut out the rest. If the bush is still young, cut nothing here.",
+       "why": "In time they take the place of the old branches.",
+       "show": "cut",
+       "picture": "blueberry-of-dead-old-weak-cut-weak-without-dead-old",
+       "marks": []
+      },
+      {
+       "id": "leftFourToSixOld",
+       "title": "What you should have",
+       "text": "A mature bush keeps 4–6 healthy older branches and one or two strong new ones.",
+       "show": "result",
+       "picture": "blueberry-of-dead-old-weak-without-dead-old-weak",
+       "marks": []
+      }
+     ]
+    }
+   }
+  }
+ },
+ "gooseberry": {
+  "ru": {
+   "sources": [
+    {
+     "id": "belsad-reglament-sbornik-2010",
+     "title": "Возделывание плодовых и ягодных культур: сборник отраслевых регламентов",
+     "publisher": "Institute of Fruit Growing, National Academy of Sciences of Belarus",
+     "region": "BY",
+     "url": "https://belsad.by/site/images/2021/Reglament.pdf"
+    },
+    {
+     "id": "umn-currants-gooseberries",
+     "title": "Growing currants and gooseberries in the home garden",
+     "publisher": "University of Minnesota Extension",
+     "region": "US",
+     "url": "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/growing-currants-and-gooseberries-in-the-home-garden"
+    },
+    {
+     "id": "usu-gooseberries-in-the-garden",
+     "title": "How to Grow Gooseberries in Your Garden",
+     "publisher": "Utah State University Extension",
+     "region": "US",
+     "url": "https://extension.usu.edu/yardandgarden/research/gooseberries-in-the-garden"
+    },
+    {
+     "id": "fruitgrowing-gooseberry-spring-frost-resistance",
+     "title": "Изучение устойчивости крыжовника к весенним заморозкам (З.Е. Ожерельева, О.В. Курашёв; ВНИИСПК), Плодоводство, 2016, т. 28, № 1, с. 301–306 — аннотация",
+     "publisher": "Institute of Fruit Growing, National Academy of Sciences of Belarus",
+     "region": "BY",
+     "url": "https://fruit.belal.by/jour/article/view/295"
+    },
+    {
+     "id": "rhs-gooseberries",
+     "title": "How to grow gooseberries",
+     "publisher": "Royal Horticultural Society",
+     "region": "GB",
+     "url": "https://www.rhs.org.uk/fruit/gooseberries/grow-your-own"
+    },
+    {
+     "id": "rhs-gooseberry-pruning",
+     "title": "Gooseberries: pruning and training (RHS Advice Guide)",
+     "publisher": "Royal Horticultural Society",
+     "region": "GB",
+     "url": "https://www.rhs.org.uk/fruit/gooseberries/gooseberry-pruning-and-training"
+    }
+   ],
+   "guides": {}
+  },
+  "en": {
+   "sources": [
+    {
+     "id": "rhs-gooseberries",
+     "title": "How to grow gooseberries",
+     "publisher": "Royal Horticultural Society",
+     "region": "GB",
+     "url": "https://www.rhs.org.uk/fruit/gooseberries/grow-your-own"
+    },
+    {
+     "id": "usu-gooseberries-in-the-garden",
+     "title": "How to Grow Gooseberries in Your Garden",
+     "publisher": "Utah State University Extension",
+     "region": "US",
+     "url": "https://extension.usu.edu/yardandgarden/research/gooseberries-in-the-garden"
+    },
+    {
+     "id": "osu-coast-gooseberries-currants",
+     "title": "Growing Berries on the Oregon Coast: Gooseberries, Currants, and Other Minor Berry Crops (EM 9182, 2018, reviewed 2022)",
+     "publisher": "Oregon State University Extension Service",
+     "region": "US",
+     "url": "https://extension.oregonstate.edu/catalog/pub/em9182"
+    },
+    {
+     "id": "umn-currants-gooseberries",
+     "title": "Growing currants and gooseberries in the home garden",
+     "publisher": "University of Minnesota Extension",
+     "region": "US",
+     "url": "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/growing-currants-and-gooseberries-in-the-home-garden"
+    },
+    {
+     "id": "omafra-currants-gooseberries-home",
+     "title": "Growing currants and gooseberries for home gardens (2022)",
+     "publisher": "Ontario Ministry of Agriculture, Food and Agribusiness (OMAFA)",
+     "region": "CA",
+     "url": "https://www.ontario.ca/page/growing-currants-and-gooseberries-home-gardens"
+    },
+    {
+     "id": "rhs-gooseberry-pruning",
+     "title": "Gooseberries: pruning and training (RHS Advice Guide)",
+     "publisher": "Royal Horticultural Society",
+     "region": "GB",
+     "url": "https://www.rhs.org.uk/fruit/gooseberries/gooseberry-pruning-and-training"
+    }
+   ],
+   "guides": {
+    "usual umn-late-winter": {
+     "when": "lateWinter",
+     "steps": [
+      {
+       "id": "oldAndPrickly",
+       "title": "Find the old branches",
+       "pins": {
+        "old": "The oldest: thicker and darker than the rest.",
+        "young": "Young: thin and light."
+       },
+       "text": "Put on thick gloves: the branches are prickly.",
+       "show": "signs",
+       "picture": "gooseberry-of-old-weak-low",
+       "marks": [
+        {
+         "at": [
+          11.5,
+          7.6
+         ],
+         "tip": [
+          27.9,
+          21.7
+         ]
+        },
+        {
+         "at": [
+          91,
+          72.9
+         ],
+         "tip": [
+          87.9,
+          56.1
+         ]
+        }
+       ]
+      },
+      {
+       "id": "cutOldest",
+       "title": "Cut the old ones at the soil",
+       "text": "Cut out the oldest branches, those over three years old. If there are none yet, cut nothing here.",
+       "why": "They bear very few berries now.",
+       "show": "cut",
+       "picture": "gooseberry-of-old-weak-low-cut-old",
+       "marks": []
+      },
+      {
+       "id": "weakYoung",
+       "title": "Take out the weak branches",
+       "text": "Cut out the new branches that are weak, and any dead ones.",
+       "why": "Light and air reach the middle, and the bush falls ill less often.",
+       "show": "cut",
+       "picture": "gooseberry-of-old-weak-low-cut-weak-without-old",
+       "marks": []
+      },
+      {
+       "id": "archingDown",
+       "title": "Cut out the branches that arch down",
+       "text": "Cut out those whose tips lie on the ground or hang close to it.",
+       "why": "They root where their tips touch the ground.",
+       "show": "cut",
+       "picture": "gooseberry-of-old-weak-low-cut-low-without-old-weak",
+       "marks": []
+      },
+      {
+       "id": "leftNineToTwelveByAge",
+       "title": "What you should have",
+       "text": "A mature bush keeps 9–12 branches, 3–4 of each age: one, two and three years old. Cut out any extra ones.",
+       "show": "result",
+       "picture": "gooseberry-of-old-weak-low-without-old-weak-low",
+       "marks": []
+      }
+     ]
+    }
+   }
+  }
+ },
+ "grape": {
+  "ru": {
+   "sources": [
+    {
+     "id": "rhs-grapes",
+     "title": "How to grow grapes",
+     "publisher": "Royal Horticultural Society",
+     "region": "GB",
+     "url": "https://www.rhs.org.uk/fruit/grapes/grow-your-own"
+    },
+    {
+     "id": "oregonstate-ec1639-table-grapes",
+     "title": "Growing Table Grapes (EC 1639)",
+     "publisher": "Oregon State University Extension Service",
+     "region": "US",
+     "url": "https://extension.oregonstate.edu/sites/extd8/files/catalog/auto/EC1639.pdf"
+    },
+    {
+     "id": "rshc-kirov-grape-cover",
+     "title": "Как и когда укрывать виноград на зиму",
+     "publisher": "Russian Agricultural Centre (FGBU Rosselkhoztsentr, Ministry of Agriculture of Russia), Kirov Oblast branch",
+     "region": "RU",
+     "url": "https://rosselhoscenter.ru/ob-uchrezhdenii/filialy/privolzhskiy/kirovskaya-oblast/kak-i-kogda-ukryvat-vinograd-na-zimu/"
+    },
+    {
+     "id": "polessu-grape-introduction-belarus",
+     "title": "Интродукция винограда и перспективы его выращивания в Беларуси (З. А. Козловская, А. В. Бут-Гусаим, В. Н. Устинов; Институт плодоводства)",
+     "publisher": "Polessky State University",
+     "region": "BY",
+     "url": "https://ojs.polessu.by/BPSUS2/article/download/37/31/83"
+    },
+    {
+     "id": "fruitgrowing-lored-grape-2025",
+     "title": "Лорэд – первый белорусский сорт винограда технического назначения для изготовления столового сухого вина (В. Н. Устинов, Г. А. Новик, А. М. Криворот)",
+     "publisher": "Institute of Fruit Growing, National Academy of Sciences of Belarus",
+     "region": "BY",
+     "url": "https://fruit.belal.by/jour/article/download/785/742"
+    },
+    {
+     "id": "rshc-oryol-grape-spring",
+     "title": "Уход за виноградом весной",
+     "publisher": "Russian Agricultural Centre (FGBU Rosselkhoztsentr, Ministry of Agriculture of Russia), Oryol Oblast branch",
+     "region": "RU",
+     "url": "https://rosselhoscenter.ru/ob-uchrezhdenii/filialy/tsentralnyy-okrug/orlovskaya-oblast/ukhod-za-vinogradom-vesnoy/"
+    },
+    {
+     "id": "rshc-omsk-grape-uncover",
+     "title": "Когда раскрывать виноград",
+     "publisher": "Russian Agricultural Centre (FGBU Rosselkhoztsentr, Ministry of Agriculture of Russia), Omsk Oblast branch",
+     "region": "RU",
+     "url": "https://rosselhoscenter.ru/ob-uchrezhdenii/filialy/sibirskiy/omskaya-oblast/kogda-raskryvat-vinograd/"
+    },
+    {
+     "id": "rshc-omsk-grape-winter",
+     "title": "О подготовке винограда к зиме в условиях Сибири",
+     "publisher": "Russian Agricultural Centre (FGBU Rosselkhoztsentr, Ministry of Agriculture of Russia), Omsk Oblast branch",
+     "region": "RU",
+     "url": "https://rosselhoscenter.ru/ob-uchrezhdenii/filialy/sibirskiy/omskaya-oblast/spetsialisty-omskogo-filial-fgbu-rosselkhoztsentr-rasskazyvayut-o-podgotovke-vinograda-k-zime-v-uslo/"
+    }
+   ],
+   "guides": {}
+  },
+  "en": {
+   "sources": [
+    {
+     "id": "oregonstate-ec1639-table-grapes",
+     "title": "Growing Table Grapes (EC 1639)",
+     "publisher": "Oregon State University Extension Service",
+     "region": "US",
+     "url": "https://extension.oregonstate.edu/sites/extd8/files/catalog/auto/EC1639.pdf"
+    },
+    {
+     "id": "umd-growing-grapes",
+     "title": "Growing Grapes in a Home Garden",
+     "publisher": "University of Maryland Extension",
+     "region": "US",
+     "url": "https://extension.umd.edu/resource/growing-grapes-home-garden"
+    },
+    {
+     "id": "rhs-grapes",
+     "title": "How to grow grapes",
+     "publisher": "Royal Horticultural Society",
+     "region": "GB",
+     "url": "https://www.rhs.org.uk/fruit/grapes/grow-your-own"
+    },
+    {
+     "id": "missouri-fruit-nut-cultivars-home-plantings",
+     "title": "Fruit and Nut Cultivars for Home Plantings (MU Guide G6005)",
+     "publisher": "University of Missouri Extension",
+     "region": "US",
+     "url": "https://mospace.umsystem.edu/bitstreams/55a7e35b-0fd5-4042-b9d7-25d43b30730c/download"
+    }
+   ],
+   "guides": {
+    "usual osu-late-winter": {
+     "when": "lateWinter",
+     "steps": [
+      {
+       "id": "grapeFind",
+       "title": "Find the old canes",
+       "pins": {
+        "old": "An old cane: it lies along the wire and bore the grapes.",
+        "young": "A new cane close to the trunk: it takes the old one’s place."
+       },
+       "show": "signs",
+       "picture": "grapeDormant-of-old-tops",
+       "marks": [
+        {
+         "at": [
+          17.3,
+          70.3
+         ],
+         "tip": [
+          22.9,
+          51.8
+         ]
+        },
+        {
+         "at": [
+          86.5,
+          13.6
+         ],
+         "tip": [
+          73.7,
+          18.1
+         ]
+        }
+       ]
+      },
+      {
+       "id": "grapeOldArms",
+       "title": "Cut off the old canes",
+       "text": "Cut both off close to the trunk. Leave the new canes that grow beside them.",
+       "show": "cut",
+       "picture": "grapeDormant-of-old-tops-cut-old",
+       "marks": []
+      },
+      {
+       "id": "grapeStubOsu",
+       "title": "Leave a short spur",
+       "text": "Beside the new canes you can leave a spur with one or two buds: next year’s canes grow from it.",
+       "show": "cut",
+       "picture": "grapeDormant-of-old-tops-cut-tops-without-old",
+       "marks": []
+      },
+      {
+       "id": "grapeTiedOsu",
+       "title": "What you should have",
+       "text": "Two new canes lie along the wire. Shorten them to 10–25 buds each, fewer on a young vine, wrap them loosely round the wire and tie the ends.",
+       "show": "result",
+       "picture": "grapeTied-of-old-tops-without-old-tops",
+       "marks": []
+      }
+     ]
+    }
+   }
+  }
+ },
+ "haskap": {
+  "ru": {
+   "sources": [
+    {
+     "id": "fruitgrowing-honeysuckle-planting-material-2014",
+     "title": "Технология производства посадочного материала жимолости синей (Lonicera caerulea L.) с закрытой корневой системой (А. М. Сумаренко, М. Л. Пигуль)",
+     "publisher": "Institute of Fruit Growing, National Academy of Sciences of Belarus",
+     "region": "BY",
+     "url": "https://fruit.belal.by/jour/article/download/369/368"
+    },
+    {
+     "id": "fruitgrowing-honeysuckle-breeding-2011",
+     "title": "Селекция жимолости Lonicera caerulea L. (М. Л. Пигуль)",
+     "publisher": "Institute of Fruit Growing, National Academy of Sciences of Belarus",
+     "region": "BY",
+     "url": "https://fruit.belal.by/jour/article/download/566/565"
+    },
+    {
+     "id": "rhs-honeyberry",
+     "title": "Honeyberry",
+     "publisher": "Royal Horticultural Society",
+     "region": "GB",
+     "url": "https://www.rhs.org.uk/fruit/honeyberry/grow-your-own"
+    },
+    {
+     "id": "fruitgrowing-minor-berries-2012",
+     "title": "Генетические ресурсы малораспространенных ягодных культур в РУП «Институт плодоводства» (Л. А. Мурашкевич, Л. В. Легкая)",
+     "publisher": "Institute of Fruit Growing, National Academy of Sciences of Belarus",
+     "region": "BY",
+     "url": "https://fruit.belal.by/jour/article/download/493/492"
+    },
+    {
+     "id": "usu-haskap-in-the-garden",
+     "title": "How to Grow Haskap (Blue Honeysuckle) in Your Garden",
+     "publisher": "Utah State University Extension",
+     "region": "US",
+     "url": "https://extension.usu.edu/yardandgarden/research/haskap-in-the-garden"
+    },
+    {
+     "id": "fruitgrowing-honeysuckle-zinri-2010",
+     "title": "Новый сорт жимолости синей Зинри (М. Л. Пигуль)",
+     "publisher": "Institute of Fruit Growing, National Academy of Sciences of Belarus",
+     "region": "BY",
+     "url": "https://fruit.belal.by/jour/article/download/607/607"
+    },
+    {
+     "id": "gossortrf-morena-zhimolost",
+     "title": "МОРЕНА — Жимолость (Lonicera caerulea L.). Государственный реестр селекционных достижений, допущенных к использованию. Том 1. Сорта растений",
+     "publisher": "State Commission for Variety Testing (Russia)",
+     "region": "RU",
+     "url": "https://gossortrf.ru/registry/gosudarstvennyy-reestr-selektsionnykh-dostizheniy-dopushchennykh-k-ispolzovaniyu-tom-1-sorta-rasteni/morena-zhimolost-9204709/"
+    },
+    {
+     "id": "usask-growing-haskap-in-canada",
+     "title": "Growing Haskap in Canada (B. Bors)",
+     "publisher": "University of Saskatchewan, Fruit Program",
+     "region": "CA",
+     "url": "https://cropsandsoils.extension.wisc.edu/files/2023/08/Growing-Haskap-in-Canada.pdf"
+    },
+    {
+     "id": "rhs-edible-honeysuckle",
+     "title": "How to grow edible honeysuckle (honeyberry)",
+     "publisher": "Royal Horticultural Society",
+     "region": "GB",
+     "url": "https://www.rhs.org.uk/plants/honeysuckle/edible/growing-guide"
+    },
+    {
+     "id": "usask-gardenline-haskap",
+     "title": "Haskaps",
+     "publisher": "University of Saskatchewan, Gardenline",
+     "region": "CA",
+     "url": "https://gardening.usask.ca/gardening-advice/gardenline-nested-pages/food-plant-pages/fruit/haskap.php"
+    },
+    {
+     "id": "mshp-orchard-summer-2015",
+     "title": "Рекомендации по работе в садах и ягодниках на июнь-август 2015",
+     "publisher": "Institute of Fruit Growing, National Academy of Sciences of Belarus",
+     "region": "BY",
+     "url": "https://mshp.gov.by/print/information/materials/kart-ov/fruit-growing/ae8a8b86afb5e157.html"
+    }
+   ],
+   "guides": {}
+  },
+  "en": {
+   "sources": [
+    {
+     "id": "usu-haskap-in-the-garden",
+     "title": "How to Grow Haskap (Blue Honeysuckle) in Your Garden",
+     "publisher": "Utah State University Extension",
+     "region": "US",
+     "url": "https://extension.usu.edu/yardandgarden/research/haskap-in-the-garden"
+    },
+    {
+     "id": "rhs-honeyberry",
+     "title": "Honeyberry",
+     "publisher": "Royal Horticultural Society",
+     "region": "GB",
+     "url": "https://www.rhs.org.uk/fruit/honeyberry/grow-your-own"
+    },
+    {
+     "id": "usask-growing-haskap-in-canada",
+     "title": "Growing Haskap in Canada (B. Bors)",
+     "publisher": "University of Saskatchewan, Fruit Program",
+     "region": "CA",
+     "url": "https://cropsandsoils.extension.wisc.edu/files/2023/08/Growing-Haskap-in-Canada.pdf"
+    },
+    {
+     "id": "usask-gardenline-haskap",
+     "title": "Haskaps",
+     "publisher": "University of Saskatchewan, Gardenline",
+     "region": "CA",
+     "url": "https://gardening.usask.ca/gardening-advice/gardenline-nested-pages/food-plant-pages/fruit/haskap.php"
+    },
+    {
+     "id": "uwex-honeyberries",
+     "title": "Honeyberries",
+     "publisher": "University of Wisconsin–Madison Extension",
+     "region": "US",
+     "url": "https://cropsandsoils.extension.wisc.edu/honeyberries"
+    },
+    {
+     "id": "rhs-edible-honeysuckle",
+     "title": "How to grow edible honeysuckle (honeyberry)",
+     "publisher": "Royal Horticultural Society",
+     "region": "GB",
+     "url": "https://www.rhs.org.uk/plants/honeysuckle/edible/growing-guide"
+    }
+   ],
+   "guides": {}
+  }
+ },
+ "raspberry": {
+  "ru": {
+   "sources": [
+    {
+     "id": "belsad-reglament-sbornik-2010",
+     "title": "Возделывание плодовых и ягодных культур: сборник отраслевых регламентов",
+     "publisher": "Institute of Fruit Growing, National Academy of Sciences of Belarus",
+     "region": "BY",
+     "url": "https://belsad.by/site/images/2021/Reglament.pdf"
+    },
+    {
+     "id": "rhs-raspberries",
+     "title": "How to grow raspberries",
+     "publisher": "Royal Horticultural Society",
+     "region": "GB",
+     "url": "https://www.rhs.org.uk/fruit/raspberries/grow-your-own"
+    },
+    {
+     "id": "csu-raspberries-for-the-home-garden",
+     "title": "Raspberries for the Home Garden",
+     "publisher": "Colorado State University Extension",
+     "region": "US",
+     "url": "https://extension.colostate.edu/resource/raspberries-for-the-home-garden/"
+    },
+    {
+     "id": "umn-raspberries",
+     "title": "Growing raspberries in the home garden",
+     "publisher": "University of Minnesota Extension",
+     "region": "US",
+     "url": "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/growing-raspberries-in-the-home-garden"
+    }
+   ],
+   "guides": {
+    "summer by-bud-swell": {
+     "when": "budSwell",
+     "steps": [
+      {
+       "id": "cutOldAndSickCanes",
+       "title": "Вырежьте сухое и больное",
+       "pins": {
+        "fruited": "Сухие стебли, на которых ягоды были прошлым летом, если они остались.",
+        "weak": "Больные и сломанные стебли."
+       },
+       "text": "Делайте это, когда почки начнут набухать, но ещё не раскроются. Срежьте такие стебли до земли, унесите и уничтожьте. У осенней малины, от которой нужны два урожая, оставьте стебли, на которых ягоды были только осенью: этим летом они дадут ещё урожай.",
+       "show": "cut",
+       "picture": "raspberrySpring-of-fruited-weak-tops-cut-fruited-weak",
+       "marks": [
+        {
+         "at": [
+          19.9,
+          7.6
+         ],
+         "tip": [
+          29.6,
+          28.2
+         ]
+        },
+        {
+         "at": [
+          39.1,
+          8.5
+         ],
+         "tip": [
+          40,
+          48
+         ]
+        }
+       ]
+      },
+      {
+       "id": "shortenAfterWinter",
+       "title": "Укоротите остальные",
+       "text": "Остальные стебли укоротите на 10–15 см. Если верхушка за зиму повреждена или засохла после осеннего урожая, срежьте до живой почки. Если вы посадили малину прошлой осенью и укоротили до 20 см, сейчас её не укорачивайте.",
+       "show": "cut",
+       "picture": "raspberrySpring-of-fruited-weak-tops-cut-tops-without-fruited-weak",
+       "marks": []
+      },
+      {
+       "id": "fruitThisSummerThinInMay",
+       "title": "Что должно получиться",
+       "text": "Остались прошлогодние стебли, немного короче. У взрослой малины на них этим летом будут ягоды. В мае оставьте не больше 15 на каждом метре ряда. В июне прищипните верхушки новых стеблей летней малины на 5–10 см.",
+       "show": "result",
+       "picture": "raspberrySpring-of-fruited-weak-tops-without-fruited-weak-tops",
+       "marks": []
+      }
+     ]
+    },
+    "summer by-after-harvest": {
+     "when": "harvestDone",
+     "steps": [
+      {
+       "id": "fruitedAndNew",
+       "title": "Найдите стебли, на которых были ягоды",
+       "pins": {
+        "fruited": "С ягодами: бурый, деревянистый.",
+        "young": "Новый: зелёный, вырос в этом году."
+       },
+       "show": "signs",
+       "picture": "raspberryAfterHarvest-of-fruited",
+       "marks": [
+        {
+         "at": [
+          19.9,
+          7.6
+         ],
+         "tip": [
+          29.6,
+          28.2
+         ]
+        },
+        {
+         "at": [
+          85.9,
+          40.7
+         ],
+         "tip": [
+          78,
+          43.5
+         ]
+        }
+       ]
+      },
+      {
+       "id": "cutFruited",
+       "title": "Срежьте стебли, на которых были ягоды",
+       "text": "Срежьте их у самой земли и унесите. Зелёные не трогайте.",
+       "why": "Новым стеблям станет просторнее, а болезни уйдут вместе со старыми.",
+       "show": "cut",
+       "picture": "raspberryAfterHarvest-of-fruited-cut-fruited",
+       "marks": []
+      },
+      {
+       "id": "greenCanesLeft",
+       "title": "Что должно получиться",
+       "text": "Остались только зелёные стебли этого года. Ягоды на них будут следующим летом.",
+       "show": "result",
+       "picture": "raspberryAfterHarvest-of-fruited-without-fruited",
+       "marks": []
+      }
+     ]
+    },
+    "autumn by-bud-swell": {
+     "when": "budSwell",
+     "steps": [
+      {
+       "id": "cutAllBeforeGrowth",
+       "title": "Срежьте все стебли до земли",
+       "text": "Так обрезают, если нужен только осенний урожай. Делайте это весной, до начала роста. Если вы срезали их осенью, ничего делать не нужно. Если из земли уже растут новые побеги, их не трогайте: срежьте только старые стебли. Если нужен и летний урожай, обрезайте их как летнюю малину: вернитесь назад и выберите её.",
+       "show": "cut",
+       "picture": "raspberryAutumn-of-cane-cut-cane",
+       "marks": []
+      },
+      {
+       "id": "newThisYearKeepTwelve",
+       "title": "Что должно получиться",
+       "text": "Ряд пустой. В этом году вырастут новые стебли. Когда они будут 20–30 см высотой, оставьте на каждом метре ряда 12.",
+       "show": "result",
+       "picture": "raspberryAutumn-of-cane-without-cane",
+       "marks": []
+      }
+     ]
+    }
+   }
+  },
+  "en": {
+   "sources": [
+    {
+     "id": "umn-raspberries",
+     "title": "Growing raspberries in the home garden",
+     "publisher": "University of Minnesota Extension",
+     "region": "US",
+     "url": "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/growing-raspberries-in-the-home-garden"
+    },
+    {
+     "id": "rhs-raspberries",
+     "title": "How to grow raspberries",
+     "publisher": "Royal Horticultural Society",
+     "region": "GB",
+     "url": "https://www.rhs.org.uk/fruit/raspberries/grow-your-own"
+    }
+   ],
+   "guides": {
+    "summer umn-late-winter": {
+     "when": "lateWinter",
+     "steps": [
+      {
+       "id": "thinIfNotYet",
+       "title": "Thin the canes, if you have not yet",
+       "text": "In every 30 cm (1 ft) of row keep 4–5 of the sturdiest that came through the winter. Cut the rest to the ground.",
+       "show": "cut",
+       "picture": "raspberryLateWinter-of-weak-tops-cut-weak",
+       "marks": []
+      },
+      {
+       "id": "shortenAboveSupport",
+       "title": "Shorten the canes",
+       "text": "Cut them to about 30 cm (12 in) above the support, but take off no more than a quarter of each cane, or there will be less fruit. If they are shorter, cut nothing.",
+       "show": "cut",
+       "picture": "raspberryLateWinter-of-weak-tops-cut-tops-without-weak",
+       "marks": []
+      },
+      {
+       "id": "fruitThisSummer",
+       "title": "What you should have",
+       "text": "Last year’s canes are left. They fruit this summer.",
+       "show": "result",
+       "picture": "raspberryLateWinter-of-weak-tops-without-weak-tops",
+       "marks": []
+      }
+     ]
+    },
+    "summer umn-after-harvest": {
+     "when": "harvestDone",
+     "steps": [
+      {
+       "id": "fruitedAndNew",
+       "title": "Find the canes that have fruited",
+       "pins": {
+        "fruited": "Fruited: brown and woody.",
+        "young": "New: green, grown this year."
+       },
+       "show": "signs",
+       "picture": "raspberryAfterHarvest-of-fruited-weak",
+       "marks": [
+        {
+         "at": [
+          19.9,
+          7.6
+         ],
+         "tip": [
+          29.6,
+          28.2
+         ]
+        },
+        {
+         "at": [
+          85.9,
+          40.7
+         ],
+         "tip": [
+          78,
+          43.5
+         ]
+        }
+       ]
+      },
+      {
+       "id": "cutFruited",
+       "title": "Cut out the canes that have fruited",
+       "text": "Cut them at the ground and take them away. Leave the green ones.",
+       "why": "The new canes get more room, and diseases are carried off with the old ones.",
+       "show": "cut",
+       "picture": "raspberryAfterHarvest-of-fruited-weak-cut-fruited",
+       "marks": []
+      },
+      {
+       "id": "keepSturdy",
+       "title": "Thin the new canes",
+       "text": "In every 30 cm (1 ft) of row keep 4–5 of the sturdiest. Where winters often harm raspberries, you can wait with it until spring.",
+       "show": "cut",
+       "picture": "raspberryAfterHarvest-of-fruited-weak-cut-weak-without-fruited",
+       "marks": []
+      },
+      {
+       "id": "greenCanesLeft",
+       "title": "What you should have",
+       "text": "Only this year’s green canes are left. They fruit next summer.",
+       "show": "result",
+       "picture": "raspberryAfterHarvest-of-fruited-weak-without-fruited-weak",
+       "marks": []
+      }
+     ]
+    },
+    "autumn umn-late-winter": {
+     "when": "lateWinter",
+     "steps": [
+      {
+       "id": "cutAllOrTops",
+       "title": "Cut all the canes to the ground",
+       "text": "That is for an autumn harvest only. If you want a summer harvest too, cut to the ground only the dead canes that fruited last summer and the weak or sick ones. On the others cut off the dead tops, where the autumn fruit was.",
+       "show": "cut",
+       "picture": "raspberryAutumn-of-cane-cut-cane",
+       "marks": []
+      },
+      {
+       "id": "newThisYear",
+       "title": "What you should have",
+       "text": "The row is bare. New canes grow this year, and they fruit in autumn.",
+       "show": "result",
+       "picture": "raspberryAutumn-of-cane-without-cane",
+       "marks": []
+      }
+     ]
+    },
+    "autumn umn-after-harvest": {
+     "when": "harvestDone",
+     "steps": [
+      {
+       "id": "waitForSpring",
+       "title": "Cut nothing now",
+       "text": "Leave all the canes standing. If you want only an autumn harvest, cut them all to the ground early in spring, before growth starts. Only if some canes fruited early this summer, on last year’s growth, cut those to the ground now: they are dying.",
+       "show": "wait",
+       "picture": "raspberryAutumn-of-cane",
+       "marks": []
+      }
+     ]
+    }
+   }
+  }
+ },
+ "red-currant": {
+  "ru": {
+   "sources": [
+    {
+     "id": "belsad-red-currant-home",
+     "title": "Смородина красная и белая: технология возделывания",
+     "publisher": "Institute of Fruit Growing, National Academy of Sciences of Belarus",
+     "region": "BY",
+     "url": "https://belsad.by/site/images/2022/Technologii/%D0%A1%D0%BC%D0%BE%D1%80%D0%BE%D0%B4%D0%B8%D0%BD%D0%B0.pdf"
+    },
+    {
+     "id": "belsad-reglament-sbornik-2010",
+     "title": "Возделывание плодовых и ягодных культур: сборник отраслевых регламентов",
+     "publisher": "Institute of Fruit Growing, National Academy of Sciences of Belarus",
+     "region": "BY",
+     "url": "https://belsad.by/site/images/2021/Reglament.pdf"
+    },
+    {
+     "id": "rhs-redcurrants",
+     "title": "How to grow redcurrants",
+     "publisher": "Royal Horticultural Society",
+     "region": "GB",
+     "url": "https://www.rhs.org.uk/fruit/redcurrants/grow-your-own"
+    }
+   ],
+   "guides": {
+    "usual by-autumn": {
+     "when": "afterFrosts",
+     "steps": [
+      {
+       "id": "oldBranches",
+       "title": "Найдите старые ветви",
+       "pins": {
+        "old": "Самая старая: толще и темнее остальных.",
+        "young": "Молодая: тонкая и светлая."
+       },
+       "text": "Для толстых понадобится сучкорез или пила.",
+       "show": "signs",
+       "picture": "redcurrant-of-old-low",
+       "marks": [
+        {
+         "at": [
+          11.5,
+          7.6
+         ],
+         "tip": [
+          27.9,
+          21.7
+         ]
+        },
+        {
+         "at": [
+          91,
+          72.9
+         ],
+         "tip": [
+          87.9,
+          56.1
+         ]
+        }
+       ]
+      },
+      {
+       "id": "byOverFive",
+       "title": "Срежьте старые у земли",
+       "text": "Когда опадут листья, вырежьте ветви старше пяти-шести лет. Если таких ещё нет, здесь ничего не срезайте.",
+       "show": "cut",
+       "picture": "redcurrant-of-old-low-cut-old",
+       "marks": []
+      },
+      {
+       "id": "byBrokenAndLying",
+       "title": "Уберите нижние ветви",
+       "text": "Вырежьте ветви, которые поникли или лежат на земле, а ещё сломанные и больные.",
+       "show": "cut",
+       "picture": "redcurrant-of-old-low-cut-low-without-old",
+       "marks": []
+      },
+      {
+       "id": "byMixedAges",
+       "title": "Что должно получиться",
+       "text": "Здоровые ветви разного возраста, и ни одна не лежит на земле.",
+       "show": "result",
+       "picture": "redcurrant-of-old-low-without-old-low",
+       "marks": []
+      }
+     ]
+    }
+   }
+  },
+  "en": {
+   "sources": [
+    {
+     "id": "umn-currants-gooseberries",
+     "title": "Growing currants and gooseberries in the home garden",
+     "publisher": "University of Minnesota Extension",
+     "region": "US",
+     "url": "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/growing-currants-and-gooseberries-in-the-home-garden"
+    },
+    {
+     "id": "usu-red-currants-in-the-garden",
+     "title": "How to Grow Red Currants in Your Garden",
+     "publisher": "Utah State University Extension",
+     "region": "US",
+     "url": "https://extension.usu.edu/yardandgarden/research/red-currants-in-the-garden"
+    },
+    {
+     "id": "rhs-redcurrants",
+     "title": "How to grow redcurrants",
+     "publisher": "Royal Horticultural Society",
+     "region": "GB",
+     "url": "https://www.rhs.org.uk/fruit/redcurrants/grow-your-own"
+    },
+    {
+     "id": "osu-coast-gooseberries-currants",
+     "title": "Growing Berries on the Oregon Coast: Gooseberries, Currants, and Other Minor Berry Crops (EM 9182, 2018, reviewed 2022)",
+     "publisher": "Oregon State University Extension Service",
+     "region": "US",
+     "url": "https://extension.oregonstate.edu/catalog/pub/em9182"
+    },
+    {
+     "id": "rhs-redcurrant-pruning",
+     "title": "Redcurrants and whitecurrants: pruning and training (RHS Advice Guide)",
+     "publisher": "Royal Horticultural Society",
+     "region": "GB",
+     "url": "https://www.rhs.org.uk/fruit/redcurrants/redcurrant-pruning-and-training"
+    }
+   ],
+   "guides": {
+    "usual umn-late-winter": {
+     "when": "lateWinter",
+     "steps": [
+      {
+       "id": "oldBranches",
+       "title": "Find the old branches",
+       "pins": {
+        "old": "The oldest: thicker and darker than the rest.",
+        "young": "Young: thin and light."
+       },
+       "text": "You need loppers or a saw for the thick ones.",
+       "show": "signs",
+       "picture": "redcurrant-of-old-weak",
+       "marks": [
+        {
+         "at": [
+          11.5,
+          7.6
+         ],
+         "tip": [
+          27.9,
+          21.7
+         ]
+        },
+        {
+         "at": [
+          91,
+          72.9
+         ],
+         "tip": [
+          87.9,
+          56.1
+         ]
+        }
+       ]
+      },
+      {
+       "id": "cutOldest",
+       "title": "Cut the old ones at the soil",
+       "text": "Cut out the oldest branches, those over three years old. If there are none yet, cut nothing here.",
+       "why": "They bear very few berries now.",
+       "show": "cut",
+       "picture": "redcurrant-of-old-weak-cut-old",
+       "marks": []
+      },
+      {
+       "id": "weakYoung",
+       "title": "Take out the weak branches",
+       "text": "Cut out the new branches that are weak, and any dead ones.",
+       "why": "Light and air reach the middle, and the bush falls ill less often.",
+       "show": "cut",
+       "picture": "redcurrant-of-old-weak-cut-weak-without-old",
+       "marks": []
+      },
+      {
+       "id": "leftNineToTwelveByAge",
+       "title": "What you should have",
+       "text": "A mature bush keeps 9–12 branches, 3–4 of each age: one, two and three years old. Cut out any extra ones.",
+       "show": "result",
+       "picture": "redcurrant-of-old-weak-without-old-weak",
+       "marks": []
+      }
+     ]
+    }
+   }
+  }
+ },
+ "sea-buckthorn": {
+  "ru": {
+   "sources": [
+    {
+     "id": "vniispk-sea-buckthorn-winter-2011",
+     "title": "Зимостойкость вегетативно-генеративных образований (почек) у различных форм облепихи крушиновидной в условиях Центральной России (Н. И. Богомолова, Е. В. Митина)",
+     "publisher": "All-Russian Research Institute of Fruit Crop Breeding (VNIISPK)",
+     "region": "RU",
+     "url": "https://old.journal-vniispk.ru/pdf/2011/1/4.pdf"
+    },
+    {
+     "id": "fruitgrowing-sea-buckthorn-orenburg-2014",
+     "title": "Оценка сортообразцов облепихи селекции НПО «Дон» по основным хозяйственно-биологическим признакам в условиях Оренбургской области (Р. Р. Кильдиярова)",
+     "publisher": "Orenburg Experimental Station of Horticulture and Viticulture",
+     "region": "RU",
+     "url": "https://fruit.belal.by/jour/article/download/420/419"
+    },
+    {
+     "id": "bc-sea-buckthorn-2001",
+     "title": "Sea Buckthorn (T. S. C. Li, A. Oliver)",
+     "publisher": "British Columbia Ministry of Agriculture, Food and Fisheries",
+     "region": "CA",
+     "url": "https://webarchive.library.unt.edu/eot2008/20090116083405id_/http://www.agf.gov.bc.ca/speccrop/publications/documents/seabuckthorn_may2001.pdf"
+    },
+    {
+     "id": "unr-seaberry",
+     "title": "Testing Seaberry as an Alternative Crop in Nevada",
+     "publisher": "University of Nevada, Reno Extension",
+     "region": "US",
+     "url": "https://extension.unr.edu/publication.aspx?PubID=2406"
+    },
+    {
+     "id": "umd-starting-home-fruit-garden",
+     "title": "Starting a Home Fruit Garden",
+     "publisher": "University of Maryland Extension",
+     "region": "US",
+     "url": "https://extension.umd.edu/resource/starting-home-fruit-garden"
+    },
+    {
+     "id": "fruitgrowing-minor-berries-2012",
+     "title": "Генетические ресурсы малораспространенных ягодных культур в РУП «Институт плодоводства» (Л. А. Мурашкевич, Л. В. Легкая)",
+     "publisher": "Institute of Fruit Growing, National Academy of Sciences of Belarus",
+     "region": "BY",
+     "url": "https://fruit.belal.by/jour/article/download/493/492"
+    },
+    {
+     "id": "vniispk-sea-buckthorn-buryatia-2014",
+     "title": "Интенсивные сорта облепихи бурятской селекции (Б. Ц. Ширипнимбуева, Н. Т. Мяханова, Н. А. Будаева; Бурятский НИИ сельского хозяйства)",
+     "publisher": "All-Russian Research Institute of Fruit Crop Breeding (VNIISPK)",
+     "region": "RU",
+     "url": "https://old.journal-vniispk.ru/pdf/2014/3/41.pdf"
+    },
+    {
+     "id": "asau-sea-buckthorn-varieties-2019",
+     "title": "Новые сорта облепихи для промышленного садоводства (Ю. А. Зубарев, А. В. Гунин, Е. И. Пантелеева, А. В. Воробьева; Федеральный Алтайский научный центр агробиотехнологий)",
+     "publisher": "Altai State Agricultural University",
+     "region": "RU",
+     "url": "https://www.asau.ru/files/vestnik/2019/8/035-040.pdf"
+    },
+    {
+     "id": "gossortrf-aley-oblepikha",
+     "title": "АЛЕЙ — Облепиха (Hippophae rhamnoides L.). Государственный реестр селекционных достижений, допущенных к использованию. Том 1. Сорта растений",
+     "publisher": "State Commission for Variety Testing (Russia)",
+     "region": "RU",
+     "url": "https://gossortrf.ru/registry/gosudarstvennyy-reestr-selektsionnykh-dostizheniy-dopushchennykh-k-ispolzovaniyu-tom-1-sorta-rasteni/aley-oblepikha-8505861/"
+    },
+    {
+     "id": "umn-sea-buckthorn",
+     "title": "Sea Buckthorn (Hippophae rhamnoides L.) – Potential for A New Crop Species in North America (A. Schacherer)",
+     "publisher": "University of Minnesota",
+     "region": "US",
+     "url": "https://conservancy.umn.edu/server/api/core/bitstreams/e0f052fc-f363-41b2-82e6-34f0dedaa979/content"
+    },
+    {
+     "id": "ontario-sea-buckthorn",
+     "title": "Introduction to sea buckthorn",
+     "publisher": "Ontario Ministry of Agriculture, Food and Agribusiness (OMAFA)",
+     "region": "CA",
+     "url": "https://www.ontario.ca/page/introduction-sea-buckthorn"
+    },
+    {
+     "id": "uwisc-seaberry",
+     "title": "Uncommon Fruit: Seaberry (Sea Buckthorn)",
+     "publisher": "University of Wisconsin–Madison, Center for Integrated Agricultural Systems",
+     "region": "US",
+     "url": "https://uncommonfruit.cias.wisc.edu/seaberry-sea-buckthorn/"
+    },
+    {
+     "id": "belsad-reglament-sbornik-2010",
+     "title": "Возделывание плодовых и ягодных культур: сборник отраслевых регламентов",
+     "publisher": "Institute of Fruit Growing, National Academy of Sciences of Belarus",
+     "region": "BY",
+     "url": "https://belsad.by/site/images/2021/Reglament.pdf"
+    }
+   ],
+   "guides": {}
+  },
+  "en": {
+   "sources": [
+    {
+     "id": "bc-sea-buckthorn-2001",
+     "title": "Sea Buckthorn (T. S. C. Li, A. Oliver)",
+     "publisher": "British Columbia Ministry of Agriculture, Food and Fisheries",
+     "region": "CA",
+     "url": "https://webarchive.library.unt.edu/eot2008/20090116083405id_/http://www.agf.gov.bc.ca/speccrop/publications/documents/seabuckthorn_may2001.pdf"
+    },
+    {
+     "id": "unr-seaberry",
+     "title": "Testing Seaberry as an Alternative Crop in Nevada",
+     "publisher": "University of Nevada, Reno Extension",
+     "region": "US",
+     "url": "https://extension.unr.edu/publication.aspx?PubID=2406"
+    },
+    {
+     "id": "umd-starting-home-fruit-garden",
+     "title": "Starting a Home Fruit Garden",
+     "publisher": "University of Maryland Extension",
+     "region": "US",
+     "url": "https://extension.umd.edu/resource/starting-home-fruit-garden"
+    },
+    {
+     "id": "alberta-sea-buckthorn-shelterbelt",
+     "title": "Shelterbelt Varieties for Alberta - Sea Buckthorn",
+     "publisher": "Government of Alberta",
+     "region": "CA",
+     "url": "https://www1.agric.gov.ab.ca/$department/deptdocs.nsf/ba3468a2a8681f69872569d60073fde1/4407ec08454349bf87256a42007ab630!OpenDocument"
+    },
+    {
+     "id": "manitoba-sea-buckthorn",
+     "title": "Sea Buckthorn Production in Manitoba",
+     "publisher": "Manitoba Agriculture",
+     "region": "CA",
+     "url": "https://www.gov.mb.ca/agriculture/crops/crop-management/fruit-crops/sea-buckthorn-production.html"
+    },
+    {
+     "id": "umn-sea-buckthorn",
+     "title": "Sea Buckthorn (Hippophae rhamnoides L.) – Potential for A New Crop Species in North America (A. Schacherer)",
+     "publisher": "University of Minnesota",
+     "region": "US",
+     "url": "https://conservancy.umn.edu/server/api/core/bitstreams/e0f052fc-f363-41b2-82e6-34f0dedaa979/content"
+    },
+    {
+     "id": "uconn-hippophae",
+     "title": "Hippophae rhamnoides",
+     "publisher": "University of Connecticut, Plant Database",
+     "region": "US",
+     "url": "https://plantdatabase.uconn.edu/detail.php?pid=205"
+    },
+    {
+     "id": "ontario-sea-buckthorn",
+     "title": "Introduction to sea buckthorn",
+     "publisher": "Ontario Ministry of Agriculture, Food and Agribusiness (OMAFA)",
+     "region": "CA",
+     "url": "https://www.ontario.ca/page/introduction-sea-buckthorn"
+    },
+    {
+     "id": "uwisc-seaberry",
+     "title": "Uncommon Fruit: Seaberry (Sea Buckthorn)",
+     "publisher": "University of Wisconsin–Madison, Center for Integrated Agricultural Systems",
+     "region": "US",
+     "url": "https://uncommonfruit.cias.wisc.edu/seaberry-sea-buckthorn/"
+    }
+   ],
+   "guides": {}
+  }
+ },
+ "strawberry": {
+  "ru": {
+   "sources": [
+    {
+     "id": "belsad-reglament-sbornik-2010",
+     "title": "Возделывание плодовых и ягодных культур: сборник отраслевых регламентов",
+     "publisher": "Institute of Fruit Growing, National Academy of Sciences of Belarus",
+     "region": "BY",
+     "url": "https://belsad.by/site/images/2021/Reglament.pdf"
+    },
+    {
+     "id": "rshc-omsk-strawberry-autumn-planting-2023",
+     "title": "Осенняя посадка садовой земляники",
+     "publisher": "Russian Agricultural Centre (FGBU Rosselkhoztsentr, Ministry of Agriculture of Russia), Omsk Oblast branch",
+     "region": "RU",
+     "url": "https://rosselhoscenter.ru/ob-uchrezhdenii/filialy/sibirskiy/omskaya-oblast/osennyaya-posadka-sadovoy-zemlyaniki/"
+    },
+    {
+     "id": "rhs-strawberries",
+     "title": "How to grow strawberries",
+     "publisher": "Royal Horticultural Society",
+     "region": "GB",
+     "url": "https://www.rhs.org.uk/fruit/strawberries/grow-your-own"
+    },
+    {
+     "id": "gossortrf-tsaritsa-zemlyanika",
+     "title": "ЦАРИЦА — Земляника (Fragaria L.). Государственный реестр селекционных достижений, допущенных к использованию. Том 1. Сорта растений",
+     "publisher": "State Commission for Variety Testing (Russia)",
+     "region": "RU",
+     "url": "https://gossortrf.ru/registry/gosudarstvennyy-reestr-selektsionnykh-dostizheniy-dopushchennykh-k-ispolzovaniyu-tom-1-sorta-rasteni/tsaritsa-zemlyanika-9705623/"
+    },
+    {
+     "id": "rshc-novgorod-august-calendar",
+     "title": "Календарь работ в саду и в огороде на август месяц от Новгородского филиала",
+     "publisher": "Russian Agricultural Centre (FGBU Rosselkhoztsentr, Ministry of Agriculture of Russia), Novgorod Oblast branch",
+     "region": "RU",
+     "url": "https://rosselhoscenter.ru/ob-uchrezhdenii/filialy/severo-zapadnyy/novgorodskaya-oblast/kalendar-rabot-v-sadu-i-v-ogorode-na-avgust-mesyats-ot-novgorodskogo-filiala/"
+    },
+    {
+     "id": "umd-growing-strawberries",
+     "title": "Growing Strawberries in a Home Garden",
+     "publisher": "University of Maryland Extension",
+     "region": "US",
+     "url": "https://extension.umd.edu/resource/growing-strawberries-home-garden"
+    },
+    {
+     "id": "umn-strawberries-home",
+     "title": "Growing strawberries in the home garden",
+     "publisher": "University of Minnesota Extension",
+     "region": "US",
+     "url": "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/growing-strawberries-in-the-home-garden"
+    },
+    {
+     "id": "mshp-orchard-summer-2015",
+     "title": "Рекомендации по работе в садах и ягодниках на июнь-август 2015",
+     "publisher": "Institute of Fruit Growing, National Academy of Sciences of Belarus",
+     "region": "BY",
+     "url": "https://mshp.gov.by/print/information/materials/kart-ov/fruit-growing/ae8a8b86afb5e157.html"
+    }
+   ],
+   "guides": {}
+  },
+  "en": {
+   "sources": [
+    {
+     "id": "osu-strawberries-home",
+     "title": "Growing strawberries in your home garden (EC 1307, rev. July 2020, reviewed 2024)",
+     "publisher": "Oregon State University Extension Service",
+     "region": "US",
+     "url": "https://extension.oregonstate.edu/catalog/ec-1307-growing-strawberries-your-home-garden"
+    },
+    {
+     "id": "umn-strawberries-home",
+     "title": "Growing strawberries in the home garden",
+     "publisher": "University of Minnesota Extension",
+     "region": "US",
+     "url": "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/growing-strawberries-in-the-home-garden"
+    },
+    {
+     "id": "rhs-strawberries",
+     "title": "How to grow strawberries",
+     "publisher": "Royal Horticultural Society",
+     "region": "GB",
+     "url": "https://www.rhs.org.uk/fruit/strawberries/grow-your-own"
+    },
+    {
+     "id": "umd-growing-strawberries",
+     "title": "Growing Strawberries in a Home Garden",
+     "publisher": "University of Maryland Extension",
+     "region": "US",
+     "url": "https://extension.umd.edu/resource/growing-strawberries-home-garden"
+    },
+    {
+     "id": "usu-strawberries-in-the-garden",
+     "title": "Strawberries in the Garden",
+     "publisher": "Utah State University Extension",
+     "region": "US",
+     "url": "https://extension.usu.edu/yardandgarden/research/strawberries-in-the-garden.php"
+    },
+    {
+     "id": "omafra-strawberries-home",
+     "title": "Growing strawberries for home gardens (2022)",
+     "publisher": "Ontario Ministry of Agriculture, Food and Agribusiness (OMAFA)",
+     "region": "CA",
+     "url": "https://www.ontario.ca/page/growing-strawberries-home-gardens"
+    }
+   ],
+   "guides": {}
+  }
+ }
+}

@@ -197,3 +197,172 @@
   border-radius: 10px;
   background: var(--cream);
 }
+
+/* How to prune: the kinds of a crop one under another, each through its year. */
+.prune-kind {
+  margin-top: 40px;
+  padding: clamp(20px, 3vw, 40px);
+  border-radius: 24px;
+  background: var(--cream);
+}
+
+.policy .prune-kind .kind {
+  margin: 0;
+  font-family: 'Frostwise Serif', Georgia, serif;
+  font-size: clamp(24px, 2.4vw, 30px);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.prune-kind .tell {
+  margin: 6px 0 0;
+}
+
+.policy .prune-kind .time {
+  margin: 32px 0 16px;
+  padding-top: 20px;
+  border-top: 1px solid var(--hairline);
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.policy .prune-kind .time:first-child {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+
+.prune-steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr));
+  gap: 28px clamp(20px, 2.4vw, 32px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.policy .prune-steps li {
+  margin: 0;
+}
+
+.prune-steps .cane {
+  position: relative;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius);
+  background: #fffdf6;
+}
+
+.prune-steps .cane img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.prune-steps .cane svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.prune-steps .cane path {
+  stroke: #26332a;
+  stroke-width: 1.5px;
+  vector-effect: non-scaling-stroke;
+}
+
+.prune-steps .cane span,
+.policy .prune-steps .told li::before {
+  position: absolute;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--butter);
+  color: #26332a;
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.prune-steps .cane span {
+  translate: -50% -50%;
+}
+
+.policy .prune-steps :is(h4, h5) {
+  margin: 14px 0 0;
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.prune-steps p {
+  margin: 6px 0 0;
+}
+
+.prune-steps .told {
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.policy .prune-steps .told li {
+  position: relative;
+  margin: 0;
+  padding: 1px 0 9px 40px;
+}
+
+.policy .prune-steps .told li::before {
+  content: attr(data-n);
+  top: 0;
+  left: 0;
+}
+
+.prune-also {
+  max-width: 46em;
+}
+
+.policy .prune-also {
+  margin: 0;
+}
+
+/* The harvest goes on until a frost whose day is not known. */
+.rule-track .ripe.open {
+  border-radius: 14px 0 0 14px;
+  background: linear-gradient(to right, #c0643c 45%, #c0643c00);
+}
+
+.plant-steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.policy .plant-steps li {
+  margin: 0;
+  padding-block: 14px;
+  border-top: 1px solid var(--hairline-soft);
+}
+
+.policy .plant-steps li:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.plant-steps b {
+  display: block;
+}
+
+.prune-kind + .note {
+  margin-top: 24px;
+}
+
+/* Four steps stand in one line where there is room. */
+@media (min-width: 1100px) {
+  .prune-steps:has(> :nth-child(4):last-child) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}

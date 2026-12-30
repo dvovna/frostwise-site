@@ -9,7 +9,7 @@ if (!app) throw new Error('Usage: node crop-pages/take.mjs <the app repository>'
 const json = (file) => JSON.parse(readFileSync(path.join(app, file), 'utf8'));
 const data = (file) => json(`data/crops/${file}`);
 
-const [all, citations, sites, tips, pairs, known, allSources] = [
+const [all, citations, sites, tips, pairs, known, allSources, facts] = [
   'crops.json',
   'citations.json',
   'site.json',
@@ -17,6 +17,7 @@ const [all, citations, sites, tips, pairs, known, allSources] = [
   'companions.json',
   'known-problems.json',
   'sources.json',
+  'crop-facts.json',
 ].map(data);
 const words = { en: json('src/i18n/en.json'), ru: json('src/i18n/ru.json') };
 const both = (pick) => ({ en: pick(words.en), ru: pick(words.ru) });
@@ -45,6 +46,7 @@ const crops = all.map((crop) => {
     rowSpacing,
     timing,
     lateSow,
+    harvestOfKind: facts.find((one) => one.cropId === id)?.harvestOfKind ?? null,
     cold: crop.coldThreshold,
     heat: crop.heatThreshold,
     sowingSoilMin: crop.sowingSoilMin,

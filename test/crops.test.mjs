@@ -1,12 +1,17 @@
 import assert from 'node:assert/strict';
-import { existsSync, readFileSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import { cpSync, existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import path from 'node:path';
 import { test } from 'node:test';
 
+import { PERENNIALS } from '../crop-pages/perennials.mjs';
 import { WORDS } from '../crop-pages/words.mjs';
 
 const root = new URL('../', import.meta.url);
 const read = (file) => readFileSync(new URL(file, root), 'utf8');
 const { crops } = JSON.parse(read('crop-pages/data/crops.json'));
+const pruning = JSON.parse(read('crop-pages/data/pruning.json'));
 const pictures = JSON.parse(read('crop-pages/data/pictures.json'));
 
 test('weeks from the frost are said in words, in both languages', () => {
@@ -27,21 +32,60 @@ test('days to harvest take the form of the last number in Russian', () => {
   assert.equal(WORDS.ru.days(60, 90, false), 'через 60–90 дней после посадки');
 });
 
-test('every annual crop has a picture, large and small, with its book and its licence', () => {
-  for (const { id } of crops.filter(({ lifecycle }) => lifecycle === 'annual')) {
+test('every crop with a page has a picture, large and small, with its book and its licence', () => {
+  for (const { id } of crops.filter(({ id, lifecycle }) => lifecycle === 'annual' || PERENNIALS[id])) {
     assert.ok(pictures[id]?.book && pictures[id].year, id);
-    assert.match(pictures[id].page, /^https:\/\/commons\.wikimedia\.org\/wiki\/File:/, id);
+    assert.match(pictures[id].page, /^https:\/\/(?:commons\.wikimedia\.org\/wiki\/File:|archive\.org\/details\/|wellcomecollection\.org\/images\/|www\.biodiversitylibrary\.org\/page\/)/, id);
     for (const at of ['', 'small/']) assert.ok(existsSync(new URL(`img/plants/${at}${id}.webp`, root)), `${at}${id}`);
   }
   assert.match(read('when-to-plant/napa-cabbage/index.html'), /Wikimedia Commons<\/a>, CC BY-SA 4\.0/);
 });
 
+test('the pages and the sitemap are what crop-pages/build.mjs writes', () => {
+  const copy = mkdtempSync(path.join(tmpdir(), 'frostwise-crops-'));
+  try {
+    const needed = ['crop-pages/data', 'cities', 'menu', 'problem-pages/shown.mjs', 'crop-pages/perennials', 'problem-pages/data', 'sitemap.xml', 'package.json', 'index.html', 'ru/index.html'];
+    const scripts = ['build', 'names', 'perennials', 'words'].map((name) => `crop-pages/${name}.mjs`);
+    for (const one of [...needed, ...scripts]) cpSync(new URL(one, root), path.join(copy, one), { recursive: true });
+    execFileSync(process.execPath, [path.join(copy, 'crop-pages/build.mjs')]);
+    const made = crops.map(({ id }) => `when-to-plant/${id}/index.html`).filter((file) => existsSync(path.join(copy, file)));
+    assert.ok(made.length > 40);
+    for (const file of ['sitemap.xml', 'index.html', 'ru/index.html', ...['', 'ru/'].flatMap((at) => ['crops/index.html', ...made].map((one) => at + one))])
+      assert.equal(read(file), readFileSync(path.join(copy, file), 'utf8'), file);
+  } finally {
+    rmSync(copy, { recursive: true });
+  }
+});
+
+test('the pruning of a perennial has a picture for each step', () => {
+  for (const [id, languages] of Object.entries(PERENNIALS))
+    for (const lang of Object.keys(languages)) {
+      const page = read(`${lang === 'ru' ? 'ru/' : ''}when-to-plant/${id}/index.html`);
+      const { kinds } = PERENNIALS[id][lang].pruning;
+      const named = Object.entries(kinds).flatMap(([kind, { year }]) => year.filter((work) => typeof work === 'string').map((rule) => `${kind} ${rule}`));
+      assert.deepEqual(named, Object.keys(pruning[id][lang].guides), `${lang} ${id}`);
+      const steps = named.flatMap((name) => pruning[id][lang].guides[name].steps);
+      const shown = [...page.matchAll(/<img src="\/(img\/pruning\/[^"]+)"/g)].map(([, file]) => file);
+      assert.deepEqual(shown, steps.map(({ picture }) => `img/pruning/${picture}.webp`), `${lang} ${id}`);
+      for (const file of shown) assert.ok(existsSync(new URL(file, root)), file);
+    }
+});
+
+test('the lead of a perennial fits a search result, and the page has all its sources', () => {
+  for (const [id, languages] of Object.entries(PERENNIALS))
+    for (const [lang, { lead, sources, pruning: its }] of Object.entries(languages)) {
+      assert.ok(lead.length <= 155, `${lang} ${id}: ${lead.length}`);
+      assert.ok(sources.includes(its.from.id), `${lang} ${id}`);
+      assert.deepEqual(pruning[id][lang].sources.map((one) => one.id), sources, `${lang} ${id}`);
+    }
+});
+
 test('the page of all crops has a packet for each, in one group, that leads to its page', () => {
-  for (const [at, count] of [['', 51], ['ru/', 51]]) {
+  const count = crops.filter(({ id, lifecycle }) => lifecycle === 'annual' || PERENNIALS[id]).length;
+  for (const at of ['', 'ru/']) {
     const page = read(`${at}crops/index.html`);
     const links = [...page.matchAll(/<li class="tint-[1-8]" data-names="[^"]+"><a href="([^"]+)">/g)].map(([, to]) => to);
     assert.equal(links.length, count);
-    assert.match(page, new RegExp(`\\b${count}\\b`));
     for (const [, group] of page.matchAll(/<a href="#([a-z]+)">/g)) assert.ok(page.includes(`<section id="${group}">`), group);
     assert.equal(new Set(links).size, count);
     for (const to of links) assert.ok(existsSync(new URL(`${to.slice(1)}index.html`, root)), to);

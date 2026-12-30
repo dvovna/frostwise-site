@@ -37,6 +37,7 @@
     "successionInterval": null
    },
    "lateSow": null,
+   "harvestOfKind": null,
    "cold": 3,
    "heat": 32,
    "sowingSoilMin": null,
@@ -356,6 +357,7 @@
     "successionInterval": null
    },
    "lateSow": null,
+   "harvestOfKind": null,
    "cold": 3,
    "heat": 32,
    "sowingSoilMin": 16,
@@ -522,6 +524,7 @@
     "successionInterval": null
    },
    "lateSow": null,
+   "harvestOfKind": null,
    "cold": 3,
    "heat": 30,
    "sowingSoilMin": null,
@@ -748,6 +751,7 @@
     "successionInterval": null
    },
    "lateSow": null,
+   "harvestOfKind": null,
    "cold": 3,
    "heat": 30,
    "sowingSoilMin": null,
@@ -855,6 +859,7 @@
     "successionInterval": null
    },
    "lateSow": null,
+   "harvestOfKind": null,
    "cold": 3,
    "heat": 32,
    "sowingSoilMin": null,
@@ -1073,6 +1078,7 @@
     "successionInterval": null
    },
    "lateSow": null,
+   "harvestOfKind": null,
    "cold": 5,
    "heat": null,
    "sowingSoilMin": 18.3,
@@ -1155,6 +1161,7 @@
     "successionInterval": null
    },
    "lateSow": null,
+   "harvestOfKind": null,
    "cold": 3,
    "heat": 30,
    "sowingSoilMin": 8,
@@ -1385,6 +1392,7 @@
     "start": -130,
     "end": -70
    },
+   "harvestOfKind": null,
    "cold": 2,
    "heat": 29,
    "sowingSoilMin": 8,
@@ -1548,6 +1556,7 @@
     "start": -130,
     "end": -45
    },
+   "harvestOfKind": null,
    "cold": 0,
    "heat": 30,
    "sowingSoilMin": 8,
@@ -1685,6 +1694,7 @@
     "start": -115,
     "end": -55
    },
+   "harvestOfKind": null,
    "cold": -3,
    "heat": 24,
    "sowingSoilMin": 5,
@@ -1809,6 +1819,7 @@
     "successionInterval": null
    },
    "lateSow": null,
+   "harvestOfKind": null,
    "cold": -1,
    "heat": null,
    "sowingSoilMin": null,
@@ -2011,6 +2022,7 @@
     "successionInterval": 21
    },
    "lateSow": null,
+   "harvestOfKind": null,
    "cold": -2,
    "heat": null,
    "sowingSoilMin": null,
@@ -2087,6 +2099,7 @@
     "successionInterval": null
    },
    "lateSow": null,
+   "harvestOfKind": null,
    "cold": -6,
    "heat": null,
    "sowingSoilMin": null,
@@ -2230,6 +2243,7 @@
     "successionInterval": null
    },
    "lateSow": null,
+   "harvestOfKind": null,
    "cold": -8,
    "heat": 30,
    "sowingSoilMin": null,
@@ -2348,6 +2362,7 @@
     "successionInterval": null
    },
    "lateSow": null,
+   "harvestOfKind": null,
    "cold": -6,
    "heat": null,
    "sowingSoilMin": null,
@@ -2465,6 +2480,7 @@
     "successionInterval": null
    },
    "lateSow": null,
+   "harvestOfKind": null,
    "cold": -1,
    "heat": null,
    "sowingSoilMin": null,
@@ -2545,6 +2561,7 @@
     "successionInterval": null
    },
    "lateSow": null,
+   "harvestOfKind": null,
    "cold": -1,
    "heat": 25,
    "sowingSoilMin": null,
@@ -2748,6 +2765,7 @@
     "successionInterval": null
    },
    "lateSow": null,
+   "harvestOfKind": null,
    "cold": -1,
    "heat": 24,
    "sowingSoilMin": null,
@@ -2922,6 +2940,7 @@
     "successionInterval": null
    },
    "lateSow": null,
+   "harvestOfKind": null,
    "cold": 1,
    "heat": 24,
    "sowingSoilMin": null,
@@ -3070,6 +3089,7 @@
     "start": -105,
     "end": -71
    },
+   "harvestOfKind": null,
    "cold": -3,
    "heat": 24,
    "sowingSoilMin": null,
@@ -3180,6 +3200,7 @@
     "start": -110,
     "end": -71
    },
+   "harvestOfKind": null,
    "cold": -1,
    "heat": 24,
    "sowingSoilMin": null,
@@ -3291,6 +3312,7 @@
     "successionInterval": 14
    },
    "lateSow": null,
+   "harvestOfKind": null,
    "cold": -1,
    "heat": 24,
    "sowingSoilMin": null,
@@ -3383,6 +3405,7 @@
     "successionInterval": null
    },
    "lateSow": null,
+   "harvestOfKind": null,
    "cold": -2,
    "heat": null,
    "sowingSoilMin": null,
@@ -3476,6 +3499,7 @@
     "start": -78,
     "end": -48
    },
+   "harvestOfKind": null,
    "cold": -1,
    "heat": 24,
    "sowingSoilMin": null,
@@ -3564,6 +3588,7 @@
     "successionInterval": null
    },
    "lateSow": null,
+   "harvestOfKind": null,
    "cold": 3,
    "heat": 35,
    "sowingSoilMin": 18.3,
@@ -3742,6 +3767,7 @@
     "successionInterval": null
    },
    "lateSow": null,
+   "harvestOfKind": null,
    "cold": 3,
    "heat": 35,
    "sowingSoilMin": 18.3,
@@ -3823,6 +3849,7 @@
     "successionInterval": null
    },
    "lateSow": null,
+   "harvestOfKind": null,
    "cold": 3,
    "heat": 35,
    "sowingSoilMin": 18.3,
@@ -3986,6 +4013,7 @@
     "successionInterval": null
    },
    "lateSow": null,
+   "harvestOfKind": null,
    "cold": 5,
    "heat": null,
    "sowingSoilMin": 18.3,
@@ -4076,6 +4104,7 @@
     "successionInterval": null
    },
    "lateSow": null,
+   "harvestOfKind": null,
    "cold": 4,
    "heat": null,
    "sowingSoilMin": 18.3,
@@ -4162,6 +4191,7 @@
     "successionInterval": 14
    },
    "lateSow": null,
+   "harvestOfKind": null,
    "cold": 3,
    "heat": null,
    "sowingSoilMin": 16,
@@ -4349,6 +4379,7 @@
     "start": -90,
     "end": -40
    },
+   "harvestOfKind": null,
    "cold": -2,
    "heat": 25,
    "sowingSoilMin": 5,
@@ -4507,6 +4538,7 @@
     "start": -105,
     "end": -60
    },
+   "harvestOfKind": null,
    "cold": -2,
    "heat": 29,
    "sowingSoilMin": 5,
@@ -4578,6 +4610,7 @@
     "successionInterval": null
    },
    "lateSow": null,
+   "harvestOfKind": null,
    "cold": -3,
    "heat": 24,
    "sowingSoilMin": 10,
@@ -4660,6 +4693,7 @@
     "successionInterval": null
    },
    "lateSow": null,
+   "harvestOfKind": null,
    "cold": -2,
    "heat": null,
    "sowingSoilMin": 5,
@@ -4732,6 +4766,7 @@
     "successionInterval": null
    },
    "lateSow": null,
+   "harvestOfKind": null,
    "cold": -2,
    "heat": 24,
    "sowingSoilMin": 7,
@@ -4819,6 +4854,7 @@
     "successionInterval": null
    },
    "lateSow": null,
+   "harvestOfKind": null,
    "cold": -1,
    "heat": null,
    "sowingSoilMin": null,
@@ -4894,6 +4930,7 @@
     "successionInterval": null
    },
    "lateSow": null,
+   "harvestOfKind": null,
    "cold": 5,
    "heat": 35,
    "sowingSoilMin": null,
@@ -4971,6 +5008,7 @@
     "successionInterval": null
    },
    "lateSow": null,
+   "harvestOfKind": null,
    "cold": -1,
    "heat": null,
    "sowingSoilMin": 6,
@@ -5046,6 +5084,7 @@
     "successionInterval": null
    },
    "lateSow": null,
+   "harvestOfKind": null,
    "cold": -8,
    "heat": null,
    "sowingSoilMin": null,
@@ -5122,6 +5161,7 @@
     "start": -85,
     "end": -30
    },
+   "harvestOfKind": null,
    "cold": -5,
    "heat": 27,
    "sowingSoilMin": 5,
@@ -5226,6 +5266,7 @@
     "start": -90,
     "end": -60
    },
+   "harvestOfKind": null,
    "cold": 2,
    "heat": 26,
    "sowingSoilMin": 5,
@@ -5455,6 +5496,7 @@
     "start": -80,
     "end": -45
    },
+   "harvestOfKind": null,
    "cold": -3,
    "heat": 24,
    "sowingSoilMin": 7,
@@ -5602,6 +5644,7 @@
     "successionInterval": null
    },
    "lateSow": null,
+   "harvestOfKind": null,
    "cold": -8,
    "heat": 25,
    "sowingSoilMin": null,
@@ -5674,6 +5717,7 @@
     "successionInterval": null
    },
    "lateSow": null,
+   "harvestOfKind": null,
    "cold": -5,
    "heat": null,
    "sowingSoilMin": null,
@@ -5752,6 +5796,7 @@
     "successionInterval": null
    },
    "lateSow": null,
+   "harvestOfKind": null,
    "cold": -3,
    "heat": null,
    "sowingSoilMin": null,
@@ -5831,6 +5876,7 @@
     "successionInterval": null
    },
    "lateSow": null,
+   "harvestOfKind": null,
    "cold": -4,
    "heat": null,
    "sowingSoilMin": null,
@@ -5922,6 +5968,7 @@
     "successionInterval": null
    },
    "lateSow": null,
+   "harvestOfKind": null,
    "cold": -5,
    "heat": null,
    "sowingSoilMin": null,
@@ -6020,6 +6067,7 @@
     "successionInterval": null
    },
    "lateSow": null,
+   "harvestOfKind": null,
    "cold": -5,
    "heat": null,
    "sowingSoilMin": null,
@@ -6110,6 +6158,7 @@
     "successionInterval": null
    },
    "lateSow": null,
+   "harvestOfKind": null,
    "cold": -2,
    "heat": null,
    "sowingSoilMin": null,
@@ -6183,6 +6232,7 @@
     "successionInterval": null
    },
    "lateSow": null,
+   "harvestOfKind": null,
    "cold": 0,
    "heat": null,
    "sowingSoilMin": null,
@@ -6269,6 +6319,7 @@
     "successionInterval": 28
    },
    "lateSow": null,
+   "harvestOfKind": null,
    "cold": -3,
    "heat": 30,
    "sowingSoilMin": null,
@@ -6354,6 +6405,7 @@
     "successionInterval": null
    },
    "lateSow": null,
+   "harvestOfKind": null,
    "cold": -5,
    "heat": null,
    "sowingSoilMin": null,
@@ -6447,6 +6499,7 @@
     "successionInterval": null
    },
    "lateSow": null,
+   "harvestOfKind": null,
    "cold": -1,
    "heat": 29,
    "sowingSoilMin": null,
@@ -6569,6 +6622,7 @@
     "successionInterval": 21
    },
    "lateSow": null,
+   "harvestOfKind": null,
    "cold": 0,
    "heat": 27,
    "sowingSoilMin": null,
@@ -6685,6 +6739,7 @@
     "successionInterval": null
    },
    "lateSow": null,
+   "harvestOfKind": null,
    "cold": 10,
    "heat": null,
    "sowingSoilMin": null,
@@ -6814,6 +6869,7 @@
     "successionInterval": 14
    },
    "lateSow": null,
+   "harvestOfKind": null,
    "cold": -4,
    "heat": 27,
    "sowingSoilMin": 5,
@@ -7018,6 +7074,7 @@
     "successionInterval": 14
    },
    "lateSow": null,
+   "harvestOfKind": null,
    "cold": 3,
    "heat": 32,
    "sowingSoilMin": 16,
@@ -7186,6 +7243,7 @@
     "successionInterval": null
    },
    "lateSow": null,
+   "harvestOfKind": null,
    "cold": 3,
    "heat": 32,
    "sowingSoilMin": 16,
@@ -7256,6 +7314,7 @@
     "successionInterval": null
    },
    "lateSow": null,
+   "harvestOfKind": null,
    "cold": 3,
    "heat": null,
    "sowingSoilMin": 12,
@@ -7311,6 +7370,7 @@
     "successionInterval": 10
    },
    "lateSow": null,
+   "harvestOfKind": null,
    "cold": -3,
    "heat": 27,
    "sowingSoilMin": 6,
@@ -7381,6 +7441,7 @@
     "successionInterval": null
    },
    "lateSow": null,
+   "harvestOfKind": null,
    "cold": 1,
    "heat": 30,
    "sowingSoilMin": null,
@@ -7535,6 +7596,30 @@
     "successionInterval": null
    },
    "lateSow": null,
+   "harvestOfKind": {
+    "autumn": {
+     "start": 112,
+     "end": 189,
+     "citations": [
+      {
+       "source": "osu-raspberries-home-fruit-planting",
+       "quote": "\"Heritage\" raspberries pruned this way will produce only one crop starting in early August in southern Ohio, and mid-August in central Ohio."
+      },
+      {
+       "source": "osu-raspberries-home-fruit-planting",
+       "quote": "Everbearing raspberries can produce fruits until frost."
+      },
+      {
+       "source": "ncsu-raspberries-in-the-home-garden",
+       "quote": "Everbearing cultivars can produce fruit from late July through October."
+      },
+      {
+       "source": "rhs-raspberries",
+       "quote": "Autumn-fruiting raspberries start cropping in August, often continuing well into October."
+      }
+     ]
+    }
+   },
    "cold": -2,
    "heat": null,
    "sowingSoilMin": null,
@@ -7733,6 +7818,7 @@
     "successionInterval": null
    },
    "lateSow": null,
+   "harvestOfKind": null,
    "cold": -2,
    "heat": null,
    "sowingSoilMin": null,
@@ -7817,6 +7903,7 @@
     "successionInterval": null
    },
    "lateSow": null,
+   "harvestOfKind": null,
    "cold": -2,
    "heat": 30,
    "sowingSoilMin": null,
@@ -7945,6 +8032,7 @@
     "successionInterval": null
    },
    "lateSow": null,
+   "harvestOfKind": null,
    "cold": -2,
    "heat": 29,
    "sowingSoilMin": null,
@@ -8053,6 +8141,7 @@
     "successionInterval": null
    },
    "lateSow": null,
+   "harvestOfKind": null,
    "cold": -3,
    "heat": null,
    "sowingSoilMin": null,
@@ -8191,6 +8280,7 @@
     "successionInterval": null
    },
    "lateSow": null,
+   "harvestOfKind": null,
    "cold": -2,
    "heat": null,
    "sowingSoilMin": null,
@@ -8319,6 +8409,7 @@
     "successionInterval": null
    },
    "lateSow": null,
+   "harvestOfKind": null,
    "cold": -5,
    "heat": null,
    "sowingSoilMin": null,
@@ -8397,6 +8488,7 @@
     "successionInterval": null
    },
    "lateSow": null,
+   "harvestOfKind": null,
    "cold": -5,
    "heat": null,
    "sowingSoilMin": null,
@@ -8472,6 +8564,7 @@
     "successionInterval": null
    },
    "lateSow": null,
+   "harvestOfKind": null,
    "cold": -2,
    "heat": null,
    "sowingSoilMin": null,
@@ -8549,6 +8642,7 @@
     "successionInterval": null
    },
    "lateSow": null,
+   "harvestOfKind": null,
    "cold": -3,
    "heat": null,
    "sowingSoilMin": null,
@@ -8625,6 +8719,7 @@
     "successionInterval": null
    },
    "lateSow": null,
+   "harvestOfKind": null,
    "cold": -1,
    "heat": null,
    "sowingSoilMin": null,
@@ -8730,6 +8825,7 @@
     "successionInterval": null
    },
    "lateSow": null,
+   "harvestOfKind": null,
    "cold": -1,
    "heat": null,
    "sowingSoilMin": null,
@@ -8803,6 +8899,7 @@
     "successionInterval": null
    },
    "lateSow": null,
+   "harvestOfKind": null,
    "cold": -2,
    "heat": null,
    "sowingSoilMin": null,
@@ -8971,6 +9068,7 @@
     "successionInterval": null
    },
    "lateSow": null,
+   "harvestOfKind": null,
    "cold": -2,
    "heat": null,
    "sowingSoilMin": null,
@@ -9191,6 +9289,7 @@
     "successionInterval": null
    },
    "lateSow": null,
+   "harvestOfKind": null,
    "cold": -2,
    "heat": null,
    "sowingSoilMin": null,
@@ -9300,6 +9399,7 @@
     "successionInterval": null
    },
    "lateSow": null,
+   "harvestOfKind": null,
    "cold": -2,
    "heat": null,
    "sowingSoilMin": null,
@@ -9469,6 +9569,7 @@
     "successionInterval": null
    },
    "lateSow": null,
+   "harvestOfKind": null,
    "cold": -2,
    "heat": null,
    "sowingSoilMin": null,
@@ -9634,6 +9735,7 @@
     "successionInterval": null
    },
    "lateSow": null,
+   "harvestOfKind": null,
    "cold": -2,
    "heat": null,
    "sowingSoilMin": null,
@@ -9739,6 +9841,7 @@
     "successionInterval": null
    },
    "lateSow": null,
+   "harvestOfKind": null,
    "cold": -2,
    "heat": null,
    "sowingSoilMin": null,
@@ -9853,6 +9956,7 @@
     "successionInterval": null
    },
    "lateSow": null,
+   "harvestOfKind": null,
    "cold": -2,
    "heat": null,
    "sowingSoilMin": null,
@@ -10021,6 +10125,7 @@
     "successionInterval": null
    },
    "lateSow": null,
+   "harvestOfKind": null,
    "cold": -2,
    "heat": null,
    "sowingSoilMin": null,

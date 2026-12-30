@@ -9,6 +9,7 @@ import { TEXTS } from '../cities/texts.mjs';
 import { menu } from '../menu/menu.mjs';
 import { SHOWN } from '../problem-pages/shown.mjs';
 import { NAMES } from './names.mjs';
+import { PERENNIALS } from './perennials.mjs';
 import { WORDS } from './words.mjs';
 
 const root = new URL('../', import.meta.url);
@@ -16,11 +17,12 @@ const read = (file) => JSON.parse(readFileSync(new URL(file, root), 'utf8'));
 const { crops, sources, said } = read('crop-pages/data/crops.json');
 /** The engraving of each crop that has one: its size, and its file on Wikimedia Commons. */
 const pictures = read('crop-pages/data/pictures.json');
+const pruning = read('crop-pages/data/pruning.json');
 const cities = read('cities/cities.json');
 const SITE = 'https://frostwise.app';
 /** The crops with a page written by hand, and its address. */
 const BY_HAND = { tomato: 'tomatoes', cucumber: 'cucumbers', 'sweet-pepper': 'peppers', potato: 'potatoes', carrot: 'carrots', garlic: 'garlic' };
-const made = crops.filter(({ id, lifecycle }) => lifecycle === 'annual' && !BY_HAND[id]);
+const made = crops.filter(({ id, lifecycle }) => (lifecycle === 'annual' || PERENNIALS[id]) && !BY_HAND[id]);
 const cropOf = Object.fromEntries(crops.map((one) => [one.id, one]));
 
 const escape = (s) => s.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('"', '&quot;');
@@ -54,12 +56,15 @@ const GROUPS = {
   cabbages: { cabbage: 2, cauliflower: 8, broccoli: 5, 'brussels-sprouts': 2, kohlrabi: 5, 'napa-cabbage': 5, kale: 2, 'pak-choi': 5 },
   onions: { onion: 4, garlic: 6, 'green-onion': 2, leek: 5, shallot: 1 },
   beans: { pea: 5, 'bush-bean': 2, 'pole-bean': 5, 'runner-bean': 7, 'broad-bean': 2 },
+  berries: { strawberry: 1, raspberry: 3, blackberry: 6, blackcurrant: 6, 'red-currant': 1, gooseberry: 5, blueberry: 2, haskap: 6, 'sea-buckthorn': 4, aronia: 7, grape: 6 },
   greens: { lettuce: 2, dill: 8, parsley: 2, spinach: 5, basil: 2, coriander: 5, arugula: 5, chard: 2, celery: 8 },
 };
 const tintOf = Object.assign({}, ...Object.values(GROUPS));
 for (const { id } of [...made, ...Object.keys(BY_HAND).map((one) => cropOf[one])]) if (!tintOf[id]) throw new Error(`No group for ${id}`);
 const PACKETS = ['tomato', 'cucumber', 'beetroot', 'carrot', 'pea', 'eggplant', 'radish', 'dill'];
 const SMALL = 132;
+/** The size of a picture of pruning. */
+const PRUNED = { width: 760, height: 575 };
 const small = ({ id }) => `<img class="thumb" src="/img/plants/small/${id}.webp" width="${SMALL}" height="${SMALL}" alt="" loading="lazy">`;
 
 const number = (n, lang) => String(Math.round(n * 10) / 10).replace('.', lang === 'ru' ? ',' : '.').replace('-', '−');
@@ -73,9 +78,9 @@ function length(metres, lang) {
   return `${shown} (${cm})`;
 }
 const degrees = (c, lang) => (lang === 'ru' ? `${number(Math.round(c), lang)}&nbsp;°C` : `${number(Math.round(c * 1.8 + 32), lang)}°F (${number(Math.round(c), lang)}°C)`);
+const kilograms = ({ min, max }, lang) => `${range(min, max, lang)}&nbsp;${lang === 'ru' ? 'кг' : 'kg'}`;
 function mass({ per, min, max }, lang) {
-  const kg = `${range(min, max, lang)}&nbsp;${lang === 'ru' ? 'кг' : 'kg'}`;
-  if (lang === 'ru') return kg;
+  if (lang === 'ru') return kilograms({ min, max }, lang);
   const k = per === 'm2' ? 2.2046 / 1.0764 : 2.2046;
   const pounds = (n) => (n * k >= 10 ? Math.round(n * k) : Math.round(n * k * 2) / 2);
   return `${range(pounds(min), pounds(max), lang)}&nbsp;lb`;
@@ -89,7 +94,7 @@ const isSown = ({ id, plantedAs }) =>
   !WORDS.en.material[id] && ( plantedAs === 'seed' || plantedAs === 'seedOrSet');
 
 /** The steps of a crop's year: what is done, the days from its frost, and the same in words. */
-function stepsOf(crop, t) {
+function stepsOf(crop, t, grown) {
   const { timing, lifecycle } = crop;
   const outKey = isSown(crop) ? 'sowOutside' : 'plant';
   const first = timing.transplant ?? timing.directSow;
@@ -98,6 +103,16 @@ function stepsOf(crop, t) {
     timing.transplant && { key: lifecycle === 'annual' && timing.sowIndoors ? 'plantOut' : 'plant', kind: 'plant', window: timing.transplant },
     timing.directSow && { key: outKey, kind: timing.transplant ? 'sow' : 'plant', window: timing.directSow },
   ].filter(Boolean);
+  if (grown) {
+    const { harvest } = timing;
+    const pick = (name, window, when, isOpen) => ({ key: 'harvest', kind: isOpen ? 'ripe open' : 'ripe', name, window, when });
+    return [
+      ...grown.planting.map(([name, when, start = null, end]) => ({ key: 'plant', kind: 'plant', name, window: start === null ? null : { anchor: 'spring', start, end }, when })),
+      pick(grown.harvest.usual, harvest, t.span(weeks(harvest.start), weeks(harvest.end), harvest.anchor, true)),
+      // Picked until a frost whose day no count from the spring gives: its bar fades out.
+      ...Object.entries(crop.harvestOfKind ?? {}).map(([kind, { start }]) => pick(grown.harvest[kind], { anchor: 'spring', start, end: start + 49 }, t.untilFrost(weeks(start)), true)),
+    ];
+  }
   const all = steps.map((one) => ({
     ...one,
     name: one.key === 'plant' && t.material[crop.id] ? t.plantStep(t.material[crop.id]) : t.steps[one.key],
@@ -126,8 +141,8 @@ function stepsOf(crop, t) {
 
 /** The steps counted from one frost, the spring's if any is, on one scale of days; the others are said in words alone. */
 function rule(steps) {
-  const anchor = steps.some(({ window }) => window.anchor === 'spring') ? 'spring' : 'autumn';
-  const drawn = steps.filter(({ window }) => window.anchor === anchor);
+  const anchor = steps.some(({ window }) => window?.anchor === 'spring') ? 'spring' : 'autumn';
+  const drawn = steps.filter(({ window }) => window?.anchor === anchor);
   const [lo, hi] = [Math.min(0, ...drawn.map(({ window }) => window.start)), Math.max(0, ...drawn.map(({ window }) => window.end))];
   const whole = (hi - lo) / 0.88;
   const at = (day) => (day - lo) / whole + 0.06;
@@ -193,6 +208,9 @@ ${styles.map((one) => `    <link rel="stylesheet" href="/${one}.css">\n`).join('
 `;
   }
 
+  /** A text with each number kept beside its unit. */
+  const units = (words) => text(words).replace(/(\d(?:<\/span>)?) (?=(?:см|кг|г|л|мм|м|cm|mm|in|ft|m|lb|kg)(?![a-zа-яё²]))/g, '$1&nbsp;');
+
   function facts(crop) {
     const f = t.facts;
     const perennial = crop.lifecycle === 'perennial';
@@ -211,11 +229,16 @@ ${styles.map((one) => `    <link rel="stylesheet" href="/${one}.css">\n`).join('
       crop.sowingSoilMin !== null && [isSown(crop) ? f.warmth : f.warmthPlanted, f.warmthValue(degrees(crop.sowingSoilMin, lang))],
       // A crop left in the ground until the frost, or that stands it, is not covered at such a night.
       !perennial && crop.cold > -2 && crop.timing.harvest?.anchor !== 'autumn' && [f.cold, f.coldValue(degrees(crop.cold, lang))],
-      harvest && [f.harvest, f.per[per](mass(harvest, lang))],
+      harvest && [f.harvest, f.per[per](mass(harvest, lang), kilograms(harvest, lang))],
       crop.bearing && [f.bearing, f.bearingValue(crop.bearing.first, crop.bearing.full)],
       crop.timing.successionInterval && [f.again, f.againValue(crop.timing.successionInterval)],
     ].filter(Boolean);
-    return `<dl class="facts">${list.map(([name, value]) => `<div><dt>${name}</dt><dd>${text(value).replaceAll('&amp;nbsp;', '&nbsp;')}</dd></div>`).join('')}</dl>`;
+    const own = PERENNIALS[crop.id]?.[lang].facts ?? [];
+    // In their usual order, the guides' own in the place of the app's, and what the app does not say after them.
+    const order = [f.sun, f.soil, f.spacing, f.harvest, f.bearing];
+    const place = ([name]) => (order.includes(name) ? order.indexOf(name) : order.length);
+    const every = own.length > 0 ? [...list.filter(([name]) => !own.some(([its]) => its === name)), ...own].sort((one, two) => place(one) - place(two)) : list;
+    return `<dl class="facts">${every.map(([name, value]) => `<div><dt>${name}</dt><dd>${units(value).replaceAll('&amp;nbsp;', '&nbsp;')}</dd></div>`).join('')}</dl>`;
   }
 
   /** The cities of this language whose page has the crop, with the days the app counts there. */
@@ -251,6 +274,46 @@ ${rows
       </section>\n`;
   }
 
+  /** Works under their headings: how to plant, or what else the year asks. */
+  function works(id, heading, list, tag = 'ol') {
+    return `      <section id="${id}">
+        <h2>${heading}</h2>
+        <${tag} class="plant-steps" role="list">${list.map(([name, words]) => `<li><b>${name}</b> ${units(words)}</li>`).join('')}</${tag}>
+      </section>\n`;
+  }
+
+  function ofPerennial(crop, { plant, pruning: its, watering, care }) {
+    const water = watering ? `      <section id="watering">\n        <h2>${t.watering}</h2>\n        <p>${units(watering)}</p>\n      </section>\n` : '';
+    return works('planting', t.planting, plant) + pruned(crop, its) + water + (care ? works('care', t.care, care, 'ul') : '');
+  }
+
+  /** How each kind of the crop is pruned through the year, step by step, by the advice of one publisher. */
+  function pruned(crop, own) {
+    const { sources: named, guides } = pruning[crop.id][lang];
+    const source = named.find(({ id }) => id === own.from.id);
+    if (!source) throw new Error(`${crop.id}: ${own.from.id} is not among its sources`);
+    const p = t.pruning;
+    const told = Object.values(guides).flatMap(({ steps }) => steps.map(({ id }) => id));
+    for (const id of Object.keys(own.steps ?? {})) if (!told.includes(id)) throw new Error(`No step ${id} of ${crop.id}`);
+    // The headings go down one level at a time, with the name of a kind over them or without.
+    const stepOf = (level) => ({ id, picture: name, marks, ...said }) => {
+      const { title, text: words, why, pins = {} } = own.steps?.[id] ?? said;
+      const signs = Object.values(pins).map((sign, i) => `<li data-n="${i + 1}">${units(sign)}</li>`);
+      const pinned = marks.map(({ at, tip }, i) => `<span style="left:${at[0]}%;top:${at[1]}%">${i + 1}</span><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M${at.join(' ')}L${tip.join(' ')}"/></svg>`);
+      return `<li><div class="cane">${marks.length > 0 ? `<i aria-hidden="true">${pinned.join('')}</i>` : ''}<img src="/img/pruning/${name}.webp" width="${PRUNED.width}" height="${PRUNED.height}" alt="" loading="lazy"></div><h${level + 1}>${units(title)}</h${level + 1}>${signs.length > 0 ? `<ol class="told" role="list">${signs.join('')}</ol>` : ''}${[words, why].filter(Boolean).map((one) => `<p>${units(one)}</p>`).join('')}</li>`;
+    };
+    const work = (id, { when, steps }, level) => `          <h${level} class="time">${text(own.when?.[id] ?? p.when[when])}</h${level}>\n          <ol class="prune-steps" role="list">${steps.map(stepOf(level)).join('')}</ol>\n`;
+    const also = ([when, works], level) => `          <h${level} class="time">${text(when)}</h${level}>\n          <ul class="prune-also">${works.map((one) => `<li>${units(one)}</li>`).join('')}</ul>\n`;
+    const kindOf = ([kind, { name, tell, year }]) => `        <div class="prune-kind">
+${name ? `          <h3 class="kind">${escape(name)}</h3>\n` : ''}${tell ? `          <p class="tell">${text(tell)}</p>\n` : ''}${year.map((one) => (typeof one === 'string' ? work(one, guides[`${kind} ${one}`], name ? 4 : 3) : also(one, name ? 4 : 3))).join('')}        </div>\n`;
+    const by = source.url ? `<a href="${escape(source.url)}">${own.from.name}</a>` : own.from.name;
+    return `      <section id="pruning">
+        <h2>${own.heading ?? p.heading}</h2>
+        <p>${units(own.about)}</p>
+${Object.entries(own.kinds).map(kindOf).join('')}        <p class="note">${p.source(by)}</p>
+      </section>\n`;
+  }
+
   /** The app's reason, with a plant called by one name on the page. */
   function reasonOf({ with: id, reason }, crop) {
     if (lang === 'ru') return t.reworded[reason.ru] ?? reason.ru;
@@ -269,7 +332,7 @@ ${rows
 
   /** Those known where the page is read: with a page of their own first, the rest by name. */
   function problems(crop) {
-    const here = crop.problems.filter(({ parts }) => (lang === 'ru' ? parts.includes('BY-RU') : parts.some((part) => part !== 'BY-RU')));
+    const here = crop.problems.filter(({ parts }) => parts.some((part) => (lang === 'ru' ? part === 'BY-RU' : !['BY-RU', 'AU'].includes(part))));
     if (here.length === 0) return '';
     const base = lang === 'ru' ? '/ru/problems/' : '/problems/';
     const [paged, rest] = [here.filter(({ id }) => SHOWN[lang].includes(id)), here.filter(({ id }) => !SHOWN[lang].includes(id))];
@@ -294,8 +357,9 @@ ${rows
   /** A source written in the page's language is named by its title alone; another by who published it. */
   function sourcesOf(crop) {
     const written = (one) => (['BY', 'RU'].includes(one.region) ? 'ru' : 'en');
-    return sources
-      .filter((one) => crop.sourceIds.includes(one.id))
+    // A perennial's own words name their guides themselves; of the app's facts beside them the guides are named too.
+    const own = pruning[crop.id]?.[lang].sources ?? [];
+    return [...own, ...sources.filter((one) => crop.sourceIds.includes(one.id) && !own.some(({ id }) => id === one.id))]
       .sort((a, b) => Number(written(a) !== lang) - Number(written(b) !== lang))
       .map((one) => {
         const foreign = written(one) !== lang;
@@ -310,16 +374,22 @@ ${rows
   function page(crop) {
     const address = addressOf(crop.id, lang);
     const elsewhere = addressOf(crop.id, other);
-    const steps = stepsOf(crop, t);
+    const grown = PERENNIALS[crop.id]?.[lang];
+    const steps = stepsOf(crop, t, grown);
     const { anchor, frost, rows } = rule(steps);
     const name = nameOf(crop);
-    const title = t.title(name, isSown(crop));
-    const lead = steps
+    const title = t.title(name, isSown(crop), Boolean(grown && !grown.pruning.heading));
+    const lead = grown?.lead ?? steps
       .filter(({ key }) => t.lead[key])
       .map(({ key, when }) => t.lead[key](when, t.material[crop.id]))
       .concat(t.more[crop.id] ?? [])
       .join(' ');
     const british = lang === 'en' && crop.name.british && crop.name.british !== name ? ` <span class="also">(${escape(crop.name.british.toLowerCase())})</span>` : '';
+    // What is not on the scale of the chart: of a perennial its planting, which comes first.
+    const unscaled = rows
+      .filter(({ bar }) => !bar)
+      .map(({ name: step, when }) => `        <p><b>${step}:</b> ${text(when)}.</p>\n`)
+      .join('');
     return `${headOf({ address, elsewhere, title, about: lead, styles: ['crop', 'plant'] })}  <body class="crop-page plant-page">
     <header class="top">
 ${menu(address, elsewhere)}      <div class="page-head">
@@ -334,8 +404,8 @@ ${menu(address, elsewhere)}      <div class="page-head">
     </header>
     <main class="frame policy">
       <section id="rule">
-        <h2>${text(t.when)}</h2>
-        <div class="rule${frost > 0.85 ? ' late' : frost < 0.12 ? ' early' : ''}" style="--frost:${frost}">
+        <h2>${text(grown ? t.whenPicked : t.when)}</h2>
+${grown ? unscaled : ''}        <div class="rule${frost > 0.85 ? ' late' : frost < 0.12 ? ' early' : ''}" style="--frost:${frost}">
 ${rows
   .filter(({ bar }) => bar)
   .map(
@@ -347,16 +417,13 @@ ${rows
   .join('\n')}
           <div class="rule-frost" aria-hidden="true"><span><b>${t.frostMark[anchor]}</b></span></div>
         </div>
-${rows
-  .filter(({ bar }) => !bar)
-  .map(({ name: step, when }) => `        <p><b>${step}:</b> ${text(when)}.</p>\n`)
-  .join('')}        <p class="note">${text(t.whenNote)} <a href="${lang === 'ru' ? '/ru' : ''}/last-frost/${anchor === 'autumn' ? '#autumn' : ''}">${text(t.findFrost[anchor])}</a></p>
+${grown ? '' : unscaled}        <p class="note">${text(t.whenNote)} <a href="${lang === 'ru' ? '/ru' : ''}/last-frost/${anchor === 'autumn' ? '#autumn' : ''}">${text(t.findFrost[anchor])}</a></p>
       </section>
 ${citiesOf(crop)}      <section id="needs">
         <h2>${text(t.needs)}</h2>
         ${facts(crop)}
       </section>
-${crop.watering ? `      <section id="watering">\n        <h2>${t.watering}</h2>\n        <p>${text(said.watering[lang][crop.watering])}</p>\n      </section>\n` : ''}${neighbours(crop)}${problems(crop)}      <section id="app">
+${grown ? ofPerennial(crop, grown) : ''}${crop.watering && !grown ? `      <section id="watering">\n        <h2>${t.watering}</h2>\n        <p>${text(said.watering[lang][crop.watering])}</p>\n      </section>\n` : ''}${neighbours(crop)}${problems(crop)}      <section id="app">
         <h2>${text(t.app)}</h2>
         <p>${text(t.appText)}</p>
         <p><a class="chip" href="${play(address)}" target="_blank" rel="noopener">${t.get}</a></p>
@@ -411,8 +478,9 @@ ${footOf(address, elsewhere)}`;
     return ids.map((id) => {
       const crop = cropOf[id];
       const { width, height } = middleOf(id);
+      const own = PERENNIALS[id]?.[lang].packet;
       const [{ key, window }] = stepsOf(crop, t);
-      return `            <li class="tint-${tintOf[id]}"${isFound ? ` data-names="${escape([nameOf(crop), NAMES[lang][id]].join(' ').trim().toLowerCase())}"` : ''}><a href="${addressOf(id, lang)}"><span class="art"><img loading="lazy" src="/img/plants/middle/${id}.webp" width="${width}" height="${height}" alt=""></span><b>${escape(nameOf(crop))}</b><small>${text(t.packet(key, weeks(window.start), weeks(window.end), window.anchor, t.planted[id]) + (t.orPlanted[id] ?? ''))}</small></a></li>`;
+      return `            <li class="tint-${tintOf[id]}"${isFound ? ` data-names="${escape([nameOf(crop), NAMES[lang][id]].join(' ').trim().toLowerCase())}"` : ''}><a href="${addressOf(id, lang)}"><span class="art"><img loading="lazy" src="/img/plants/middle/${id}.webp" width="${width}" height="${height}" alt=""></span><b>${escape(nameOf(crop))}</b><small>${text(own ?? t.packet(key, weeks(window.start), weeks(window.end), window.anchor, t.planted[id]) + (t.orPlanted[id] ?? ''))}</small></a></li>`;
     }).join('\n');
   }
 

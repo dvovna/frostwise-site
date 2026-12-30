@@ -1,11 +1,19 @@
 /** The pages of the crops: what they say around the app's own data. */
 const weeksRu = (n, one, few, many) => (n % 10 === 1 && n % 100 !== 11 ? one : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? few : many);
 
+/** The library a picture is from, by its address. */
+const LIBRARIES = { 'commons.wikimedia.org': 'Wikimedia Commons', 'archive.org': 'Internet Archive', 'wellcomecollection.org': 'Wellcome Collection', 'www.biodiversitylibrary.org': 'Biodiversity Heritage Library' };
+function libraryOf(page) {
+  const name = LIBRARIES[new URL(page).host];
+  if (!name) throw new Error(`No name for the library of ${page}`);
+  return name;
+}
+
 export const WORDS = {
   en: {
     other: 'Русский',
     home: 'Home',
-    title: (name) => `${name}: when to plant and how to grow ${name.endsWith('sprouts') ? 'them' : 'it'}`,
+    title: (name, sown, pruned) => (pruned ? `${name}: when to plant, how to prune and grow it` : `${name}: when to plant and how to grow ${name.endsWith('sprouts') ? 'them' : 'it'}`),
     frostMark: { spring: 'Last frost', autumn: 'First frost' },
     span: (from, to, anchor, picked = false) => {
       const frost = anchor === 'spring' ? 'the last spring frost' : 'the first autumn frost';
@@ -68,11 +76,20 @@ export const WORDS = {
       cold: 'Cold',
       coldValue: (t) => `Cover when a night falls below ${t}`,
       harvest: 'Harvest',
-      per: { m2: (mass) => `${mass} per 10 sq ft`, plant: (mass) => `${mass} a plant`, bush: (mass) => `${mass} a bush`, tree: (mass) => `${mass} a tree` },
+      per: { m2: (mass, kg) => `${mass} per 10 sq ft (${kg} per m²)`, plant: (mass, kg) => `${mass} (${kg}) a plant`, bush: (mass, kg) => `${mass} (${kg}) a bush`, tree: (mass, kg) => `${mass} (${kg}) a tree` },
       bearing: 'First harvest',
       bearingValue: (first, full) => `${first === 0 ? 'The year you plant' : `Year ${first} after planting`}${first === full ? '' : `, in full from year ${full}`}`,
       again: 'Sow again',
       againValue: (days) => `Every ${days === 7 ? 'week' : days % 7 === 0 ? `${days / 7} weeks` : `${days} days`}, for a longer harvest`,
+    },
+    planting: 'How to plant',
+    care: 'Care through the year',
+    whenPicked: 'When to plant and when to pick',
+    untilFrost: (from) => `from week ${from} after the last spring frost until the autumn frosts`,
+    pruning: {
+      heading: 'How to prune',
+      when: { lateWinter: 'In late winter', budSwell: 'In spring, as the buds swell', harvestDone: 'After the harvest', afterFrosts: 'In fall, once the leaves have dropped', leafFall: 'In fall, once the leaves have dropped' },
+      source: (link) => `The pruning follows the advice of the ${link}. Other guides may differ a little.`,
     },
     watering: 'Watering',
     neighbours: 'What to plant beside it',
@@ -80,14 +97,14 @@ export const WORDS = {
     bad: 'Better apart',
     problems: 'Pests and diseases',
     moreProblems: 'More guides in the app:',
-    onlyProblems: 'Guides in the app:',
+    onlyProblems: 'The app shows the signs of these and what to do:',
     allProblems: 'All pests and diseases',
     app: 'The app works out your own days',
     appText:
       'Frostwise finds the frost dates of your garden from years of weather and puts the days for sowing and planting everything you grow into one calendar. The app is free.',
     get: 'Get it on Google Play',
     others: 'Other crops',
-    all: 'All 51 crops',
+    all: 'All crops',
     /** What the packets of these say is planted, and what else may be. */
     planted: { potato: 'tubers', garlic: 'cloves', 'sweet-potato': 'slips', shallot: 'sets', horseradish: 'root cuttings', 'jerusalem-artichoke': 'tubers' },
     orPlanted: { onion: ', or plant sets in early spring' },
@@ -95,24 +112,24 @@ export const WORDS = {
       print: 'Print a calendar for your frost date',
       title: 'All crops: when to plant and how to grow them',
       h1: 'What shall we plant?',
-      lead: 'A seed packet for each of 51 crops: when to sow or plant it, its spacing, good neighbours, pests and diseases.',
+      lead: 'A packet for each crop: when to sow or plant it, its spacing, good neighbours, pests and diseases.',
       find: 'Find a crop',
       found: 'Found: {n}',
       nothing: 'No such crop here yet. Try another name.',
       jump: 'Groups of crops',
-      groups: { fruit: 'Tomatoes, cucumbers and squash', roots: 'Roots and tubers', cabbages: 'Cabbages and their kin', onions: 'Onions and garlic', beans: 'Peas and beans', greens: 'Salads and herbs' },
+      groups: { fruit: 'Tomatoes, cucumbers and squash', roots: 'Roots and tubers', cabbages: 'Cabbages and their kin', onions: 'Onions and garlic', beans: 'Peas and beans', berries: 'Berries', greens: 'Salads and herbs' },
     },
     sources: 'Where this comes from',
     sourcesCount: (n) => `${n} published guides`,
     engraving: ({ book, year, page, licence, near }) =>
-      `The picture is from an old book (${book}, ${year}), coloured by us: <a href="${page}">Wikimedia Commons</a>${licence ? `, ${licence}` : ''}.${near ? ' It shows a white radish close to daikon.' : ''}`,
+      `The picture is from an old book (${book}, ${year}), coloured by us: <a href="${page}">${libraryOf(page)}</a>${licence ? `, ${licence}` : ''}.${near ? ' It shows a white radish close to daikon.' : ''}`,
     abroad: 'in Russian',
     publishers: {},
   },
   ru: {
     other: 'English',
     home: 'Главная',
-    title: (name, sown) => `${name}: когда ${sown ? 'сеять' : 'сажать'} и как выращивать`,
+    title: (name, sown, pruned) => (pruned ? `${name}: когда сажать, как обрезать и выращивать` : `${name}: когда ${sown ? 'сеять' : 'сажать'} и как выращивать`),
     frostMark: { spring: 'Последний заморозок', autumn: 'Первый заморозок' },
     span: (from, to, anchor, picked = false) => {
       const [frost, byFrost] = anchor === 'spring' ? ['последнего весеннего заморозка', 'последним весенним заморозком'] : ['первого осеннего заморозка', 'первым осенним заморозком'];
@@ -181,10 +198,19 @@ export const WORDS = {
       harvest: 'Урожай',
       per: { m2: (mass) => `${mass} с м²`, plant: (mass) => `${mass} с растения`, bush: (mass) => `${mass} с куста`, tree: (mass) => `${mass} с дерева` },
       bearing: 'Первый урожай',
-      bearingValue: (first, full) => `${first === 0 ? 'В год посадки' : `На ${first}-й год после посадки`}${first === full ? '' : `, полный — с ${full}-го`}`,
+      bearingValue: (first, full) => `${first === 0 ? 'В год посадки' : `На ${first}-й год после посадки`}${first === full ? '' : `, полный ${full === 2 ? 'со' : 'с'} ${full}-го`}`,
       again: 'Подсев',
       againValue: (days) =>
         `${days === 7 ? 'Каждую неделю' : days % 7 === 0 ? `Каждые ${days / 7} ${weeksRu(days / 7, 'неделю', 'недели', 'недель')}` : `Каждые ${days} ${weeksRu(days, 'день', 'дня', 'дней')}`}, чтобы урожай шёл дольше`,
+    },
+    planting: 'Как посадить',
+    care: 'Уход в течение года',
+    whenPicked: 'Когда сажать и собирать',
+    untilFrost: (from) => `с ${from}-й недели после последнего весеннего заморозка до осенних заморозков`,
+    pruning: {
+      heading: 'Как обрезать',
+      when: { lateWinter: 'В конце зимы', budSwell: 'Весной, когда набухают почки', harvestDone: 'После урожая', afterFrosts: 'Осенью, когда опадут листья', leafFall: 'Осенью, когда опадут листья' },
+      source: (link) => `Обрезка дана по советам ${link}. В других руководствах обрезка может немного отличаться.`,
     },
     watering: 'Полив',
     neighbours: 'Что посадить рядом',
@@ -192,31 +218,31 @@ export const WORDS = {
     bad: 'Лучше не рядом',
     problems: 'Болезни и вредители',
     moreProblems: 'Ещё подсказки в приложении:',
-    onlyProblems: 'Подсказки в приложении:',
+    onlyProblems: 'В приложении есть признаки и что делать:',
     allProblems: 'Все болезни и вредители',
     app: 'Ваши сроки приложение посчитает само',
     appText:
       'Frostwise находит даты заморозков по многолетней погоде там, где ваш огород, и собирает в один календарь дни посева и высадки всего, что вы растите. Приложение бесплатное.',
     get: 'Скачать в Google Play',
     others: 'Другие культуры',
-    all: 'Все 51 культура',
+    all: 'Все культуры',
     planted: { potato: 'клубни', garlic: 'зубчики', 'sweet-potato': 'черенки', shallot: 'луковицы', horseradish: 'черенки', 'jerusalem-artichoke': 'клубни' },
     orPlanted: { onion: ', севок — ранней весной' },
     crops: {
       print: 'Распечатать календарь по вашему заморозку',
       title: 'Все культуры: когда сажать и как выращивать',
       h1: 'Что посадим?',
-      lead: 'Пакетик для каждой из 51 культуры: когда сеять или сажать, расстояния, хорошие соседи, болезни и вредители.',
+      lead: 'Пакетик для каждой культуры: когда сеять или сажать, расстояния, хорошие соседи, болезни и вредители.',
       find: 'Найти культуру',
       found: 'Нашлось: {n}',
       nothing: 'Такой культуры здесь пока нет. Попробуйте другое название.',
       jump: 'Группы культур',
-      groups: { fruit: 'Томаты, огурцы, тыквы', roots: 'Корнеплоды и клубни', cabbages: 'Капуста', onions: 'Лук и чеснок', beans: 'Горох, фасоль, бобы', greens: 'Салаты и зелень' },
+      groups: { fruit: 'Томаты, огурцы, тыквы', roots: 'Корнеплоды и клубни', cabbages: 'Капуста', onions: 'Лук и чеснок', beans: 'Горох, фасоль, бобы', berries: 'Ягоды', greens: 'Салаты и зелень' },
     },
     sources: 'Откуда эти данные',
     sourcesCount: (n) => `Опубликованные руководства: ${n}`,
     engraving: ({ book, year, page, licence, near }) =>
-      `Рисунок из старой книги (${book}, ${year}), раскрашен нами: <a href="${page}">Wikimedia Commons</a>${licence ? `, ${licence}` : ''}.${near ? ' На нём белая редька, близкая к дайкону.' : ''}`,
+      `Рисунок из старой книги (${book}, ${year}), раскрашен нами: <a href="${page}">${libraryOf(page)}</a>${licence ? `, ${licence}` : ''}.${near ? ' На нём белая редька, близкая к дайкону.' : ''}`,
     abroad: 'на английском',
   },
 };
