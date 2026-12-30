@@ -15,7 +15,7 @@ export default {
       ['Опыление', 'Одно мужское растение на 6–8 женских'],
     ],
     plant: [
-      // bc-sea-buckthorn-2001: Description, F; the wind from unr-seaberry; the varieties from gossortrf-aley-oblepikha, gossortrf-gnom-oblepikha.
+      // bc-sea-buckthorn-2001: Description, F; the wind from unr-seaberry; the varieties from gossortrf-aley-oblepikha.
       ['Мужское и женское', 'Покупайте саженцы с названием сорта: у сеянцев пол не узнать, пока они не зацветут. Мужские сорта продают как опылители, например Алей. Пыльцу переносит ветер, поэтому мужское растение сажайте рядом с женскими, с той стороны, откуда чаще дует.'],
       // vniispk-sea-buckthorn-winter-2011 (Orel, 2002–2007); fruitgrowing-minor-berries-2012.
       ['Сорт', 'В средней полосе у многих алтайских и сибирских сортов зимой подмерзают почки. Надёжнее сорта прибалтийского происхождения, например Кенигсбергская. В Беларуси в реестр включён сорт Пламенная.'],
@@ -63,7 +63,6 @@ export default {
       'vniispk-sea-buckthorn-buryatia-2014',
       'asau-sea-buckthorn-varieties-2019',
       'gossortrf-aley-oblepikha',
-      'gossortrf-gnom-oblepikha',
       'umn-sea-buckthorn',
       'ontario-sea-buckthorn',
       'uwisc-seaberry',
