@@ -27,6 +27,7 @@
     <link rel="modulepreload" href="/year.js">
     <script type="module" src="/home.js"></script>
     <script type="module" src="/dates.js"></script>
+    <script type="module" src="/clips.js"></script>
   </head>
   <body class="home-page">
     <header class="cover">
@@ -48,24 +49,24 @@
         </div>
       </div>
       <div class="plot">
-        <div class="side">
-          <img class="wide" loading="lazy" style="--h:84" src="/img/plants/middle/garlic.webp" width="400" height="327" alt="">
-          <img class="wide" loading="lazy" style="--h:232" src="/img/plants/middle/kale.webp" width="274" height="400" alt="">
-          <img class="middle" loading="lazy" style="--h:116" src="/img/plants/middle/cabbage.webp" width="400" height="238" alt="">
-          <img class="wide" loading="lazy" style="--h:352" src="/img/plants/middle/pole-bean.webp" width="225" height="400" alt="">
-          <img class="middle" loading="lazy" style="--h:172" src="/img/plants/middle/beetroot.webp" width="389" height="400" alt="">
-          <img class="middle" loading="lazy" style="--h:140" src="/img/plants/middle/carrot.webp" width="400" height="377" alt="">
-          <img style="--h:300" src="/img/plants/middle/tomato.webp" width="400" height="380" alt="">
+        <div class="side" aria-hidden="true">
+          <a class="wide" style="--h:84" href="/when-to-plant/garlic/" tabindex="-1"><img loading="lazy" src="/img/plants/middle/garlic.webp" width="400" height="327" alt=""><span>Garlic</span></a>
+          <a class="wide" style="--h:232" href="/when-to-plant/kale/" tabindex="-1"><img loading="lazy" src="/img/plants/middle/kale.webp" width="274" height="400" alt=""><span>Kale</span></a>
+          <a class="middle" style="--h:116" href="/when-to-plant/cabbage/" tabindex="-1"><img loading="lazy" src="/img/plants/middle/cabbage.webp" width="400" height="238" alt=""><span>Cabbage</span></a>
+          <a class="wide" style="--h:352" href="/when-to-plant/pole-bean/" tabindex="-1"><img loading="lazy" src="/img/plants/middle/pole-bean.webp" width="225" height="400" alt=""><span>Pole beans</span></a>
+          <a class="middle" style="--h:172" href="/when-to-plant/beetroot/" tabindex="-1"><img loading="lazy" src="/img/plants/middle/beetroot.webp" width="389" height="400" alt=""><span>Beetroot</span></a>
+          <a class="middle" style="--h:140" href="/when-to-plant/carrots/" tabindex="-1"><img loading="lazy" src="/img/plants/middle/carrot.webp" width="400" height="377" alt=""><span>Carrots</span></a>
+          <a style="--h:300" href="/when-to-plant/tomatoes/" tabindex="-1"><img src="/img/plants/middle/tomato.webp" width="400" height="380" alt=""><span>Tomatoes</span></a>
         </div>
         <div class="cover-phone"><img class="phone" src="/img/en/today.webp" width="810" height="1440" alt="Today: the garden in July seen from above, and the day's main tasks under it: harvest the gooseberries, prune the raspberries" fetchpriority="high"></div>
-        <div class="side">
-          <img style="--h:262" src="/img/plants/middle/sweet-corn.webp" width="387" height="400" alt="">
-          <img class="middle" loading="lazy" style="--h:120" src="/img/plants/middle/radish.webp" width="390" height="400" alt="">
-          <img class="middle" loading="lazy" style="--h:214" src="/img/plants/middle/eggplant.webp" width="337" height="400" alt="">
-          <img class="middle" loading="lazy" style="--h:150" src="/img/plants/middle/pumpkin.webp" width="400" height="335" alt="">
-          <img class="wide" loading="lazy" style="--h:356" src="/img/plants/middle/runner-bean.webp" width="229" height="400" alt="">
-          <img class="wide" loading="lazy" style="--h:96" src="/img/plants/middle/lettuce.webp" width="400" height="246" alt="">
-          <img class="wide" loading="lazy" style="--h:240" src="/img/plants/middle/dill.webp" width="242" height="400" alt="">
+        <div class="side" aria-hidden="true">
+          <a style="--h:262" href="/when-to-plant/sweet-corn/" tabindex="-1"><img src="/img/plants/middle/sweet-corn.webp" width="387" height="400" alt=""><span>Sweet corn</span></a>
+          <a class="middle" style="--h:120" href="/when-to-plant/radish/" tabindex="-1"><img loading="lazy" src="/img/plants/middle/radish.webp" width="390" height="400" alt=""><span>Radish</span></a>
+          <a class="middle" style="--h:214" href="/when-to-plant/eggplant/" tabindex="-1"><img loading="lazy" src="/img/plants/middle/eggplant.webp" width="337" height="400" alt=""><span>Eggplant</span></a>
+          <a class="middle" style="--h:150" href="/when-to-plant/pumpkin/" tabindex="-1"><img loading="lazy" src="/img/plants/middle/pumpkin.webp" width="400" height="335" alt=""><span>Pumpkin</span></a>
+          <a class="wide" style="--h:356" href="/when-to-plant/runner-bean/" tabindex="-1"><img loading="lazy" src="/img/plants/middle/runner-bean.webp" width="229" height="400" alt=""><span>Runner beans</span></a>
+          <a class="wide" style="--h:96" href="/when-to-plant/lettuce/" tabindex="-1"><img loading="lazy" src="/img/plants/middle/lettuce.webp" width="400" height="246" alt=""><span>Lettuce</span></a>
+          <a class="wide" style="--h:240" href="/when-to-plant/dill/" tabindex="-1"><img loading="lazy" src="/img/plants/middle/dill.webp" width="242" height="400" alt=""><span>Dill</span></a>
         </div>
       </div>
     </header>
@@ -180,15 +181,22 @@
         </div>
       </section>
       <div class="frame pair">
+        <a class="film-open" href="/video/en/frostwise.mp4"><img src="/img/year/30.webp" width="800" height="550" alt="" loading="lazy"><i><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.8v12.4c0 .8.9 1.3 1.6.9l10-6.2c.6-.4.6-1.4 0-1.8l-10-6.2C3.9.5 3 1 3 1.8z" fill="currentColor"/></svg></i><span>The app in 30 seconds</span></a>
+        <dialog class="film" closedby="any" aria-label="The app in 30 seconds">
+          <form method="dialog"><button class="film-close" aria-label="Close"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="m2 2 12 12M14 2 2 14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button></form>
+          <video src="/video/en/frostwise.mp4" width="720" height="1280" controls playsinline preload="none" aria-label="Frostwise in 30 seconds, without sound: a garden through its year, a bed in the plan, planting by squares, the planting calendar, the day's tasks, a frost warning and the harvest"></video>
+        </dialog>
         <section id="plan" class="tile tile-plan">
           <h2>Draw the plot as it is</h2>
           <p>Beds of any shape, a greenhouse, paths, trees and bushes, in feet or metres. Growing on a larger scale? A plantation holds up to 10,000 bushes or trees in rows. Every change is saved as you make it.</p>
-          <img class="phone" loading="lazy" src="/img/en/plan.webp" width="810" height="1440" alt="The garden plan: five beds, a greenhouse, a path, three berry bushes and an apple tree">
+          <img class="phone" loading="lazy" src="/img/en/plan.webp" data-clip="/video/en/plan.mp4" width="648" height="1152" alt="A bed in the garden plan is made longer with a finger: its size and the space to its neighbours show at once">
+          <button class="clip-toggle" type="button" hidden aria-label="Pause" data-pause="Pause" data-play="Play"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="1" width="4.5" height="14" rx="1.5" fill="currentColor"/><rect x="9.5" y="1" width="4.5" height="14" rx="1.5" fill="currentColor"/></svg><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.8v12.4c0 .8.9 1.3 1.6.9l10-6.2c.6-.4.6-1.4 0-1.8l-10-6.2C3.9.5 3 1 3 1.8z" fill="currentColor"/></svg></button>
         </section>
         <section id="planting" class="tile tile-planting">
           <h2>Plant by squares or in rows</h2>
           <p>Over 80 vegetables, herbs, berries and fruit trees. The app counts the plants and the seeds, and says what grows well side by side. Something missing? Add a crop of your own, with its spacing and dates.</p>
-          <img class="phone" loading="lazy" src="/img/en/planting.webp" width="810" height="1440" alt="Planting arugula in a bed by squares, beside lettuce, radish, onion and dill, with a button that fills the free squares">
+          <img class="phone" loading="lazy" src="/img/en/planting.webp" data-clip="/video/en/planting.mp4" width="648" height="1152" alt="Planting tomatoes in a bed by squares: a tap on a square, and a plant is in it">
+          <button class="clip-toggle" type="button" hidden aria-label="Pause" data-pause="Pause" data-play="Play"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="1" width="4.5" height="14" rx="1.5" fill="currentColor"/><rect x="9.5" y="1" width="4.5" height="14" rx="1.5" fill="currentColor"/></svg><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.8v12.4c0 .8.9 1.3 1.6.9l10-6.2c.6-.4.6-1.4 0-1.8l-10-6.2C3.9.5 3 1 3 1.8z" fill="currentColor"/></svg></button>
         </section>
       </div>
       <section id="harvest" class="yield">
@@ -254,28 +262,34 @@
           <h2>What to do all season</h2>
           <p>Tick off what you have planted, and the app tells you what comes next. Today’s main tasks are on the first screen.</p>
         </div>
-        <ul class="jobs" role="list">
-          <li>
-            <img loading="lazy" src="/img/plants/middle/tomato.webp" width="400" height="380" alt="">
-            <h3>Care</h3>
-            <p>Feeding, side shoots, supports, mulch and winter cover.</p>
-          </li>
-          <li>
-            <img loading="lazy" src="/img/plants/middle/raspberry.webp" width="294" height="400" alt="">
-            <h3>Pruning, step by step</h3>
-            <p>Each step has a picture: what to cut, where, and what to leave. For 12 fruit trees and berries, from apples and cherries to raspberries, currants and grapes.</p>
-          </li>
-          <li>
-            <img loading="lazy" src="/img/problems/middle/colorado-potato-beetle.webp" width="508" height="508" alt="">
-            <h3>Pests and diseases</h3>
-            <p>Choose what it looks like, check the signs, and add the work to your tasks. There are guides for 49 crops. <a href="/problems/">See the commonest ones with pictures</a></p>
-          </li>
-          <li>
-            <img loading="lazy" src="/img/plants/middle/garlic.webp" width="400" height="327" alt="">
-            <h3>Your own tasks</h3>
-            <p>Write down any job, for one day or repeating. It joins the rest of your tasks, and the app can remind you on the day.</p>
-          </li>
-        </ul>
+        <div class="season">
+          <div class="tile tile-today">
+            <img class="phone" loading="lazy" src="/img/en/tasks.webp" data-clip="/video/en/tasks.mp4" width="648" height="982" alt="Today: the garden in May seen from above and the day's main tasks; planting out the tomatoes is ticked off">
+            <button class="clip-toggle" type="button" hidden aria-label="Pause" data-pause="Pause" data-play="Play"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="1" width="4.5" height="14" rx="1.5" fill="currentColor"/><rect x="9.5" y="1" width="4.5" height="14" rx="1.5" fill="currentColor"/></svg><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.8v12.4c0 .8.9 1.3 1.6.9l10-6.2c.6-.4.6-1.4 0-1.8l-10-6.2C3.9.5 3 1 3 1.8z" fill="currentColor"/></svg></button>
+          </div>
+          <ul class="jobs" role="list">
+            <li>
+              <img loading="lazy" src="/img/plants/middle/tomato.webp" width="400" height="380" alt="">
+              <h3>Care</h3>
+              <p>Feeding, side shoots, supports, mulch and winter cover.</p>
+            </li>
+            <li>
+              <img loading="lazy" src="/img/plants/middle/raspberry.webp" width="294" height="400" alt="">
+              <h3>Pruning, step by step</h3>
+              <p>Each step has a picture: what to cut, where, and what to leave. For 12 fruit trees and berries, from apples and cherries to raspberries, currants and grapes.</p>
+            </li>
+            <li>
+              <img loading="lazy" src="/img/problems/middle/colorado-potato-beetle.webp" width="508" height="508" alt="">
+              <h3>Pests and diseases</h3>
+              <p>Choose what it looks like, check the signs, and add the work to your tasks. There are guides for 49 crops. <a href="/problems/">See the commonest ones with pictures</a></p>
+            </li>
+            <li>
+              <img loading="lazy" src="/img/plants/middle/garlic.webp" width="400" height="327" alt="">
+              <h3>Your own tasks</h3>
+              <p>Write down any job, for one day or repeating. It joins the rest of your tasks, and the app can remind you on the day.</p>
+            </li>
+          </ul>
+        </div>
       </section>
       <section id="safe" class="promise">
         <div class="frame split">

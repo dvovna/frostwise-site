@@ -1,0 +1,80 @@
+// The screens of the app on the home page come to life, and its film opens over the page. A screen
+// is a picture until it is seen: then a short recording that begins with that very picture takes its
+// place. Without this file, with less motion asked for or with data being saved the pictures stay,
+// and in the last two cases the button plays them. Every word comes from the page.
+
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches || navigator.connection?.saveData === true;
+
+for (const picture of document.querySelectorAll('img[data-clip]')) {
+  const tile = picture.closest('.tile');
+  const toggle = tile.querySelector('.clip-toggle');
+  let video = null;
+  let wanted = !still;
+  let seen = false;
+
+  const recording = () => {
+    const made = document.createElement('video');
+    made.className = picture.className;
+    made.setAttribute('width', picture.getAttribute('width'));
+    made.setAttribute('height', picture.getAttribute('height'));
+    made.setAttribute('role', 'img');
+    made.setAttribute('aria-label', picture.alt);
+    made.muted = true;
+    made.loop = true;
+    made.playsInline = true;
+    made.poster = picture.src;
+    made.src = picture.dataset.clip;
+    picture.replaceWith(made);
+    return made;
+  };
+
+  const show = () => {
+    tile.classList.toggle('clip-paused', !wanted);
+    toggle.setAttribute('aria-label', wanted ? toggle.dataset.pause : toggle.dataset.play);
+  };
+
+  const follow = () => {
+    show();
+    if (!wanted || !seen) {
+      video?.pause();
+      return;
+    }
+    video ??= recording();
+    video.play().catch((error) => {
+      // The phone saves its battery and lets nothing play by itself: the button is there for that.
+      if (error.name !== 'NotAllowedError') return;
+      wanted = false;
+      show();
+    });
+  };
+
+  toggle.addEventListener('click', () => {
+    wanted = !wanted;
+    follow();
+  });
+  new IntersectionObserver(
+    ([entry]) => {
+      seen = entry.isIntersecting;
+      follow();
+    },
+    { threshold: 0.3 },
+  ).observe(tile);
+  show();
+  toggle.hidden = false;
+}
+
+const open = document.querySelector('.film-open');
+const film = document.querySelector('.film');
+const reel = film.querySelector('video');
+
+open.addEventListener('click', (event) => {
+  if (event.metaKey || event.ctrlKey || event.shiftKey) return;
+  event.preventDefault();
+  film.showModal();
+  // Where it may not play by itself, its own controls are in sight.
+  reel.play().catch(() => {});
+});
+film.addEventListener('click', (event) => {
+  if (event.target === film) film.close();
+});
+film.addEventListener('close', () => reel.pause());

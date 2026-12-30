@@ -27,6 +27,7 @@
     <link rel="modulepreload" href="/year.js">
     <script type="module" src="/home.js"></script>
     <script type="module" src="/dates.js"></script>
+    <script type="module" src="/clips.js"></script>
   </head>
   <body class="home-page">
     <header class="cover">
@@ -48,24 +49,24 @@
         </div>
       </div>
       <div class="plot">
-        <div class="side">
-          <img class="wide" loading="lazy" style="--h:84" src="/img/plants/middle/garlic.webp" width="400" height="327" alt="">
-          <img class="wide" loading="lazy" style="--h:232" src="/img/plants/middle/kale.webp" width="274" height="400" alt="">
-          <img class="middle" loading="lazy" style="--h:116" src="/img/plants/middle/cabbage.webp" width="400" height="238" alt="">
-          <img class="wide" loading="lazy" style="--h:352" src="/img/plants/middle/pole-bean.webp" width="225" height="400" alt="">
-          <img class="middle" loading="lazy" style="--h:172" src="/img/plants/middle/beetroot.webp" width="389" height="400" alt="">
-          <img class="middle" loading="lazy" style="--h:140" src="/img/plants/middle/carrot.webp" width="400" height="377" alt="">
-          <img style="--h:300" src="/img/plants/middle/tomato.webp" width="400" height="380" alt="">
+        <div class="side" aria-hidden="true">
+          <a class="wide" style="--h:84" href="/ru/when-to-plant/garlic/" tabindex="-1"><img loading="lazy" src="/img/plants/middle/garlic.webp" width="400" height="327" alt=""><span>Чеснок</span></a>
+          <a class="wide" style="--h:232" href="/ru/when-to-plant/kale/" tabindex="-1"><img loading="lazy" src="/img/plants/middle/kale.webp" width="274" height="400" alt=""><span>Кале</span></a>
+          <a class="middle" style="--h:116" href="/ru/when-to-plant/cabbage/" tabindex="-1"><img loading="lazy" src="/img/plants/middle/cabbage.webp" width="400" height="238" alt=""><span>Капуста</span></a>
+          <a class="wide" style="--h:352" href="/ru/when-to-plant/pole-bean/" tabindex="-1"><img loading="lazy" src="/img/plants/middle/pole-bean.webp" width="225" height="400" alt=""><span>Вьющаяся фасоль</span></a>
+          <a class="middle" style="--h:172" href="/ru/when-to-plant/beetroot/" tabindex="-1"><img loading="lazy" src="/img/plants/middle/beetroot.webp" width="389" height="400" alt=""><span>Свёкла</span></a>
+          <a class="middle" style="--h:140" href="/ru/when-to-plant/carrots/" tabindex="-1"><img loading="lazy" src="/img/plants/middle/carrot.webp" width="400" height="377" alt=""><span>Морковь</span></a>
+          <a style="--h:300" href="/ru/when-to-plant/tomatoes/" tabindex="-1"><img src="/img/plants/middle/tomato.webp" width="400" height="380" alt=""><span>Томаты</span></a>
         </div>
         <div class="cover-phone"><img class="phone" src="/img/ru/today.webp" width="810" height="1440" alt="Сегодня: огород в июле, вид сверху, и главные дела дня под ним: прищипнуть огурцы, подкормить перец" fetchpriority="high"></div>
-        <div class="side">
-          <img style="--h:262" src="/img/plants/middle/sweet-corn.webp" width="387" height="400" alt="">
-          <img class="middle" loading="lazy" style="--h:120" src="/img/plants/middle/radish.webp" width="390" height="400" alt="">
-          <img class="middle" loading="lazy" style="--h:214" src="/img/plants/middle/eggplant.webp" width="337" height="400" alt="">
-          <img class="middle" loading="lazy" style="--h:150" src="/img/plants/middle/pumpkin.webp" width="400" height="335" alt="">
-          <img class="wide" loading="lazy" style="--h:356" src="/img/plants/middle/runner-bean.webp" width="229" height="400" alt="">
-          <img class="wide" loading="lazy" style="--h:96" src="/img/plants/middle/lettuce.webp" width="400" height="246" alt="">
-          <img class="wide" loading="lazy" style="--h:240" src="/img/plants/middle/dill.webp" width="242" height="400" alt="">
+        <div class="side" aria-hidden="true">
+          <a style="--h:262" href="/ru/when-to-plant/sweet-corn/" tabindex="-1"><img src="/img/plants/middle/sweet-corn.webp" width="387" height="400" alt=""><span>Кукуруза</span></a>
+          <a class="middle" style="--h:120" href="/ru/when-to-plant/radish/" tabindex="-1"><img loading="lazy" src="/img/plants/middle/radish.webp" width="390" height="400" alt=""><span>Редис</span></a>
+          <a class="middle" style="--h:214" href="/ru/when-to-plant/eggplant/" tabindex="-1"><img loading="lazy" src="/img/plants/middle/eggplant.webp" width="337" height="400" alt=""><span>Баклажан</span></a>
+          <a class="middle" style="--h:150" href="/ru/when-to-plant/pumpkin/" tabindex="-1"><img loading="lazy" src="/img/plants/middle/pumpkin.webp" width="400" height="335" alt=""><span>Тыква</span></a>
+          <a class="wide" style="--h:356" href="/ru/when-to-plant/runner-bean/" tabindex="-1"><img loading="lazy" src="/img/plants/middle/runner-bean.webp" width="229" height="400" alt=""><span>Огненная фасоль</span></a>
+          <a class="wide" style="--h:96" href="/ru/when-to-plant/lettuce/" tabindex="-1"><img loading="lazy" src="/img/plants/middle/lettuce.webp" width="400" height="246" alt=""><span>Салат</span></a>
+          <a class="wide" style="--h:240" href="/ru/when-to-plant/dill/" tabindex="-1"><img loading="lazy" src="/img/plants/middle/dill.webp" width="242" height="400" alt=""><span>Укроп</span></a>
         </div>
       </div>
     </header>
@@ -180,15 +181,22 @@
         </div>
       </section>
       <div class="frame pair">
+        <a class="film-open" href="/video/ru/frostwise.mp4"><img src="/img/year/30.webp" width="800" height="550" alt="" loading="lazy"><i><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.8v12.4c0 .8.9 1.3 1.6.9l10-6.2c.6-.4.6-1.4 0-1.8l-10-6.2C3.9.5 3 1 3 1.8z" fill="currentColor"/></svg></i><span>Приложение за 30 секунд</span></a>
+        <dialog class="film" closedby="any" aria-label="Приложение за 30 секунд">
+          <form method="dialog"><button class="film-close" aria-label="Закрыть"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="m2 2 12 12M14 2 2 14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button></form>
+          <video src="/video/ru/frostwise.mp4" width="720" height="1280" controls playsinline preload="none" aria-label="Frostwise за 30 секунд, без звука: огород за год, грядка на плане, посадка по клеткам, календарь посадок, дела на день, предупреждение о заморозке и урожай"></video>
+        </dialog>
         <section id="plan" class="tile tile-plan">
           <h2>Участок как он есть</h2>
           <p>Грядки любой формы, теплица, дорожки, деревья и кусты, в метрах или футах. А для большой посадки есть плантация: до 10&nbsp;000 кустов или деревьев рядами. Всё сохраняется само.</p>
-          <img class="phone" loading="lazy" src="/img/ru/plan.webp" width="810" height="1440" alt="План огорода: пять грядок, теплица, дорожка, три ягодных куста и яблоня">
+          <img class="phone" loading="lazy" src="/img/ru/plan.webp" data-clip="/video/ru/plan.mp4" width="648" height="1152" alt="Грядку на плане огорода вытягивают пальцем: сразу видны её размер и расстояние до соседних">
+          <button class="clip-toggle" type="button" hidden aria-label="Пауза" data-pause="Пауза" data-play="Смотреть"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="1" width="4.5" height="14" rx="1.5" fill="currentColor"/><rect x="9.5" y="1" width="4.5" height="14" rx="1.5" fill="currentColor"/></svg><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.8v12.4c0 .8.9 1.3 1.6.9l10-6.2c.6-.4.6-1.4 0-1.8l-10-6.2C3.9.5 3 1 3 1.8z" fill="currentColor"/></svg></button>
         </section>
         <section id="planting" class="tile tile-planting">
           <h2>Посадки по клеткам или рядами</h2>
           <p>Больше 80 овощей, трав, ягод и плодовых деревьев. Приложение посчитает растения и семена и подскажет, что хорошо растёт рядом. Чего-то не хватает? Добавьте свою культуру, с её расстояниями и сроками.</p>
-          <img class="phone" loading="lazy" src="/img/ru/planting.webp" width="810" height="1440" alt="Посадка рукколы на грядке по клеткам, рядом с салатом, редисом, луком и укропом, и кнопка, которая засаживает свободные клетки">
+          <img class="phone" loading="lazy" src="/img/ru/planting.webp" data-clip="/video/ru/planting.mp4" width="648" height="1152" alt="Посадка томатов на грядке по клеткам: коснулись клетки, и растение на месте">
+          <button class="clip-toggle" type="button" hidden aria-label="Пауза" data-pause="Пауза" data-play="Смотреть"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="1" width="4.5" height="14" rx="1.5" fill="currentColor"/><rect x="9.5" y="1" width="4.5" height="14" rx="1.5" fill="currentColor"/></svg><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.8v12.4c0 .8.9 1.3 1.6.9l10-6.2c.6-.4.6-1.4 0-1.8l-10-6.2C3.9.5 3 1 3 1.8z" fill="currentColor"/></svg></button>
         </section>
       </div>
       <section id="harvest" class="yield">
@@ -254,28 +262,34 @@
           <h2>Что делать весь сезон</h2>
           <p>Отметьте, что вы посадили, и приложение подскажет, что делать дальше. Главное на сегодня — на первом экране.</p>
         </div>
-        <ul class="jobs" role="list">
-          <li>
-            <img loading="lazy" src="/img/plants/middle/tomato.webp" width="400" height="380" alt="">
-            <h3>Уход</h3>
-            <p>Подкормка, пасынкование, опоры, мульча и укрытие на зиму.</p>
-          </li>
-          <li>
-            <img loading="lazy" src="/img/plants/middle/raspberry.webp" width="294" height="400" alt="">
-            <h3>Обрезка по шагам</h3>
-            <p>К каждому шагу есть рисунок: что срезать, где и что оставить. Для 12 плодовых и ягодных культур: от яблони и вишни до малины, смородины и винограда.</p>
-          </li>
-          <li>
-            <img loading="lazy" src="/img/problems/middle/colorado-potato-beetle.webp" width="508" height="508" alt="">
-            <h3>Вредители и болезни</h3>
-            <p>Выберите, на что похоже, сверьте признаки и добавьте нужную работу в дела. Подсказки есть для 49 культур. <a href="/ru/problems/">Посмотрите самые частые, с рисунками</a></p>
-          </li>
-          <li>
-            <img loading="lazy" src="/img/plants/middle/garlic.webp" width="400" height="327" alt="">
-            <h3>Свои дела</h3>
-            <p>Запишите любое дело, на один день или с повтором. Оно встанет в общий список, и приложение может напомнить о нём в нужный день.</p>
-          </li>
-        </ul>
+        <div class="season">
+          <div class="tile tile-today">
+            <img class="phone" loading="lazy" src="/img/ru/tasks.webp" data-clip="/video/ru/tasks.mp4" width="648" height="982" alt="Сегодня: огород в мае, вид сверху, и главные дела дня; высадка томатов отмечена как сделанная">
+            <button class="clip-toggle" type="button" hidden aria-label="Пауза" data-pause="Пауза" data-play="Смотреть"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="1" width="4.5" height="14" rx="1.5" fill="currentColor"/><rect x="9.5" y="1" width="4.5" height="14" rx="1.5" fill="currentColor"/></svg><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.8v12.4c0 .8.9 1.3 1.6.9l10-6.2c.6-.4.6-1.4 0-1.8l-10-6.2C3.9.5 3 1 3 1.8z" fill="currentColor"/></svg></button>
+          </div>
+          <ul class="jobs" role="list">
+            <li>
+              <img loading="lazy" src="/img/plants/middle/tomato.webp" width="400" height="380" alt="">
+              <h3>Уход</h3>
+              <p>Подкормка, пасынкование, опоры, мульча и укрытие на зиму.</p>
+            </li>
+            <li>
+              <img loading="lazy" src="/img/plants/middle/raspberry.webp" width="294" height="400" alt="">
+              <h3>Обрезка по шагам</h3>
+              <p>К каждому шагу есть рисунок: что срезать, где и что оставить. Для 12 плодовых и ягодных культур: от яблони и вишни до малины, смородины и винограда.</p>
+            </li>
+            <li>
+              <img loading="lazy" src="/img/problems/middle/colorado-potato-beetle.webp" width="508" height="508" alt="">
+              <h3>Вредители и болезни</h3>
+              <p>Выберите, на что похоже, сверьте признаки и добавьте нужную работу в дела. Подсказки есть для 49 культур. <a href="/ru/problems/">Посмотрите самые частые, с рисунками</a></p>
+            </li>
+            <li>
+              <img loading="lazy" src="/img/plants/middle/garlic.webp" width="400" height="327" alt="">
+              <h3>Свои дела</h3>
+              <p>Запишите любое дело, на один день или с повтором. Оно встанет в общий список, и приложение может напомнить о нём в нужный день.</p>
+            </li>
+          </ul>
+        </div>
       </section>
       <section id="safe" class="promise">
         <div class="frame split">

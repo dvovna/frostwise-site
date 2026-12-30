@@ -130,13 +130,14 @@ test('nothing is loaded from another host', () => {
   }
 });
 
-// The home pages run two scripts of the site's own, each with the arithmetic it imports: one plays
-// the year at their top, the other is the place field. No other page runs any. None names another
-// host; the year asks for nothing but its pictures, and the field for the two addresses its page
-// gives it: the frost table and the place search of the app's server. The pages of all crops run one more,
+// The home pages run three scripts of the site's own, two of them with the arithmetic they import: one
+// plays the year, one is the place field and one plays the app's screens and its film. No other page runs
+// any. None names another host; the year asks for nothing but its pictures, the screens for the recordings
+// their page names, and the field for the two addresses its page gives it: the frost table and the place
+// search of the app's server. The pages of all crops run one more,
 // which looks for a name among the packets and asks for nothing.
-const scripts = ['home.js', 'year.js', 'dates.js', 'frost.js', 'crops.js'];
-const tags = ['<script type="module" src="/home.js">', '<script type="module" src="/dates.js">'];
+const scripts = ['home.js', 'year.js', 'dates.js', 'frost.js', 'clips.js', 'crops.js'];
+const tags = ['<script type="module" src="/home.js">', '<script type="module" src="/dates.js">', '<script type="module" src="/clips.js">'];
 
 test('only the home pages and the pages of all crops run a script, and it is the site\'s own', () => {
   for (const page of [...all, notFound]) {
@@ -154,7 +155,7 @@ test('only the home pages and the pages of all crops run a script, and it is the
     assert.doesNotMatch(script, /['"`](?:[a-z]+:)?\/\//i, file);
     return [...script.matchAll(/\.(?:src|href)\s*=\s*([^;]+);|\bfrom\s+('[^']+')/g)].map((m) => m[1] ?? m[2]);
   });
-  assert.deepEqual(addresses, ["'./year.js'", "`/img/year/${String(week).padStart(2, '0')}.webp`", "'./frost.js'"]);
+  assert.deepEqual(addresses, ["'./year.js'", "`/img/year/${String(week).padStart(2, '0')}.webp`", "'./frost.js'", 'picture.dataset.clip']);
   for (const page of pages) {
     const field = fieldOf(page);
     assert.match(field, / data-api="https:\/\/api\.frostwise\.app\/v1\/places" data-table="\/data\/frost\.json"/, page);
@@ -612,8 +613,40 @@ test('both pages show the same screens, each in its own language, with a descrip
       },
     );
   const en = shots('index.html', 'en');
-  assert.deepEqual(en, ['today', 'plan', 'planting']);
+  assert.deepEqual(en, ['today', 'plan', 'planting', 'tasks']);
   assert.deepEqual(shots('ru/index.html', 'ru'), en);
+});
+
+test('each screen that moves has its recording and a button, and the film is there in the language of the page', () => {
+  for (const [page, lang] of [['index.html', 'en'], ['ru/index.html', 'ru']]) {
+    const html = readPage(page);
+    const moving = [...html.matchAll(/src="\/img\/(\w+)\/(\w+)\.webp" data-clip="([^"]+)" width="(\d+)" height="(\d+)"/g)];
+    assert.deepEqual(moving.map(([, , name]) => name), ['plan', 'planting', 'tasks'], page);
+    for (const [, folder, name, clip, width, height] of moving) {
+      assert.equal(folder, lang, page);
+      assert.equal(clip, `/video/${lang}/${name}.mp4`, page);
+      assert.ok(existsSync(new URL(clip.slice(1), root)), clip);
+      assert.deepEqual(imageSize(`img/${lang}/${name}.webp`), [Number(width), Number(height)], `${page} ${name}`);
+    }
+    assert.equal(html.match(/<button class="clip-toggle" type="button" hidden aria-label="[^"]+" data-pause="[^"]+" data-play="[^"]+">/g).length, moving.length, page);
+    const film = `/video/${lang}/frostwise.mp4`;
+    assert.ok(html.includes(`<a class="film-open" href="${film}">`), page);
+    assert.match(html, new RegExp(`<video src="${film}"[^>]* controls [^>]*preload="none" aria-label="[^"]{40,}">`), page);
+    assert.ok(existsSync(new URL(film.slice(1), root)), film);
+  }
+});
+
+test('every plant of the cover leads to its own page, in the language of the page', () => {
+  for (const [page, lang] of [['index.html', ''], ['ru/index.html', '/ru']]) {
+    const plot = readPage(page).split('<div class="plot">')[1].split('</header>')[0];
+    const plants = [...plot.matchAll(/<a[^>]* href="([^"]+)" tabindex="-1"><img[^>]* src="\/img\/plants\/middle\/([a-z-]+)\.webp"[^>]*><span>([^<]+)<\/span><\/a>/g)];
+    assert.equal(plants.length, 14, page);
+    for (const [, href, plant] of plants) {
+      assert.ok(href.startsWith(`${lang}/when-to-plant/`), `${page} ${plant}`);
+      const target = readPage(`${href.slice(1)}index.html`);
+      assert.match(target, new RegExp(`/img/plants/(?:middle/|small/)?${plant}\\.webp`), `${page} ${plant}`);
+    }
+  }
 });
 
 test('the domain file names frostwise.app', () => {
