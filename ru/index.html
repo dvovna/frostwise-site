@@ -28,58 +28,31 @@
     <script type="module" src="/dates.js"></script>
   </head>
   <body class="home-page">
-    <header class="top">
-      <i class="sky sky-winter"></i><i class="sky sky-spring"></i><i class="sky sky-summer"></i><i class="sky sky-autumn"></i>
-      <i class="sun"></i>
-      <i class="cloud cloud-1"></i><i class="cloud cloud-2"></i><i class="cloud cloud-3"></i>
-      <canvas class="weather" aria-hidden="true"></canvas>
+    <header class="cover">
       <nav class="menu frame">
         <a class="brand" href="/ru/"><img src="/mark.svg" width="40" height="40" alt="">Frostwise</a>
         <span class="menu-links"><a href="#plan">Приложение</a><a href="#dates">Заморозки</a><a href="#questions">Вопросы</a></span>
         <a class="menu-lang" href="/" hreflang="en" lang="en">English</a>
       </nav>
-      <div class="frame opening">
-        <div class="opening-text">
+      <div class="frame">
+        <div class="cover-text">
           <h1><span class="line-winter">Зимой — план.</span> <span class="line-summer">Летом — урожай.</span></h1>
-          <p class="lead">Frostwise рассчитает сроки посева и высадки по заморозкам в вашей местности и каждую неделю подскажет, что пора делать.</p>
+          <p class="lead"><b>Бесплатное приложение для огорода.</b> Frostwise рассчитает сроки посева и высадки по заморозкам в вашей местности и каждую неделю подскажет, что пора делать.</p>
           <p class="opening-go">
             <a class="chip" href="https://play.google.com/store/apps/details?id=com.dvovna.gardenplanner&amp;utm_source=frostwise-site&amp;utm_campaign=ru-home&amp;referrer=utm_source%3Dfrostwise-site%26utm_campaign%3Dru-home" target="_blank" rel="noopener"><svg width="22" height="24" viewBox="0 0 22 24" aria-hidden="true"><path d="M1.5 1.6v20.8L12 12z" fill="#f2d9a0"/><path d="M1.5 1.6 12 12l3.4-3.4z" fill="#cfd8c6"/><path d="M1.5 22.4 12 12l3.4 3.4z" fill="#e8b98a"/><path d="M15.4 8.6 20 11.2c.7.4.7 1.2 0 1.6l-4.6 2.6L12 12z" fill="#f3ecdd"/></svg>Скачать в Google Play</a>
             <a class="opening-more" href="#plan">Что умеет приложение</a>
           </p>
           <ul class="facts" role="list"><li>Бесплатно</li><li>Без рекламы</li><li>Работает без регистрации</li></ul>
         </div>
-        <figure class="year">
-          <p class="year-now"><b>Июль</b><span>первые огурцы, малина, смородина</span></p>
-          <div class="year-plot">
-            <img src="/img/year/30.webp" width="800" height="550" alt="Огород в приложении, вид сверху: пять грядок с овощами и цветами, теплица, ягодные кусты и две яблони" fetchpriority="high">
-            <canvas width="800" height="550" aria-hidden="true" hidden></canvas>
-          </div>
-          <div class="year-ruler" hidden>
-            <button class="year-toggle" type="button" aria-label="Пауза" data-pause="Пауза" data-play="Продолжить">
-              <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="1" width="4.5" height="14" rx="1.5" fill="currentColor"/><rect x="9.5" y="1" width="4.5" height="14" rx="1.5" fill="currentColor"/></svg>
-              <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.8v12.4c0 .8.9 1.3 1.6.9l10-6.2c.6-.4.6-1.4 0-1.8l-10-6.2C3.9.5 3 1 3 1.8z" fill="currentColor"/></svg>
-            </button>
-            <div class="year-track">
-              <input type="range" min="0" max="1000" value="570" aria-label="Месяц года">
-              <div class="year-ticks" aria-hidden="true"><span>Я<span>нв</span></span><span>Ф<span>ев</span></span><span>М<span>ар</span></span><span>А<span>пр</span></span><span>М<span>ай</span></span><span>И<span>юн</span></span><span>И<span>юл</span></span><span>А<span>вг</span></span><span>С<span>ен</span></span><span>О<span>кт</span></span><span>Н<span>оя</span></span><span>Д<span>ек</span></span></div>
-            </div>
-          </div>
-          <figcaption>Пример огорода из приложения.<span class="year-hint" hidden>Потяните кружок, чтобы посмотреть весь год.</span></figcaption>
-          <ol class="year-words" hidden>
-              <li data-month="Январь">планируем грядки</li>
-              <li data-month="Февраль">сеем перец на рассаду</li>
-              <li data-month="Март">сеем томаты на рассаду</li>
-              <li data-month="Апрель">первые посевы в грунт</li>
-              <li data-month="Май">высаживаем рассаду</li>
-              <li data-month="Июнь">подвязываем и подкармливаем</li>
-              <li data-month="Июль">первые огурцы, малина, смородина</li>
-              <li data-month="Август">томаты, перец, яблоки</li>
-              <li data-month="Сентябрь">убираем урожай</li>
-              <li data-month="Октябрь">сажаем озимый чеснок</li>
-              <li data-month="Ноябрь">укрываем посадки на зиму</li>
-              <li data-month="Декабрь">огород отдыхает</li>
-          </ol>
-        </figure>
+        <div class="frieze">
+          <img class="wide" loading="lazy" src="/img/plants/middle/carrot.webp" width="400" height="377" alt="">
+          <img class="wide" loading="lazy" src="/img/plants/middle/cabbage.webp" width="400" height="238" alt="">
+          <img src="/img/plants/middle/beetroot.webp" width="389" height="400" alt="">
+          <div class="cover-phone"><img class="phone" src="/img/ru/today.webp" width="810" height="1440" alt="Сегодня: огород в июле, вид сверху, и главные дела дня под ним: прищипнуть огурцы, подкормить перец" fetchpriority="high"></div>
+          <img src="/img/plants/middle/tomato.webp" width="400" height="380" alt="">
+          <img class="wide" loading="lazy" src="/img/plants/middle/eggplant.webp" width="337" height="400" alt="">
+          <img class="wide" loading="lazy" src="/img/plants/middle/sweet-corn.webp" width="387" height="400" alt="">
+        </div>
       </div>
     </header>
     <main>
@@ -99,16 +72,6 @@
         <div class="intro">
           <h2>Сроки для вашей местности, а не для всего региона</h2>
           <p>Последний весенний и первый осенний заморозок считаются по многолетней погоде там, где ваш огород, и их можно поправить. От них считаются все сроки посева и высадки.</p>
-          <h3>Когда сажать</h3>
-          <ul class="crop-links" role="list">
-            <li><a href="/ru/when-to-plant/tomatoes/"><img src="/img/crops/tomato.svg" width="40" height="40" alt="">Томаты</a></li>
-            <li><a href="/ru/when-to-plant/cucumbers/"><img src="/img/crops/cucumber.svg" width="40" height="40" alt="">Огурцы</a></li>
-            <li><a href="/ru/when-to-plant/peppers/"><img src="/img/crops/sweet-pepper.svg" width="40" height="40" alt="">Сладкий перец</a></li>
-            <li><a href="/ru/when-to-plant/potatoes/"><img src="/img/crops/potato.svg" width="40" height="40" alt="">Картофель</a></li>
-            <li><a href="/ru/when-to-plant/carrots/"><img src="/img/crops/carrot.svg" width="40" height="40" alt="">Морковь</a></li>
-            <li><a href="/ru/when-to-plant/garlic/"><img src="/img/crops/garlic.svg" width="40" height="40" alt="">Чеснок</a></li>
-          </ul>
-          <p class="all-crops"><a href="/ru/when-to-plant/">Все шесть культур на одной странице</a></p>
           <p><a href="/ru/last-frost/">Как узнать дату последнего заморозка</a></p>
         </div>
         <div class="place" hidden data-api="https://api.frostwise.app/v1/places" data-table="/data/frost.json"
@@ -178,6 +141,75 @@
           <figcaption><span class="keys" aria-hidden="true"><span class="key key-indoors">Рассада</span><span class="key key-garden">В грунте</span><span class="key key-harvest">Урожай</span></span><span class="calendar-says">Пример огорода из приложения: последний заморозок около 18 мая, первый осенний около 22 сентября.</span></figcaption>
         </figure>
       </section>
+      <section id="handbook" class="frame">
+        <div class="intro">
+          <h2>Справочник огородника</h2>
+          <p>Когда сеять и&nbsp;сажать, что нужно растению, что посадить рядом, какие бывают болезни и&nbsp;вредители. Советы взяты из&nbsp;опубликованных руководств, а&nbsp;читать можно и&nbsp;без приложения.</p>
+        </div>
+        <ul class="plates" role="list">
+          <li><a href="/ru/when-to-plant/tomatoes/"><span><img loading="lazy" src="/img/plants/middle/tomato.webp" width="400" height="380" alt=""></span>Томат</a></li>
+          <li><a href="/ru/when-to-plant/cucumbers/"><span><img loading="lazy" src="/img/plants/middle/cucumber.webp" width="313" height="400" alt=""></span>Огурец</a></li>
+          <li><a href="/ru/when-to-plant/peppers/"><span><img loading="lazy" src="/img/plants/middle/sweet-pepper.webp" width="328" height="400" alt=""></span>Сладкий перец</a></li>
+          <li><a href="/ru/when-to-plant/carrots/"><span><img loading="lazy" src="/img/plants/middle/carrot.webp" width="400" height="377" alt=""></span>Морковь</a></li>
+          <li><a href="/ru/when-to-plant/beetroot/"><span><img loading="lazy" src="/img/plants/middle/beetroot.webp" width="389" height="400" alt=""></span>Свёкла</a></li>
+          <li><a href="/ru/when-to-plant/cabbage/"><span><img loading="lazy" src="/img/plants/middle/cabbage.webp" width="400" height="238" alt=""></span>Капуста</a></li>
+          <li><a href="/ru/when-to-plant/onion/"><span><img loading="lazy" src="/img/plants/middle/onion.webp" width="400" height="301" alt=""></span>Лук</a></li>
+          <li><a href="/ru/when-to-plant/garlic/"><span><img loading="lazy" src="/img/plants/middle/garlic.webp" width="400" height="327" alt=""></span>Чеснок</a></li>
+          <li><a href="/ru/when-to-plant/zucchini/"><span><img loading="lazy" src="/img/plants/middle/zucchini.webp" width="400" height="253" alt=""></span>Кабачок</a></li>
+          <li><a href="/ru/when-to-plant/pea/"><span><img loading="lazy" src="/img/plants/middle/pea.webp" width="287" height="400" alt=""></span>Горох</a></li>
+          <li><a href="/ru/when-to-plant/radish/"><span><img loading="lazy" src="/img/plants/middle/radish.webp" width="390" height="400" alt=""></span>Редис</a></li>
+          <li><a href="/ru/when-to-plant/dill/"><span><img loading="lazy" src="/img/plants/middle/dill.webp" width="242" height="400" alt=""></span>Укроп</a></li>
+        </ul>
+        <p class="book-links">
+          <a href="/ru/when-to-plant/">Все 51&nbsp;культура</a>
+          <a href="/ru/problems/">Болезни и&nbsp;вредители</a>
+          <a href="/ru/tips/">Советы на&nbsp;зиму и&nbsp;раннюю весну</a>
+        </p>
+      </section>
+      <section id="year" class="top">
+        <i class="sky sky-winter"></i><i class="sky sky-spring"></i><i class="sky sky-summer"></i><i class="sky sky-autumn"></i>
+        <i class="sun"></i>
+        <i class="cloud cloud-1"></i><i class="cloud cloud-2"></i><i class="cloud cloud-3"></i>
+        <canvas class="weather" aria-hidden="true"></canvas>
+        <div class="frame opening">
+          <div class="opening-text">
+            <h2>Огород живёт весь год</h2>
+            <p>Так выглядит огород в приложении: он меняется вместе с&nbsp;вашими посадками и&nbsp;погодой.</p>
+          </div>
+          <figure class="year">
+            <p class="year-now"><b>Июль</b><span>первые огурцы, малина, смородина</span></p>
+            <div class="year-plot">
+              <img src="/img/year/30.webp" width="800" height="550" alt="Огород в приложении, вид сверху: пять грядок с овощами и цветами, теплица, ягодные кусты и две яблони" loading="lazy">
+              <canvas width="800" height="550" aria-hidden="true" hidden></canvas>
+            </div>
+            <div class="year-ruler" hidden>
+              <button class="year-toggle" type="button" aria-label="Пауза" data-pause="Пауза" data-play="Продолжить">
+                <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="1" width="4.5" height="14" rx="1.5" fill="currentColor"/><rect x="9.5" y="1" width="4.5" height="14" rx="1.5" fill="currentColor"/></svg>
+                <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.8v12.4c0 .8.9 1.3 1.6.9l10-6.2c.6-.4.6-1.4 0-1.8l-10-6.2C3.9.5 3 1 3 1.8z" fill="currentColor"/></svg>
+              </button>
+              <div class="year-track">
+                <input type="range" min="0" max="1000" value="570" aria-label="Месяц года">
+                <div class="year-ticks" aria-hidden="true"><span>Я<span>нв</span></span><span>Ф<span>ев</span></span><span>М<span>ар</span></span><span>А<span>пр</span></span><span>М<span>ай</span></span><span>И<span>юн</span></span><span>И<span>юл</span></span><span>А<span>вг</span></span><span>С<span>ен</span></span><span>О<span>кт</span></span><span>Н<span>оя</span></span><span>Д<span>ек</span></span></div>
+              </div>
+            </div>
+            <figcaption>Пример огорода из приложения.<span class="year-hint" hidden>Потяните кружок, чтобы посмотреть весь год.</span></figcaption>
+            <ol class="year-words" hidden>
+                <li data-month="Январь">планируем грядки</li>
+                <li data-month="Февраль">сеем перец на рассаду</li>
+                <li data-month="Март">сеем томаты на рассаду</li>
+                <li data-month="Апрель">первые посевы в грунт</li>
+                <li data-month="Май">высаживаем рассаду</li>
+                <li data-month="Июнь">подвязываем и подкармливаем</li>
+                <li data-month="Июль">первые огурцы, малина, смородина</li>
+                <li data-month="Август">томаты, перец, яблоки</li>
+                <li data-month="Сентябрь">убираем урожай</li>
+                <li data-month="Октябрь">сажаем озимый чеснок</li>
+                <li data-month="Ноябрь">укрываем посадки на зиму</li>
+                <li data-month="Декабрь">огород отдыхает</li>
+            </ol>
+          </figure>
+        </div>
+      </section>
       <section id="care" class="frame split">
         <div>
           <h2>Что делать весь сезон</h2>
@@ -219,10 +251,10 @@
             <p class="small">Пример для одного огорода.</p>
           </div>
           <ul class="amounts" role="list">
-            <li><img src="/img/crops/carrot.svg" width="72" height="72" alt="" loading="lazy"><span class="crop">Морковь</span><span class="amount">17–29 <small>кг</small></span></li>
-            <li><img src="/img/crops/bush-bean.svg" width="72" height="72" alt="" loading="lazy"><span class="crop">Фасоль кустовая</span><span class="amount">12–26 <small>кг</small></span></li>
-            <li><img src="/img/crops/apple.svg" width="72" height="72" alt="" loading="lazy"><span class="crop">Яблоня</span><span class="amount">7–19 <small>кг</small></span></li>
-            <li><img src="/img/crops/beetroot.svg" width="72" height="72" alt="" loading="lazy"><span class="crop">Свёкла</span><span class="amount">5–15 <small>кг</small></span></li>
+            <li><img loading="lazy" src="/img/plants/middle/carrot.webp" width="400" height="377" alt=""><span class="crop">Морковь</span><span class="amount">17–29 <small>кг</small></span></li>
+            <li><img loading="lazy" src="/img/plants/middle/bush-bean.webp" width="400" height="331" alt=""><span class="crop">Фасоль кустовая</span><span class="amount">12–26 <small>кг</small></span></li>
+            <li><img loading="lazy" src="/img/plants/middle/apple.webp" width="400" height="358" alt=""><span class="crop">Яблоня</span><span class="amount">7–19 <small>кг</small></span></li>
+            <li><img loading="lazy" src="/img/plants/middle/beetroot.webp" width="389" height="400" alt=""><span class="crop">Свёкла</span><span class="amount">5–15 <small>кг</small></span></li>
           </ul>
         </div>
       </section>
