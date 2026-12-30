@@ -25,6 +25,8 @@ def engrave(path,per=9.0,quiet=True):
     # only healthy green tissue is hatched in full: a sign of trouble keeps a clean colour
     r,g,b=(blur(full[...,k],5) for k in range(3)); green=smooth(g-np.maximum(r,b),2,18) if quiet else np.ones_like(al)
     k=.14+.86*green; ink=np.clip(np.maximum(line,np.maximum(hatch*.8,cross*.7)*k),0,1)
+    # on what is nearly white, a maggot or a moth, the lines are thin: it must stay white
+    pale=smooth(blur(full.min(-1),7),168,205); ink=ink*(1-.45*pale)
     # ink: the drawing's own colour, darkened; wash: the same, thinned on the paper
     base=np.stack([blur(full[...,k],3) for k in range(3)],-1); inkc=base*.42; inkc=np.where(lum[...,None]<70,base*.55,inkc)
     sat=base+(base-base.mean(-1,keepdims=True))*.22; wash=np.clip(sat*(.98-.14*green[...,None])+paper*(.02+.14*green[...,None]),0,255)
@@ -36,5 +38,6 @@ if __name__=='__main__':
     for f in sorted(os.listdir(source)):
         if not f.endswith('.png'): continue
         im=engrave(f'{source}/{f}')
-        for folder,side in ((out,1016),(out+'/middle',508)):
+        # a leaf of the comparison is only ever shown small
+        for folder,side in ((out,1016),(out+'/middle',508))[f.startswith('leaf-'):]:
             t=im.copy(); t.thumbnail((side,side),Image.LANCZOS); t.save(f'{folder}/{f[:-4]}.webp',quality=72,alpha_quality=72,method=6); print(f[:-4],t.size)

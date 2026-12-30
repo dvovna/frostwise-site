@@ -62,3 +62,17 @@ test('a crop grown from tubers, slips, cuttings or sets says what is planted, an
   }
   assert.match(read('when-to-plant/onion/index.html'), /plant sets/);
 });
+
+test("the home page's seed packets say the days of the app's data", () => {
+  for (const [lang, home, folder] of [['en', 'index.html', ''], ['ru', 'ru/index.html', 'ru/']]) {
+    const lines = [...read(home).matchAll(/\/plants\/middle\/([a-z-]+)\.webp"[^>]*><\/span><b>[^<]+<\/b><small>(.+?)<\/small>/g)];
+    assert.equal(lines.length, 8, home);
+    for (const [, id, line] of lines) {
+      const { timing } = crops.find((one) => one.id === id);
+      const key = timing.sowIndoors ? 'sowIndoors' : 'sowOutside';
+      const { start, end } = timing.sowIndoors ?? timing.directSow;
+      const said = line.replace(/<[^>]+>/g, '').replace(/&nbsp;|\u00a0/g, ' ');
+      assert.equal(said, WORDS[lang].packet(key, Math.round(start / 7), Math.round(end / 7)).replaceAll('\u00a0', ' '), `${folder}${id}`);
+    }
+  }
+});

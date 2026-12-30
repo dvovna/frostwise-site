@@ -50,7 +50,7 @@
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  height: 252px;
+  height: 236px;
   margin-top: 24px;
 }
 
@@ -164,23 +164,23 @@
 
   .bee {
     top: -20px;
-    left: 24%;
-    width: 62px;
-    --way: 56px;
+    left: 7%;
+    width: 56px;
+    --way: 24px;
   }
 
   .butterfly {
     top: 4px;
-    right: 27%;
-    width: 62px;
-    --way: -48px;
+    right: 8%;
+    width: 56px;
+    --way: -24px;
   }
 
   .plot > .snail {
     display: block;
     bottom: 5px;
-    left: 17%;
-    width: 64px;
+    left: 3%;
+    width: 58px;
     scale: -1 1;
   }
 }
@@ -188,6 +188,21 @@
 @media (min-width: 1000px) {
   .side .wide {
     display: block;
+  }
+}
+
+/* Room for them beside the words. */
+@media (min-width: 1100px) {
+  .bee {
+    left: 15%;
+    width: 62px;
+    --way: 48px;
+  }
+
+  .butterfly {
+    right: 17%;
+    width: 62px;
+    --way: -48px;
   }
 }
 
@@ -312,6 +327,21 @@
   font-size: 16px;
   font-weight: 600;
   line-height: 1.35;
+}
+
+.packs .nowrap {
+  white-space: nowrap;
+}
+
+@media (max-width: 359px) {
+  .packs a {
+    padding-inline: 10px;
+  }
+
+  .packs small {
+    margin-inline: 0;
+    font-weight: 500;
+  }
 }
 
 .tint-1 {
