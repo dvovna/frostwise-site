@@ -67,7 +67,9 @@ test('every day in the calendar is the one worked out for the city', () => {
       const firstOnly = !row.includes('class="plant"');
       const outside = [plantOut, sowOutside].filter(Boolean).flatMap((span) => (firstOnly ? [span[0]] : span));
       assert.deepEqual(said, [...(indoors ?? []), ...outside, ...(harvestFrom ? [harvestFrom] : [])], `${path}: ${id}`);
-      assert.ok(existsSync(new URL(`img/crops/${id}.svg`, root)), id);
+      assert.ok(row.includes(`src="/img/plants/small/${id}.webp"`) && existsSync(new URL(`img/plants/small/${id}.webp`, root)), id);
+      const [, page] = row.match(/<h4>.*<a href="([^"]+)">/);
+      assert.ok(existsSync(new URL(`${page.slice(1)}index.html`, root)), page);
     }
   }
 });

@@ -1,10 +1,10 @@
-/* The pages of the crops: an old engraving of the plant and what it needs. */
+/* A header with old engravings on a plate, and the pages of the crops. */
 
-.plant-page .top {
+.top:has(.plate) {
   background: radial-gradient(circle at 76% 58%, #4b6d4c 0, #2f4a34 46%);
 }
 
-.plant-page .page-head .frame {
+.page-head:has(.plate) .frame {
   display: grid;
   gap: 16px;
   padding-block: clamp(24px, 4vw, 56px) clamp(32px, 5vw, 64px);
@@ -26,7 +26,7 @@
   font-size: 0.6em;
 }
 
-.plant-page .plate {
+.page-head .plate {
   justify-self: center;
   box-sizing: border-box;
   width: min(100%, 400px);
@@ -36,7 +36,7 @@
   box-shadow: 0 18px 36px rgb(10 22 12 / 0.35);
 }
 
-.plant-page .plate img {
+.page-head .plate img {
   display: block;
   width: 100%;
   height: auto;
@@ -45,19 +45,72 @@
 }
 
 @media (min-width: 900px) {
-  .plant-page .page-head .frame {
+  .page-head:has(.plate) .frame {
     grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
     gap: clamp(32px, 4vw, 64px);
     align-items: center;
   }
 
-  .plant-page h1 {
+  .page-head:has(.plate) h1 {
     font-size: clamp(46px, 5.4vw, 72px);
   }
 
-  .plant-page .plate {
+  .page-head .plate {
     width: min(100%, 420px);
   }
+}
+
+/* Three plants on one plate, for a page about more than one crop. */
+.page-head .plate.row {
+  display: flex;
+  align-items: flex-end;
+  gap: 4%;
+}
+
+.page-head .plate.row img {
+  flex: 1 1 0;
+  width: 0;
+  min-width: 0;
+}
+
+/* The page about the frost: a tomato among snowflakes. */
+.page-head .plate.frost {
+  position: relative;
+}
+
+.page-head .plate.frost img {
+  width: 64%;
+  margin: 8% auto 2%;
+}
+
+.plate.frost i {
+  position: absolute;
+  width: 15%;
+  aspect-ratio: 1;
+  background: #7a90b4;
+  mask: url('img/flake.svg') center / contain no-repeat;
+}
+
+.plate.frost i:nth-of-type(1) {
+  top: 8%;
+  left: 8%;
+}
+
+.plate.frost i:nth-of-type(2) {
+  top: 40%;
+  left: 5%;
+  width: 10%;
+}
+
+.plate.frost i:nth-of-type(3) {
+  top: 6%;
+  right: 24%;
+  width: 11%;
+}
+
+.plate.frost i:nth-of-type(4) {
+  top: 24%;
+  right: 7%;
 }
 
 .plant-page .rule + .note {

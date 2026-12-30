@@ -48,6 +48,7 @@ ${languages.map(([name, to]) => `    <link rel="alternate" hreflang="${name}" hr
     <meta name="theme-color" content="#2f4a34">
     <link rel="stylesheet" href="/styles.css">
     <link rel="stylesheet" href="/crop.css">
+    <link rel="stylesheet" href="/plant.css">
     <link rel="stylesheet" href="/city.css">
   </head>
   <body class="crop-page city">
@@ -58,10 +59,12 @@ ${languages.map(([name, to]) => `    <link rel="alternate" hreflang="${name}" hr
       </nav>
       <div class="page-head">
         <div class="frame">
-          <h1>${title}</h1>
-          <p class="lead">${lead}</p>
+          <div class="say">
+            <h1>${title}</h1>
+            <p class="lead">${lead}</p>
+          </div>
+          <div class="plate row"><img src="/img/plants/middle/carrot.webp" width="400" height="377" alt=""><img src="/img/plants/middle/tomato.webp" width="400" height="380" alt=""><img src="/img/plants/middle/beetroot.webp" width="389" height="400" alt=""></div>
         </div>
-        <div class="crop-bed"></div>
       </div>
     </header>
     <main class="frame policy">
@@ -113,10 +116,10 @@ function cropRow({ id, indoors, plantOut, sowOutside, harvestFrom }, lang, cover
     planted.map(([from]) => from).sort()[0],
     planted.map(([, to]) => to).sort().at(-1),
   ];
-  const label = page ? `<a href="${under(lang)}/when-to-plant/${page}/">${name}</a>` : name;
+  const label = `<a href="${under(lang)}/when-to-plant/${page ?? id}/">${name}</a>`;
   return [
     `<li data-crop="${id}">`,
-    `  <h4><img src="/img/crops/${id}.svg" width="44" height="44" alt="">${label}</h4>`,
+    `  <h4><img class="thumb" src="/img/plants/small/${id}.webp" width="132" height="132" alt="" loading="lazy">${label}</h4>`,
     `  <dl>${steps.map(([, what, when]) => `<div><dt>${what}</dt><dd>${when}</dd></div>`).join('')}</dl>`,
     `  <div class="track${group === 'autumn' ? ' no-frost' : ''}" aria-hidden="true">${indoors ? bar('sow', indoors) : ''}${bar(group === 'cool' ? 'plant' : 'plant on', span)}${harvestFrom ? `<i class="ripe" style="left:${inYear(harvestFrom)}"></i>` : ''}</div>`,
     '</li>',

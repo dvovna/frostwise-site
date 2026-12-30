@@ -1,13 +1,5 @@
 /* The pages of the cities: planting days for one place. cities/build.mjs writes the pages. */
 
-.city .crop-bed {
-  background-color: #a3764b;
-  background-image: url('img/crops/tomato.svg'), url('img/crops/carrot.svg'), url('img/crops/lettuce.svg');
-  background-position: 8px 50%, 50% 50%, calc(100% - 8px) 50%;
-  background-repeat: no-repeat;
-  background-size: 92px 92px;
-}
-
 /* The answer about tomatoes: each step on its own ground. */
 .steps {
   display: grid;
@@ -260,13 +252,6 @@
     max-width: 760px;
   }
 
-  .city .crop-bed {
-    background-image: url('img/crops/tomato.svg'), url('img/crops/carrot.svg'), url('img/crops/lettuce.svg'),
-      url('img/crops/sweet-pepper.svg');
-    background-position: 20px 20px, 20px 168px, 20px 316px, 20px 464px;
-    background-repeat: repeat-x;
-    background-size: 148px 148px;
-  }
 }
 
 /* Beside the days in words the year is narrow until the window is wide. */
