@@ -26,6 +26,13 @@ repository, which checks them against their sources), and `problem-pages/words.m
 around them. `node problem-pages/draw.mjs` draws the pictures into `img/problems/`; `problem-pages/pins.mjs`
 says where each sign is on them. Never edit the pages by hand. The Russian pages give the advice for Belarus
 and Russia; the English ones say in which country an advice holds. No product is named.
+`/tips/<article>/` and `/ru/tips/<article>/` are the app's articles of "Did you know?", each with its
+picture, its steps and its sources; their folders hold the list. `node tip-pages/build.mjs` writes these pages
+and their part of the sitemap from `tip-pages/data/tips.json` and `tip-pages/words.mjs`, what the pages say
+around the articles. `node tip-pages/take.mjs <the app repository>` takes the articles as the app ships them
+(`data/tips/shipped.json` there, checked against their sources), the sources they name and their pictures,
+into `img/tips/`. Never edit the pages by hand: an article is changed in the app repository and taken again.
+`tip.css` styles them.
 `/last-frost/` and `/ru/last-frost/` say how to find the date those pages count from. Their charts
 show the last spring night at 0 °C or colder in 2017–2026 at Chicago O'Hare (NOAA, 32 °F) and in
 Moscow (pogodaiklimat.ru, station 27612), and mark the date by the app's own rule

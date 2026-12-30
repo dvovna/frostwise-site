@@ -133,6 +133,210 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://frostwise.app/privacy/"/>
   </url>
   <url>
+    <loc>https://frostwise.app/tips/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frostwise.app/tips/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://frostwise.app/ru/tips/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://frostwise.app/tips/"/>
+  </url>
+  <url>
+    <loc>https://frostwise.app/tips/old-seeds/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frostwise.app/tips/old-seeds/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://frostwise.app/ru/tips/old-seeds/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://frostwise.app/tips/old-seeds/"/>
+  </url>
+  <url>
+    <loc>https://frostwise.app/tips/sow-first/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frostwise.app/tips/sow-first/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://frostwise.app/ru/tips/sow-first/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://frostwise.app/tips/sow-first/"/>
+  </url>
+  <url>
+    <loc>https://frostwise.app/tips/winter-pruning/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frostwise.app/tips/winter-pruning/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://frostwise.app/ru/tips/winter-pruning/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://frostwise.app/tips/winter-pruning/"/>
+  </url>
+  <url>
+    <loc>https://frostwise.app/tips/leggy-seedlings/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frostwise.app/tips/leggy-seedlings/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://frostwise.app/ru/tips/leggy-seedlings/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://frostwise.app/tips/leggy-seedlings/"/>
+  </url>
+  <url>
+    <loc>https://frostwise.app/tips/store-roots/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frostwise.app/tips/store-roots/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://frostwise.app/ru/tips/store-roots/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://frostwise.app/tips/store-roots/"/>
+  </url>
+  <url>
+    <loc>https://frostwise.app/tips/bed-plan/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frostwise.app/tips/bed-plan/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://frostwise.app/ru/tips/bed-plan/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://frostwise.app/tips/bed-plan/"/>
+  </url>
+  <url>
+    <loc>https://frostwise.app/tips/winter-stores/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frostwise.app/tips/winter-stores/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://frostwise.app/ru/tips/winter-stores/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://frostwise.app/tips/winter-stores/"/>
+  </url>
+  <url>
+    <loc>https://frostwise.app/tips/tool-care/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frostwise.app/tips/tool-care/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://frostwise.app/ru/tips/tool-care/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://frostwise.app/tips/tool-care/"/>
+  </url>
+  <url>
+    <loc>https://frostwise.app/tips/tree-guards/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frostwise.app/tips/tree-guards/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://frostwise.app/ru/tips/tree-guards/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://frostwise.app/tips/tree-guards/"/>
+  </url>
+  <url>
+    <loc>https://frostwise.app/tips/winter-compost/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frostwise.app/tips/winter-compost/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://frostwise.app/ru/tips/winter-compost/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://frostwise.app/tips/winter-compost/"/>
+  </url>
+  <url>
+    <loc>https://frostwise.app/tips/clean-pots/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frostwise.app/tips/clean-pots/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://frostwise.app/ru/tips/clean-pots/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://frostwise.app/tips/clean-pots/"/>
+  </url>
+  <url>
+    <loc>https://frostwise.app/tips/damping-off/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frostwise.app/tips/damping-off/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://frostwise.app/ru/tips/damping-off/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://frostwise.app/tips/damping-off/"/>
+  </url>
+  <url>
+    <loc>https://frostwise.app/tips/potting-on/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frostwise.app/tips/potting-on/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://frostwise.app/ru/tips/potting-on/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://frostwise.app/tips/potting-on/"/>
+  </url>
+  <url>
+    <loc>https://frostwise.app/tips/sprout-potatoes/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frostwise.app/tips/sprout-potatoes/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://frostwise.app/ru/tips/sprout-potatoes/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://frostwise.app/tips/sprout-potatoes/"/>
+  </url>
+  <url>
+    <loc>https://frostwise.app/tips/soil-ready/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frostwise.app/tips/soil-ready/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://frostwise.app/ru/tips/soil-ready/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://frostwise.app/tips/soil-ready/"/>
+  </url>
+  <url>
+    <loc>https://frostwise.app/tips/harden-off/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frostwise.app/tips/harden-off/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://frostwise.app/ru/tips/harden-off/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://frostwise.app/tips/harden-off/"/>
+  </url>
+  <url>
+    <loc>https://frostwise.app/ru/tips/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frostwise.app/tips/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://frostwise.app/ru/tips/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://frostwise.app/tips/"/>
+  </url>
+  <url>
+    <loc>https://frostwise.app/ru/tips/old-seeds/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frostwise.app/tips/old-seeds/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://frostwise.app/ru/tips/old-seeds/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://frostwise.app/tips/old-seeds/"/>
+  </url>
+  <url>
+    <loc>https://frostwise.app/ru/tips/sow-first/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frostwise.app/tips/sow-first/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://frostwise.app/ru/tips/sow-first/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://frostwise.app/tips/sow-first/"/>
+  </url>
+  <url>
+    <loc>https://frostwise.app/ru/tips/winter-pruning/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frostwise.app/tips/winter-pruning/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://frostwise.app/ru/tips/winter-pruning/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://frostwise.app/tips/winter-pruning/"/>
+  </url>
+  <url>
+    <loc>https://frostwise.app/ru/tips/leggy-seedlings/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frostwise.app/tips/leggy-seedlings/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://frostwise.app/ru/tips/leggy-seedlings/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://frostwise.app/tips/leggy-seedlings/"/>
+  </url>
+  <url>
+    <loc>https://frostwise.app/ru/tips/store-roots/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frostwise.app/tips/store-roots/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://frostwise.app/ru/tips/store-roots/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://frostwise.app/tips/store-roots/"/>
+  </url>
+  <url>
+    <loc>https://frostwise.app/ru/tips/bed-plan/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frostwise.app/tips/bed-plan/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://frostwise.app/ru/tips/bed-plan/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://frostwise.app/tips/bed-plan/"/>
+  </url>
+  <url>
+    <loc>https://frostwise.app/ru/tips/winter-stores/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frostwise.app/tips/winter-stores/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://frostwise.app/ru/tips/winter-stores/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://frostwise.app/tips/winter-stores/"/>
+  </url>
+  <url>
+    <loc>https://frostwise.app/ru/tips/tool-care/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frostwise.app/tips/tool-care/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://frostwise.app/ru/tips/tool-care/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://frostwise.app/tips/tool-care/"/>
+  </url>
+  <url>
+    <loc>https://frostwise.app/ru/tips/tree-guards/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frostwise.app/tips/tree-guards/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://frostwise.app/ru/tips/tree-guards/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://frostwise.app/tips/tree-guards/"/>
+  </url>
+  <url>
+    <loc>https://frostwise.app/ru/tips/winter-compost/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frostwise.app/tips/winter-compost/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://frostwise.app/ru/tips/winter-compost/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://frostwise.app/tips/winter-compost/"/>
+  </url>
+  <url>
+    <loc>https://frostwise.app/ru/tips/clean-pots/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frostwise.app/tips/clean-pots/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://frostwise.app/ru/tips/clean-pots/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://frostwise.app/tips/clean-pots/"/>
+  </url>
+  <url>
+    <loc>https://frostwise.app/ru/tips/damping-off/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frostwise.app/tips/damping-off/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://frostwise.app/ru/tips/damping-off/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://frostwise.app/tips/damping-off/"/>
+  </url>
+  <url>
+    <loc>https://frostwise.app/ru/tips/potting-on/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frostwise.app/tips/potting-on/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://frostwise.app/ru/tips/potting-on/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://frostwise.app/tips/potting-on/"/>
+  </url>
+  <url>
+    <loc>https://frostwise.app/ru/tips/sprout-potatoes/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frostwise.app/tips/sprout-potatoes/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://frostwise.app/ru/tips/sprout-potatoes/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://frostwise.app/tips/sprout-potatoes/"/>
+  </url>
+  <url>
+    <loc>https://frostwise.app/ru/tips/soil-ready/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frostwise.app/tips/soil-ready/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://frostwise.app/ru/tips/soil-ready/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://frostwise.app/tips/soil-ready/"/>
+  </url>
+  <url>
+    <loc>https://frostwise.app/ru/tips/harden-off/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frostwise.app/tips/harden-off/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://frostwise.app/ru/tips/harden-off/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://frostwise.app/tips/harden-off/"/>
+  </url>
+  <url>
     <loc>https://frostwise.app/problems/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://frostwise.app/problems/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://frostwise.app/ru/problems/"/>

@@ -8,6 +8,7 @@ import { dateSides, dayOf, frostOf, movedChart } from '../frost.js';
 import { JULY, WEEKS, at, isSouth, mixAt, monthAt, monthNamed, placeOf, seasons, weekAt } from '../year.js';
 
 const root = new URL('../', import.meta.url);
+const { tips: TIPS } = JSON.parse(readFileSync(new URL('tip-pages/data/tips.json', root), 'utf8'));
 const pages = ['index.html', 'ru/index.html'];
 const policies = ['privacy/index.html', 'ru/privacy/index.html'];
 const promises = ['free/index.html', 'ru/free/index.html'];
@@ -40,7 +41,19 @@ const cityPages = [
 const problemPages = ['en', 'ru'].flatMap((lang) =>
   ['', ...SHOWN[lang].map((id) => `${id}/`)].map((id) => `${lang === 'ru' ? 'ru/' : ''}problems/${id}index.html`),
 );
-const all = [...pages, ...policies, ...promises, ...seasonPages, ...cropPages, ...frostPages, ...cityPages, ...problemPages];
+// Written by tip-pages/build.mjs and checked in tips.test.mjs.
+const tipPages = ['', 'ru/'].flatMap((at) => ['', ...TIPS.map(({ id }) => `${id}/`)].map((id) => `${at}tips/${id}index.html`));
+const all = [
+  ...pages,
+  ...policies,
+  ...promises,
+  ...seasonPages,
+  ...cropPages,
+  ...frostPages,
+  ...cityPages,
+  ...problemPages,
+  ...tipPages,
+];
 // GitHub Pages answers any missing address with it; it shares nothing and is not indexed.
 const notFound = '404.html';
 
@@ -97,7 +110,7 @@ test('nothing is loaded from another host', () => {
   // Absolute (https://host) and protocol-relative (//host) addresses in anything the browser loads.
   const loaded =
     /(?:\s(?:src|srcset|poster)="|<link [^>]*href="|url\(["']?)(?:https?:)?\/\/([^/"'\s)]+)/g;
-  for (const file of [...all, notFound, 'styles.css', 'home.css', 'crop.css', 'city.css']) {
+  for (const file of [...all, notFound, 'styles.css', 'home.css', 'crop.css', 'city.css', 'problem.css', 'tip.css']) {
     const hosts = [...readPage(file).matchAll(loaded)]
       .map((m) => m[1])
       .filter((host) => host !== 'frostwise.app');
@@ -495,7 +508,7 @@ test('body text is at least 16px and targets at least 48px', () => {
   const css = readPage('styles.css');
   assert.match(css, /body\s*{[^}]*font-size:\s*(1[6-9]|2\d)px/);
   assert.match(css, /--target:\s*48px/);
-  for (const file of ['styles.css', 'home.css', 'crop.css', 'city.css', 'problem.css']) {
+  for (const file of ['styles.css', 'home.css', 'crop.css', 'city.css', 'problem.css', 'tip.css']) {
     const sizes = [...readPage(file).matchAll(/font-size:\s*(\d+)px/g)].map((m) => Number(m[1]));
     assert.ok(Math.min(...sizes) >= 16, file);
   }

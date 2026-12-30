@@ -1,0 +1,2074 @@
+{
+ "tips": [
+  {
+   "id": "old-seeds",
+   "topic": "seeds",
+   "minutes": 2,
+   "crops": [],
+   "weeks": {
+    "from": -20,
+    "to": -6
+   },
+   "winters": null,
+   "action": "seeds",
+   "words": {
+    "en": {
+     "title": "How to test old seed",
+     "push": "Old seed can be tested at home: all it takes is a paper towel and ten seeds.",
+     "line": "A paper towel and ten seeds are enough",
+     "lead": "Do not throw last year's packets away. Well kept, most seed is good for at least a year longer than its packet says. A week or so on a damp paper towel shows whether yours still is.",
+     "blocks": [
+      {
+       "kind": "steps",
+       "steps": [
+        {
+         "title": "Lay out ten seeds",
+         "text": "Wet a paper towel and wring it out: it should be damp, not dripping. Lay the seeds along one edge, a little apart."
+        },
+        {
+         "title": "Roll it up and keep it warm",
+         "text": "Put the roll in a plastic bag and write the crop and the date on it. The top of the refrigerator is a good place."
+        },
+        {
+         "title": "Look in every couple of days",
+         "text": "If the paper is drying out, mist it a little."
+        },
+        {
+         "title": "Count the sprouts",
+         "text": "Many seeds sprout within 7 to 10 days. If the packet gives a longer time, wait as long as it says."
+        }
+       ]
+      },
+      {
+       "kind": "result",
+       "title": "What the count means",
+       "lines": [
+        "All ten: sow as usual.",
+        "Seven to nine: sow a little thicker, and thin out the extra plants later.",
+        "Six or fewer: it is safer to buy new seed."
+       ]
+      },
+      {
+       "kind": "text",
+       "text": "The sprouts need not go to waste. If it is time to sow, plant them with the root down. If one has grown into the paper, plant it with the paper."
+      },
+      {
+       "kind": "text",
+       "text": "Keep the rest somewhere cool, dark and dry. A glass jar with a tight lid keeps out damp and mice."
+      }
+     ]
+    },
+    "ru": {
+     "title": "Как проверить старые семена",
+     "push": "Старые семена можно проверить дома: нужны бумажная салфетка и десять семян.",
+     "line": "Нужны салфетка и десять семян",
+     "lead": "Не спешите выбрасывать прошлогодние пакетики. Если семена хранились хорошо, большинство из них проживёт хотя бы на год дольше, чем написано на упаковке. Проверить это можно примерно за неделю на влажной салфетке.",
+     "blocks": [
+      {
+       "kind": "steps",
+       "steps": [
+        {
+         "title": "Разложите десять семян",
+         "text": "Намочите бумажную салфетку и отожмите: она должна быть влажной, но не мокрой. Разложите семена вдоль края, чтобы они не касались друг друга."
+        },
+        {
+         "title": "Сверните и уберите в тепло",
+         "text": "Положите рулончик в пакет, подпишите культуру и дату. Подойдёт место на холодильнике."
+        },
+        {
+         "title": "Заглядывайте раз в пару дней",
+         "text": "Если салфетка подсыхает, сбрызните её водой."
+        },
+        {
+         "title": "Посчитайте ростки",
+         "text": "Многие семена прорастают за 7–10 дней. Если на пакетике указан срок больше, подождите столько, сколько там написано."
+        }
+       ]
+      },
+      {
+       "kind": "result",
+       "title": "Что получилось",
+       "lines": [
+        "Проросли все десять: сейте как обычно.",
+        "От семи до девяти: сейте чуть гуще, а лишние всходы потом проредите.",
+        "Шесть или меньше: надёжнее купить новые семена."
+       ]
+      },
+      {
+       "kind": "text",
+       "text": "Проросшие семена не пропадут. Если уже пора сеять, посадите их корешком вниз. Если росток врос в салфетку, сажайте прямо с бумагой."
+      },
+      {
+       "kind": "text",
+       "text": "Остальные семена держите в прохладном, тёмном и сухом месте. Стеклянная банка с плотной крышкой защитит их от сырости и мышей."
+      }
+     ]
+    }
+   },
+   "sourceIds": [
+    "osu-will-your-seeds-grow",
+    "uvm-old-seeds",
+    "illinois-testing-seed-germination"
+   ]
+  },
+  {
+   "id": "sow-first",
+   "topic": "seedlings",
+   "minutes": 2,
+   "crops": [
+    "sweet-pepper",
+    "hot-pepper",
+    "eggplant",
+    "onion"
+   ],
+   "weeks": {
+    "from": -11,
+    "to": -7
+   },
+   "winters": [
+    "mild",
+    "cold",
+    "veryCold"
+   ],
+   "action": "calendar",
+   "words": {
+    "en": {
+     "title": "What to sow for seedlings first",
+     "push": "Peppers and eggplants are sown first, tomatoes later. Sowing everything at once does harm.",
+     "line": "Peppers first, cucumbers much later",
+     "lead": "It is tempting to sow everything on the first sunny weekend. But crops need different times on the windowsill, and a plant that has outgrown its pot does poorly once it is in the garden.",
+     "blocks": [
+      {
+       "kind": "result",
+       "title": "How long before planting out",
+       "lines": [
+        "Peppers, eggplants and onions: 8 to 10 weeks.",
+        "Tomatoes: 5 to 6 weeks.",
+        "Cabbage, broccoli and cauliflower: 4 to 6 weeks.",
+        "Cucumbers, squash and melons: 3 to 5 weeks."
+       ]
+      },
+      {
+       "kind": "text",
+       "text": "These are the figures of the University of Maryland. Russian advice can differ: for peppers and eggplants a course of lectures from Saratov gives seedlings of 40 to 45 days in the south and 60 to 80 days in the middle of the country."
+      },
+      {
+       "kind": "text",
+       "text": "Count back from the day a crop goes out into the garden, not from the first of the month. Tomatoes and cucumbers go out a week or two after the last spring frost, onions and cabbage about four weeks before it."
+      },
+      {
+       "kind": "text",
+       "text": "Sown too early, seedlings grow tall, their roots fill the pot, and they do poorly in the garden. Light matters too: a window alone seldom gives seedlings enough of it."
+      },
+      {
+       "kind": "text",
+       "text": "The calendar in the app has already done the counting: it gives the days for each crop you have planned, from the frost dates of your garden."
+      }
+     ]
+    },
+    "ru": {
+     "title": "Что сеять на рассаду первым",
+     "push": "Первыми сеют перец и баклажан, томаты позже. Сеять всё сразу не стоит.",
+     "line": "Сначала перец, огурцы намного позже",
+     "lead": "В первые солнечные выходные хочется посеять всё сразу. Но культурам нужно разное время на подоконнике, и растение, которое переросло свой горшок, в огороде растёт плохо.",
+     "blocks": [
+      {
+       "kind": "result",
+       "title": "За сколько до высадки сеять",
+       "lines": [
+        "Перец, баклажан и лук: за 8–10 недель.",
+        "Томат: за 5–6 недель.",
+        "Белокочанная капуста, брокколи и цветная капуста: за 4–6 недель.",
+        "Огурец, кабачок и дыня: за 3–5 недель."
+       ]
+      },
+      {
+       "kind": "text",
+       "text": "Это сроки Мэрилендского университета. Российские советы могут отличаться: в лекциях Саратовского аграрного университета возраст рассады перца и баклажана 40–45 дней для юга и 60–80 дней для средней зоны."
+      },
+      {
+       "kind": "text",
+       "text": "Отсчитывайте назад от дня высадки, а не от начала месяца. Томат и огурец высаживают через неделю-две после последнего весеннего заморозка, а лук и капусту примерно за четыре недели до него."
+      },
+      {
+       "kind": "text",
+       "text": "Если посеять слишком рано, рассада вытянется, корням станет тесно в горшке, и в огороде она будет расти хуже. Важен и свет: одного окна рассаде обычно не хватает."
+      },
+      {
+       "kind": "text",
+       "text": "Календарь в приложении уже всё посчитал: там есть дни для каждой культуры из вашего плана, по датам заморозков в вашем огороде."
+      }
+     ]
+    }
+   },
+   "sourceIds": [
+    "umd-starting-vegetable-seeds-indoors",
+    "vavilovsar-ovoshchevodstvo-lectures",
+    "unh-when-to-plant-your-vegetable-garden"
+   ]
+  },
+  {
+   "id": "winter-pruning",
+   "topic": "trees",
+   "minutes": 2,
+   "crops": [
+    "apple",
+    "pear"
+   ],
+   "weeks": {
+    "from": -14,
+    "to": -6
+   },
+   "winters": [
+    "mild",
+    "cold",
+    "veryCold"
+   ],
+   "action": "garden",
+   "words": {
+    "en": {
+     "title": "Which trees to prune in winter",
+     "push": "Apples and pears are pruned while they sleep, but plums and cherries should wait for warmth.",
+     "line": "Apples and pears, but not plums",
+     "lead": "Apples and pears are pruned while they are dormant: after the leaves have fallen and before growth begins. In a cold climate wait until the hardest frosts are over, choose a dry day, and finish before the buds open. Where winters are mild, as in Britain, it can be done from November to early March.",
+     "blocks": [
+      {
+       "kind": "steps",
+       "steps": [
+        {
+         "title": "Start with what is dead",
+         "text": "Cut out dead, diseased and broken branches."
+        },
+        {
+         "title": "Part those that rub",
+         "text": "Where two shoots cross and rub, keep the one that points outwards."
+        },
+        {
+         "title": "Let light into the middle",
+         "text": "Take out strong shoots that grow towards the centre of the crown."
+        },
+        {
+         "title": "Look at the bottom",
+         "text": "Shorten or remove low branches that hang down and get little light."
+        }
+       ]
+      },
+      {
+       "kind": "result",
+       "title": "How much to cut",
+       "lines": [
+        "About a tenth to a fifth of the crown is enough for one winter.",
+        "Cut harder, and the tree answers with a thicket of upright shoots."
+       ]
+      },
+      {
+       "kind": "text",
+       "text": "Use sharp tools: blunt ones leave ragged cuts. This is for trees that have stood for four or five years or more. Younger ones are shaped in another way."
+      },
+      {
+       "kind": "text",
+       "text": "Leave plums and cherries alone for now. A cut made in winter can let infection in, so in Britain they are pruned in spring or summer, and in Iowa cherries wait until the buds swell. Advice is not the same everywhere: in Utah plums are pruned in late winter or early spring."
+      },
+      {
+       "kind": "text",
+       "text": "If your apple or pear is on the plan, its pruning task opens a guide with a picture for each step."
+      }
+     ]
+    },
+    "ru": {
+     "title": "Какие деревья обрезать зимой",
+     "push": "Яблоню и грушу обрезают, пока они спят, а слива и вишня подождут тепла.",
+     "line": "Яблоню и грушу, но не сливу",
+     "lead": "Яблоню и грушу обрезают в состоянии покоя: после листопада и до начала роста. В холодном климате дождитесь, когда сильные морозы пройдут, выберите сухой день и закончите до того, как раскроются почки. Там, где зимы мягкие, как в Британии, обрезать можно с ноября до начала марта.",
+     "blocks": [
+      {
+       "kind": "steps",
+       "steps": [
+        {
+         "title": "Начните с сухих веток",
+         "text": "Вырежьте всё сухое, больное и сломанное."
+        },
+        {
+         "title": "Разведите те, что трутся",
+         "text": "Если два побега перекрещиваются и трутся, оставьте тот, что смотрит наружу."
+        },
+        {
+         "title": "Пустите свет в середину",
+         "text": "Уберите сильные побеги, которые растут к центру кроны."
+        },
+        {
+         "title": "Посмотрите вниз",
+         "text": "Укоротите или уберите нижние ветки, которые свисают и получают мало света."
+        }
+       ]
+      },
+      {
+       "kind": "result",
+       "title": "Сколько срезать",
+       "lines": [
+        "За одну зиму достаточно убрать от десятой до пятой части кроны.",
+        "Если срезать больше, дерево ответит густыми побегами, растущими вверх."
+       ]
+      },
+      {
+       "kind": "text",
+       "text": "Инструмент должен быть острым: тупой оставляет рваные срезы. Всё это для деревьев, которые растут на своём месте четыре-пять лет и дольше. Молодые формируют иначе."
+      },
+      {
+       "kind": "text",
+       "text": "Сливу и вишню пока не трогайте. Через зимний срез в дерево может попасть инфекция, поэтому в Британии их обрезают весной или летом, а в Айове вишню начинают обрезать, когда набухают почки. Советы не везде одинаковы: в Юте сливу обрезают в конце зимы или в начале весны."
+      },
+      {
+       "kind": "text",
+       "text": "Если яблоня или груша есть на вашем плане, из задачи про обрезку открывается руководство с картинкой к каждому шагу."
+      }
+     ]
+    }
+   },
+   "sourceIds": [
+    "umn-apples-home",
+    "rhs-apple-pear-winter-pruning",
+    "rhs-plums-pruning",
+    "rhs-cherries",
+    "isu-cherries",
+    "usu-plums-in-the-home-garden"
+   ]
+  },
+  {
+   "id": "leggy-seedlings",
+   "topic": "seedlings",
+   "minutes": 2,
+   "crops": [
+    "tomato",
+    "sweet-pepper",
+    "hot-pepper",
+    "eggplant",
+    "cabbage"
+   ],
+   "weeks": {
+    "from": -12,
+    "to": -2
+   },
+   "winters": [
+    "mild",
+    "cold",
+    "veryCold"
+   ],
+   "action": null,
+   "words": {
+    "en": {
+     "title": "Why seedlings grow tall and thin",
+     "push": "Seedlings grow tall and thin when they lack light or are too warm. A lamp and a cooler place help.",
+     "line": "They are short of light or too warm",
+     "lead": "Seedlings that stretch, lean to the window and will not stand up are often short of light: a window alone seldom gives enough of it. Too much warmth can do the same, and the plants grow thin and weak.",
+     "blocks": [
+      {
+       "kind": "steps",
+       "steps": [
+        {
+         "title": "Add light",
+         "text": "Hang a lamp close over the plants, no higher than 15 to 30 cm (6 to 12 inches), and raise it as they grow. They need 12 to 14 hours of light a day, and a simple timer keeps count for you."
+        },
+        {
+         "title": "Make it cooler",
+         "text": "At night most vegetables like 16 to 18 °C (60 to 65 °F), and by day 5 to 6 °C (10 °F) more. Cabbage and its relatives like it cooler still, about 13 °C (55 °F) at night. If the seeds sprouted on a heat mat, turn it off."
+        },
+        {
+         "title": "Give them room",
+         "text": "Move the pots apart so that the leaves do not overlap and shade each other."
+        },
+        {
+         "title": "Go easy on fertiliser",
+         "text": "If the seedlings are stretching, give them less of it."
+        }
+       ]
+      },
+      {
+       "kind": "text",
+       "text": "No lamp? Put the pots in the brightest window and turn them round regularly, so that they do not lean to one side."
+      },
+      {
+       "kind": "text",
+       "text": "A little moving air helps too. A small fan on its lowest setting, switched on from time to time, makes seedlings sturdier."
+      }
+     ]
+    },
+    "ru": {
+     "title": "Почему рассада вытягивается",
+     "push": "Рассада вытягивается, когда ей мало света или слишком тепло. Помогут лампа и прохлада.",
+     "line": "Ей мало света или слишком тепло",
+     "lead": "Если рассада вытянулась, клонится к окну и падает, ей часто не хватает света: одного окна для рассады обычно мало. К тому же приводит и лишнее тепло: растения становятся тонкими и слабыми.",
+     "blocks": [
+      {
+       "kind": "steps",
+       "steps": [
+        {
+         "title": "Добавьте света",
+         "text": "Повесьте лампу близко к растениям, не выше 15–30 см над ними, и поднимайте её, когда они подрастают. Свет нужен 12–14 часов в день, следить за временем поможет простой таймер."
+        },
+        {
+         "title": "Сделайте прохладнее",
+         "text": "Ночью большинству овощей хорошо при 16–18 °C, днём на 5–6 °C теплее. Капусте и её родственникам нужно ещё прохладнее, около 13 °C ночью. Если семена прорастали на коврике с подогревом, выключите его."
+        },
+        {
+         "title": "Дайте им место",
+         "text": "Расставьте горшки так, чтобы листья не перекрывались и не затеняли друг друга."
+        },
+        {
+         "title": "Не увлекайтесь подкормкой",
+         "text": "Если рассада тянется, подкармливайте её меньше."
+        }
+       ]
+      },
+      {
+       "kind": "text",
+       "text": "Лампы нет? Поставьте горшки на самое светлое окно и регулярно поворачивайте, чтобы растения не клонились в одну сторону."
+      },
+      {
+       "kind": "text",
+       "text": "Полезен и лёгкий ветерок. Небольшой вентилятор на самой слабой скорости, если включать его время от времени, делает рассаду крепче."
+      }
+     ]
+    }
+   },
+   "sourceIds": [
+    "usu-starting-vegetable-seeds-indoors",
+    "umd-starting-vegetable-seeds-indoors",
+    "wvu-seed-starting"
+   ]
+  },
+  {
+   "id": "store-roots",
+   "topic": "storage",
+   "minutes": 2,
+   "crops": [
+    "carrot",
+    "beetroot"
+   ],
+   "weeks": {
+    "from": -32,
+    "to": -24
+   },
+   "winters": [
+    "mild",
+    "cold",
+    "veryCold"
+   ],
+   "action": null,
+   "words": {
+    "en": {
+     "title": "How to store carrots and beetroot",
+     "push": "Better not wash carrots before storing: it can damage the skin, and they may rot. Damp sand keeps them moist.",
+     "line": "Unwashed, in damp sand, just above freezing",
+     "lead": "Carrots and beetroot like it cold and damp. Just above freezing carrots keep for about four months, and beetroot for about two, sometimes longer.",
+     "blocks": [
+      {
+       "kind": "steps",
+       "steps": [
+        {
+         "title": "Trim the tops",
+         "text": "Store only sound roots. Cut the tops off, but leave about 2 cm (1 inch) of stem: the roots shrivel less."
+        },
+        {
+         "title": "Brush, do not wash",
+         "text": "Brush off the loose soil. Washing can damage the skin, and then the root may rot. If you did wash them, dry them completely."
+        },
+        {
+         "title": "Let them dry",
+         "text": "Lay them out in one layer somewhere cool, dry and dark for a day or two."
+        },
+        {
+         "title": "Pack them in layers",
+         "text": "Put about 3 cm (1 inch) of slightly damp sand, peat or sawdust in a clean box or bucket, then a layer of roots, then sand again, and so on. End with sand and put the lid on. No water should stand at the bottom."
+        }
+       ]
+      },
+      {
+       "kind": "result",
+       "title": "While they are in store",
+       "lines": [
+        "Best of all just above freezing, and no warmer than 5 °C (40 °F).",
+        "Roots are wilting: spray a little water, without leaving puddles.",
+        "Soft spots or rot: take those roots out."
+       ]
+      },
+      {
+       "kind": "text",
+       "text": "No cellar? An unheated room or a cool corner of the basement will do, if it stays evenly cool, without freezing or warming up."
+      }
+     ]
+    },
+    "ru": {
+     "title": "Как хранить морковь и свёклу",
+     "push": "Морковь перед хранением лучше не мыть: можно повредить кожицу, и она загниёт. Влажный песок не даёт высохнуть.",
+     "line": "Немытыми, во влажном песке, чуть выше нуля",
+     "lead": "Моркови и свёкле нужны холод и влажный воздух. При температуре чуть выше нуля морковь лежит около четырёх месяцев, а свёкла около двух, иногда дольше.",
+     "blocks": [
+      {
+       "kind": "steps",
+       "steps": [
+        {
+         "title": "Обрежьте ботву",
+         "text": "Закладывайте только здоровые, целые корнеплоды. Срежьте ботву, но оставьте около 2 см черешков: так корнеплоды меньше вянут."
+        },
+        {
+         "title": "Отряхните, но не мойте",
+         "text": "Счистите землю щёткой. При мытье легко повредить кожицу, и тогда корнеплод может загнить. Если всё же помыли, полностью высушите."
+        },
+        {
+         "title": "Дайте обсохнуть",
+         "text": "Разложите в один слой в прохладном, сухом и тёмном месте на день-два."
+        },
+        {
+         "title": "Уложите слоями",
+         "text": "Насыпьте в чистый ящик или ведро около 3 см слегка влажного песка, торфа или опилок, сверху слой корнеплодов, потом снова песок, и так до верха. Последним должен быть песок. Закройте крышкой. Вода на дне стоять не должна."
+        }
+       ]
+      },
+      {
+       "kind": "result",
+       "title": "Пока они лежат",
+       "lines": [
+        "Лучше всего чуть выше нуля и не теплее 5 °C.",
+        "Корнеплоды вянут: немного побрызгайте водой, без луж.",
+        "Мягкие пятна или гниль: уберите такие корнеплоды."
+       ]
+      },
+      {
+       "kind": "text",
+       "text": "Нет погреба? Подойдёт неотапливаемая комната или прохладный угол подвала, если там всегда ровная прохлада, без мороза и без тепла."
+      }
+     ]
+    }
+   },
+   "sourceIds": [
+    "usask-cold-storage",
+    "umd-growing-carrots",
+    "usu-beets-in-the-garden"
+   ]
+  },
+  {
+   "id": "bed-plan",
+   "topic": "plan",
+   "minutes": 2,
+   "crops": [
+    "tomato",
+    "potato",
+    "cabbage"
+   ],
+   "weeks": {
+    "from": -20,
+    "to": -4
+   },
+   "winters": null,
+   "action": "garden",
+   "words": {
+    "en": {
+     "title": "How to plan beds for the year",
+     "push": "Tomatoes and potatoes are one family. It is better not to grow one after the other in the same bed.",
+     "line": "Move whole families, not single crops",
+     "lead": "Vegetables of one family often suffer from the same diseases and pests, and many diseases stay in the soil for several years. So it is better for a family to come back to its bed after three or four years, not next spring.",
+     "blocks": [
+      {
+       "kind": "steps",
+       "steps": [
+        {
+         "title": "Recall last year",
+         "text": "Take out the old map or a photo of the beds and write down what grew where. If there is none, begin a map now."
+        },
+        {
+         "title": "Sort the crops by family",
+         "text": "Which crops belong together is not always plain to see: potatoes are kin to tomatoes, and radishes to cabbage."
+        },
+        {
+         "title": "Move each family on",
+         "text": "With four beds it is simple: every year each family moves to the next bed, and it is back in the first one four years later. Several families can share a bed and move together."
+        }
+       ]
+      },
+      {
+       "kind": "result",
+       "title": "Who belongs together",
+       "lines": [
+        "Nightshades: tomatoes, peppers, eggplants, potatoes.",
+        "Cabbage family: cabbage, broccoli, radishes, turnips.",
+        "Gourds: cucumbers, squash, pumpkins, melons.",
+        "Onion family: onions, garlic, leeks.",
+        "Carrot family: carrots, parsley, celery.",
+        "Pea family: peas and beans."
+       ]
+      },
+      {
+       "kind": "text",
+       "text": "Lectures from Saratov's agricultural university in Russia give similar terms: three to five years for cabbage, three to four for beetroot."
+      },
+      {
+       "kind": "text",
+       "text": "Too few beds for that? Move the crops as best you can: it still helps. A crop that often falls ill, such as old tomato varieties, can go into a container."
+      },
+      {
+       "kind": "text",
+       "text": "On your plan the app marks a crop set where its family grew the season before."
+      }
+     ]
+    },
+    "ru": {
+     "title": "Как распланировать грядки на год",
+     "push": "Томат и картофель из одного семейства. Лучше не сажать их друг за другом на одной грядке.",
+     "line": "Переставляйте семейства, а не отдельные культуры",
+     "lead": "Овощи одного семейства часто страдают от одних и тех же болезней и вредителей, а многие болезни живут в почве несколько лет. Поэтому семейству лучше возвращаться на свою грядку через три-четыре года, а не следующей весной.",
+     "blocks": [
+      {
+       "kind": "steps",
+       "steps": [
+        {
+         "title": "Вспомните прошлый год",
+         "text": "Достаньте старую схему или фото грядок и запишите, что где росло. Если схемы нет, начните её сейчас."
+        },
+        {
+         "title": "Разберите культуры по семействам",
+         "text": "Родство не всегда заметно: картофель в родстве с томатом, а редис с капустой."
+        },
+        {
+         "title": "Переставьте каждое семейство",
+         "text": "С четырьмя грядками всё просто: каждый год семейство переходит на соседнюю и через четыре года возвращается на первую. Несколько семейств могут расти на одной грядке и переходить вместе."
+        }
+       ]
+      },
+      {
+       "kind": "result",
+       "title": "Кто с кем в родстве",
+       "lines": [
+        "Паслёновые: томат, перец, баклажан, картофель.",
+        "Капустные: капуста, брокколи, редис, репа.",
+        "Тыквенные: огурец, кабачок, тыква, дыня.",
+        "Луковые: лук, чеснок, лук-порей.",
+        "Зонтичные: морковь, петрушка, сельдерей.",
+        "Бобовые: горох и фасоль."
+       ]
+      },
+      {
+       "kind": "text",
+       "text": "В лекциях Саратовского аграрного университета сроки похожие: для капусты три-пять лет, для свёклы три-четыре года."
+      },
+      {
+       "kind": "text",
+       "text": "Грядок не хватает? Меняйте места, насколько получается: это всё равно полезно. Культуру, которая часто болеет, например старые сорта томата, можно посадить в горшок или кадку."
+      },
+      {
+       "kind": "text",
+       "text": "На вашем плане приложение отмечает культуру, если в прошлом сезоне на этом месте росло её семейство."
+      }
+     ]
+    }
+   },
+   "sourceIds": [
+    "isu-crop-rotation",
+    "vavilovsar-ovoshchevodstvo-lectures"
+   ]
+  },
+  {
+   "id": "winter-stores",
+   "topic": "storage",
+   "minutes": 2,
+   "crops": [
+    "potato",
+    "onion"
+   ],
+   "weeks": {
+    "from": -32,
+    "to": -8
+   },
+   "winters": [
+    "mild",
+    "cold",
+    "veryCold"
+   ],
+   "action": null,
+   "words": {
+    "en": {
+     "title": "Look through the potatoes and onions",
+     "push": "Potatoes like it dark and cool, onions cool and dry. Look through both and take out what has spoiled.",
+     "line": "Potatoes in the dark, onions in the dry",
+     "lead": "Stored vegetables need looking in on: potatoes rot when it is too damp, and even a little moisture can make onions go mouldy. Go through your stores and see whether each lies where it likes to be.",
+     "blocks": [
+      {
+       "kind": "steps",
+       "steps": [
+        {
+         "title": "Take out what has spoiled",
+         "text": "Remove potatoes and onions with soft spots, mould or rot."
+        },
+        {
+         "title": "See to the potatoes",
+         "text": "They like the dark, 3 to 5 °C (38 to 40 °F), and air that is not too dry. Where it is warmer they may sprout sooner."
+        },
+        {
+         "title": "See to the onions",
+         "text": "They keep best at 0 to 5 °C (32 to 40 °F), in a dry place where air moves: in nets, baskets or boxes with holes, not in a high pile."
+        },
+        {
+         "title": "Move the fruit away",
+         "text": "Do not keep potatoes with apples or pears. The ethylene these give off makes potatoes sprout."
+        }
+       ]
+      },
+      {
+       "kind": "result",
+       "title": "If potatoes have turned green or sprouted",
+       "lines": [
+        "A little green: cut it away.",
+        "Very green: throw the potato out, do not eat it.",
+        "Sprouts: remove them before cooking and do not eat them, they can be toxic."
+       ]
+      },
+      {
+       "kind": "text",
+       "text": "Potatoes turn green in the light, so keep them in the dark, and look in on them often."
+      },
+      {
+       "kind": "text",
+       "text": "A thermometer helps to choose the place. Cold air is heavier than warm air, so the floor may be colder than a shelf. Make sure that it does not freeze there."
+      }
+     ]
+    },
+    "ru": {
+     "title": "Переберите картофель и лук",
+     "push": "Картофелю нужны темнота и прохлада, луку прохлада и сухость. Переберите запасы и уберите испорченное.",
+     "line": "Картофель в темноте, лук в сухости",
+     "lead": "Запасы стоит проверять: картофель гниёт, если вокруг слишком сыро, а лук может заплесневеть даже от небольшой влаги. Переберите их и посмотрите, там ли они лежат, где им хорошо.",
+     "blocks": [
+      {
+       "kind": "steps",
+       "steps": [
+        {
+         "title": "Уберите испорченное",
+         "text": "Выберите картофель и лук с мягкими пятнами, плесенью и гнилью."
+        },
+        {
+         "title": "Проверьте картофель",
+         "text": "Ему нужны темнота, 3–5 °C и не слишком сухой воздух. Если теплее, он может прорасти раньше."
+        },
+        {
+         "title": "Проверьте лук",
+         "text": "Лучше всего он лежит при 0–5 °C, в сухом месте, где есть движение воздуха: в сетках, корзинах или ящиках с отверстиями, не высокой кучей."
+        },
+        {
+         "title": "Уберите подальше фрукты",
+         "text": "Не держите картофель рядом с яблоками и грушами. От этилена, который они выделяют, он прорастает."
+        }
+       ]
+      },
+      {
+       "kind": "result",
+       "title": "Если картофель позеленел или пророс",
+       "lines": [
+        "Небольшие зелёные участки: срежьте их.",
+        "Сильно позеленел: выбросьте, есть его нельзя.",
+        "Пророс: удалите ростки перед готовкой. Есть их нельзя, они могут быть ядовиты."
+       ]
+      },
+      {
+       "kind": "text",
+       "text": "Картофель зеленеет на свету, поэтому держите его в темноте и почаще проверяйте."
+      },
+      {
+       "kind": "text",
+       "text": "Выбрать место поможет термометр. Холодный воздух тяжелее тёплого, поэтому на полу может быть холоднее, чем на полке. Следите, чтобы там не было мороза."
+      }
+     ]
+    }
+   },
+   "sourceIds": [
+    "usask-cold-storage",
+    "uaf-root-cellars",
+    "usu-potatoes-in-the-garden",
+    "umn-potatoes"
+   ]
+  },
+  {
+   "id": "tool-care",
+   "topic": "tools",
+   "minutes": 2,
+   "crops": [],
+   "weeks": {
+    "from": -26,
+    "to": -6
+   },
+   "winters": null,
+   "action": null,
+   "words": {
+    "en": {
+     "title": "Winter care for garden tools",
+     "push": "Tools put away clean, dry and lightly oiled are less likely to rust. Winter is a good time to see to them.",
+     "line": "Clean, dry, sharpen, oil",
+     "lead": "Winter is a good time to put the tools in order. Put away damp, they may rust, so begin by cleaning and drying them.",
+     "blocks": [
+      {
+       "kind": "steps",
+       "steps": [
+        {
+         "title": "Clean them",
+         "text": "Wash off the soil, or take it off with a stiff brush. Sap comes off with alcohol. Then wipe the tools with alcohol, which helps to stop plant diseases from spreading, and dry them completely."
+        },
+        {
+         "title": "Take off the rust",
+         "text": "Rub it with steel wool or sandpaper."
+        },
+        {
+         "title": "Sharpen the blades",
+         "text": "Fix the tool in a vise or clamp, and put on gloves and eye protection. Turn the sharp edge away from you. Draw a file or a whetstone across the edge in long strokes, in one direction, away from you, keeping the angle the blade already has."
+        },
+        {
+         "title": "Oil the metal",
+         "text": "Put on a thin coat of light machine oil and wipe off what is left over with a dry cloth."
+        },
+        {
+         "title": "See to the handles",
+         "text": "Smooth rough wood with sandpaper and rub in linseed or mineral oil, so that it does not dry out and crack."
+        }
+       ]
+      },
+      {
+       "kind": "result",
+       "title": "Where to keep them",
+       "lines": [
+        "Hang the tools up, so that they do not touch the ground: this too helps against rust."
+       ]
+      },
+      {
+       "kind": "text",
+       "text": "Take care with rags that have linseed oil on them: stored or thrown away wrongly, they can catch fire. Follow what the label says."
+      },
+      {
+       "kind": "text",
+       "text": "If you would rather not sharpen the tools yourself, many hardware stores do it."
+      }
+     ]
+    },
+    "ru": {
+     "title": "Зимний уход за инструментом",
+     "push": "Чистый, сухой и слегка смазанный инструмент меньше ржавеет. Зима — хорошее время им заняться.",
+     "line": "Очистить, высушить, заточить, смазать",
+     "lead": "Зима — хорошее время привести инструмент в порядок. Если убрать его влажным, он может заржаветь, поэтому сначала очистите его и высушите.",
+     "blocks": [
+      {
+       "kind": "steps",
+       "steps": [
+        {
+         "title": "Очистите",
+         "text": "Смойте землю водой или снимите жёсткой щёткой. Смолу и сок растений оттирают спиртом. Затем протрите инструмент спиртом, чтобы меньше разносить болезни растений, и полностью высушите."
+        },
+        {
+         "title": "Снимите ржавчину",
+         "text": "Потрите её стальной ватой или наждачной бумагой."
+        },
+        {
+         "title": "Заточите лезвия",
+         "text": "Закрепите инструмент в тисках или струбциной, наденьте перчатки и защитные очки. Поверните лезвие острым краем от себя. Ведите напильник или точильный камень поперёк кромки длинными движениями в одну сторону, от себя, сохраняя прежний угол заточки."
+        },
+        {
+         "title": "Смажьте металл",
+         "text": "Нанесите тонкий слой лёгкого машинного масла, лишнее вытрите сухой тряпкой."
+        },
+        {
+         "title": "Займитесь ручками",
+         "text": "Зачистите шершавое дерево наждачной бумагой и вотрите льняное или минеральное масло, чтобы оно не пересыхало и не трескалось."
+        }
+       ]
+      },
+      {
+       "kind": "result",
+       "title": "Где хранить",
+       "lines": [
+        "Повесьте инструмент, чтобы он не касался земли: это тоже помогает от ржавчины."
+       ]
+      },
+      {
+       "kind": "text",
+       "text": "Осторожнее с тряпками в льняном масле: если неправильно их хранить или выбросить, они могут загореться. Следуйте указаниям на упаковке масла."
+      },
+      {
+       "kind": "text",
+       "text": "Если не хотите точить сами, отдайте инструмент в мастерскую."
+      }
+     ]
+    }
+   },
+   "sourceIds": [
+    "illinois-tools-tip-top",
+    "ncsu-garden-tool-care",
+    "uga-garden-tools",
+    "ucanr-sonoma-garden-tools"
+   ]
+  },
+  {
+   "id": "tree-guards",
+   "topic": "trees",
+   "minutes": 2,
+   "crops": [
+    "apple",
+    "pear",
+    "plum",
+    "cherry",
+    "sweet-cherry"
+   ],
+   "weeks": {
+    "from": -34,
+    "to": -22
+   },
+   "winters": [
+    "mild",
+    "cold",
+    "veryCold"
+   ],
+   "action": null,
+   "words": {
+    "en": {
+     "title": "Guard young trees from hares and mice",
+     "push": "In winter hares and mice gnaw the bark of young trees. A cylinder of fine wire mesh protects the trunk.",
+     "line": "A cylinder of wire mesh round the trunk",
+     "lead": "In winter, when there is little else to eat, hares, rabbits and mice gnaw the bark of young trees. If the bark is gone all the way round the trunk, the tree dies. It is best to put up a guard before the snow comes.",
+     "blocks": [
+      {
+       "kind": "steps",
+       "steps": [
+        {
+         "title": "Take fine wire mesh",
+         "text": "Mesh with holes of about 6 mm (1/4 inch) keeps out mice as well as hares."
+        },
+        {
+         "title": "Make a cylinder round the trunk",
+         "text": "Leave room between it and the bark, since the trunk will grow."
+        },
+        {
+         "title": "Bury the lower edge",
+         "text": "5 to 8 cm (2 to 3 inches) deep, so that voles do not dig under it."
+        },
+        {
+         "title": "Make it tall enough",
+         "text": "60 cm (2 feet) is enough against rabbits and mice where there is little snow. Where there are hares, about a metre (3 feet) is needed: they stand on their hind legs. Add the depth of the snow, since animals stand on top of it."
+        },
+        {
+         "title": "Clear the ground round the tree",
+         "text": "Keep wood mulch 15 cm (6 inches) away from the trunk, and take away piles of branches where animals hide."
+        }
+       ]
+      },
+      {
+       "kind": "result",
+       "title": "Through the winter",
+       "lines": [
+        "After heavy snow see whether the guard still stands high enough, and clear the snow away if not.",
+        "A small wound on one side often heals by itself."
+       ]
+      },
+      {
+       "kind": "text",
+       "text": "Fine wire mesh can stay on all year, though some advise taking it off in April. Take spiral plastic guards off in spring, because pests shelter under them."
+      }
+     ]
+    },
+    "ru": {
+     "title": "Защитите молодые деревья от зайцев и мышей",
+     "push": "Зимой зайцы и мыши грызут кору молодых деревьев. Ствол защитит цилиндр из мелкой металлической сетки.",
+     "line": "Цилиндр из сетки вокруг ствола",
+     "lead": "Зимой, когда еды мало, зайцы, кролики и мыши грызут кору молодых деревьев. Если кора съедена вокруг всего ствола, дерево погибает. Защиту лучше поставить до снега.",
+     "blocks": [
+      {
+       "kind": "steps",
+       "steps": [
+        {
+         "title": "Возьмите мелкую металлическую сетку",
+         "text": "Сетка с ячейкой около 6 мм защитит и от мышей, и от зайцев."
+        },
+        {
+         "title": "Сделайте цилиндр вокруг ствола",
+         "text": "Оставьте место между сеткой и корой: ствол будет расти."
+        },
+        {
+         "title": "Заглубите нижний край",
+         "text": "На 5–8 см, чтобы полёвки не прошли снизу."
+        },
+        {
+         "title": "Не делайте защиту низкой",
+         "text": "От мышей и кроликов хватит 60 см, если снега мало. Где есть зайцы, нужен примерно метр: они встают на задние лапы. Прибавьте высоту снега, ведь звери стоят на нём."
+        },
+        {
+         "title": "Уберите вокруг дерева",
+         "text": "Мульчу из щепы или коры держите в 15 см от ствола, а кучи веток, где прячутся звери, уберите."
+        }
+       ]
+      },
+      {
+       "kind": "result",
+       "title": "В течение зимы",
+       "lines": [
+        "После сильного снегопада проверьте, хватает ли высоты, и при необходимости отгребите снег.",
+        "Небольшая рана с одной стороны ствола часто зарастает сама."
+       ]
+      },
+      {
+       "kind": "text",
+       "text": "Металлическая сетка может стоять круглый год, хотя некоторые советуют снимать её в апреле. Спиральную пластиковую защиту весной снимите: под ней прячутся вредители."
+      }
+     ]
+    }
+   },
+   "sourceIds": [
+    "isu-animal-damage-winter",
+    "omafra-pub863",
+    "uvm-winter-pests-apple"
+   ]
+  },
+  {
+   "id": "winter-compost",
+   "topic": "soil",
+   "minutes": 2,
+   "crops": [],
+   "weeks": {
+    "from": -32,
+    "to": -12
+   },
+   "winters": [
+    "mild",
+    "cold",
+    "veryCold"
+   ],
+   "action": null,
+   "words": {
+    "en": {
+     "title": "Compost goes on in winter",
+     "push": "You can go on filling the compost heap in winter. It works slowly, and picks up again in spring.",
+     "line": "Kitchen scraps can go in all winter",
+     "lead": "In the cold a compost heap slows down, and a small one may freeze. That is normal. You can go on adding kitchen scraps: they may freeze and wait there, and in spring the heap will pick up again.",
+     "blocks": [
+      {
+       "kind": "steps",
+       "steps": [
+        {
+         "title": "Make room",
+         "text": "Take out the compost that is ready, if the heap has not frozen yet."
+        },
+        {
+         "title": "Keep it warm",
+         "text": "Put bags of leaves or bales of straw round the heap. A large heap stays warmer than a small one."
+        },
+        {
+         "title": "Chop the scraps",
+         "text": "Pieces of 1 to 2.5 cm (1/2 to 1 inch) break down faster."
+        },
+        {
+         "title": "Bury them in the middle",
+         "text": "It is the warmest place. Cover the scraps with compost, and then with a layer of leaves: this keeps the heat in and animals away."
+        },
+        {
+         "title": "Add dry leaves too",
+         "text": "For one part of kitchen scraps take two or three parts of dry leaves or cardboard."
+        }
+       ]
+      },
+      {
+       "kind": "result",
+       "title": "If something is wrong",
+       "lines": [
+        "It smells bad: add more dry leaves.",
+        "It is drying out: add a little water. It should be as moist as a wrung-out sponge.",
+        "In a small bin the scraps stop breaking down: add less."
+       ]
+      },
+      {
+       "kind": "text",
+       "text": "To go out less often, keep a bucket for scraps and paper, and empty it into the heap when it is full."
+      }
+     ]
+    },
+    "ru": {
+     "title": "Компост можно пополнять и зимой",
+     "push": "Кухонные отходы можно складывать в компост и зимой. Он работает медленнее, а весной оживает.",
+     "line": "Кухонные отходы можно добавлять всю зиму",
+     "lead": "На холоде компост перерабатывается медленнее, а маленькая куча может и замёрзнуть. Это нормально. Кухонные отходы можно добавлять и дальше: они могут замёрзнуть и дождаться весны, а тогда куча снова оживёт.",
+     "blocks": [
+      {
+       "kind": "steps",
+       "steps": [
+        {
+         "title": "Освободите место",
+         "text": "Выньте готовый компост, если куча ещё не замёрзла."
+        },
+        {
+         "title": "Утеплите кучу",
+         "text": "Обложите её мешками с листьями или тюками соломы. Большая куча держит тепло лучше маленькой."
+        },
+        {
+         "title": "Измельчайте отходы",
+         "text": "Кусочки в 1–2,5 см перерабатываются быстрее."
+        },
+        {
+         "title": "Закапывайте в середину",
+         "text": "Там теплее всего. Присыпьте отходы компостом, а сверху слоем листьев: так тепло остаётся внутри, а животные не лезут."
+        },
+        {
+         "title": "Добавляйте сухие листья",
+         "text": "На одну часть кухонных отходов берите две-три части сухих листьев или картона."
+        }
+       ]
+      },
+      {
+       "kind": "result",
+       "title": "Если что-то не так",
+       "lines": [
+        "Неприятно пахнет: добавьте сухих листьев.",
+        "Пересыхает: добавьте немного воды. Компост должен быть влажным, как отжатая губка.",
+        "В небольшом компостере отходы перестали перегнивать: добавляйте меньше."
+       ]
+      },
+      {
+       "kind": "text",
+       "text": "Чтобы реже выходить на холод, держите для отходов и бумаги ведро и выносите его, когда наполнится."
+      }
+     ]
+    }
+   },
+   "sourceIds": [
+    "cornell-winterize-compost",
+    "ncsu-lee-winter-compost"
+   ]
+  },
+  {
+   "id": "clean-pots",
+   "topic": "seedlings",
+   "minutes": 1,
+   "crops": [],
+   "weeks": {
+    "from": -16,
+    "to": -6
+   },
+   "winters": [
+    "mild",
+    "cold",
+    "veryCold"
+   ],
+   "action": null,
+   "words": {
+    "en": {
+     "title": "Wash the seedling pots before sowing",
+     "push": "Last year's pots can carry disease to new seedlings. Wash and disinfect them before you sow.",
+     "line": "Old pots can carry disease",
+     "lead": "Pots and trays that seedlings have grown in can keep the germs of damping-off, a disease that kills seedlings as they come up. While there is still time before sowing, clean them.",
+     "blocks": [
+      {
+       "kind": "steps",
+       "steps": [
+        {
+         "title": "Wash off the soil",
+         "text": "Use hot water and soap, and leave no old soil in the corners. Then rinse off the soap."
+        },
+        {
+         "title": "Disinfect",
+         "text": "Mix one part of household chlorine bleach with nine parts of water, and soak the pots in it for 10 to 30 minutes. Wear gloves, open a window, and never mix bleach with other cleaners."
+        },
+        {
+         "title": "Rinse and dry",
+         "text": "Rinse the pots well, so that no bleach is left, and let them dry."
+        }
+       ]
+      },
+      {
+       "kind": "text",
+       "text": "Fill them with fresh potting mix. Soil from last year's seedlings or from the garden can bring the disease back."
+      },
+      {
+       "kind": "text",
+       "text": "Pots need not be bought. Any clean container will do, if it stands firmly and has holes for water to drain."
+      },
+      {
+       "kind": "text",
+       "text": "Once the pots are quite dry, put them in a closed plastic bag, so that they stay clean until you sow."
+      }
+     ]
+    },
+    "ru": {
+     "title": "Вымойте горшки перед посевом",
+     "push": "На прошлогодних горшках могут остаться болезни рассады. Вымойте и обеззаразьте их до посева.",
+     "line": "На старых горшках остаются болезни",
+     "lead": "В горшках и ящиках, где уже росла рассада, могут остаться возбудители чёрной ножки. Эта болезнь губит всходы. Пока до посева есть время, приведите горшки в порядок.",
+     "blocks": [
+      {
+       "kind": "steps",
+       "steps": [
+        {
+         "title": "Смойте землю",
+         "text": "Вымойте горшки горячей водой с мылом, чтобы в углах не осталось старой земли. Потом смойте мыло."
+        },
+        {
+         "title": "Обеззаразьте",
+         "text": "Разведите одну часть бытового отбеливателя с хлором в девяти частях воды и замочите горшки на 10–30 минут. Наденьте перчатки, откройте окно и никогда не смешивайте отбеливатель с другими средствами."
+        },
+        {
+         "title": "Ополосните и высушите",
+         "text": "Хорошо промойте горшки, чтобы не осталось отбеливателя, и дайте им высохнуть."
+        }
+       ]
+      },
+      {
+       "kind": "text",
+       "text": "Насыпьте свежий грунт для рассады. С землёй из-под прошлогодней рассады или с грядки болезнь может вернуться."
+      },
+      {
+       "kind": "text",
+       "text": "Горшки не обязательно покупать. Подойдёт любая чистая ёмкость, если она устойчива и в ней есть отверстия для стока воды."
+      },
+      {
+       "kind": "text",
+       "text": "Полностью высохшие горшки до посева держите в закрытом пакете, чтобы они остались чистыми."
+      }
+     ]
+    }
+   },
+   "sourceIds": [
+    "usu-starting-vegetable-seeds-indoors",
+    "usu-grow-your-own-transplants-at-home",
+    "uwisc-damping-off-tips"
+   ]
+  },
+  {
+   "id": "damping-off",
+   "topic": "seedlings",
+   "minutes": 2,
+   "crops": [
+    "tomato",
+    "sweet-pepper",
+    "cabbage"
+   ],
+   "weeks": {
+    "from": -10,
+    "to": -3
+   },
+   "winters": [
+    "mild",
+    "cold",
+    "veryCold"
+   ],
+   "action": null,
+   "words": {
+    "en": {
+     "title": "Why seedlings fall over and die",
+     "push": "If seedlings suddenly fall over, it is most likely damping-off. Take the ill ones out and water less.",
+     "line": "Most likely it is damping-off",
+     "lead": "Yesterday the seedlings stood up, and today some lie flat with the stem rotten at the soil. Most likely this is damping-off, a disease caused by fungi that live in the soil. The youngest seedlings suffer most.",
+     "blocks": [
+      {
+       "kind": "steps",
+       "steps": [
+        {
+         "title": "Take out the ill ones",
+         "text": "Remove them together with the soil they grew in, and look closely at their neighbours."
+        },
+        {
+         "title": "Water less",
+         "text": "Let the soil dry out a little between waterings: the fungi like it wet."
+        },
+        {
+         "title": "Give them air",
+         "text": "Thin the seedlings out, so that they do not stand crowded. A small fan at the height of the plants helps too."
+        },
+        {
+         "title": "Take the cover off",
+         "text": "Once about half of the seeds have come up, the cover is no longer needed."
+        }
+       ]
+      },
+      {
+       "kind": "result",
+       "title": "Next time you sow",
+       "lines": [
+        "Use clean pots and fresh potting mix.",
+        "Sow at the right depth, neither deeper nor shallower than the packet says.",
+        "Keep the seeds warm, so that they come up quickly and outgrow the danger."
+       ]
+      },
+      {
+       "kind": "text",
+       "text": "Cold and wet together suit the disease best. If the windowsill is cold, move the pots somewhere warmer until the seedlings are up."
+      }
+     ]
+    },
+    "ru": {
+     "title": "Почему всходы падают и гибнут",
+     "push": "Если всходы внезапно полегли, скорее всего, это чёрная ножка. Уберите больные и поливайте реже.",
+     "line": "Скорее всего, это чёрная ножка",
+     "lead": "Вчера всходы стояли, а сегодня часть из них лежит. Стебель у самой земли подгнил. Скорее всего, это чёрная ножка. Её вызывают грибы, которые живут в почве. Больше всего страдают самые молодые всходы.",
+     "blocks": [
+      {
+       "kind": "steps",
+       "steps": [
+        {
+         "title": "Уберите больные",
+         "text": "Выньте их вместе с землёй, в которой они росли, и внимательно осмотрите соседние."
+        },
+        {
+         "title": "Поливайте реже",
+         "text": "Давайте земле немного подсохнуть между поливами: грибам нравится сырость."
+        },
+        {
+         "title": "Дайте им воздух",
+         "text": "Проредите всходы, чтобы они не теснились. Помогает и небольшой вентилятор на уровне растений."
+        },
+        {
+         "title": "Снимите укрытие",
+         "text": "Когда взошла примерно половина семян, крышка или плёнка больше не нужна."
+        }
+       ]
+      },
+      {
+       "kind": "result",
+       "title": "Когда будете сеять снова",
+       "lines": [
+        "Берите чистые горшки и свежий грунт.",
+        "Сейте на нужную глубину, как написано на пакетике.",
+        "Держите посевы в тепле: семена быстрее взойдут, и опасное время пройдёт скорее."
+       ]
+      },
+      {
+       "kind": "text",
+       "text": "Лучше всего болезни живётся там, где и холодно, и сыро. Если подоконник холодный, до всходов держите горшки в более тёплом месте."
+      }
+     ]
+    }
+   },
+   "sourceIds": [
+    "usu-starting-vegetable-seeds-indoors",
+    "ucipm-damping-off",
+    "uwisc-damping-off-tips"
+   ]
+  },
+  {
+   "id": "potting-on",
+   "topic": "seedlings",
+   "minutes": 2,
+   "crops": [
+    "tomato",
+    "sweet-pepper",
+    "eggplant",
+    "cabbage"
+   ],
+   "weeks": {
+    "from": -7,
+    "to": -2
+   },
+   "winters": [
+    "mild",
+    "cold",
+    "veryCold"
+   ],
+   "action": null,
+   "words": {
+    "en": {
+     "title": "When seedlings need a larger pot",
+     "push": "When the leaves of the seedlings begin to overlap, it is time to move them to larger pots.",
+     "line": "When the leaves meet, it is time",
+     "lead": "Seedlings grow faster than it seems, and one day they become crowded. It is time to move them on when their leaves overlap with their neighbours', or when the roots have made a thick mat at the bottom of the pot. If a plant keeps drying out and wilting, look at its roots: it may need a larger pot too.",
+     "blocks": [
+      {
+       "kind": "steps",
+       "steps": [
+        {
+         "title": "Get the new pot ready",
+         "text": "Fill it with moist potting mix and make a hole for the roots."
+        },
+        {
+         "title": "Take the seedling out",
+         "text": "From a common tray, lift it with a pencil and gently part the roots. A few of them will tear, which cannot be helped. From a small pot, push it out from below."
+        },
+        {
+         "title": "Hold it by a leaf",
+         "text": "Not by the stem."
+        },
+        {
+         "title": "Plant it as deep as it grew",
+         "text": "Press the soil lightly round it and water it. Tomatoes can go deeper later, when you plant them out in the garden: the buried stem grows roots."
+        }
+       ]
+      },
+      {
+       "kind": "text",
+       "text": "Crops sown thickly in one box are moved early. A Russian textbook does it when the plants have their seed leaves or one or two true leaves."
+      },
+      {
+       "kind": "text",
+       "text": "Do not wait too long. A plant whose roots have filled the pot does poorly once it is in the garden."
+      }
+     ]
+    },
+    "ru": {
+     "title": "Когда рассаде нужен горшок побольше",
+     "push": "Листья соседних растений перекрываются? Пора пересадить рассаду в горшки побольше.",
+     "line": "Листья сомкнулись, значит, пора",
+     "lead": "Рассада растёт быстрее, чем кажется, и однажды ей становится тесно. Пересаживать пора, когда листья соседних растений перекрываются или корни сплелись на дне горшка в плотный войлок. Если растение всё время сохнет и вянет, посмотрите на корни: возможно, ему тоже мал горшок.",
+     "blocks": [
+      {
+       "kind": "steps",
+       "steps": [
+        {
+         "title": "Подготовьте новый горшок",
+         "text": "Насыпьте влажный грунт и сделайте ямку для корней."
+        },
+        {
+         "title": "Выньте растение",
+         "text": "Из общего ящика поддевайте его карандашом и осторожно разделяйте корни. Немного корней порвётся, это неизбежно. Из маленького горшка вытолкните ком снизу."
+        },
+        {
+         "title": "Держите за лист",
+         "text": "Не за стебель."
+        },
+        {
+         "title": "Сажайте на ту же глубину",
+         "text": "Слегка прижмите землю вокруг и полейте. Томат можно будет заглубить позже, при высадке в огород: на засыпанном стебле вырастут корни."
+        }
+       ]
+      },
+      {
+       "kind": "text",
+       "text": "Если посеяли густо в один ящик, пикируют рано. В российском учебнике овощеводства это делают, когда у растений есть семядоли или один-два настоящих листа."
+      },
+      {
+       "kind": "text",
+       "text": "Не тяните слишком долго. Растение, у которого корни заполнили весь горшок, в огороде растёт плохо."
+      }
+     ]
+    }
+   },
+   "sourceIds": [
+    "usu-starting-vegetable-seeds-indoors",
+    "dongau-ovoshchevodstvo-2019",
+    "umd-starting-vegetable-seeds-indoors",
+    "rhs-tomatoes"
+   ]
+  },
+  {
+   "id": "sprout-potatoes",
+   "topic": "plan",
+   "minutes": 2,
+   "crops": [
+    "potato"
+   ],
+   "weeks": {
+    "from": -9,
+    "to": -4
+   },
+   "winters": [
+    "mild",
+    "cold",
+    "veryCold"
+   ],
+   "action": "calendar",
+   "words": {
+    "en": {
+     "title": "Sprout early potatoes before planting",
+     "push": "Seed potatoes sprouted in the light give an earlier crop. Begin four to six weeks before planting.",
+     "line": "In the light, four to six weeks before planting",
+     "lead": "Early potatoes can be brought on before they go into the ground: let the tubers grow short shoots at home, and you will dig your first potatoes sooner. It takes four to six weeks.",
+     "blocks": [
+      {
+       "kind": "steps",
+       "steps": [
+        {
+         "title": "Take healthy tubers",
+         "text": "It is safest to buy certified seed potatoes. Potatoes from the shop, and your own from last year, can carry diseases that you do not see."
+        },
+        {
+         "title": "Set them in egg boxes",
+         "text": "Stand each one with the end that has most eyes up."
+        },
+        {
+         "title": "Put them in the light",
+         "text": "The place should be cool and bright, but free of frost. In the light the shoots stay short."
+        },
+        {
+         "title": "Plant with care",
+         "text": "Try not to rub the shoots off."
+        }
+       ]
+      },
+      {
+       "kind": "result",
+       "title": "Is it worth it?",
+       "lines": [
+        "Early varieties: yes, they crop sooner.",
+        "Later varieties: there is little point, since they grow for much longer anyway.",
+        "No time or room for it: they will grow well all the same, only the crop comes a few weeks later."
+       ]
+      },
+      {
+       "kind": "text",
+       "text": "The RHS in Britain begins at the end of January where winters are mild, and up to early March where they are colder. Count back from the day you plant: the calendar in the app shows when that is for your garden."
+      }
+     ]
+    },
+    "ru": {
+     "title": "Прорастите ранний картофель перед посадкой",
+     "push": "Пророщенный на свету картофель даёт урожай раньше. Начните за четыре-шесть недель до посадки.",
+     "line": "На свету, за четыре-шесть недель до посадки",
+     "lead": "Ранний картофель можно поторопить ещё до посадки: пусть клубни дома дадут короткие ростки, и первую картошку вы выкопаете раньше. На это нужно четыре-шесть недель.",
+     "blocks": [
+      {
+       "kind": "steps",
+       "steps": [
+        {
+         "title": "Возьмите здоровые клубни",
+         "text": "Надёжнее всего купить сертифицированный семенной картофель. На клубнях из магазина и на своих прошлогодних могут быть болезни, которых не видно."
+        },
+        {
+         "title": "Разложите в лотки от яиц",
+         "text": "Поставьте каждый клубень вверх тем концом, где больше глазков."
+        },
+        {
+         "title": "Поставьте на свет",
+         "text": "Место должно быть прохладным и светлым, но без мороза. На свету ростки остаются короткими."
+        },
+        {
+         "title": "Сажайте осторожно",
+         "text": "Постарайтесь не обломать ростки."
+        }
+       ]
+      },
+      {
+       "kind": "result",
+       "title": "Стоит ли это делать?",
+       "lines": [
+        "Ранние сорта: да, урожай будет раньше.",
+        "Поздние сорта: почти нет смысла, они и так растут намного дольше.",
+        "Нет времени или места: картофель и так хорошо вырастет, только урожай будет на несколько недель позже."
+       ]
+      },
+      {
+       "kind": "text",
+       "text": "Британское Королевское садоводческое общество (RHS) советует начинать в конце января там, где зима мягкая, и до начала марта там, где холоднее. Отсчитайте срок назад от дня посадки: для вашего огорода его показывает календарь в приложении."
+      }
+     ]
+    }
+   },
+   "sourceIds": [
+    "rhs-potatoes",
+    "umd-growing-potatoes",
+    "umn-potatoes"
+   ]
+  },
+  {
+   "id": "soil-ready",
+   "topic": "soil",
+   "minutes": 1,
+   "crops": [],
+   "weeks": {
+    "from": -5,
+    "to": -1
+   },
+   "winters": [
+    "mild",
+    "cold",
+    "veryCold"
+   ],
+   "action": null,
+   "words": {
+    "en": {
+     "title": "Is the soil ready to be dug?",
+     "push": "Squeeze a handful of soil and tap it. If it stays a ball, it is too early to dig. If it crumbles, begin.",
+     "line": "A handful of soil will tell you",
+     "lead": "On the first warm days one wants to take the spade at once. But digging wet soil does harm: it packs together, roots find it hard to grow there, and it may take years to recover. A simple test shows whether it is time.",
+     "blocks": [
+      {
+       "kind": "steps",
+       "steps": [
+        {
+         "title": "Take soil from a little way down",
+         "text": "Dig 7 to 10 cm (3 to 4 inches) deep and take a lump the size of a tennis ball."
+        },
+        {
+         "title": "Squeeze it in your hand",
+         "text": "Then tap it with a finger, or drop it on the ground."
+        },
+        {
+         "title": "See what happens",
+         "text": "If it falls apart, you can dig. If it stays in a ball, wait a few days and try again."
+        }
+       ]
+      },
+      {
+       "kind": "result",
+       "title": "Other signs that it is too wet",
+       "lines": [
+        "Soil sticks to the spade.",
+        "The cut surface is smooth and shiny."
+       ]
+      },
+      {
+       "kind": "text",
+       "text": "While the soil is wet, keep off the beds as well. Feet can sometimes do it as much harm as digging."
+      },
+      {
+       "kind": "text",
+       "text": "Once the soil passes the test, it is a good time to work in compost. Very dry soil is no better: it turns to powder and is hard to work."
+      }
+     ]
+    },
+    "ru": {
+     "title": "Готова ли земля к копке?",
+     "push": "Сожмите горсть земли и толкните пальцем. Ком цел — копать рано. Рассыпался — можно начинать.",
+     "line": "Подскажет горсть земли",
+     "lead": "В первые тёплые дни хочется сразу взяться за лопату. Но копать сырую землю вредно: она уплотняется, корням в ней трудно расти, а восстанавливаться она может годами. Понять, пора ли, поможет простая проверка.",
+     "blocks": [
+      {
+       "kind": "steps",
+       "steps": [
+        {
+         "title": "Возьмите землю поглубже",
+         "text": "Копните на 7–10 см и возьмите ком размером с теннисный мяч."
+        },
+        {
+         "title": "Сожмите его в руке",
+         "text": "Потом слегка толкните пальцем или уроните на землю."
+        },
+        {
+         "title": "Посмотрите, что вышло",
+         "text": "Ком рассыпался: можно копать. Остался целым: подождите несколько дней и проверьте снова."
+        }
+       ]
+      },
+      {
+       "kind": "result",
+       "title": "Ещё признаки, что сыро",
+       "lines": [
+        "Земля липнет к лопате.",
+        "Срез гладкий и блестит."
+       ]
+      },
+      {
+       "kind": "text",
+       "text": "Пока земля сырая, не ходите и по грядкам. Ноги иногда вредят ей не меньше, чем лопата."
+      },
+      {
+       "kind": "text",
+       "text": "Когда земля прошла проверку, самое время внести компост. Совсем сухая земля тоже не подходит: она пылит, и работать с ней трудно."
+      }
+     ]
+    }
+   },
+   "sourceIds": [
+    "unh-vegetable-garden-chapter-10",
+    "uga-soil-too-wet",
+    "uconn-spring-compaction",
+    "uky-spring-tilling"
+   ]
+  },
+  {
+   "id": "harden-off",
+   "topic": "seedlings",
+   "minutes": 2,
+   "crops": [
+    "tomato",
+    "sweet-pepper",
+    "cucumber",
+    "cabbage"
+   ],
+   "weeks": {
+    "from": -3,
+    "to": 0
+   },
+   "winters": [
+    "mild",
+    "cold",
+    "veryCold"
+   ],
+   "action": "calendar",
+   "words": {
+    "en": {
+     "title": "Harden seedlings off before planting out",
+     "push": "Seedlings from the windowsill are tender. Get them used to sun and wind two weeks before planting out.",
+     "line": "Two weeks to get used to sun and wind",
+     "lead": "Seedlings grown indoors are not ready for sun, wind and cold. If they go straight from the windowsill to the bed, they suffer. So get them used to the garden little by little, beginning at least two weeks before you plant them out.",
+     "blocks": [
+      {
+       "kind": "steps",
+       "steps": [
+        {
+         "title": "The first days: a few hours in the shade",
+         "text": "Carry the seedlings outside in the daytime and bring them back in."
+        },
+        {
+         "title": "Then a little longer each day",
+         "text": "Leave them out for longer, and move them into the sun bit by bit."
+        },
+        {
+         "title": "At the end: all day in full sun",
+         "text": "When they bear it well, they are ready. But frost still kills tomatoes, peppers and cucumbers: plant them out only once it is over. Cabbage can go out earlier."
+        }
+       ]
+      },
+      {
+       "kind": "result",
+       "title": "When it is too cold for them",
+       "lines": [
+        "Tomatoes, peppers, squash and melons: below 7 to 10 °C (45 to 50 °F).",
+        "Cabbage and others that stand the cold: long spells below 4 °C (40 °F) can make them flower too early.",
+        "Frost: bring all of them in."
+       ]
+      },
+      {
+       "kind": "text",
+       "text": "A few leaves may turn yellow or dry up. This is normal: new ones will grow, used to the sun."
+      },
+      {
+       "kind": "text",
+       "text": "A Russian textbook also names cooler air, better light and less water as ways to make seedlings hardier."
+      }
+     ]
+    },
+    "ru": {
+     "title": "Закалите рассаду перед высадкой",
+     "push": "Рассада с подоконника нежная. За две недели до высадки приучите её к солнцу и ветру.",
+     "line": "Две недели на солнце и ветер",
+     "lead": "Домашняя рассада не готова к солнцу, ветру и холоду. Если сразу перенести её с подоконника на грядку, ей придётся тяжело. Поэтому приучайте её постепенно и начните хотя бы за две недели до высадки.",
+     "blocks": [
+      {
+       "kind": "steps",
+       "steps": [
+        {
+         "title": "Первые дни: несколько часов в тени",
+         "text": "Выносите рассаду днём и заносите обратно."
+        },
+        {
+         "title": "Потом с каждым днём чуть дольше",
+         "text": "Оставляйте её на улице подольше и понемногу переставляйте на солнце."
+        },
+        {
+         "title": "В конце: весь день на солнце",
+         "text": "Если она хорошо это переносит, она готова. Но от заморозка томат, перец и огурец всё равно погибнут: высаживайте их, только когда заморозки пройдут. Капусту можно раньше."
+        }
+       ]
+      },
+      {
+       "kind": "result",
+       "title": "Когда ей слишком холодно",
+       "lines": [
+        "Томат, перец, кабачок и дыня: ниже 7–10 °C.",
+        "Капуста и другие холодостойкие: если долго ниже 4 °C, они могут зацвести раньше времени.",
+        "Мороз: занесите в дом всю рассаду."
+       ]
+      },
+      {
+       "kind": "text",
+       "text": "Несколько листьев могут пожелтеть или засохнуть. Это нормально: вырастут новые, привычные к солнцу."
+      },
+      {
+       "kind": "text",
+       "text": "Российский учебник овощеводства называет ещё прохладу, лучшее освещение и меньше воды: всё это делает рассаду крепче."
+      }
+     ]
+    }
+   },
+   "sourceIds": [
+    "usu-starting-vegetable-seeds-indoors",
+    "dongau-ovoshchevodstvo-2019",
+    "umd-growing-tomatoes",
+    "unh-when-to-plant-your-vegetable-garden"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "id": "osu-will-your-seeds-grow",
+   "title": "Will Your Seeds Grow Plants?",
+   "publisher": "Oregon State University Extension Service",
+   "region": "US",
+   "url": "https://extension.oregonstate.edu/node/236201"
+  },
+  {
+   "id": "uvm-old-seeds",
+   "title": "Can Old Seeds Still Grow?",
+   "publisher": "University of Vermont Extension",
+   "region": "US",
+   "url": "https://www.uvm.edu/extension/news/can-old-seeds-still-grow"
+  },
+  {
+   "id": "illinois-testing-seed-germination",
+   "title": "Are my seeds still good? Testing seed germination",
+   "publisher": "University of Illinois Extension",
+   "region": "US",
+   "url": "https://extension.illinois.edu/blogs/good-growing/2023-01-20-are-my-seeds-still-good-testing-seed-germination"
+  },
+  {
+   "id": "umd-starting-vegetable-seeds-indoors",
+   "title": "Starting Vegetable Seeds Indoors",
+   "publisher": "University of Maryland Extension",
+   "region": "US",
+   "url": "https://extension.umd.edu/resource/starting-vegetable-seeds-indoors"
+  },
+  {
+   "id": "vavilovsar-ovoshchevodstvo-lectures",
+   "title": "Овощеводство: краткий курс лекций для аспирантов III года обучения (Ю.К. Земскова)",
+   "publisher": "Saratov State Agrarian University named after N.I. Vavilov",
+   "region": "RU",
+   "url": "https://www.vavilovsar.ru/files/pages/14691/14327968187.pdf"
+  },
+  {
+   "id": "unh-when-to-plant-your-vegetable-garden",
+   "title": "Growing Vegetables: When to Plant Your Vegetable Garden [fact sheet]",
+   "publisher": "University of New Hampshire Cooperative Extension",
+   "region": "US",
+   "url": "https://extension.unh.edu/resource/growing-vegetables-when-plant-your-vegetable-garden-fact-sheet"
+  },
+  {
+   "id": "umn-apples-home",
+   "title": "Growing apples in the home garden (reviewed 2026)",
+   "publisher": "University of Minnesota Extension",
+   "region": "US",
+   "url": "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/growing-apples"
+  },
+  {
+   "id": "rhs-apple-pear-winter-pruning",
+   "title": "Apples and pears: winter pruning (RHS Advice Guide)",
+   "publisher": "Royal Horticultural Society",
+   "region": "GB",
+   "url": "https://www.rhs.org.uk/fruit/apples/winter-pruning"
+  },
+  {
+   "id": "rhs-plums-pruning",
+   "title": "Plums: pruning (RHS Advice Guide)",
+   "publisher": "Royal Horticultural Society",
+   "region": "GB",
+   "url": "https://www.rhs.org.uk/fruit/plums/pruning"
+  },
+  {
+   "id": "rhs-cherries",
+   "title": "How to grow cherries",
+   "publisher": "Royal Horticultural Society",
+   "region": "GB",
+   "url": "https://www.rhs.org.uk/fruit/cherries/grow-your-own"
+  },
+  {
+   "id": "isu-cherries",
+   "title": "Growing Cherries in the Home Garden",
+   "publisher": "Iowa State University Extension and Outreach",
+   "region": "US",
+   "url": "https://yardandgarden.extension.iastate.edu/how-to/growing-cherries-home-garden"
+  },
+  {
+   "id": "usu-plums-in-the-home-garden",
+   "title": "How to Grow Plums in Your Home Garden",
+   "publisher": "Utah State University Extension",
+   "region": "US",
+   "url": "https://extension.usu.edu/yardandgarden/research/plums-in-the-home-garden.pdf"
+  },
+  {
+   "id": "usu-starting-vegetable-seeds-indoors",
+   "title": "Starting Vegetable Seeds Indoors: IV. Seedling Culture and Transplanting",
+   "publisher": "Utah State University Extension",
+   "region": "US",
+   "url": "https://extension.usu.edu/yardandgarden/research/starting-vegetable-seeds-indoors-seeding-culture-and-transplanting.php"
+  },
+  {
+   "id": "wvu-seed-starting",
+   "title": "Seed Starting",
+   "publisher": "West Virginia University Extension",
+   "region": "US",
+   "url": "https://extension.wvu.edu/lawn-gardening-pests/gardening/gardening-101/seed-starting"
+  },
+  {
+   "id": "usask-cold-storage",
+   "title": "Cold storage of root crops, cole crops, winter squash, onions and garlic",
+   "publisher": "University of Saskatchewan, College of Agriculture and Bioresources",
+   "region": "CA",
+   "url": "https://gardening.usask.ca/articles-and-lists/articles-preservation/cold-storage-of-root-crops,-winter-squash,-onions-and-garlic.php"
+  },
+  {
+   "id": "umd-growing-carrots",
+   "title": "Growing Carrots in a Home Garden",
+   "publisher": "University of Maryland Extension",
+   "region": "US",
+   "url": "https://extension.umd.edu/resource/growing-carrots-home-garden"
+  },
+  {
+   "id": "usu-beets-in-the-garden",
+   "title": "Beets in the Garden",
+   "publisher": "Utah State University Extension",
+   "region": "US",
+   "url": "https://extension.usu.edu/yardandgarden/research/beets-in-the-garden.php"
+  },
+  {
+   "id": "isu-crop-rotation",
+   "title": "Crop Rotation in the Vegetable Garden",
+   "publisher": "Iowa State University Extension and Outreach",
+   "region": "US",
+   "url": "https://yardandgarden.extension.iastate.edu/how-to/crop-rotation-vegetable-garden"
+  },
+  {
+   "id": "uaf-root-cellars",
+   "title": "Vegetable Storage in Root Cellars",
+   "publisher": "University of Alaska Fairbanks Cooperative Extension Service",
+   "region": "US",
+   "url": "https://www.uaf.edu/ces/publications/database/food/vegetable-storage.php"
+  },
+  {
+   "id": "usu-potatoes-in-the-garden",
+   "title": "Potatoes in the Garden",
+   "publisher": "Utah State University Extension",
+   "region": "US",
+   "url": "https://extension.usu.edu/yardandgarden/research/potatoes-in-the-garden.php"
+  },
+  {
+   "id": "umn-potatoes",
+   "title": "Growing potatoes in home gardens",
+   "publisher": "University of Minnesota Extension",
+   "region": "US",
+   "url": "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/growing-potatoes"
+  },
+  {
+   "id": "illinois-tools-tip-top",
+   "title": "Keep your tools in tip-top shape",
+   "publisher": "University of Illinois Extension",
+   "region": "US",
+   "url": "https://extension.illinois.edu/blogs/over-garden-fence/2023-10-18-keep-your-tools-tip-top-shape"
+  },
+  {
+   "id": "ncsu-garden-tool-care",
+   "title": "Winter Is a Great Time for Garden Tool Care",
+   "publisher": "N.C. Cooperative Extension, Forsyth County Center",
+   "region": "US",
+   "url": "https://forsyth.ces.ncsu.edu/2022/12/winter-is-a-great-time-for-garden-tool-care/"
+  },
+  {
+   "id": "uga-garden-tools",
+   "title": "How to take care of garden tools",
+   "publisher": "University of Georgia Extension, Forsyth County",
+   "region": "US",
+   "url": "https://site.extension.uga.edu/forsyth/how-to-take-care-of-garden-tools/"
+  },
+  {
+   "id": "ucanr-sonoma-garden-tools",
+   "title": "Garden Tool Maintenance",
+   "publisher": "UC Master Gardeners of Sonoma County, University of California Agriculture and Natural Resources",
+   "region": "US",
+   "url": "https://ucanr.edu/site/mg-sonoma/garden-tool-maintenance"
+  },
+  {
+   "id": "isu-animal-damage-winter",
+   "title": "How to Protect Trees and Shrubs from Animal Damage Over Winter",
+   "publisher": "Iowa State University Extension and Outreach",
+   "region": "US",
+   "url": "https://yardandgarden.extension.iastate.edu/how-to/how-protect-trees-and-shrubs-animal-damage-over-winter"
+  },
+  {
+   "id": "omafra-pub863",
+   "title": "Guide to Hazelnut Production in Ontario (Publication 863)",
+   "publisher": "Ontario Ministry of Agriculture, Food and Rural Affairs",
+   "region": "CA",
+   "url": "https://www.ontario.ca/files/2022-10/omafra-guide-to-hazelnut-production-in-ontario-en-2022-10-13.pdf"
+  },
+  {
+   "id": "uvm-winter-pests-apple",
+   "title": "Winter Pest Management for Apple Trees",
+   "publisher": "University of Vermont Extension",
+   "region": "US",
+   "url": "https://www.uvm.edu/extension/news/winter-pest-management-apple-trees"
+  },
+  {
+   "id": "cornell-winterize-compost",
+   "title": "How to Winterize Your Compost Pile",
+   "publisher": "Cornell University, New York State Integrated Pest Management",
+   "region": "US",
+   "url": "https://blogs.cornell.edu/nysipm/2016/11/07/how-to-winterize-your-compost-pile"
+  },
+  {
+   "id": "ncsu-lee-winter-compost",
+   "title": "Winterizing Your Compost: Essential Tips for Hot, Cold, and Vermicomposting",
+   "publisher": "N.C. Cooperative Extension, Lee County Center",
+   "region": "US",
+   "url": "https://lee.ces.ncsu.edu/2025/10/winterizing-your-compost-essential-tips-for-hot-cold-and-vermicomposting"
+  },
+  {
+   "id": "usu-grow-your-own-transplants-at-home",
+   "title": "Grow Your Own Transplants At Home",
+   "publisher": "Utah State University Extension",
+   "region": "US",
+   "url": "https://extension.usu.edu/yardandgarden/research/grow-your-own-transplants-at-home.php"
+  },
+  {
+   "id": "uwisc-damping-off-tips",
+   "title": "Dampening Damping-Off: Tips on Seed Starting to Avoid Disease",
+   "publisher": "University of Wisconsin–Madison Division of Extension",
+   "region": "US",
+   "url": "https://hort.extension.wisc.edu/2021/03/05/dampening-damping-off-tips-on-seed-starting-to-avoid-disease/"
+  },
+  {
+   "id": "ucipm-damping-off",
+   "title": "Damping-off Diseases in the Garden",
+   "publisher": "UC Statewide IPM Program, University of California Agriculture and Natural Resources",
+   "region": "US",
+   "url": "https://ipm.ucanr.edu/home-and-landscape/damping-off-diseases-in-the-garden/"
+  },
+  {
+   "id": "dongau-ovoshchevodstvo-2019",
+   "title": "Овощеводство: учебное пособие. Часть 1 (сост. Е.Н. Габибова, В.К. Мухортова)",
+   "publisher": "Don State Agrarian University",
+   "region": "RU",
+   "url": "https://dongau.ru/obuchenie/nauchnaya-biblioteka/Ucheb_posobiya/2019/%D0%9E%D0%B2%D0%BE%D1%89%D0%B5%D0%B2%D0%BE%D0%B4%D1%81%D1%82%D0%B2%D0%BE_%D0%93%D0%B0%D0%B1%D0%B8%D0%B1%D0%BE%D0%B2%D0%B0_%D0%95%D0%9D_2019_180%20%D1%81.pdf"
+  },
+  {
+   "id": "rhs-tomatoes",
+   "title": "How to grow Tomatoes",
+   "publisher": "Royal Horticultural Society",
+   "region": "GB",
+   "url": "https://www.rhs.org.uk/vegetables/tomatoes/grow-your-own"
+  },
+  {
+   "id": "rhs-potatoes",
+   "title": "How to grow potatoes",
+   "publisher": "Royal Horticultural Society",
+   "region": "GB",
+   "url": "https://www.rhs.org.uk/vegetables/potatoes/grow-your-own"
+  },
+  {
+   "id": "umd-growing-potatoes",
+   "title": "Growing Potatoes in a Home Garden",
+   "publisher": "University of Maryland Extension",
+   "region": "US",
+   "url": "https://extension.umd.edu/resource/growing-potatoes-home-garden"
+  },
+  {
+   "id": "unh-vegetable-garden-chapter-10",
+   "title": "Chapter 10: The Vegetable Garden (Master Gardener manual)",
+   "publisher": "University of New Hampshire Cooperative Extension",
+   "region": "US",
+   "url": "https://extension.unh.edu/sites/default/files/migrated_unmanaged_files/Resource003548_Rep5077.pdf"
+  },
+  {
+   "id": "uga-soil-too-wet",
+   "title": "Make Sure Garden's Not Still Too Wet to Plow",
+   "publisher": "University of Georgia Cooperative Extension",
+   "region": "US",
+   "url": "https://fieldreport.caes.uga.edu/?p=23176"
+  },
+  {
+   "id": "uconn-spring-compaction",
+   "title": "Hold Off for Healthier Soil: Managing Spring Compaction Risks",
+   "publisher": "University of Connecticut, Home Garden Education Office",
+   "region": "US",
+   "url": "https://homegarden.cahnr.uconn.edu/?p=19115"
+  },
+  {
+   "id": "uky-spring-tilling",
+   "title": "Spring Garden Tilling",
+   "publisher": "University of Kentucky, Martin-Gatton College of Agriculture, Food and Environment",
+   "region": "US",
+   "url": "https://exclusives.mgcafe.uky.edu/2022/hort/spring-garden-tilling"
+  },
+  {
+   "id": "umd-growing-tomatoes",
+   "title": "Growing Tomatoes in a Home Garden",
+   "publisher": "University of Maryland Extension",
+   "region": "US",
+   "url": "https://extension.umd.edu/resource/growing-tomatoes-home-garden"
+  }
+ ]
+}
