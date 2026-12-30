@@ -23,6 +23,7 @@
     <meta name="theme-color" content="#2f4a34">
     <link rel="stylesheet" href="/styles.css">
     <link rel="stylesheet" href="/home.css">
+    <link rel="stylesheet" href="/packs.css">
     <link rel="modulepreload" href="/year.js">
     <script type="module" src="/home.js"></script>
     <script type="module" src="/dates.js"></script>
@@ -31,7 +32,8 @@
     <header class="cover">
       <nav class="menu frame">
         <a class="brand" href="/"><img src="/mark.svg" width="40" height="40" alt="">Frostwise</a>
-        <span class="menu-links"><a href="#plan">The app</a><a href="#dates">Frost dates</a><a href="#questions">Questions</a></span>
+        <button class="menu-open" type="button" popovertarget="menu">Menu</button>
+        <div class="menu-links" id="menu" popover><a href="/crops/">Crops</a><a href="/problems/">Pests and diseases</a><a href="/tips/">Tips</a><a href="/when-to-plant/in/">Cities</a><a href="/last-frost/">Frost dates</a><a href="/#plan">The app</a></div>
         <a class="menu-lang" href="/ru/" hreflang="ru" lang="ru">Русский</a>
       </nav>
       <div class="frame">
@@ -85,7 +87,7 @@
             <li class="tint-8"><a href="/when-to-plant/dill/"><span class="art"><img loading="lazy" src="/img/plants/middle/dill.webp" width="242" height="400" alt=""></span><b>Dill</b><small>Sow outdoors from 3 weeks before the last frost</small></a></li>
           </ul>
           <p class="book-links">
-            <a class="chip" href="/when-to-plant/">All crops</a>
+            <a class="chip" href="/crops/">All crops</a>
             <a href="/problems/">Pests and diseases</a>
             <a href="/tips/">Tips for winter and early spring</a>
           </p>
@@ -108,6 +110,7 @@
           <h2>Dates for your place, not a zone</h2>
           <p>The last spring frost and the first autumn frost come from long-term weather where your garden is, and you can correct them. Every sowing and planting date follows from them.</p>
           <p><a href="/last-frost/">How to find your last frost date</a></p>
+          <p>Already worked out: <a href="/when-to-plant/in/">planting dates for ten US cities</a>.</p>
         </div>
         <div class="place" hidden data-api="https://api.frostwise.app/v1/places" data-table="/data/frost.json"
           data-months="Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec" data-months-short="Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec" data-months-long="January February March April May June July August September October November December"

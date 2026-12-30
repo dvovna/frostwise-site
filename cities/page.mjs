@@ -1,3 +1,4 @@
+import { menu } from '../menu/menu.mjs';
 import { number, plus, say, saySpan, sayWithYear, SHORT_MONTHS } from './dates.mjs';
 import { CROPS, WORDS } from './words.mjs';
 
@@ -53,11 +54,7 @@ ${languages.map(([name, to]) => `    <link rel="alternate" hreflang="${name}" hr
   </head>
   <body class="crop-page city">
     <header class="top">
-      <nav class="menu frame">
-        <a class="brand" href="${under(lang)}/"><img src="/mark.svg" width="40" height="40" alt="">Frostwise</a>
-        <a class="menu-lang" href="${elsewhere}" hreflang="${other[lang]}" lang="${other[lang]}">${LANGUAGE[other[lang]]}</a>
-      </nav>
-      <div class="page-head">
+${menu(address, elsewhere)}      <div class="page-head">
         <div class="frame">
           <div class="say">
             <h1>${title}</h1>

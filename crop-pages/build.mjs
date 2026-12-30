@@ -1,12 +1,14 @@
 // Writes the pages of the crops from crop-pages/data/crops.json, the app's own data, and
 // crop-pages/words.mjs, what the pages say around it;
-// their part of the sitemap; the list of all crops on the page of the season; and the packets of the home page.
+// their part of the sitemap; the page of all crops as seed packets; and the packets of the home page.
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 
 import { saySpan, say } from '../cities/dates.mjs';
 import { cityAddress } from '../cities/page.mjs';
 import { TEXTS } from '../cities/texts.mjs';
+import { menu } from '../menu/menu.mjs';
 import { SHOWN } from '../problem-pages/shown.mjs';
+import { NAMES } from './names.mjs';
 import { WORDS } from './words.mjs';
 
 const root = new URL('../', import.meta.url);
@@ -32,6 +34,7 @@ const play = (address) => {
   return escape(`https://play.google.com/store/apps/details?id=com.dvovna.gardenplanner&${tags}&referrer=${encodeURIComponent(tags)}`);
 };
 const baseIn = (lang) => (lang === 'ru' ? '/ru/when-to-plant/' : '/when-to-plant/');
+const cropsIn = (lang) => (lang === 'ru' ? '/ru/crops/' : '/crops/');
 const addressOf = (id, lang) => `${baseIn(lang)}${BY_HAND[id] ?? id}/`;
 const hasPage = (id) => Boolean(BY_HAND[id]) || made.some((one) => one.id === id);
 function picture({ id }) {
@@ -39,12 +42,22 @@ function picture({ id }) {
   const { width, height } = pictures[id];
   return `<img src="/img/plants/${id}.webp" width="${width}" height="${height}" alt="">`;
 }
-/** The size of the lighter copy, whose longer side is 400 px. */
+/** The size of the lighter copy. */
 function middleOf(id) {
-  const { width, height } = pictures[id];
-  const less = 400 / Math.max(width, height);
-  return { width: Math.round(width * less), height: Math.round(height * less) };
+  const [width, height] = pictures[id].middle;
+  return { width, height };
 }
+/** The crops of the page of all crops, by what is alike in the garden, and the tint of each one's packet. */
+const GROUPS = {
+  fruit: { tomato: 1, cucumber: 2, 'sweet-pepper': 1, 'hot-pepper': 7, eggplant: 6, zucchini: 2, 'patty-pan': 8, pumpkin: 4, watermelon: 5, melon: 8, 'sweet-corn': 4, okra: 5 },
+  roots: { potato: 4, carrot: 4, beetroot: 3, radish: 7, daikon: 5, turnip: 6, rutabaga: 6, parsnip: 8, celeriac: 8, 'sweet-potato': 1, 'jerusalem-artichoke': 4, horseradish: 8 },
+  cabbages: { cabbage: 2, cauliflower: 8, broccoli: 5, 'brussels-sprouts': 2, kohlrabi: 5, 'napa-cabbage': 5, kale: 2, 'pak-choi': 5 },
+  onions: { onion: 4, garlic: 6, 'green-onion': 2, leek: 5, shallot: 1 },
+  beans: { pea: 5, 'bush-bean': 2, 'pole-bean': 5, 'runner-bean': 7, 'broad-bean': 2 },
+  greens: { lettuce: 2, dill: 8, parsley: 2, spinach: 5, basil: 2, coriander: 5, arugula: 5, chard: 2, celery: 8 },
+};
+const tintOf = Object.assign({}, ...Object.values(GROUPS));
+for (const { id } of [...made, ...Object.keys(BY_HAND).map((one) => cropOf[one])]) if (!tintOf[id]) throw new Error(`No group for ${id}`);
 const PACKETS = ['tomato', 'cucumber', 'beetroot', 'carrot', 'pea', 'eggplant', 'radish', 'dill'];
 const SMALL = 132;
 const small = ({ id }) => `<img class="thumb" src="/img/plants/small/${id}.webp" width="${SMALL}" height="${SMALL}" alt="" loading="lazy">`;
@@ -135,6 +148,49 @@ function pagesIn(lang) {
   const home = lang === 'ru' ? '/ru/' : '/';
   const nameOf = (crop) => crop.name[lang];
   const link = (crop) => `<a href="${addressOf(crop.id, lang)}">${small(crop)}${escape(nameOf(crop))}</a>`;
+
+  function headOf({ address, elsewhere, title, about: said, styles, scripts = [] }) {
+    const [head, about] = [escape(title), escape(said)];
+    const alternates = lang === 'en' ? [['en', address], ['ru', elsewhere]] : [['en', elsewhere], ['ru', address]];
+    return `<!doctype html>
+<html lang="${lang}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>${head} — Frostwise</title>
+    <meta name="description" content="${about}">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="${SITE}${address}">
+    <meta property="og:title" content="${head} — Frostwise">
+    <meta property="og:description" content="${about}">
+    <meta property="og:image" content="${SITE}/og/${lang}.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:locale" content="${lang === 'ru' ? 'ru_RU' : 'en_US'}">
+    <link rel="canonical" href="${SITE}${address}">
+${[...alternates, ['x-default', alternates[0][1]]].map(([one, to]) => `    <link rel="alternate" hreflang="${one}" href="${SITE}${to}">\n`).join('')}    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/icons/icon-180.png">
+    <link rel="manifest" href="/site.webmanifest">
+    <meta name="theme-color" content="#2f4a34">
+    <link rel="stylesheet" href="/styles.css">
+${styles.map((one) => `    <link rel="stylesheet" href="/${one}.css">\n`).join('')}${scripts.map((one) => `    <script type="module" src="/${one}.js"></script>\n`).join('')}  </head>
+`;
+  }
+
+  function footOf(address, elsewhere) {
+    return `    <footer class="base">
+      <div class="frame">
+        <a class="brand" href="${home}"><img src="/mark.svg" width="40" height="40" alt="">Frostwise</a>
+        <a href="${play(address)}" target="_blank" rel="noopener">Google Play</a>
+        <a href="mailto:support@frostwise.app">support@frostwise.app</a>
+        <a href="${home}">${t.home}</a>
+        <a href="${elsewhere}" hreflang="${other}" lang="${other}">${t.other}</a>
+      </div>
+    </footer>
+  </body>
+</html>
+`;
+  }
 
   function facts(crop) {
     const f = t.facts;
@@ -262,40 +318,10 @@ ${rows
       .map(({ key, when }) => t.lead[key](when, t.material[crop.id]))
       .concat(t.more[crop.id] ?? [])
       .join(' ');
-    const [head, about] = [escape(title), escape(lead)];
-    const alternates = ['en', 'ru'].map((one) => [one, addressOf(crop.id, one)]);
     const british = lang === 'en' && crop.name.british && crop.name.british !== name ? ` <span class="also">(${escape(crop.name.british.toLowerCase())})</span>` : '';
-    return `<!doctype html>
-<html lang="${lang}">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>${head} — Frostwise</title>
-    <meta name="description" content="${about}">
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="${SITE}${address}">
-    <meta property="og:title" content="${head} — Frostwise">
-    <meta property="og:description" content="${about}">
-    <meta property="og:image" content="${SITE}/og/${lang}.png">
-    <meta property="og:image:width" content="1200">
-    <meta property="og:image:height" content="630">
-    <meta property="og:locale" content="${lang === 'ru' ? 'ru_RU' : 'en_US'}">
-    <link rel="canonical" href="${SITE}${address}">
-${[...alternates, ['x-default', alternates[0][1]]].map(([one, to]) => `    <link rel="alternate" hreflang="${one}" href="${SITE}${to}">\n`).join('')}    <link rel="icon" href="/icon.svg" type="image/svg+xml">
-    <link rel="apple-touch-icon" href="/icons/icon-180.png">
-    <link rel="manifest" href="/site.webmanifest">
-    <meta name="theme-color" content="#2f4a34">
-    <link rel="stylesheet" href="/styles.css">
-    <link rel="stylesheet" href="/crop.css">
-    <link rel="stylesheet" href="/plant.css">
-  </head>
-  <body class="crop-page plant-page">
+    return `${headOf({ address, elsewhere, title, about: lead, styles: ['crop', 'plant'] })}  <body class="crop-page plant-page">
     <header class="top">
-      <nav class="menu frame">
-        <a class="brand" href="${home}"><img src="/mark.svg" width="40" height="40" alt="">Frostwise</a>
-        <a class="menu-lang" href="${elsewhere}" hreflang="${other}" lang="${other}">${t.other}</a>
-      </nav>
-      <div class="page-head">
+${menu(address, elsewhere)}      <div class="page-head">
         <div class="frame">
           <div class="say">
             <h1>${text(name)}${british}<small>${text(title.slice(name.length + 2))}</small></h1>
@@ -335,6 +361,7 @@ ${crop.watering ? `      <section id="watering">\n        <h2>${t.watering}</h2>
         <ul class="crop-links" role="list">${others(crop)
           .map((one) => `<li>${link(one)}</li>`)
           .join('')}</ul>
+        <p class="all-crops"><a href="${cropsIn(lang)}">${t.all}</a></p>
       </section>
       <section id="sources">
         <h2>${text(t.sources)}</h2>
@@ -342,43 +369,49 @@ ${crop.watering ? `      <section id="watering">\n        <h2>${t.watering}</h2>
         <p class="note">${t.engraving(pictures[crop.id])}</p>
       </section>
     </main>
-    <footer class="base">
-      <div class="frame">
-        <a class="brand" href="${home}"><img src="/mark.svg" width="40" height="40" alt="">Frostwise</a>
-        <a href="${play(address)}" target="_blank" rel="noopener">Google Play</a>
-        <a href="mailto:support@frostwise.app">support@frostwise.app</a>
-        <a href="${home}">${t.home}</a>
-        <a href="${elsewhere}" hreflang="${other}" lang="${other}">${t.other}</a>
-      </div>
-    </footer>
-  </body>
-</html>
-`;
+${footOf(address, elsewhere)}`;
   }
 
-  /** Every crop with a page, by name, for the page of the season. */
+  /** Every crop with a page as a seed packet, in its group. crops.js looks among them by name. */
   function allCrops() {
-    const list = crops.filter(({ id }) => hasPage(id)).sort((a, b) => nameOf(a).localeCompare(nameOf(b), lang));
-    return `      <section id="crops">
-        <h2>${t.all}</h2>
-        <ul class="crop-links" role="list">
-${list.map((one) => `          <li>${link(one)}</li>`).join('\n')}
+    const address = cropsIn(lang);
+    const elsewhere = cropsIn(other);
+    const { title, h1, lead, find, found, nothing, groups } = t.crops;
+    return `${headOf({ address, elsewhere, title, about: lead, styles: ['packs'], scripts: ['crops'] })}  <body class="crops-page">
+    <header class="top">
+${menu(address, elsewhere)}      <div class="frame">
+        <h1>${h1}</h1>
+        <p class="lead">${text(lead)} <a href="${baseIn(lang)}">${t.crops.print}</a></p>
+        <p class="find" hidden data-found="${escape(found)}" data-nothing="${escape(nothing)}"><label for="find">${find}</label><input id="find" type="search" autocomplete="off" maxlength="40"><span role="status"></span></p>
+        <nav class="groups" aria-label="${t.crops.jump}">${Object.keys(GROUPS).map((id) => `<a href="#${id}">${groups[id]}</a>`).join('')}</nav>
+      </div>
+    </header>
+    <main class="frame">
+${Object.entries(GROUPS)
+  .map(
+    ([id, ids]) => `      <section id="${id}">
+        <h2>${groups[id]}</h2>
+        <ul class="packs" role="list">
+${packets(Object.keys(ids), true)}
         </ul>
-      </section>
-`;
+      </section>`,
+  )
+  .join('\n')}
+    </main>
+${footOf(address, elsewhere)}`;
   }
 
-  /** The seed packets of the home page: what is done first with the crop, and when. */
-  function packets() {
-    return PACKETS.map((id, n) => {
+  /** Crops as seed packets: what is done first with each, and when. */
+  function packets(ids, isFound = false) {
+    return ids.map((id) => {
       const crop = cropOf[id];
       const { width, height } = middleOf(id);
       const [{ key, window }] = stepsOf(crop, t);
-      return `            <li class="tint-${n + 1}"><a href="${addressOf(id, lang)}"><span class="art"><img loading="lazy" src="/img/plants/middle/${id}.webp" width="${width}" height="${height}" alt=""></span><b>${escape(nameOf(crop))}</b><small>${text(t.packet(key, weeks(window.start), weeks(window.end)))}</small></a></li>`;
+      return `            <li class="tint-${tintOf[id]}"${isFound ? ` data-names="${escape([nameOf(crop), NAMES[lang][id]].join(' ').trim().toLowerCase())}"` : ''}><a href="${addressOf(id, lang)}"><span class="art"><img loading="lazy" src="/img/plants/middle/${id}.webp" width="${width}" height="${height}" alt=""></span><b>${escape(nameOf(crop))}</b><small>${text(t.packet(key, weeks(window.start), weeks(window.end), window.anchor, t.planted[id]) + (t.orPlanted[id] ?? ''))}</small></a></li>`;
     }).join('\n');
   }
 
-  return { packets: packets(), pages: made.map((crop) => [addressOf(crop.id, lang), page(crop)]), allCrops: allCrops() };
+  return { packets: packets(PACKETS), pages: [[cropsIn(lang), allCrops()], ...made.map((crop) => [addressOf(crop.id, lang), page(crop)])] };
 }
 
 const written = { en: pagesIn('en'), ru: pagesIn('ru') };
@@ -387,14 +420,6 @@ for (const [address, html] of pages) {
   const folder = new URL(address.slice(1), root);
   mkdirSync(folder, { recursive: true });
   writeFileSync(new URL('index.html', folder), html);
-}
-
-for (const [lang, { allCrops }] of Object.entries(written)) {
-  const file = new URL(`${baseIn(lang).slice(1)}index.html`, root);
-  const season = readFileSync(file, 'utf8').replace(/      <section id="crops">[\s\S]*?<\/section>\n/, '');
-  const app = '      <section id="app">';
-  if (!season.includes(app)) throw new Error(`No place for the crops in ${file.pathname}`);
-  writeFileSync(file, season.replace(app, () => allCrops + app));
 }
 
 for (const [lang, { packets }] of Object.entries(written)) {

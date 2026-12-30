@@ -2,6 +2,7 @@
 // app's own guides, and problem-pages/words.mjs, what the pages say around them.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 
+import { menu } from '../menu/menu.mjs';
 import { PINS } from './pins.mjs';
 import { SHOWN } from './shown.mjs';
 import { WORDS } from './words.mjs';
@@ -137,11 +138,7 @@ ${alternates.map(([name, to]) => `    <link rel="alternate" hreflang="${name}" h
   </head>
   <body class="crop-page problem-page${className}">
     <header class="top">
-      <nav class="menu frame">
-        <a class="brand" href="${home}"><img src="/mark.svg" width="40" height="40" alt="">Frostwise</a>
-        <a class="menu-lang" href="${elsewhere}" hreflang="${other}" lang="${other}">${t.other}</a>
-      </nav>
-      <div class="page-head">
+${menu(address, elsewhere)}      <div class="page-head">
         <div class="frame">
           <h1>${h1}</h1>
           <p class="lead">${lead}</p>

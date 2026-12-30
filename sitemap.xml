@@ -133,6 +133,12 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://frostwise.app/privacy/"/>
   </url>
   <url>
+    <loc>https://frostwise.app/crops/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frostwise.app/crops/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://frostwise.app/ru/crops/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://frostwise.app/crops/"/>
+  </url>
+  <url>
     <loc>https://frostwise.app/when-to-plant/hot-pepper/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://frostwise.app/when-to-plant/hot-pepper/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://frostwise.app/ru/when-to-plant/hot-pepper/"/>
@@ -401,6 +407,12 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://frostwise.app/when-to-plant/broad-bean/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://frostwise.app/ru/when-to-plant/broad-bean/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://frostwise.app/when-to-plant/broad-bean/"/>
+  </url>
+  <url>
+    <loc>https://frostwise.app/ru/crops/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://frostwise.app/crops/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://frostwise.app/ru/crops/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://frostwise.app/crops/"/>
   </url>
   <url>
     <loc>https://frostwise.app/ru/when-to-plant/hot-pepper/</loc>

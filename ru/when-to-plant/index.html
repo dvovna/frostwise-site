@@ -29,8 +29,11 @@
     <header class="top">
       <nav class="menu frame">
         <a class="brand" href="/ru/"><img src="/mark.svg" width="40" height="40" alt="">Frostwise</a>
+        <button class="menu-open" type="button" popovertarget="menu">Меню</button>
+        <div class="menu-links" id="menu" popover><a href="/ru/crops/" aria-current="true">Культуры</a><a href="/ru/problems/">Болезни и вредители</a><a href="/ru/tips/">Советы</a><a href="/ru/when-to-plant/v/">Города</a><a href="/ru/last-frost/">Заморозки</a><a href="/ru/#plan">Приложение</a></div>
         <a class="menu-lang" href="/when-to-plant/" hreflang="en" lang="en">English</a>
       </nav>
+      <nav class="way frame" aria-label="Вы здесь"><a href="/ru/">Главная</a><a href="/ru/crops/">Культуры</a></nav>
       <div class="page-head">
         <div class="frame">
           <div class="say">
@@ -172,6 +175,7 @@
           </div>
           <p class="keys"><span class="key sow">Рассада</span><span class="key plant">В грунте</span><span class="key ripe">Первый урожай</span></p>
         </div>
+        <p class="all-crops"><a href="/ru/crops/">Все 51&nbsp;культура по&nbsp;отдельности</a></p>
       </section>
 
       <section id="garlic">
@@ -192,62 +196,6 @@
         <p class="more"><a href="/ru/when-to-plant/garlic/">Подробнее о чесноке</a></p>
       </section>
 
-      <section id="crops">
-        <h2>Все культуры по отдельности</h2>
-        <ul class="crop-links" role="list">
-          <li><a href="/ru/when-to-plant/watermelon/"><img class="thumb" src="/img/plants/small/watermelon.webp" width="132" height="132" alt="" loading="lazy">Арбуз</a></li>
-          <li><a href="/ru/when-to-plant/basil/"><img class="thumb" src="/img/plants/small/basil.webp" width="132" height="132" alt="" loading="lazy">Базилик</a></li>
-          <li><a href="/ru/when-to-plant/eggplant/"><img class="thumb" src="/img/plants/small/eggplant.webp" width="132" height="132" alt="" loading="lazy">Баклажан</a></li>
-          <li><a href="/ru/when-to-plant/okra/"><img class="thumb" src="/img/plants/small/okra.webp" width="132" height="132" alt="" loading="lazy">Бамия</a></li>
-          <li><a href="/ru/when-to-plant/sweet-potato/"><img class="thumb" src="/img/plants/small/sweet-potato.webp" width="132" height="132" alt="" loading="lazy">Батат</a></li>
-          <li><a href="/ru/when-to-plant/broad-bean/"><img class="thumb" src="/img/plants/small/broad-bean.webp" width="132" height="132" alt="" loading="lazy">Бобы</a></li>
-          <li><a href="/ru/when-to-plant/broccoli/"><img class="thumb" src="/img/plants/small/broccoli.webp" width="132" height="132" alt="" loading="lazy">Брокколи</a></li>
-          <li><a href="/ru/when-to-plant/rutabaga/"><img class="thumb" src="/img/plants/small/rutabaga.webp" width="132" height="132" alt="" loading="lazy">Брюква</a></li>
-          <li><a href="/ru/when-to-plant/pea/"><img class="thumb" src="/img/plants/small/pea.webp" width="132" height="132" alt="" loading="lazy">Горох</a></li>
-          <li><a href="/ru/when-to-plant/daikon/"><img class="thumb" src="/img/plants/small/daikon.webp" width="132" height="132" alt="" loading="lazy">Дайкон</a></li>
-          <li><a href="/ru/when-to-plant/melon/"><img class="thumb" src="/img/plants/small/melon.webp" width="132" height="132" alt="" loading="lazy">Дыня</a></li>
-          <li><a href="/ru/when-to-plant/zucchini/"><img class="thumb" src="/img/plants/small/zucchini.webp" width="132" height="132" alt="" loading="lazy">Кабачок</a></li>
-          <li><a href="/ru/when-to-plant/cabbage/"><img class="thumb" src="/img/plants/small/cabbage.webp" width="132" height="132" alt="" loading="lazy">Капуста белокочанная</a></li>
-          <li><a href="/ru/when-to-plant/brussels-sprouts/"><img class="thumb" src="/img/plants/small/brussels-sprouts.webp" width="132" height="132" alt="" loading="lazy">Капуста брюссельская</a></li>
-          <li><a href="/ru/when-to-plant/kale/"><img class="thumb" src="/img/plants/small/kale.webp" width="132" height="132" alt="" loading="lazy">Капуста кале</a></li>
-          <li><a href="/ru/when-to-plant/napa-cabbage/"><img class="thumb" src="/img/plants/small/napa-cabbage.webp" width="132" height="132" alt="" loading="lazy">Капуста пекинская</a></li>
-          <li><a href="/ru/when-to-plant/potatoes/"><img class="thumb" src="/img/plants/small/potato.webp" width="132" height="132" alt="" loading="lazy">Картофель</a></li>
-          <li><a href="/ru/when-to-plant/coriander/"><img class="thumb" src="/img/plants/small/coriander.webp" width="132" height="132" alt="" loading="lazy">Кинза</a></li>
-          <li><a href="/ru/when-to-plant/kohlrabi/"><img class="thumb" src="/img/plants/small/kohlrabi.webp" width="132" height="132" alt="" loading="lazy">Кольраби</a></li>
-          <li><a href="/ru/when-to-plant/sweet-corn/"><img class="thumb" src="/img/plants/small/sweet-corn.webp" width="132" height="132" alt="" loading="lazy">Кукуруза сахарная</a></li>
-          <li><a href="/ru/when-to-plant/green-onion/"><img class="thumb" src="/img/plants/small/green-onion.webp" width="132" height="132" alt="" loading="lazy">Лук на перо</a></li>
-          <li><a href="/ru/when-to-plant/onion/"><img class="thumb" src="/img/plants/small/onion.webp" width="132" height="132" alt="" loading="lazy">Лук репчатый</a></li>
-          <li><a href="/ru/when-to-plant/leek/"><img class="thumb" src="/img/plants/small/leek.webp" width="132" height="132" alt="" loading="lazy">Лук-порей</a></li>
-          <li><a href="/ru/when-to-plant/shallot/"><img class="thumb" src="/img/plants/small/shallot.webp" width="132" height="132" alt="" loading="lazy">Лук-шалот</a></li>
-          <li><a href="/ru/when-to-plant/chard/"><img class="thumb" src="/img/plants/small/chard.webp" width="132" height="132" alt="" loading="lazy">Мангольд</a></li>
-          <li><a href="/ru/when-to-plant/carrots/"><img class="thumb" src="/img/plants/small/carrot.webp" width="132" height="132" alt="" loading="lazy">Морковь</a></li>
-          <li><a href="/ru/when-to-plant/cucumbers/"><img class="thumb" src="/img/plants/small/cucumber.webp" width="132" height="132" alt="" loading="lazy">Огурец</a></li>
-          <li><a href="/ru/when-to-plant/hot-pepper/"><img class="thumb" src="/img/plants/small/hot-pepper.webp" width="132" height="132" alt="" loading="lazy">Острый перец</a></li>
-          <li><a href="/ru/when-to-plant/pak-choi/"><img class="thumb" src="/img/plants/small/pak-choi.webp" width="132" height="132" alt="" loading="lazy">Пак-чой</a></li>
-          <li><a href="/ru/when-to-plant/parsnip/"><img class="thumb" src="/img/plants/small/parsnip.webp" width="132" height="132" alt="" loading="lazy">Пастернак</a></li>
-          <li><a href="/ru/when-to-plant/patty-pan/"><img class="thumb" src="/img/plants/small/patty-pan.webp" width="132" height="132" alt="" loading="lazy">Патиссон</a></li>
-          <li><a href="/ru/when-to-plant/parsley/"><img class="thumb" src="/img/plants/small/parsley.webp" width="132" height="132" alt="" loading="lazy">Петрушка</a></li>
-          <li><a href="/ru/when-to-plant/radish/"><img class="thumb" src="/img/plants/small/radish.webp" width="132" height="132" alt="" loading="lazy">Редис</a></li>
-          <li><a href="/ru/when-to-plant/turnip/"><img class="thumb" src="/img/plants/small/turnip.webp" width="132" height="132" alt="" loading="lazy">Репа</a></li>
-          <li><a href="/ru/when-to-plant/arugula/"><img class="thumb" src="/img/plants/small/arugula.webp" width="132" height="132" alt="" loading="lazy">Руккола</a></li>
-          <li><a href="/ru/when-to-plant/lettuce/"><img class="thumb" src="/img/plants/small/lettuce.webp" width="132" height="132" alt="" loading="lazy">Салат</a></li>
-          <li><a href="/ru/when-to-plant/beetroot/"><img class="thumb" src="/img/plants/small/beetroot.webp" width="132" height="132" alt="" loading="lazy">Свёкла</a></li>
-          <li><a href="/ru/when-to-plant/celery/"><img class="thumb" src="/img/plants/small/celery.webp" width="132" height="132" alt="" loading="lazy">Сельдерей</a></li>
-          <li><a href="/ru/when-to-plant/celeriac/"><img class="thumb" src="/img/plants/small/celeriac.webp" width="132" height="132" alt="" loading="lazy">Сельдерей корневой</a></li>
-          <li><a href="/ru/when-to-plant/peppers/"><img class="thumb" src="/img/plants/small/sweet-pepper.webp" width="132" height="132" alt="" loading="lazy">Сладкий перец</a></li>
-          <li><a href="/ru/when-to-plant/tomatoes/"><img class="thumb" src="/img/plants/small/tomato.webp" width="132" height="132" alt="" loading="lazy">Томат</a></li>
-          <li><a href="/ru/when-to-plant/jerusalem-artichoke/"><img class="thumb" src="/img/plants/small/jerusalem-artichoke.webp" width="132" height="132" alt="" loading="lazy">Топинамбур</a></li>
-          <li><a href="/ru/when-to-plant/pumpkin/"><img class="thumb" src="/img/plants/small/pumpkin.webp" width="132" height="132" alt="" loading="lazy">Тыква</a></li>
-          <li><a href="/ru/when-to-plant/dill/"><img class="thumb" src="/img/plants/small/dill.webp" width="132" height="132" alt="" loading="lazy">Укроп</a></li>
-          <li><a href="/ru/when-to-plant/pole-bean/"><img class="thumb" src="/img/plants/small/pole-bean.webp" width="132" height="132" alt="" loading="lazy">Фасоль вьющаяся</a></li>
-          <li><a href="/ru/when-to-plant/bush-bean/"><img class="thumb" src="/img/plants/small/bush-bean.webp" width="132" height="132" alt="" loading="lazy">Фасоль кустовая</a></li>
-          <li><a href="/ru/when-to-plant/runner-bean/"><img class="thumb" src="/img/plants/small/runner-bean.webp" width="132" height="132" alt="" loading="lazy">Фасоль огненная</a></li>
-          <li><a href="/ru/when-to-plant/horseradish/"><img class="thumb" src="/img/plants/small/horseradish.webp" width="132" height="132" alt="" loading="lazy">Хрен</a></li>
-          <li><a href="/ru/when-to-plant/cauliflower/"><img class="thumb" src="/img/plants/small/cauliflower.webp" width="132" height="132" alt="" loading="lazy">Цветная капуста</a></li>
-          <li><a href="/ru/when-to-plant/garlic/"><img class="thumb" src="/img/plants/small/garlic.webp" width="132" height="132" alt="" loading="lazy">Чеснок</a></li>
-          <li><a href="/ru/when-to-plant/spinach/"><img class="thumb" src="/img/plants/small/spinach.webp" width="132" height="132" alt="" loading="lazy">Шпинат</a></li>
-        </ul>
-      </section>
       <section id="app">
         <h2>Ваши сроки приложение посчитает само</h2>
         <p>Frostwise находит даты заморозков по многолетней погоде там, где ваш огород, и собирает в один календарь дни посева и высадки всего, что вы растите. Приложение бесплатное, скачать его можно в Google Play.</p>
