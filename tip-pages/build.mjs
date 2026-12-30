@@ -52,7 +52,8 @@ function pagesIn(lang) {
 ${[...alternates, ['x-default', `${baseIn('en')}${id}`]].map(([one, to]) => `    <link rel="alternate" hreflang="${one}" href="${SITE}${to}">\n`).join('')}    <link rel="icon" href="/icon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/icons/icon-180.png">
     <link rel="manifest" href="/site.webmanifest">
-    <meta name="theme-color" content="#f7ead2">
+    <meta name="theme-color" content="#bfdceb">
+    <script src="/sky.js"></script>
     <link rel="stylesheet" href="/styles.css">
     <link rel="stylesheet" href="/tip.css">
   </head>

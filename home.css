@@ -18,12 +18,18 @@
   gap: 24px clamp(40px, 8vw, 120px);
 }
 
-/* The cover: the app on a phone standing in a bed among old engravings of what grows in a garden. */
-.cover {
+/* The cover: the app on a phone among old engravings of what grows in a garden. The plants stand on its
+   lower edge, and the phone reaches over it by --below. */
+.home-page {
+  --below: 44px;
+}
+
+header.cover {
+  --foot: 200px;
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
-  overflow: clip;
-  background: radial-gradient(ellipse at 50% 46%, #fffaf0 0, #fffaf0 22%, #f7ead2 74%);
-  color: var(--forest);
+  position: relative;
+  z-index: 1;
+  overflow-x: clip;
 }
 
 .cover :focus-visible {
@@ -45,7 +51,7 @@
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  height: 236px;
+  height: 200px;
   margin-top: 24px;
 }
 
@@ -54,7 +60,6 @@
   flex: 1 1 0;
   align-items: flex-end;
   justify-content: flex-end;
-  gap: 4px;
   min-width: 0;
 }
 
@@ -62,11 +67,58 @@
   justify-content: flex-start;
 }
 
+/* Each plant leads to its page. These links stay out of the keyboard's way, since at the edges some
+   plants stand partly or wholly outside the window: every one of the pages is on the page of all crops too.
+   The space between plants is part of the links, so that moving along the bed never leaves them. */
+.side a {
+  position: relative;
+  flex: none;
+  padding-inline: 2px;
+}
+
 /* --h is a plant's height beside its neighbours. */
 .side img {
-  flex: none;
+  display: block;
   width: auto;
   height: calc(var(--h) * 0.5px);
+  transform-origin: bottom;
+}
+
+.side span {
+  position: absolute;
+  bottom: calc(100% + 14px);
+  left: 50%;
+  z-index: 1;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: var(--forest);
+  color: var(--forest-text);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.4;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  translate: -50%;
+}
+
+/* The name of a plant cut by the edge of the window moves in, to be read whole. */
+@supports (anchor-scope: --plant) and (justify-self: anchor-center) {
+  .side a {
+    position: static;
+    anchor-scope: --plant;
+  }
+
+  .side img {
+    anchor-name: --plant;
+  }
+
+  .side span {
+    position-anchor: --plant;
+    inset: auto 8px calc(anchor(top) + 14px);
+    justify-self: anchor-center;
+    translate: none;
+  }
 }
 
 .side :is(.middle, .wide) {
@@ -74,11 +126,103 @@
 }
 
 .cover-phone {
+  position: relative;
   flex: none;
-  align-self: stretch;
-  width: 132px;
-  margin-inline: 4px;
+  width: 136px;
+  margin: 0 4px calc(-1 * var(--below));
+}
+
+/* The hours of the day over the phone's screen, inside its body (day.js). */
+.hours {
+  --body: 5px;
+  position: absolute;
+  /* A hair over the body, or the day would shine through at the edge. */
+  inset: calc(var(--body) - 0.5px);
   overflow: hidden;
+  border-radius: calc(22px - var(--body));
+  container-type: inline-size;
+  animation: come 1.2s backwards;
+}
+
+/* Another garden's picture by day lies over the first one's. */
+.hours .day {
+  opacity: 1;
+}
+
+/* Which garden the phone shows, on the page under it (day.js). */
+.gardens {
+  position: absolute;
+  top: calc(100% + var(--below) + 18px);
+  right: 0;
+  left: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 8px;
+}
+
+.gardens[hidden] {
+  display: none;
+}
+
+.gardens span {
+  width: 100%;
+  color: var(--ink);
+  font-weight: 700;
+  text-align: center;
+}
+
+.gardens button {
+  min-height: var(--target);
+  padding: 0 20px;
+  border: 1.5px solid #b9ab88;
+  border-radius: 24px;
+  background: #fffdf6;
+  color: var(--forest);
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.gardens button[aria-pressed='true'] {
+  border-color: var(--forest);
+  background: var(--forest);
+  color: var(--forest-text);
+}
+
+.gardens button:focus-visible {
+  outline-color: var(--forest);
+}
+
+.cover:has(.gardens:not([hidden])) ~ main > section:first-child {
+  padding-top: calc(var(--below) + 118px + clamp(40px, 5vw, 64px));
+}
+
+/* Over the whole screen, with nothing to see but its focus. */
+.day-still {
+  position: absolute;
+  inset: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 22px;
+  background: none;
+  cursor: pointer;
+}
+
+.day-still[hidden] {
+  display: none;
+}
+
+.hours img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+}
+
+.home-page main > section:first-child {
+  padding-top: calc(var(--below) + clamp(48px, 6vw, 84px));
 }
 
 .home-page .cover-phone .phone {
@@ -86,16 +230,24 @@
   width: 100%;
   border-width: 5px;
   border-radius: 22px;
-  box-shadow: none;
+  box-shadow: 0 18px 28px -10px rgb(20 28 20 / 0.32);
 }
 
 @media (min-width: 700px) {
-  .plot {
-    height: clamp(300px, 26vw, 400px);
+  .home-page {
+    --below: 80px;
   }
 
-  .side {
-    gap: 10px;
+  header.cover {
+    --foot: clamp(260px, 26vw, 400px);
+  }
+
+  .plot {
+    height: clamp(260px, 26vw, 400px);
+  }
+
+  .side a {
+    padding-inline: 5px;
   }
 
   .side img {
@@ -107,13 +259,18 @@
   }
 
   .cover-phone {
-    width: clamp(170px, 17vw, 250px);
+    width: clamp(172px, 17.5vw, 256px);
     margin-inline: clamp(4px, 1vw, 14px);
   }
 
   .home-page .cover-phone .phone {
     border-width: 8px;
     border-radius: 32px;
+  }
+
+  .hours {
+    --body: 8px;
+    border-radius: calc(32px - var(--body));
   }
 }
 
@@ -317,7 +474,7 @@
   gap: 6px 20px;
   margin: 0;
   padding: 0;
-  color: var(--ink-soft);
+  color: var(--ink);
   font-size: 16px;
   font-weight: 700;
   list-style: none;
@@ -351,7 +508,14 @@
 }
 
 .home-page h1 .line-summer {
-  color: #a4532c;
+  color: #96451f;
+  transition: color 1.5s;
+}
+
+@media screen {
+  .dark .cover .line-summer {
+    color: #f2d9a0;
+  }
 }
 
 .home-page .chip {
@@ -503,7 +667,8 @@
   visibility: hidden;
 }
 
-.year-toggle {
+.year-toggle,
+.clip-toggle {
   display: grid;
   place-items: center;
   width: var(--target);
@@ -518,16 +683,20 @@
   transition: transform 0.14s var(--ease-out);
 }
 
-.year-toggle:active {
+.year-toggle:active,
+.clip-toggle:active {
   transform: scale(0.94);
 }
 
 .year-toggle svg:last-child,
-.year-paused .year-toggle svg:first-child {
+.year-paused .year-toggle svg:first-child,
+.clip-toggle svg:last-child,
+.clip-paused .clip-toggle svg:first-child {
   display: none;
 }
 
-.year-paused .year-toggle svg:last-child {
+.year-paused .year-toggle svg:last-child,
+.clip-paused .clip-toggle svg:last-child {
   display: block;
 }
 
@@ -1255,6 +1424,21 @@
     background: #e2e6d3;
   }
 
+  .plot:has(.side a:hover) .side a:not(:hover) img {
+    filter: grayscale(0.7);
+    opacity: 0.5;
+  }
+
+  .side a:hover img {
+    position: relative;
+    z-index: 1;
+    transform: scale(1.06);
+  }
+
+  .side a:hover span {
+    opacity: 1;
+  }
+
   .cover .chip:hover {
     background: #9a3a23;
     transform: translateY(-2px);
@@ -1264,7 +1448,12 @@
     transform: scale(0.97);
   }
 
-  .year-toggle:hover {
+  .film-open:hover {
+    background: #fff;
+  }
+
+  .year-toggle:hover,
+  .clip-toggle:hover {
     background: #fff;
   }
 }
@@ -1315,6 +1504,17 @@
     transition:
       left 0.6s cubic-bezier(0.77, 0, 0.175, 1),
       width 0.6s cubic-bezier(0.77, 0, 0.175, 1);
+  }
+
+  .side img {
+    transition:
+      transform 0.25s var(--ease-out),
+      filter 0.25s,
+      opacity 0.25s;
+  }
+
+  .side span {
+    transition: opacity 0.15s;
   }
 
   /* The words are there from the first paint and only move: a slow page must not show an empty cover. */
@@ -1572,4 +1772,197 @@
     align-items: end;
     line-height: 1.3;
   }
+}
+
+/* The film about the app, over the screens it shows. Its link plays the file itself where there is no script. */
+.film-open {
+  grid-column: 1 / -1;
+  justify-self: center;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  max-width: 100%;
+  padding: 10px 28px 10px 10px;
+  border-radius: 28px;
+  background: var(--paper);
+  box-shadow:
+    0 0 0 1px var(--hairline),
+    0 14px 28px -14px rgb(20 28 20 / 0.3);
+  color: var(--forest);
+  font-size: clamp(18px, 1.6vw, 21px);
+  font-weight: 700;
+  line-height: 1.3;
+  text-decoration: none;
+}
+
+.film-open img {
+  flex: none;
+  width: 116px;
+  height: 84px;
+  border-radius: 20px;
+  background: #d5e3ea;
+  object-fit: cover;
+}
+
+.film-open i {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-left: -48px;
+  border: 3px solid var(--paper);
+  border-radius: 50%;
+  background: var(--brick);
+  color: #fff;
+}
+
+.film {
+  width: fit-content;
+  max-width: 94vw;
+  max-height: 94vh;
+  max-height: 94dvh;
+  padding: 0;
+  overflow: visible;
+  border: 0;
+  border-radius: 24px;
+  background: #1b221d;
+}
+
+.film::backdrop {
+  background: rgb(20 28 20 / 0.72);
+}
+
+.film video {
+  display: block;
+  width: min(720px, 94vw, 49.5vh);
+  width: min(720px, 94vw, 49.5dvh);
+  height: auto;
+  border-radius: 24px;
+}
+
+.film-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: var(--target);
+  height: var(--target);
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--paper);
+  color: var(--forest);
+  cursor: pointer;
+}
+
+@media (max-width: 359px) {
+  .film-open {
+    gap: 10px;
+    padding-right: 14px;
+  }
+
+  .film-open img {
+    width: 84px;
+    height: 68px;
+  }
+}
+
+.clip-toggle {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  z-index: 1;
+}
+
+.clip-toggle[hidden] {
+  display: none;
+}
+
+@keyframes come {
+  from {
+    opacity: 0;
+  }
+}
+
+/* The bird is at home while it is dark. */
+@keyframes awake {
+  0%,
+  55% {
+    opacity: 1;
+  }
+
+  57%,
+  95% {
+    opacity: 0;
+  }
+
+  97%,
+  100% {
+    opacity: 1;
+  }
+}
+
+/* Across the screen from right to left in the first four of forty seconds. */
+@keyframes flight {
+  0% {
+    transform: translate(102cqw, 34cqw);
+  }
+
+  2.5% {
+    transform: translate(72cqw, 27cqw);
+  }
+
+  5% {
+    transform: translate(44cqw, 31cqw);
+  }
+
+  7.5% {
+    transform: translate(16cqw, 24cqw);
+  }
+
+  10%,
+  100% {
+    transform: translate(-14cqw, 14cqw);
+  }
+}
+
+@keyframes flap {
+  to {
+    background-position-x: 120%;
+  }
+}
+
+/* The hours are those of the sky over the page (styles.css). */
+.hours .dusk {
+  animation: dusk 600s linear var(--hour) infinite both;
+}
+
+.hours .night {
+  animation: night 600s linear var(--hour) infinite both;
+}
+
+.crow {
+  position: absolute;
+  inset: 0;
+  animation: awake 600s linear var(--hour) infinite both;
+}
+
+/* Six places of its wings side by side in the picture. */
+.crow i {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 11cqw;
+  aspect-ratio: 80 / 115;
+  background: url('img/crow.webp') 0 0 / 600% 100%;
+  animation:
+    flight 40s linear var(--hour) infinite both,
+    flap 0.42s steps(6) infinite;
+}
+
+.stopped .hours * {
+  animation-play-state: paused;
 }

@@ -130,21 +130,25 @@ test('nothing is loaded from another host', () => {
   }
 });
 
-// The home pages run two scripts of the site's own, each with the arithmetic it imports: one plays
-// the year at their top, the other is the place field. No other page runs any. None names another
-// host; the year asks for nothing but its pictures, and the field for the two addresses its page
-// gives it: the frost table and the place search of the app's server. The pages of all crops run one more,
+// Every page runs sky.js, which lets the day pass over it. The home pages run four more of the site's own, two of them with the arithmetic they import: one
+// plays the year, one is the place field, one plays the app's screens and its film, and one lets the day pass on
+// the cover's phone. None keeps anything in the browser, as the privacy policy says. None names another host; the year asks for nothing but its pictures, the screens for the recordings
+// their page names, and the field for the two addresses its page gives it: the frost table and the place
+// search of the app's server. The pages of all crops run one more,
 // which looks for a name among the packets and asks for nothing.
-const scripts = ['home.js', 'year.js', 'dates.js', 'frost.js', 'crops.js'];
-const tags = ['<script type="module" src="/home.js">', '<script type="module" src="/dates.js">'];
+const scripts = ['sky.js', 'home.js', 'year.js', 'dates.js', 'frost.js', 'clips.js', 'day.js', 'crops.js'];
+const sky = '<script src="/sky.js">';
+const tags = ['<script type="module" src="/home.js">', '<script type="module" src="/dates.js">', '<script type="module" src="/clips.js">', '<script type="module" src="/day.js">'];
 
-test('only the home pages and the pages of all crops run a script, and it is the site\'s own', () => {
+test('each page runs the scripts it should, and they are the site\'s own', () => {
   for (const page of [...all, notFound]) {
-    assert.deepEqual(readPage(page).match(/<script[^>]*>/g) ?? [], pages.includes(page) ? tags : cropsPages.includes(page) ? ['<script type="module" src="/crops.js">'] : [], page);
+    assert.deepEqual(readPage(page).match(/<script[^>]*>/g) ?? [], [sky, ...(pages.includes(page) ? tags : cropsPages.includes(page) ? ['<script type="module" src="/crops.js">'] : [])], page);
+    // Before the styles, or a page opened at night would flash by day.
+    assert.ok(readPage(page).indexOf(sky) < readPage(page).indexOf('<link rel="stylesheet"'), page);
   }
   const addresses = scripts.flatMap((file) => {
     const script = readPage(file);
-    assert.doesNotMatch(script, /XMLHttpRequest|sendBeacon|WebSocket|EventSource|\bimport\(/, file);
+    assert.doesNotMatch(script, /XMLHttpRequest|sendBeacon|WebSocket|EventSource|\bimport\(|localStorage|sessionStorage|indexedDB|cookie/, file);
     assert.deepEqual(
       [...script.matchAll(/\bfetch\(([^,)]+)/g)].map((m) => m[1]),
       file === 'dates.js' ? ['say.table', 'say.api'] : [],
@@ -154,7 +158,7 @@ test('only the home pages and the pages of all crops run a script, and it is the
     assert.doesNotMatch(script, /['"`](?:[a-z]+:)?\/\//i, file);
     return [...script.matchAll(/\.(?:src|href)\s*=\s*([^;]+);|\bfrom\s+('[^']+')/g)].map((m) => m[1] ?? m[2]);
   });
-  assert.deepEqual(addresses, ["'./year.js'", "`/img/year/${String(week).padStart(2, '0')}.webp`", "'./frost.js'"]);
+  assert.deepEqual(addresses, ["'./year.js'", "`/img/year/${String(week).padStart(2, '0')}.webp`", "'./frost.js'", 'picture.dataset.clip', 'noon.src.replace(/[a-z-]+(?=\\.webp$)/, chosen.dataset.garden + time)']);
   for (const page of pages) {
     const field = fieldOf(page);
     assert.match(field, / data-api="https:\/\/api\.frostwise\.app\/v1\/places" data-table="\/data\/frost\.json"/, page);
@@ -612,8 +616,73 @@ test('both pages show the same screens, each in its own language, with a descrip
       },
     );
   const en = shots('index.html', 'en');
-  assert.deepEqual(en, ['today', 'plan', 'planting']);
+  assert.deepEqual(en, ['day', 'plan', 'planting']);
   assert.deepEqual(shots('ru/index.html', 'ru'), en);
+});
+
+test('the sky has the same hours in its script and in the styles', () => {
+  const [script, styles, home] = ['sky.js', 'styles.css', 'home.css'].map(readPage);
+  const day = Number(script.match(/const DAY = (\d+);/)[1]);
+  for (const css of [styles, home]) {
+    const days = [...css.matchAll(/animation: (?:dusk|night|awake) (\d+)s linear var\(--hour/g)].map(([, seconds]) => Number(seconds));
+    assert.ok(days.length >= 2);
+    assert.deepEqual([...new Set(days)], [day]);
+  }
+  // The words turn light where the night's opacity crosses DARK.
+  const dark = Number(script.match(/const DARK = ([\d.]+);/)[1]);
+  const steps = [...styles.split('@keyframes night {')[1].split('\n}\n')[0].matchAll(/((?:[\d.]+%,?\s*)+){\s*opacity: ([\d.]+)/g)]
+    .flatMap(([, at, opacity]) => at.match(/[\d.]+/g).map((share) => [Number(share) / 100, Number(opacity)]));
+  const crossings = steps.slice(1).flatMap(([to, high], i) => {
+    const [from, low] = steps[i];
+    return low < dark !== high < dark ? [from + ((dark - low) / (high - low)) * (to - from)] : [];
+  });
+  const said = script.match(/const NIGHT = \[([\d., ]+)\];/)[1].split(', ').map(Number);
+  assert.equal(crossings.length, 2);
+  crossings.forEach((share, i) => assert.ok(Math.abs(share - said[i]) < 0.001, `${share} ${said[i]}`));
+});
+
+test('the cover has its phone with three gardens by day, at dusk and at night, in the language of the page', () => {
+  for (const [page, lang] of [['index.html', 'en'], ['ru/index.html', 'ru']]) {
+    const gardens = [...readPage(page).matchAll(/<button type="button" aria-pressed="(true|false)" data-garden="([a-z-]*)"(?: data-alt="([^"]{40,})")?>/g)];
+    // The first is the one on the page, with its description there.
+    assert.deepEqual(gardens.map(([, pressed, , alt]) => [pressed, alt !== undefined]), [['true', false], ['false', true], ['false', true]], page);
+    for (const [, , garden] of gardens) {
+      for (const time of ['day', 'dusk', 'night']) assert.deepEqual(imageSize(`img/${lang}/${garden}${time}.webp`), [540, 960], `${lang} ${garden}${time}`);
+    }
+  }
+  assert.ok(existsSync(new URL('img/crow.webp', root)));
+});
+
+test('each screen that moves has its recording and a button, and the film is there in the language of the page', () => {
+  for (const [page, lang] of [['index.html', 'en'], ['ru/index.html', 'ru']]) {
+    const html = readPage(page);
+    const moving = [...html.matchAll(/src="\/img\/(\w+)\/(\w+)\.webp" data-clip="([^"]+)" width="(\d+)" height="(\d+)"/g)];
+    assert.deepEqual(moving.map(([, , name]) => name), ['plan', 'planting'], page);
+    for (const [, folder, name, clip, width, height] of moving) {
+      assert.equal(folder, lang, page);
+      assert.equal(clip, `/video/${lang}/${name}.mp4`, page);
+      assert.ok(existsSync(new URL(clip.slice(1), root)), clip);
+      assert.deepEqual(imageSize(`img/${lang}/${name}.webp`), [Number(width), Number(height)], `${page} ${name}`);
+    }
+    assert.equal(html.match(/<button class="clip-toggle" type="button" hidden aria-label="[^"]+" data-pause="[^"]+" data-play="[^"]+">/g).length, moving.length, page);
+    const film = `/video/${lang}/frostwise.mp4`;
+    assert.ok(html.includes(`<a class="film-open" href="${film}">`), page);
+    assert.match(html, new RegExp(`<video src="${film}"[^>]* controls [^>]*preload="none" aria-label="[^"]{40,}">`), page);
+    assert.ok(existsSync(new URL(film.slice(1), root)), film);
+  }
+});
+
+test('every plant of the cover leads to its own page, in the language of the page', () => {
+  for (const [page, lang] of [['index.html', ''], ['ru/index.html', '/ru']]) {
+    const plot = readPage(page).split('<div class="plot">')[1].split('</header>')[0];
+    const plants = [...plot.matchAll(/<a[^>]* href="([^"]+)" tabindex="-1"><img[^>]* src="\/img\/plants\/middle\/([a-z-]+)\.webp"[^>]*><span>([^<]+)<\/span><\/a>/g)];
+    assert.equal(plants.length, 14, page);
+    for (const [, href, plant] of plants) {
+      assert.ok(href.startsWith(`${lang}/when-to-plant/`), `${page} ${plant}`);
+      const target = readPage(`${href.slice(1)}index.html`);
+      assert.match(target, new RegExp(`/img/plants/(?:middle/|small/)?${plant}\\.webp`), `${page} ${plant}`);
+    }
+  }
 });
 
 test('the domain file names frostwise.app', () => {
