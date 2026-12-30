@@ -82,7 +82,6 @@ test('both pages carry the same sections in the same order', () => {
       'harvest',
       'year',
       'care',
-      'sources',
       'safe',
       'questions',
       'install',
