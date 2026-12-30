@@ -24,13 +24,12 @@
   --below: 44px;
 }
 
-.cover {
+header.cover {
+  --foot: 200px;
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   position: relative;
   z-index: 1;
   overflow-x: clip;
-  background: radial-gradient(ellipse at 50% 46%, #fffaf0 0, #fffaf0 22%, #f7ead2 74%);
-  color: var(--forest);
 }
 
 .cover :focus-visible {
@@ -183,6 +182,10 @@
 @media (min-width: 700px) {
   .home-page {
     --below: 80px;
+  }
+
+  header.cover {
+    --foot: clamp(260px, 26vw, 400px);
   }
 
   .plot {
@@ -451,7 +454,14 @@
 }
 
 .home-page h1 .line-summer {
-  color: #a4532c;
+  color: #96451f;
+  transition: color 1.5s;
+}
+
+@media screen {
+  .dark .cover .line-summer {
+    color: #f2d9a0;
+  }
 }
 
 .home-page .chip {
@@ -1823,74 +1833,43 @@
   }
 }
 
-/* A day of two minutes on the cover's phone: dusk comes by the 50th second, night by the 68th,
-   and it is day again by the last. day.js puts it there only where motion is welcome. */
-@keyframes dusk {
-  0%,
-  34% {
-    opacity: 0;
-  }
-
-  42%,
-  92% {
-    opacity: 1;
-  }
-}
-
-@keyframes night {
-  0%,
-  48% {
-    opacity: 0;
-  }
-
-  57%,
-  86% {
-    opacity: 1;
-  }
-
-  92%,
-  100% {
-    opacity: 0;
-  }
-}
-
 /* The bird is at home while it is dark. */
 @keyframes awake {
   0%,
-  46% {
+  55% {
     opacity: 1;
   }
 
-  48%,
-  92% {
+  57%,
+  95% {
     opacity: 0;
   }
 
-  94%,
+  97%,
   100% {
     opacity: 1;
   }
 }
 
-/* Across the screen from right to left in the first four of ten seconds. */
+/* Across the screen from right to left in the first four of forty seconds. */
 @keyframes flight {
   0% {
     transform: translate(102cqw, 34cqw);
   }
 
-  10% {
+  2.5% {
     transform: translate(72cqw, 27cqw);
   }
 
-  20% {
+  5% {
     transform: translate(44cqw, 31cqw);
   }
 
-  30% {
+  7.5% {
     transform: translate(16cqw, 24cqw);
   }
 
-  40%,
+  10%,
   100% {
     transform: translate(-14cqw, 14cqw);
   }
@@ -1902,18 +1881,19 @@
   }
 }
 
+/* The hours are those of the sky over the page (styles.css). */
 .hours .dusk {
-  animation: dusk 120s linear var(--begins) infinite both;
+  animation: dusk 600s linear var(--hour) infinite both;
 }
 
 .hours .night {
-  animation: night 120s linear var(--begins) infinite both;
+  animation: night 600s linear var(--hour) infinite both;
 }
 
 .crow {
   position: absolute;
   inset: 0;
-  animation: awake 120s linear var(--begins) infinite both;
+  animation: awake 600s linear var(--hour) infinite both;
 }
 
 /* Six places of its wings side by side in the picture. */
@@ -1925,7 +1905,7 @@
   aspect-ratio: 80 / 115;
   background: url('img/crow.webp') 0 0 / 600% 100%;
   animation:
-    flight 10s linear var(--begins) infinite both,
+    flight 40s linear var(--hour) infinite both,
     flap 0.42s steps(6) infinite;
 }
 

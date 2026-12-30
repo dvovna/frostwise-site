@@ -130,19 +130,21 @@ test('nothing is loaded from another host', () => {
   }
 });
 
-// The home pages run four scripts of the site's own, two of them with the arithmetic they import: one
+// Every page runs sky.js, which lets the day pass over it. The home pages run four more of the site's own, two of them with the arithmetic they import: one
 // plays the year, one is the place field, one plays the app's screens and its film, and one lets the day pass on
-// the cover's phone. None keeps anything in the browser, as the privacy policy says. No other page runs
-// any. None names another host; the year asks for nothing but its pictures, the screens for the recordings
+// the cover's phone. None keeps anything in the browser, as the privacy policy says. None names another host; the year asks for nothing but its pictures, the screens for the recordings
 // their page names, and the field for the two addresses its page gives it: the frost table and the place
 // search of the app's server. The pages of all crops run one more,
 // which looks for a name among the packets and asks for nothing.
-const scripts = ['home.js', 'year.js', 'dates.js', 'frost.js', 'clips.js', 'day.js', 'crops.js'];
+const scripts = ['sky.js', 'home.js', 'year.js', 'dates.js', 'frost.js', 'clips.js', 'day.js', 'crops.js'];
+const sky = '<script src="/sky.js">';
 const tags = ['<script type="module" src="/home.js">', '<script type="module" src="/dates.js">', '<script type="module" src="/clips.js">', '<script type="module" src="/day.js">'];
 
-test('only the home pages and the pages of all crops run a script, and it is the site\'s own', () => {
+test('each page runs the scripts it should, and they are the site\'s own', () => {
   for (const page of [...all, notFound]) {
-    assert.deepEqual(readPage(page).match(/<script[^>]*>/g) ?? [], pages.includes(page) ? tags : cropsPages.includes(page) ? ['<script type="module" src="/crops.js">'] : [], page);
+    assert.deepEqual(readPage(page).match(/<script[^>]*>/g) ?? [], [sky, ...(pages.includes(page) ? tags : cropsPages.includes(page) ? ['<script type="module" src="/crops.js">'] : [])], page);
+    // Before the styles, or a page opened at night would flash by day.
+    assert.ok(readPage(page).indexOf(sky) < readPage(page).indexOf('<link rel="stylesheet"'), page);
   }
   const addresses = scripts.flatMap((file) => {
     const script = readPage(file);
@@ -616,6 +618,27 @@ test('both pages show the same screens, each in its own language, with a descrip
   const en = shots('index.html', 'en');
   assert.deepEqual(en, ['day', 'plan', 'planting']);
   assert.deepEqual(shots('ru/index.html', 'ru'), en);
+});
+
+test('the sky has the same hours in its script and in the styles', () => {
+  const [script, styles, home] = ['sky.js', 'styles.css', 'home.css'].map(readPage);
+  const day = Number(script.match(/const DAY = (\d+);/)[1]);
+  for (const css of [styles, home]) {
+    const days = [...css.matchAll(/animation: (?:dusk|night|awake) (\d+)s linear var\(--hour/g)].map(([, seconds]) => Number(seconds));
+    assert.ok(days.length >= 2);
+    assert.deepEqual([...new Set(days)], [day]);
+  }
+  // The words turn light where the night's opacity crosses DARK.
+  const dark = Number(script.match(/const DARK = ([\d.]+);/)[1]);
+  const steps = [...styles.split('@keyframes night {')[1].split('\n}\n')[0].matchAll(/((?:[\d.]+%,?\s*)+){\s*opacity: ([\d.]+)/g)]
+    .flatMap(([, at, opacity]) => at.match(/[\d.]+/g).map((share) => [Number(share) / 100, Number(opacity)]));
+  const crossings = steps.slice(1).flatMap(([to, high], i) => {
+    const [from, low] = steps[i];
+    return low < dark !== high < dark ? [from + ((dark - low) / (high - low)) * (to - from)] : [];
+  });
+  const said = script.match(/const NIGHT = \[([\d., ]+)\];/)[1].split(', ').map(Number);
+  assert.equal(crossings.length, 2);
+  crossings.forEach((share, i) => assert.ok(Math.abs(share - said[i]) < 0.001, `${share} ${said[i]}`));
 });
 
 test('the cover has its phone by day, at dusk and at night, in the language of the page', () => {

@@ -30,12 +30,14 @@ test.each(['ru', 'en'])('%s', (lang) => {
   season.garden.plot.height = spec.plot * u;
   const bushes = season.objects.filter((o: any) => o.kind === 'bush' || o.kind === 'tree');
   bushes.forEach((o: any, i: number) => { o.center = { x: spec.bushes[i][0] * u, y: spec.bushes[i][1] * u }; });
+  // The house stands at the back, and everything else moves nearer to make room for it.
+  for (const o of season.objects) if (o.origin) o.origin = { ...o.origin, y: o.origin.y + spec.down * u };
   const [x, y, w, h] = spec.house;
   season.objects.push({ kind: 'building', id: 'house', name: null, origin: { x: x * u, y: y * u }, width: w * u, height: h * u });
   const today = lang === 'ru' ? '2027-07-29' : '2027-07-22';
   const states = new Map(JSON.parse(readFileSync(`${S}/states-${lang}.json`, 'utf8')).map((r: any) => [r.task_key, { status: r.status, until: r.until, updatedAt: r.updated_at }]));
   const cropOf = cropLookup(season);
-  const W = 432, view = sceneView(season, W, 768 * 0.36), H = spec.top + view.height + 16;
+  const W = 432, view = sceneView(season, W, spec.tall), H = spec.top + view.height + 16;
   const scarecrow = scarecrowSpot(season, view), spots = plantSpots(season, cropOf, view.scale);
   const looks = new Map(plantLooks(season, cropOf, states as any, today as any));
   const rows = calendarRows(season, cropOf, kindsSaid(states as any));

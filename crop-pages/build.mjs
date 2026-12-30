@@ -171,7 +171,8 @@ function pagesIn(lang) {
 ${[...alternates, ['x-default', alternates[0][1]]].map(([one, to]) => `    <link rel="alternate" hreflang="${one}" href="${SITE}${to}">\n`).join('')}    <link rel="icon" href="/icon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/icons/icon-180.png">
     <link rel="manifest" href="/site.webmanifest">
-    <meta name="theme-color" content="#f7ead2">
+    <meta name="theme-color" content="#bfdceb">
+    <script src="/sky.js"></script>
     <link rel="stylesheet" href="/styles.css">
 ${styles.map((one) => `    <link rel="stylesheet" href="/${one}.css">\n`).join('')}${scripts.map((one) => `    <script type="module" src="/${one}.js"></script>\n`).join('')}  </head>
 `;

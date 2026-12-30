@@ -185,11 +185,12 @@
 }
 
 .crops-page {
-  background: #dfe9d6;
+  --ground: #dfe9d6;
+  background: var(--ground);
 }
 
 .crops-page .top {
-  padding-bottom: 44px;
+  padding-bottom: var(--foot);
 }
 
 .crops-page h1 {
@@ -241,7 +242,7 @@
   border: 1.5px solid #b9ab88;
   background: #fffdf6;
   border-radius: 24px;
-  color: inherit;
+  color: var(--forest);
   font-weight: 700;
   text-decoration: none;
 }

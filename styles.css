@@ -13,6 +13,8 @@
   --butter: #f2d9a0;
   --soil: #6b4a30;
   --brick: #a8432a;
+  /* What a page stands on, and what the sky over it ends in. */
+  --ground: var(--paper);
   --target: 48px;
   --radius: 16px;
 }
@@ -88,11 +90,164 @@ a {
 
 /* Header */
 
-/* Warm paper, lit in the middle. */
-.top {
-  border-bottom: 1px solid var(--hairline);
-  background: radial-gradient(ellipse at 60% 50%, #fffaf0 0, #fffaf0 20%, #f7ead2 78%);
+/* The sky of the app's Today over every page: by day, at dusk and at night one over another, the last two
+   as much as the hour asks (sky.js). It ends in the colour of the page, --foot over its lower edge. */
+@property --ink {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #26332a;
+}
+
+@property --ink-soft {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #6b6a5c;
+}
+
+@property --forest {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #2f4a34;
+}
+
+header:is(.top, .cover) {
+  --foot: clamp(96px, 11vw, 150px);
+  --clouds: url('img/cloud.svg') calc(50% - 540px) 84px / 250px auto no-repeat,
+    url('img/cloud.svg') calc(50% + 590px) 190px / 300px auto no-repeat,
+    url('img/cloud.svg') calc(50% - 250px) -40px / 230px auto no-repeat;
+  --ink-soft: #4b5145;
+  position: relative;
+  isolation: isolate;
+  background:
+    var(--clouds),
+    radial-gradient(circle at 68% 0, rgb(255 244 200 / 0.95), rgb(255 244 200 / 0.5) 130px, rgb(255 244 200 / 0) 380px),
+    linear-gradient(to top, var(--ground), #e6efe2 var(--foot), #bfdceb);
   color: var(--forest);
+  transition:
+    --ink 1.5s,
+    --ink-soft 1.5s,
+    --forest 1.5s;
+}
+
+header.top {
+  /* The words end over the foot of the sky. */
+  padding-bottom: calc(var(--foot) - 32px);
+}
+
+header:is(.top, .cover)::before,
+header:is(.top, .cover)::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: 0;
+}
+
+header:is(.top, .cover)::before {
+  background:
+    var(--clouds),
+    radial-gradient(circle at 68% 0, rgb(255 226 170 / 0.95), rgb(255 214 160 / 0) 420px),
+    linear-gradient(to top, var(--ground), #f6dfc2 var(--foot), #edc79a);
+}
+
+header:is(.top, .cover)::after {
+  background:
+    linear-gradient(
+      to top,
+      var(--ground),
+      #e9c8ae calc(0.3 * var(--foot)),
+      #c79c8e calc(0.52 * var(--foot)),
+      #6f6780 calc(0.78 * var(--foot)),
+      #314063 var(--foot),
+      #31406300 calc(1.5 * var(--foot))
+    ),
+    url('img/stars.svg') 50% 0 / 1400px 450px repeat-x,
+    linear-gradient(to top, #314063 var(--foot), #28365a);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  header:is(.top, .cover)::before {
+    animation: dusk 600s linear var(--hour, 0s) infinite both;
+  }
+
+  header:is(.top, .cover)::after {
+    animation: night 600s linear var(--hour, 0s) infinite both;
+  }
+}
+
+/* A day of ten minutes. The night crosses the middle sooner than the rest of its way, since neither dark
+   words nor light ones are easy to read on it. */
+@keyframes dusk {
+  0%,
+  40% {
+    opacity: 0;
+  }
+
+  52%,
+  95% {
+    opacity: 1;
+  }
+}
+
+@keyframes night {
+  0%,
+  56% {
+    opacity: 0;
+  }
+
+  61% {
+    opacity: 0.25;
+  }
+
+  62.5% {
+    opacity: 0.65;
+  }
+
+  68%,
+  86% {
+    opacity: 1;
+  }
+
+  90% {
+    opacity: 0.65;
+  }
+
+  91.5% {
+    opacity: 0.25;
+  }
+
+  95%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.stopped header:is(.top, .cover)::before,
+.stopped header:is(.top, .cover)::after {
+  animation-play-state: paused;
+}
+
+/* The words over the dark sky, but not on paper. What stands on a ground of its own keeps its colours. */
+@media screen {
+  .dark header:is(.top, .cover) {
+    --ink: #fbf7ee;
+    --ink-soft: #dcdcd8;
+    --forest: #fbf7ee;
+  }
+
+  .dark header:is(.top, .cover) :is(.plate, .side, .groups, input) {
+    --ink: #26332a;
+    --ink-soft: #6b6a5c;
+    --forest: #2f4a34;
+  }
+
+  .dark header.top .chip {
+    color: #26332a;
+  }
+
+  .dark header.top .groups a {
+    outline-color: #fbf7ee;
+  }
 }
 
 .menu {
@@ -179,6 +334,9 @@ a {
     border: 0;
     border-radius: 20px;
     background: var(--paper);
+    /* Its own ground, whatever the hour of the sky. */
+    --ink: #26332a;
+    --forest: #2f4a34;
     color: var(--ink);
     max-height: calc(100dvh - 92px);
     overflow-y: auto;
