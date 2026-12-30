@@ -5,7 +5,7 @@ export const WORDS = {
   en: {
     other: 'Русский',
     home: 'Home',
-    title: (name) => `${name}: when to plant and how to grow ${name.endsWith('sprouts') ? 'them' : 'it'}`,
+    title: (name, sown, pruned) => (pruned ? `${name}: when to plant, how to prune and grow it` : `${name}: when to plant and how to grow ${name.endsWith('sprouts') ? 'them' : 'it'}`),
     frostMark: { spring: 'Last frost', autumn: 'First frost' },
     span: (from, to, anchor, picked = false) => {
       const frost = anchor === 'spring' ? 'the last spring frost' : 'the first autumn frost';
@@ -20,7 +20,7 @@ export const WORDS = {
     /** What is planted where it is neither seed nor a young plant raised from it, and what to say of sets. */
     material: { 'sweet-potato': 'slips', horseradish: 'root cuttings', 'jerusalem-artichoke': 'tubers', shallot: 'sets' },
     plantStep: (what) => `Plant ${what}`,
-    more: { onion: 'Or plant sets in early spring, as soon as the soil can be worked.' },
+    more: { onion: 'Or plant sets in early spring, as soon as the soil can be worked.', raspberry: 'Summer and autumn raspberries are pruned differently: the pictures below show how.' },
     /** A seed packet's line, counted from the last spring frost: shorter than `span`, and no less true. */
     packet: (key, from, to, anchor = 'spring', what = '') => {
       const frost = anchor === 'spring' ? 'the last frost' : 'the first autumn frost';
@@ -74,6 +74,16 @@ export const WORDS = {
       again: 'Sow again',
       againValue: (days) => `Every ${days === 7 ? 'week' : days % 7 === 0 ? `${days / 7} weeks` : `${days} days`}, for a longer harvest`,
     },
+    /** The harvests of a crop whose kinds are picked at their own time. */
+    ofKinds: { raspberry: { usual: 'Harvest of summer raspberries', autumn: 'Harvest of autumn raspberries' } },
+    pruning: {
+      heading: 'How to prune',
+      kinds: { raspberry: 'Summer and autumn raspberries are pruned differently. If you are not sure which you have, think back to when the berries came, and on which canes.' },
+      when: { lateWinter: 'In late winter', budSwell: 'In spring, as the buds swell', harvestDone: 'After the harvest' },
+      source: (link) => `The steps follow the advice of the ${link}. Other publishers may prune a little differently.`,
+      named: { 'umn-raspberries': 'University of Minnesota' },
+      reworded: {},
+    },
     watering: 'Watering',
     neighbours: 'What to plant beside it',
     good: 'Good neighbours',
@@ -87,7 +97,7 @@ export const WORDS = {
       'Frostwise finds the frost dates of your garden from years of weather and puts the days for sowing and planting everything you grow into one calendar. The app is free.',
     get: 'Get it on Google Play',
     others: 'Other crops',
-    all: 'All 51 crops',
+    all: 'All crops',
     /** What the packets of these say is planted, and what else may be. */
     planted: { potato: 'tubers', garlic: 'cloves', 'sweet-potato': 'slips', shallot: 'sets', horseradish: 'root cuttings', 'jerusalem-artichoke': 'tubers' },
     orPlanted: { onion: ', or plant sets in early spring' },
@@ -95,12 +105,12 @@ export const WORDS = {
       print: 'Print a calendar for your frost date',
       title: 'All crops: when to plant and how to grow them',
       h1: 'What shall we plant?',
-      lead: 'A seed packet for each of 51 crops: when to sow or plant it, its spacing, good neighbours, pests and diseases.',
+      lead: 'A packet for each crop: when to sow or plant it, its spacing, good neighbours, pests and diseases.',
       find: 'Find a crop',
       found: 'Found: {n}',
       nothing: 'No such crop here yet. Try another name.',
       jump: 'Groups of crops',
-      groups: { fruit: 'Tomatoes, cucumbers and squash', roots: 'Roots and tubers', cabbages: 'Cabbages and their kin', onions: 'Onions and garlic', beans: 'Peas and beans', greens: 'Salads and herbs' },
+      groups: { fruit: 'Tomatoes, cucumbers and squash', roots: 'Roots and tubers', cabbages: 'Cabbages and their kin', onions: 'Onions and garlic', beans: 'Peas and beans', berries: 'Berries', greens: 'Salads and herbs' },
     },
     sources: 'Where this comes from',
     sourcesCount: (n) => `${n} published guides`,
@@ -112,7 +122,7 @@ export const WORDS = {
   ru: {
     other: 'English',
     home: 'Главная',
-    title: (name, sown) => `${name}: когда ${sown ? 'сеять' : 'сажать'} и как выращивать`,
+    title: (name, sown, pruned) => (pruned ? `${name}: когда сажать, как обрезать и выращивать` : `${name}: когда ${sown ? 'сеять' : 'сажать'} и как выращивать`),
     frostMark: { spring: 'Последний заморозок', autumn: 'Первый заморозок' },
     span: (from, to, anchor, picked = false) => {
       const [frost, byFrost] = anchor === 'spring' ? ['последнего весеннего заморозка', 'последним весенним заморозком'] : ['первого осеннего заморозка', 'первым осенним заморозком'];
@@ -126,7 +136,7 @@ export const WORDS = {
     },
     material: { 'sweet-potato': 'укоренённые черенки', horseradish: 'корневые черенки', 'jerusalem-artichoke': 'клубни', shallot: 'луковицы' },
     plantStep: () => 'Посадка',
-    more: { onion: 'Или посадите севок ранней весной, как только можно работать с землёй.' },
+    more: { onion: 'Или посадите севок ранней весной, как только можно работать с землёй.', raspberry: 'Летнюю и осеннюю малину обрезают по-разному: ниже показано, как.' },
     packet: (key, from, to, anchor = 'spring', what = '') => {
       const frost = anchor === 'spring' ? 'последнего заморозка' : 'первого осеннего заморозка';
       const act = { sowIndoors: 'На рассаду', plantOut: 'В грунт', plant: 'Сажать', sowOutside: 'Сеять в грунт' }[key] + (what && ` ${what}`);
@@ -181,10 +191,19 @@ export const WORDS = {
       harvest: 'Урожай',
       per: { m2: (mass) => `${mass} с м²`, plant: (mass) => `${mass} с растения`, bush: (mass) => `${mass} с куста`, tree: (mass) => `${mass} с дерева` },
       bearing: 'Первый урожай',
-      bearingValue: (first, full) => `${first === 0 ? 'В год посадки' : `На ${first}-й год после посадки`}${first === full ? '' : `, полный — с ${full}-го`}`,
+      bearingValue: (first, full) => `${first === 0 ? 'В год посадки' : `На ${first}-й год после посадки`}${first === full ? '' : `, полный ${full === 2 ? 'со' : 'с'} ${full}-го`}`,
       again: 'Подсев',
       againValue: (days) =>
         `${days === 7 ? 'Каждую неделю' : days % 7 === 0 ? `Каждые ${days / 7} ${weeksRu(days / 7, 'неделю', 'недели', 'недель')}` : `Каждые ${days} ${weeksRu(days, 'день', 'дня', 'дней')}`}, чтобы урожай шёл дольше`,
+    },
+    ofKinds: { raspberry: { usual: 'Урожай летней малины', autumn: 'Урожай осенней малины' } },
+    pruning: {
+      heading: 'Как обрезать',
+      kinds: { raspberry: 'Летнюю и осеннюю малину обрезают по-разному. Если не знаете, какая у вас, вспомните, когда и на каких стеблях были ягоды.' },
+      when: { lateWinter: 'В конце зимы', budSwell: 'Весной, когда набухают почки', harvestDone: 'После урожая' },
+      source: (link) => `Так советует ${link}. В других руководствах обрезка может немного отличаться.`,
+      named: { 'belsad-reglament-sbornik-2010': 'Институт плодоводства, Беларусь' },
+      reworded: { 'обрезайте их как летнюю малину: вернитесь назад и выберите её.': 'обрезайте её как летнюю малину.' },
     },
     watering: 'Полив',
     neighbours: 'Что посадить рядом',
@@ -199,19 +218,19 @@ export const WORDS = {
       'Frostwise находит даты заморозков по многолетней погоде там, где ваш огород, и собирает в один календарь дни посева и высадки всего, что вы растите. Приложение бесплатное.',
     get: 'Скачать в Google Play',
     others: 'Другие культуры',
-    all: 'Все 51 культура',
+    all: 'Все культуры',
     planted: { potato: 'клубни', garlic: 'зубчики', 'sweet-potato': 'черенки', shallot: 'луковицы', horseradish: 'черенки', 'jerusalem-artichoke': 'клубни' },
     orPlanted: { onion: ', севок — ранней весной' },
     crops: {
       print: 'Распечатать календарь по вашему заморозку',
       title: 'Все культуры: когда сажать и как выращивать',
       h1: 'Что посадим?',
-      lead: 'Пакетик для каждой из 51 культуры: когда сеять или сажать, расстояния, хорошие соседи, болезни и вредители.',
+      lead: 'Пакетик для каждой культуры: когда сеять или сажать, расстояния, хорошие соседи, болезни и вредители.',
       find: 'Найти культуру',
       found: 'Нашлось: {n}',
       nothing: 'Такой культуры здесь пока нет. Попробуйте другое название.',
       jump: 'Группы культур',
-      groups: { fruit: 'Томаты, огурцы, тыквы', roots: 'Корнеплоды и клубни', cabbages: 'Капуста', onions: 'Лук и чеснок', beans: 'Горох, фасоль, бобы', greens: 'Салаты и зелень' },
+      groups: { fruit: 'Томаты, огурцы, тыквы', roots: 'Корнеплоды и клубни', cabbages: 'Капуста', onions: 'Лук и чеснок', beans: 'Горох, фасоль, бобы', berries: 'Ягоды', greens: 'Салаты и зелень' },
     },
     sources: 'Откуда эти данные',
     sourcesCount: (n) => `Опубликованные руководства: ${n}`,

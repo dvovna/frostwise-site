@@ -7,6 +7,7 @@ import { WORDS } from '../crop-pages/words.mjs';
 const root = new URL('../', import.meta.url);
 const read = (file) => readFileSync(new URL(file, root), 'utf8');
 const { crops } = JSON.parse(read('crop-pages/data/crops.json'));
+const pruning = JSON.parse(read('crop-pages/data/pruning.json'));
 const pictures = JSON.parse(read('crop-pages/data/pictures.json'));
 
 test('weeks from the frost are said in words, in both languages', () => {
@@ -36,12 +37,27 @@ test('every annual crop has a picture, large and small, with its book and its li
   assert.match(read('when-to-plant/napa-cabbage/index.html'), /Wikimedia Commons<\/a>, CC BY-SA 4\.0/);
 });
 
+test('pruning is told by a source of the language, with a picture for each step', () => {
+  for (const [id, languages] of Object.entries(pruning))
+    for (const [lang, { source, kinds }] of Object.entries(languages)) {
+      const page = read(`${lang === 'ru' ? 'ru/' : ''}when-to-plant/${id}/index.html`);
+      assert.equal(['BY', 'RU'].includes(source.region), lang === 'ru', `${lang} ${id}`);
+      assert.ok(WORDS[lang].pruning.named[source.id], source.id);
+      const steps = kinds.flatMap(({ works }) => works.flatMap((work) => work.steps));
+      const shown = [...page.matchAll(/<img src="\/(img\/pruning\/[^"]+)"/g)].map(([, file]) => file);
+      assert.deepEqual(shown, steps.map(({ picture }) => `img/pruning/${picture}.webp`), `${lang} ${id}`);
+      for (const file of shown) assert.ok(existsSync(new URL(file, root)), file);
+      // The page has no question to go back to, as the app has.
+      assert.doesNotMatch(page, /вернитесь назад|go back|\{\{/, `${lang} ${id}`);
+    }
+});
+
 test('the page of all crops has a packet for each, in one group, that leads to its page', () => {
-  for (const [at, count] of [['', 51], ['ru/', 51]]) {
+  const count = crops.filter(({ id, lifecycle }) => lifecycle === 'annual' || pruning[id]).length;
+  for (const at of ['', 'ru/']) {
     const page = read(`${at}crops/index.html`);
     const links = [...page.matchAll(/<li class="tint-[1-8]" data-names="[^"]+"><a href="([^"]+)">/g)].map(([, to]) => to);
     assert.equal(links.length, count);
-    assert.match(page, new RegExp(`\\b${count}\\b`));
     for (const [, group] of page.matchAll(/<a href="#([a-z]+)">/g)) assert.ok(page.includes(`<section id="${group}">`), group);
     assert.equal(new Set(links).size, count);
     for (const to of links) assert.ok(existsSync(new URL(`${to.slice(1)}index.html`, root)), to);

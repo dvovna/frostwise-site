@@ -315,7 +315,7 @@
   }
 
   /* The rule is the page's answer, so it takes the whole width. */
-  .crop-page :is(#rule, #springs) > * {
+  .crop-page :is(#rule, #springs, #pruning) > * {
     grid-column: 1 / -1;
     grid-row: auto;
   }

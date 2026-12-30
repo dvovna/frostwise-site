@@ -11,8 +11,9 @@ import { JULY, WEEKS, at, isSouth, mixAt, monthAt, monthNamed, placeOf, seasons,
 
 const root = new URL('../', import.meta.url);
 const { tips: TIPS } = JSON.parse(readFileSync(new URL('tip-pages/data/tips.json', root), 'utf8'));
+const PRUNED = Object.keys(JSON.parse(readFileSync(new URL('crop-pages/data/pruning.json', root), 'utf8')));
 const PLANTS = JSON.parse(readFileSync(new URL('crop-pages/data/crops.json', root), 'utf8'))
-  .crops.filter(({ id, lifecycle }) => lifecycle === 'annual' && !['tomato', 'cucumber', 'sweet-pepper', 'potato', 'carrot', 'garlic'].includes(id))
+  .crops.filter(({ id, lifecycle }) => (lifecycle === 'annual' || PRUNED.includes(id)) && !['tomato', 'cucumber', 'sweet-pepper', 'potato', 'carrot', 'garlic'].includes(id))
   .map(({ id }) => id);
 const pages = ['index.html', 'ru/index.html'];
 const policies = ['privacy/index.html', 'ru/privacy/index.html'];
