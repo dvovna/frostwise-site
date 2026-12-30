@@ -2,7 +2,8 @@ import AVFoundation
 import CoreImage
 import AppKit
 // loop spec.json: one short loop of a screen recording, a finger where it was touched, its end faded into its start.
-struct Spec: Decodable { let src: String; let out: String; let w: Int; let h: Int; let from: Double; let to: Double; let speed: Double; let rest: Double; let hold: Double; let fade: Double; let kbps: Int; let touches: [[[Double]]] }
+// `then` is a second part of the same recording that follows the first.
+struct Spec: Decodable { let src: String; let out: String; let w: Int; let h: Int; let from: Double; let to: Double; let speed: Double; let rest: Double; let hold: Double; let fade: Double; let kbps: Int; let touches: [[[Double]]]; let then: [Double]? }
 let s = try JSONDecoder().decode(Spec.self, from: Data(contentsOf: URL(fileURLWithPath: CommandLine.arguments[1])))
 let fps = 30, space = CGColorSpace(name: CGColorSpace.sRGB)!
 let ci = CIContext(options: [.workingColorSpace: NSNull(), .outputColorSpace: NSNull()])
@@ -14,11 +15,13 @@ func small(_ b: CMSampleBuffer) -> CGImage {
   let i = CIImage(cvPixelBuffer: CMSampleBufferGetImageBuffer(b)!, options: [.colorSpace: space]); let c = ci.createCGImage(i, from: i.extent, format: .BGRA8, colorSpace: space)!
   let g = CGContext(data: nil, width: s.w, height: s.h, bitsPerComponent: 8, bytesPerRow: 0, space: space, bitmapInfo: CGImageAlphaInfo.noneSkipFirst.rawValue | CGBitmapInfo.byteOrder32Little.rawValue)!
   g.interpolationQuality = .high; let H = Double(c.height) * Double(s.w) / Double(c.width); g.draw(c, in: CGRect(x: 0, y: Double(s.h) - H, width: Double(s.w), height: H)); return g.makeImage()! }
-var before: CMSampleBuffer?
+var before: CMSampleBuffer?, late: [(Double, CGImage)] = []
 while let b = ro.copyNextSampleBuffer() { autoreleasepool { let t = CMSampleBufferGetPresentationTimeStamp(b).seconds
+  if let p = s.then, t >= p[0], t <= p[1] { late.append((t, small(b))) }
   if t < s.from { before = b } else if t <= s.to { if img.isEmpty, let p = before { img.append((s.from, small(p))) }; img.append((t, small(b))) } } }
 func ease(_ x: Double) -> Double { let c = min(max(x, 0), 1); return c * c * (3 - 2 * c) }
-let play = (s.to - s.from) / s.speed, total = s.rest + play + s.hold + s.fade, k = Double(s.w) / 264
+if let p = s.then { img += late.map { (s.to + $0.0 - p[0], $0.1) } }
+let play = (s.to - s.from + (s.then.map { $0[1] - $0[0] } ?? 0)) / s.speed, total = s.rest + play + s.hold + s.fade, k = Double(s.w) / 264
 func draw(_ g: CGContext, _ t: Double) {
   let now = s.from + min(max(t - s.rest, 0), play) * s.speed
   g.draw((img.last { $0.0 <= now + 1e-6 } ?? img[0]).1, in: CGRect(x: 0, y: 0, width: s.w, height: s.h))

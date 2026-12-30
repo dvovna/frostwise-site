@@ -5,8 +5,11 @@
 
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches || navigator.connection?.saveData === true;
 
+// The page comes first: nothing is asked for until all it needs to be read is there.
+const loaded = document.readyState === 'complete' ? Promise.resolve() : new Promise((done) => addEventListener('load', done, { once: true }));
+
 for (const picture of document.querySelectorAll('img[data-clip]')) {
-  const tile = picture.closest('.tile');
+  const tile = picture.closest('.tile, .cover-phone');
   const toggle = tile.querySelector('.clip-toggle');
   let video = null;
   let wanted = !still;
@@ -62,13 +65,14 @@ for (const picture of document.querySelectorAll('img[data-clip]')) {
   document.addEventListener('visibilitychange', () => {
     if (!document.hidden) follow();
   });
-  new IntersectionObserver(
+  const watch = new IntersectionObserver(
     ([entry]) => {
       seen = entry.isIntersecting;
       follow();
     },
     { threshold: 0.3 },
-  ).observe(tile);
+  );
+  loaded.then(() => watch.observe(tile));
   show();
   toggle.hidden = false;
 }

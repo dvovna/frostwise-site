@@ -613,7 +613,7 @@ test('both pages show the same screens, each in its own language, with a descrip
       },
     );
   const en = shots('index.html', 'en');
-  assert.deepEqual(en, ['today', 'plan', 'planting', 'tasks']);
+  assert.deepEqual(en, ['year', 'plan', 'planting', 'tasks']);
   assert.deepEqual(shots('ru/index.html', 'ru'), en);
 });
 
@@ -621,7 +621,7 @@ test('each screen that moves has its recording and a button, and the film is the
   for (const [page, lang] of [['index.html', 'en'], ['ru/index.html', 'ru']]) {
     const html = readPage(page);
     const moving = [...html.matchAll(/src="\/img\/(\w+)\/(\w+)\.webp" data-clip="([^"]+)" width="(\d+)" height="(\d+)"/g)];
-    assert.deepEqual(moving.map(([, , name]) => name), ['plan', 'planting', 'tasks'], page);
+    assert.deepEqual(moving.map(([, , name]) => name), ['year', 'plan', 'planting', 'tasks'], page);
     for (const [, folder, name, clip, width, height] of moving) {
       assert.equal(folder, lang, page);
       assert.equal(clip, `/video/${lang}/${name}.mp4`, page);

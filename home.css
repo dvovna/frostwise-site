@@ -127,8 +127,9 @@
 }
 
 .cover-phone {
+  position: relative;
   flex: none;
-  width: 132px;
+  width: 142px;
   margin: 0 4px calc(-1 * var(--below));
 }
 
@@ -166,7 +167,7 @@
   }
 
   .cover-phone {
-    width: clamp(170px, 17vw, 250px);
+    width: clamp(180px, 18.5vw, 272px);
     margin-inline: clamp(4px, 1vw, 14px);
   }
 
@@ -1770,6 +1771,13 @@
   right: 16px;
   bottom: 16px;
   z-index: 1;
+}
+
+/* Beside the part of the phone that is over the cover's edge, on the empty page. */
+.cover-phone .clip-toggle {
+  right: auto;
+  bottom: -8px;
+  left: calc(100% + 12px);
 }
 
 .clip-toggle[hidden] {
