@@ -88,9 +88,9 @@ a {
 
 /* Header */
 
-/* Warm paper, lit in the middle, on a strip of soil. */
+/* Warm paper, lit in the middle. */
 .top {
-  border-bottom: 12px solid var(--soil);
+  border-bottom: 1px solid var(--hairline);
   background: radial-gradient(ellipse at 60% 50%, #fffaf0 0, #fffaf0 20%, #f7ead2 78%);
   color: var(--forest);
 }
