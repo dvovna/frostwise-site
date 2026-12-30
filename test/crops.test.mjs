@@ -39,7 +39,7 @@ test('every annual crop has a picture, large and small, with its book and its li
 test('the page of all crops has a packet for each, in one group, that leads to its page', () => {
   for (const [at, count] of [['', 51], ['ru/', 51]]) {
     const page = read(`${at}crops/index.html`);
-    const links = [...page.matchAll(/<li class="tint-[1-8]"><a href="([^"]+)">/g)].map(([, to]) => to);
+    const links = [...page.matchAll(/<li class="tint-[1-8]" data-names="[^"]+"><a href="([^"]+)">/g)].map(([, to]) => to);
     assert.equal(links.length, count);
     assert.match(page, new RegExp(`\\b${count}\\b`));
     for (const [, group] of page.matchAll(/<a href="#([a-z]+)">/g)) assert.ok(page.includes(`<section id="${group}">`), group);
@@ -78,4 +78,15 @@ test("the home page's seed packets say the days of the app's data", () => {
       assert.equal(said, WORDS[lang].packet(key, Math.round(start / 7), Math.round(end / 7)).replaceAll('\u00a0', ' '), `${folder}${id}`);
     }
   }
+});
+
+test('the search of all crops knows how gardeners call them', () => {
+  const find = (at, words) =>
+    [...read(`${at}crops/index.html`).matchAll(/data-names="([^"]+)"><a href="[^"]*\/([a-z-]+)\/"/g)]
+      .filter(([, names]) => words.split(' ').every((word) => names.replaceAll('ё', 'е').includes(word)))
+      .map(([, , slug]) => slug);
+  for (const [words, slug] of [['помидоры', 'tomatoes'], ['картошка', 'potatoes'], ['огурцы', 'cucumbers'], ['болгарский перец', 'peppers'], ['белокочанная капуста', 'cabbage'], ['свекла', 'beetroot']])
+    assert.ok(find('ru/', words).includes(slug), words);
+  for (const [words, slug] of [['potatoes', 'potatoes'], ['courgette', 'zucchini'], ['beetroot', 'beetroot'], ['aubergine', 'eggplant'], ['fava beans', 'broad-bean'], ['peas', 'pea']])
+    assert.ok(find('', words).includes(slug), words);
 });

@@ -8,6 +8,7 @@ import { cityAddress } from '../cities/page.mjs';
 import { TEXTS } from '../cities/texts.mjs';
 import { menu } from '../menu/menu.mjs';
 import { SHOWN } from '../problem-pages/shown.mjs';
+import { NAMES } from './names.mjs';
 import { WORDS } from './words.mjs';
 
 const root = new URL('../', import.meta.url);
@@ -380,7 +381,7 @@ ${footOf(address, elsewhere)}`;
     <header class="top">
 ${menu(address, elsewhere)}      <div class="frame">
         <h1>${h1}</h1>
-        <p class="lead">${text(lead)}</p>
+        <p class="lead">${text(lead)} <a href="${baseIn(lang)}">${t.crops.print}</a></p>
         <p class="find" hidden data-found="${escape(found)}" data-nothing="${escape(nothing)}"><label for="find">${find}</label><input id="find" type="search" autocomplete="off" maxlength="40"><span role="status"></span></p>
         <nav class="groups" aria-label="${t.crops.jump}">${Object.keys(GROUPS).map((id) => `<a href="#${id}">${groups[id]}</a>`).join('')}</nav>
       </div>
@@ -391,7 +392,7 @@ ${Object.entries(GROUPS)
     ([id, ids]) => `      <section id="${id}">
         <h2>${groups[id]}</h2>
         <ul class="packs" role="list">
-${packets(Object.keys(ids))}
+${packets(Object.keys(ids), true)}
         </ul>
       </section>`,
   )
@@ -401,12 +402,12 @@ ${footOf(address, elsewhere)}`;
   }
 
   /** Crops as seed packets: what is done first with each, and when. */
-  function packets(ids) {
+  function packets(ids, isFound = false) {
     return ids.map((id) => {
       const crop = cropOf[id];
       const { width, height } = middleOf(id);
       const [{ key, window }] = stepsOf(crop, t);
-      return `            <li class="tint-${tintOf[id]}"><a href="${addressOf(id, lang)}"><span class="art"><img loading="lazy" src="/img/plants/middle/${id}.webp" width="${width}" height="${height}" alt=""></span><b>${escape(nameOf(crop))}</b><small>${text(t.packet(key, weeks(window.start), weeks(window.end), window.anchor))}</small></a></li>`;
+      return `            <li class="tint-${tintOf[id]}"${isFound ? ` data-names="${escape([nameOf(crop), NAMES[lang][id]].join(' ').trim().toLowerCase())}"` : ''}><a href="${addressOf(id, lang)}"><span class="art"><img loading="lazy" src="/img/plants/middle/${id}.webp" width="${width}" height="${height}" alt=""></span><b>${escape(nameOf(crop))}</b><small>${text(t.packet(key, weeks(window.start), weeks(window.end), window.anchor, t.planted[id]) + (t.orPlanted[id] ?? ''))}</small></a></li>`;
     }).join('\n');
   }
 

@@ -378,3 +378,10 @@ new ResizeObserver(() => {
 }).observe(top);
 document.addEventListener('visibilitychange', again);
 setPlaying(playing);
+
+// A link of the menu to a place on this page: the menu would stay open over it.
+for (const link of document.querySelectorAll('#menu a')) {
+  link.addEventListener('click', () => {
+    if (link.closest(':popover-open')) link.closest('[popover]').hidePopover();
+  });
+}

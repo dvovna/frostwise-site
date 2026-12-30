@@ -95,17 +95,6 @@
   white-space: nowrap;
 }
 
-@media (max-width: 359px) {
-  .packs a {
-    padding-inline: 10px;
-  }
-
-  .packs small {
-    margin-inline: 0;
-    font-weight: 500;
-  }
-}
-
 .tint-1 {
   --paper-tint: #f4cfc2;
   --ink-tint: #9a2c1b;
@@ -144,6 +133,21 @@
 .tint-8 {
   --paper-tint: #ebe9c2;
   --ink-tint: #55601c;
+}
+
+@media (max-width: 389px) {
+  .packs a {
+    padding-inline: 10px;
+  }
+
+  .packs small {
+    margin-inline: 0;
+    font-weight: 500;
+  }
+
+  .packs b {
+    font-size: 17px;
+  }
 }
 
 @media (min-width: 1000px) {
@@ -223,7 +227,7 @@
   font: inherit;
 }
 
-.groups {
+.groups:not([hidden]) {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
@@ -284,4 +288,8 @@
   .crops-page .packs b {
     font-size: 24px;
   }
+}
+
+.crops-page .lead a {
+  color: inherit;
 }

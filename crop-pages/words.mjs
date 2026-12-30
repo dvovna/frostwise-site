@@ -22,9 +22,9 @@ export const WORDS = {
     plantStep: (what) => `Plant ${what}`,
     more: { onion: 'Or plant sets in early spring, as soon as the soil can be worked.' },
     /** A seed packet's line, counted from the last spring frost: shorter than `span`, and no less true. */
-    packet: (key, from, to, anchor = 'spring') => {
+    packet: (key, from, to, anchor = 'spring', what = '') => {
       const frost = anchor === 'spring' ? 'the last frost' : 'the first autumn frost';
-      const act = { sowIndoors: 'Sow indoors', plantOut: 'Plant out', plant: 'Plant', sowOutside: 'Sow outdoors' }[key];
+      const act = { sowIndoors: 'Sow indoors', plantOut: 'Plant out', plant: 'Plant', sowOutside: 'Sow outdoors' }[key] + (what && ` ${what}`);
       if (to < 0) return `${act} ${-to}–${-from} weeks before ${frost}`;
       if (from < 0) return `${act} from ${-from} weeks before ${frost}`;
       return `${act} ${from === 0 ? `once ${frost} is over` : `${from}–${to} weeks after ${frost}`}`;
@@ -88,7 +88,11 @@ export const WORDS = {
     get: 'Get it on Google Play',
     others: 'Other crops',
     all: 'All 51 crops',
+    /** What the packets of these say is planted, and what else may be. */
+    planted: { potato: 'tubers', garlic: 'cloves', 'sweet-potato': 'slips', shallot: 'sets', horseradish: 'root cuttings', 'jerusalem-artichoke': 'tubers' },
+    orPlanted: { onion: ', or plant sets in early spring' },
     crops: {
+      print: 'Print a calendar for your frost date',
       title: 'All crops: when to plant and how to grow them',
       h1: 'What shall we plant?',
       lead: 'A seed packet for each of 51 crops: when to sow or plant it, its spacing, good neighbours, pests and diseases.',
@@ -123,13 +127,13 @@ export const WORDS = {
     material: { 'sweet-potato': 'укоренённые черенки', horseradish: 'корневые черенки', 'jerusalem-artichoke': 'клубни', shallot: 'луковицы' },
     plantStep: () => 'Посадка',
     more: { onion: 'Или посадите севок ранней весной, как только можно работать с землёй.' },
-    packet: (key, from, to, anchor = 'spring') => {
+    packet: (key, from, to, anchor = 'spring', what = '') => {
       const frost = anchor === 'spring' ? 'последнего заморозка' : 'первого осеннего заморозка';
-      const act = { sowIndoors: 'На рассаду', plantOut: 'В грунт', plant: 'Сажать', sowOutside: 'Сеять в грунт' }[key];
+      const act = { sowIndoors: 'На рассаду', plantOut: 'В грунт', plant: 'Сажать', sowOutside: 'Сеять в грунт' }[key] + (what && ` ${what}`);
       const weeks = (n) => weeksRu(n, 'неделю', 'недели', 'недель');
-      if (to < 0) return `${act} за ${-to}–${-from}\u00a0${weeks(-from)} до ${frost}`;
-      if (from < 0) return `${act} начиная за ${-from}\u00a0${weeks(-from)} до ${frost}`;
-      return `${act} ${from === 0 ? `после ${frost}` : `через ${from}–${to}\u00a0${weeks(to)} после ${frost}`}`;
+      if (to < 0) return `${act} за ${-to}–${-from} ${weeks(-from)} до ${frost}`;
+      if (from < 0) return `${act} начиная за ${-from} ${weeks(-from)} до ${frost}`;
+      return `${act} ${from === 0 ? `после ${frost}` : `через ${from}–${to} ${weeks(to)} после ${frost}`}`;
     },
     steps: {
       sowIndoors: 'Посев на рассаду',
@@ -196,7 +200,10 @@ export const WORDS = {
     get: 'Скачать в Google Play',
     others: 'Другие культуры',
     all: 'Все 51 культура',
+    planted: { potato: 'клубни', garlic: 'зубчики', 'sweet-potato': 'черенки', shallot: 'луковицы', horseradish: 'черенки', 'jerusalem-artichoke': 'клубни' },
+    orPlanted: { onion: ', севок — ранней весной' },
     crops: {
+      print: 'Распечатать календарь по вашему заморозку',
       title: 'Все культуры: когда сажать и как выращивать',
       h1: 'Что посадим?',
       lead: 'Пакетик для каждой из 51 культуры: когда сеять или сажать, расстояния, хорошие соседи, болезни и вредители.',

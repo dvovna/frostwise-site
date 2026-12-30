@@ -177,7 +177,13 @@ a {
     border-radius: 20px;
     background: var(--paper);
     color: var(--ink);
+    max-height: calc(100dvh - 92px);
+    overflow-y: auto;
     box-shadow: 0 24px 60px rgb(20 28 20 / 0.45);
+  }
+
+  .menu-links a:focus-visible {
+    outline-color: var(--forest);
   }
 
   .menu-links::backdrop {
@@ -239,6 +245,36 @@ a {
 
   .menu-open {
     padding-inline: 12px;
+  }
+}
+
+/* A browser that knows no popover shows the links under the logo. */
+@supports not selector(:popover-open) {
+  @media (max-width: 1159px) {
+    .menu {
+      flex-wrap: wrap;
+    }
+
+    .menu-open {
+      display: none;
+    }
+
+    .menu-links {
+      position: static;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0 20px;
+      order: 1;
+      width: 100%;
+      padding: 0;
+      background: none;
+      color: inherit;
+      box-shadow: none;
+    }
+
+    .menu-links a + a {
+      border: 0;
+    }
   }
 }
 
