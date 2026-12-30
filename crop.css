@@ -523,7 +523,7 @@
     line-height: 1.35;
   }
 
-  .season-page :is(.menu, .plate, .lead, .how, fieldset, .notes p:nth-child(n + 3), .screen, #season, #crops, #app, .more, .base, #dates > h2) {
+  .season-page :is(.menu, .way, .plate, .lead, .how, fieldset, .notes p:nth-child(n + 3), .screen, #season, #crops, #app, .more, .base, #dates > h2) {
     display: none;
   }
 

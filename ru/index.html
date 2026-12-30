@@ -23,6 +23,7 @@
     <meta name="theme-color" content="#2f4a34">
     <link rel="stylesheet" href="/styles.css">
     <link rel="stylesheet" href="/home.css">
+    <link rel="stylesheet" href="/packs.css">
     <link rel="modulepreload" href="/year.js">
     <script type="module" src="/home.js"></script>
     <script type="module" src="/dates.js"></script>
@@ -31,7 +32,8 @@
     <header class="cover">
       <nav class="menu frame">
         <a class="brand" href="/ru/"><img src="/mark.svg" width="40" height="40" alt="">Frostwise</a>
-        <span class="menu-links"><a href="#plan">Приложение</a><a href="#dates">Заморозки</a><a href="#questions">Вопросы</a></span>
+        <button class="menu-open" type="button" popovertarget="menu">Меню</button>
+        <div class="menu-links" id="menu" popover><a href="/ru/crops/">Культуры</a><a href="/ru/problems/">Болезни и вредители</a><a href="/ru/tips/">Советы</a><a href="/ru/when-to-plant/v/">Города</a><a href="/ru/last-frost/">Заморозки</a><a href="/ru/#plan">Приложение</a></div>
         <a class="menu-lang" href="/" hreflang="en" lang="en">English</a>
       </nav>
       <div class="frame">
@@ -85,7 +87,7 @@
             <li class="tint-8"><a href="/ru/when-to-plant/dill/"><span class="art"><img loading="lazy" src="/img/plants/middle/dill.webp" width="242" height="400" alt=""></span><b>Укроп</b><small>Сеять в&nbsp;грунт начиная за&nbsp;3 недели до&nbsp;последнего заморозка</small></a></li>
           </ul>
           <p class="book-links">
-            <a class="chip" href="/ru/when-to-plant/">Все культуры</a>
+            <a class="chip" href="/ru/crops/">Все культуры</a>
             <a href="/ru/problems/">Болезни и&nbsp;вредители</a>
             <a href="/ru/tips/">Советы на&nbsp;зиму и&nbsp;раннюю весну</a>
           </p>
@@ -108,6 +110,7 @@
           <h2>Сроки для вашей местности, а не для всего региона</h2>
           <p>Последний весенний и первый осенний заморозок считаются по многолетней погоде там, где ваш огород, и их можно поправить. От них считаются все сроки посева и высадки.</p>
           <p><a href="/ru/last-frost/">Как узнать дату последнего заморозка</a></p>
+          <p>Уже посчитаны <a href="/ru/when-to-plant/v/">сроки для Минска, Москвы, Екатеринбурга и&nbsp;Новосибирска</a>.</p>
         </div>
         <div class="place" hidden data-api="https://api.frostwise.app/v1/places" data-table="/data/frost.json"
           data-months="янв фев мар апр май июн июл авг сен окт ноя дек" data-months-short="янв. февр. марта апр. мая июня июля авг. сент. окт. нояб. дек." data-months-long="января февраля марта апреля мая июня июля августа сентября октября ноября декабря"

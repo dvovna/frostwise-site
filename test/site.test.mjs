@@ -3,6 +3,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { test } from 'node:test';
 
 import { TEXTS } from '../cities/texts.mjs';
+import { menu } from '../menu/menu.mjs';
 import { SHOWN } from '../problem-pages/shown.mjs';
 import { dateSides, dayOf, frostOf, movedChart } from '../frost.js';
 import { JULY, WEEKS, at, isSouth, mixAt, monthAt, monthNamed, placeOf, seasons, weekAt } from '../year.js';
@@ -48,7 +49,9 @@ const problemPages = ['en', 'ru'].flatMap((lang) =>
 const tipPages = ['', 'ru/'].flatMap((at) => ['', ...TIPS.map(({ id }) => `${id}/`)].map((id) => `${at}tips/${id}index.html`));
 // Written by crop-pages/build.mjs and checked in crops.test.mjs.
 const plantPages = ['', 'ru/'].flatMap((at) => PLANTS.map((id) => `${at}when-to-plant/${id}/index.html`));
+const cropsPages = ['crops/index.html', 'ru/crops/index.html'];
 const all = [
+  ...cropsPages,
   ...pages,
   ...policies,
   ...promises,
@@ -118,7 +121,7 @@ test('nothing is loaded from another host', () => {
   // Absolute (https://host) and protocol-relative (//host) addresses in anything the browser loads.
   const loaded =
     /(?:\s(?:src|srcset|poster)="|<link [^>]*href="|url\(["']?)(?:https?:)?\/\/([^/"'\s)]+)/g;
-  for (const file of [...all, notFound, 'styles.css', 'home.css', 'crop.css', 'city.css', 'problem.css', 'tip.css', 'plant.css']) {
+  for (const file of [...all, notFound, 'styles.css', 'home.css', 'crop.css', 'city.css', 'problem.css', 'tip.css', 'plant.css', 'packs.css']) {
     const hosts = [...readPage(file).matchAll(loaded)]
       .map((m) => m[1])
       .filter((host) => host !== 'frostwise.app');
@@ -132,13 +135,14 @@ test('nothing is loaded from another host', () => {
 // The home pages run two scripts of the site's own, each with the arithmetic it imports: one plays
 // the year at their top, the other is the place field. No other page runs any. None names another
 // host; the year asks for nothing but its pictures, and the field for the two addresses its page
-// gives it: the frost table and the place search of the app's server.
-const scripts = ['home.js', 'year.js', 'dates.js', 'frost.js'];
+// gives it: the frost table and the place search of the app's server. The pages of all crops run one more,
+// which looks for a name among the packets and asks for nothing.
+const scripts = ['home.js', 'year.js', 'dates.js', 'frost.js', 'crops.js'];
 const tags = ['<script type="module" src="/home.js">', '<script type="module" src="/dates.js">'];
 
-test('only the home pages run a script, and it is the site\'s own', () => {
+test('only the home pages and the pages of all crops run a script, and it is the site\'s own', () => {
   for (const page of [...all, notFound]) {
-    assert.deepEqual(readPage(page).match(/<script[^>]*>/g) ?? [], pages.includes(page) ? tags : [], page);
+    assert.deepEqual(readPage(page).match(/<script[^>]*>/g) ?? [], pages.includes(page) ? tags : cropsPages.includes(page) ? ['<script type="module" src="/crops.js">'] : [], page);
   }
   const addresses = scripts.flatMap((file) => {
     const script = readPage(file);
@@ -516,7 +520,7 @@ test('body text is at least 16px and targets at least 48px', () => {
   const css = readPage('styles.css');
   assert.match(css, /body\s*{[^}]*font-size:\s*(1[6-9]|2\d)px/);
   assert.match(css, /--target:\s*48px/);
-  for (const file of ['styles.css', 'home.css', 'crop.css', 'city.css', 'problem.css', 'tip.css', 'plant.css']) {
+  for (const file of ['styles.css', 'home.css', 'crop.css', 'city.css', 'problem.css', 'tip.css', 'plant.css', 'packs.css']) {
     const sizes = [...readPage(file).matchAll(/font-size:\s*(\d+)px/g)].map((m) => Number(m[1]));
     assert.ok(Math.min(...sizes) >= 16, file);
   }
@@ -717,7 +721,7 @@ test("a crop's two pages carry the same sections, its name and drawing, and lead
       assert.ok(html.includes(`<a class="chip" href="${play(page)}"`), page);
       assert.ok(html.includes(`<div class="plate"><img src="/img/plants/${drawing}.webp"`), page);
       // Outside the list of other crops, a page links only to itself in the other language.
-      const linked = [...html.replace(section(page, 'crops'), '').matchAll(/href="(\/[^"]*when-to-plant[^"]*)"/g)];
+      const linked = [...html.replace(section(page, 'crops'), '').replace(/<nav class="menu frame">[\s\S]*?<\/nav>/, html.match(/<a class="menu-lang"[^>]*>/)[0]).matchAll(/href="(\/[^"]*when-to-plant[^"]*)"/g)];
       assert.ok(linked.length > 0, page);
       for (const [, href] of linked) assert.equal(href, cropPath(slug, other), page);
     }
@@ -888,7 +892,7 @@ function tableRows(html) {
 test('the page of all crops repeats the dates of their own pages', () => {
   for (const [index, lang] of ['en', 'ru'].entries()) {
     const page = seasonPages[index];
-    assert.deepEqual(ids(readPage(page)), ['dates', 'season', 'garlic', 'crops', 'app'], page);
+    assert.deepEqual(ids(readPage(page)), ['dates', 'season', 'garlic', 'app'], page);
     const dates = section(page, 'dates');
     const own = Object.fromEntries(crops.map((crop) => [crop[lang], tableRows(section(cropPage(crop.slug, lang), 'dates'))]));
     const frosts = FROSTS[lang].get(SPRING).filter((frost) => frost !== 'South of the equator');
@@ -957,7 +961,7 @@ test('the home, last frost and crop pages lead to the page of all crops', () => 
   for (const [lang, prefix] of [['en', ''], ['ru', '/ru']]) {
     const index = lang === 'en' ? 0 : 1;
     const link = `<a href="${prefix}/when-to-plant/">`;
-    assert.ok(section(pages[index], 'handbook').includes(`<a class="chip" href="${prefix}/when-to-plant/">`), lang);
+    assert.ok(section(pages[index], 'handbook').includes(`<a class="chip" href="${prefix}/crops/">`), lang);
     assert.ok(section(frostPages[index], 'crops').includes(link), lang);
     for (const slug of cropSlugs) assert.ok(section(cropPage(slug, lang), 'crops').includes(link), `${lang} ${slug}`);
     assert.ok(section(seasonPages[index], 'app').includes(`<a class="chip" href="${play(seasonPages[index])}"`), lang);
@@ -1049,6 +1053,22 @@ test('every page names its own address as the one to index', () => {
     const canonicals = [...readPage(page).matchAll(/<link rel="canonical" href="([^"]+)">/g)].map((m) => m[1]);
     assert.deepEqual(canonicals, [`https://frostwise.app/${page.replace(/index\.html$/, '')}`], page);
   }
+});
+
+test('every page has the one menu, and a page inside the way up to its section', () => {
+  for (const page of all) {
+    const html = readPage(page);
+    const address = `/${page.replace('index.html', '')}`;
+    const [, elsewhere] = html.match(/<a class="menu-lang" href="([^"]+)"/);
+    assert.ok(html.includes(menu(address, elsewhere)), page);
+    assert.equal(html.includes('<nav class="way frame"'), !pages.includes(page), page);
+  }
+  for (const [page, up] of [
+    ['ru/when-to-plant/beetroot/index.html', '/ru/crops/'],
+    ['ru/when-to-plant/v/minsk/index.html', '/ru/when-to-plant/v/'],
+    ['problems/late-blight/index.html', '/problems/'],
+    ['tips/harden-off/index.html', '/tips/'],
+  ]) assert.match(readPage(page), new RegExp(`<nav class="way frame"[^>]*>.*<a href="${up}">`), page);
 });
 
 test('the sitemap lists every page with its other language', () => {

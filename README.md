@@ -18,6 +18,8 @@ the language spoken there; their folders hold the list of the cities. `node citi
 pages and their part of the sitemap from `cities/cities.json`, the days worked out in the app repository
 (`scripts/cities/`), `cities/words.mjs`, what every city says, and `cities/texts.mjs`, a city's own words.
 Never edit the pages by hand. Before a city gets its words, compare its days with a local source.
+The menu of every page and the way up to its section are in `menu/menu.mjs`. The generators take it from there;
+after a change run them all, and `node menu/apply.mjs` for the pages written by hand.
 `/problems/<problem>/` and `/ru/problems/<problem>/` tell a disease or a pest by a picture with its signs
 numbered, and what to do about it; their folders hold the list, where a plant is chosen without a script.
 `node problem-pages/build.mjs` writes these pages and their part of the sitemap from
@@ -40,7 +42,8 @@ Moscow (pogodaiklimat.ru, station 27612), and mark the date by the app's own rul
 
 The pages of the crops are written from the app's data too, except the six written by hand:
 `node crop-pages/take.mjs ../garden-planner && node crop-pages/build.mjs`. It also writes their part of
-`sitemap.xml` the list of all crops on `/when-to-plant/` and the seed packets of the home page. The words around the data are in
+`sitemap.xml` the page of all crops, `/crops/`, and the seed packets of the home page. `crops.js` looks for a name among
+the packets there. The words around the data are in
 `crop-pages/words.mjs`. The pictures are old engravings from Wikimedia Commons with their ink coloured by us:
 `crop-pages/pictures/info.json` has each file's address and licence, `zones.json` the colours. To make them again,
 save the files as `engr/<crop id>.png` in an empty folder beside copies of these scripts and run `prep.py`, `ink.py`

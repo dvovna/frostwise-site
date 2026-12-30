@@ -24,7 +24,7 @@ const plain = (html) =>
 test('the pages and the sitemap are what tip-pages/build.mjs writes', () => {
   const copy = mkdtempSync(path.join(tmpdir(), 'frostwise-tips-'));
   try {
-    for (const one of ['tip-pages', 'sitemap.xml', 'package.json']) cpSync(path.join(root, one), path.join(copy, one), { recursive: true });
+    for (const one of ['tip-pages', 'menu', 'sitemap.xml', 'package.json']) cpSync(path.join(root, one), path.join(copy, one), { recursive: true });
     execFileSync(process.execPath, [path.join(copy, 'tip-pages/build.mjs')]);
     const files = ['sitemap.xml', ...LANGS.map((lang) => pageOf(lang, null)), ...pages.map(([lang, { id }]) => pageOf(lang, id))];
     for (const file of files) assert.equal(read(file), readFileSync(path.join(copy, file), 'utf8'), file);
@@ -85,7 +85,7 @@ test('the list has a card for every article, and an article leads to three other
       const others = cards(html);
       assert.equal(new Set(others).size, 3, `${lang} ${id}`);
       assert.ok(!others.includes(`${base}${id}/`), `${lang} ${id}`);
-      assert.equal(html.split(`<a href="${base}">`).length, 3, `${lang} ${id}`);
+      assert.ok(html.split('</header>')[1].includes(`<a href="${base}">`), `${lang} ${id}`);
     }
   }
 });

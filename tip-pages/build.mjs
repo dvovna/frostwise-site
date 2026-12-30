@@ -2,6 +2,7 @@
 // articles of "Did you know?", and tip-pages/words.mjs, what the pages say around them.
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 
+import { menu } from '../menu/menu.mjs';
 import { WORDS } from './words.mjs';
 
 const root = new URL('../', import.meta.url);
@@ -57,11 +58,7 @@ ${[...alternates, ['x-default', `${baseIn('en')}${id}`]].map(([one, to]) => `   
   </head>
   <body class="tip-page ${className}">
     <header class="top">
-      <nav class="menu frame">
-        <a class="brand" href="${home}"><img src="/mark.svg" width="40" height="40" alt="">Frostwise</a>
-        <a class="menu-lang" href="${elsewhere}" hreflang="${other}" lang="${other}">${t.other}</a>
-      </nav>
-      <div class="page-head">
+${menu(address, elsewhere)}      <div class="page-head">
         <div class="frame">
 ${head}
         </div>

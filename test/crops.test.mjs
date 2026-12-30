@@ -36,10 +36,13 @@ test('every annual crop has a picture, large and small, with its book and its li
   assert.match(read('when-to-plant/napa-cabbage/index.html'), /Wikimedia Commons<\/a>, CC BY-SA 4\.0/);
 });
 
-test('the list of all crops leads to each page in the language it is read in', () => {
+test('the page of all crops has a packet for each, in one group, that leads to its page', () => {
   for (const [at, count] of [['', 51], ['ru/', 51]]) {
-    const [list] = read(`${at}when-to-plant/index.html`).match(/<section id="crops">[\s\S]*?<\/section>/);
-    const links = [...list.matchAll(/href="([^"]+)"/g)].map(([, to]) => to);
+    const page = read(`${at}crops/index.html`);
+    const links = [...page.matchAll(/<li class="tint-[1-8]"><a href="([^"]+)">/g)].map(([, to]) => to);
+    assert.equal(links.length, count);
+    assert.match(page, new RegExp(`\\b${count}\\b`));
+    for (const [, group] of page.matchAll(/<a href="#([a-z]+)">/g)) assert.ok(page.includes(`<section id="${group}">`), group);
     assert.equal(new Set(links).size, count);
     for (const to of links) assert.ok(existsSync(new URL(`${to.slice(1)}index.html`, root)), to);
   }

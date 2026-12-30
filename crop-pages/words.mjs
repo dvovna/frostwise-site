@@ -22,11 +22,12 @@ export const WORDS = {
     plantStep: (what) => `Plant ${what}`,
     more: { onion: 'Or plant sets in early spring, as soon as the soil can be worked.' },
     /** A seed packet's line, counted from the last spring frost: shorter than `span`, and no less true. */
-    packet: (key, from, to) => {
+    packet: (key, from, to, anchor = 'spring') => {
+      const frost = anchor === 'spring' ? 'the last frost' : 'the first autumn frost';
       const act = { sowIndoors: 'Sow indoors', plantOut: 'Plant out', plant: 'Plant', sowOutside: 'Sow outdoors' }[key];
-      if (to < 0) return `${act} ${-to}–${-from} weeks before the last frost`;
-      if (from < 0) return `${act} from ${-from} weeks before the last frost`;
-      return `${act} ${from === 0 ? 'once the last frost is over' : `${from}–${to} weeks after the last frost`}`;
+      if (to < 0) return `${act} ${-to}–${-from} weeks before ${frost}`;
+      if (from < 0) return `${act} from ${-from} weeks before ${frost}`;
+      return `${act} ${from === 0 ? `once ${frost} is over` : `${from}–${to} weeks after ${frost}`}`;
     },
     steps: {
       sowIndoors: 'Sow indoors',
@@ -86,7 +87,17 @@ export const WORDS = {
       'Frostwise finds the frost dates of your garden from years of weather and puts the days for sowing and planting everything you grow into one calendar. The app is free.',
     get: 'Get it on Google Play',
     others: 'Other crops',
-    all: 'Every crop, one by one',
+    all: 'All 51 crops',
+    crops: {
+      title: 'All crops: when to plant and how to grow them',
+      h1: 'What shall we plant?',
+      lead: 'A seed packet for each of 51 crops: when to sow or plant it, its spacing, good neighbours, pests and diseases.',
+      find: 'Find a crop',
+      found: 'Found: {n}',
+      nothing: 'No such crop here yet. Try another name.',
+      jump: 'Groups of crops',
+      groups: { fruit: 'Tomatoes, cucumbers and squash', roots: 'Roots and tubers', cabbages: 'Cabbages and their kin', onions: 'Onions and garlic', beans: 'Peas and beans', greens: 'Salads and herbs' },
+    },
     sources: 'Where this comes from',
     sourcesCount: (n) => `${n} published guides`,
     engraving: ({ book, year, page, licence, near }) =>
@@ -112,12 +123,13 @@ export const WORDS = {
     material: { 'sweet-potato': 'укоренённые черенки', horseradish: 'корневые черенки', 'jerusalem-artichoke': 'клубни', shallot: 'луковицы' },
     plantStep: () => 'Посадка',
     more: { onion: 'Или посадите севок ранней весной, как только можно работать с землёй.' },
-    packet: (key, from, to) => {
+    packet: (key, from, to, anchor = 'spring') => {
+      const frost = anchor === 'spring' ? 'последнего заморозка' : 'первого осеннего заморозка';
       const act = { sowIndoors: 'На рассаду', plantOut: 'В грунт', plant: 'Сажать', sowOutside: 'Сеять в грунт' }[key];
       const weeks = (n) => weeksRu(n, 'неделю', 'недели', 'недель');
-      if (to < 0) return `${act} за ${-to}–${-from}\u00a0${weeks(-from)} до последнего заморозка`;
-      if (from < 0) return `${act} начиная за ${-from}\u00a0${weeks(-from)} до последнего заморозка`;
-      return `${act} ${from === 0 ? 'после последнего заморозка' : `через ${from}–${to}\u00a0${weeks(to)} после последнего заморозка`}`;
+      if (to < 0) return `${act} за ${-to}–${-from}\u00a0${weeks(-from)} до ${frost}`;
+      if (from < 0) return `${act} начиная за ${-from}\u00a0${weeks(-from)} до ${frost}`;
+      return `${act} ${from === 0 ? `после ${frost}` : `через ${from}–${to}\u00a0${weeks(to)} после ${frost}`}`;
     },
     steps: {
       sowIndoors: 'Посев на рассаду',
@@ -183,7 +195,17 @@ export const WORDS = {
       'Frostwise находит даты заморозков по многолетней погоде там, где ваш огород, и собирает в один календарь дни посева и высадки всего, что вы растите. Приложение бесплатное.',
     get: 'Скачать в Google Play',
     others: 'Другие культуры',
-    all: 'Все культуры по отдельности',
+    all: 'Все 51 культура',
+    crops: {
+      title: 'Все культуры: когда сажать и как выращивать',
+      h1: 'Что посадим?',
+      lead: 'Пакетик для каждой из 51 культуры: когда сеять или сажать, расстояния, хорошие соседи, болезни и вредители.',
+      find: 'Найти культуру',
+      found: 'Нашлось: {n}',
+      nothing: 'Такой культуры здесь пока нет. Попробуйте другое название.',
+      jump: 'Группы культур',
+      groups: { fruit: 'Томаты, огурцы, тыквы', roots: 'Корнеплоды и клубни', cabbages: 'Капуста', onions: 'Лук и чеснок', beans: 'Горох, фасоль, бобы', greens: 'Салаты и зелень' },
+    },
     sources: 'Откуда эти данные',
     sourcesCount: (n) => `Опубликованные руководства: ${n}`,
     engraving: ({ book, year, page, licence, near }) =>
