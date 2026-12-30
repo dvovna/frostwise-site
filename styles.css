@@ -80,7 +80,7 @@ a {
   outline-offset: 3px;
 }
 
-/* On the dark ground of the header, the promise and the footer. */
+/* On the dark ground of the promise and the footer. */
 .promise :focus-visible,
 .base :focus-visible {
   outline-color: var(--butter);

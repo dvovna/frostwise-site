@@ -1135,8 +1135,8 @@
   justify-content: center;
   min-height: 52px;
   border: 0;
-  background: var(--forest);
-  color: var(--forest-text);
+  background: var(--brick);
+  color: #fff8ec;
   font: inherit;
   font-weight: 800;
   cursor: pointer;
@@ -1251,8 +1251,8 @@
 /* On the narrowest phones the button's words take two lines, in the middle. */
 .place-app .chip {
   justify-content: center;
-  background: var(--forest);
-  color: var(--forest-text);
+  background: var(--brick);
+  color: #fff8ec;
   text-align: center;
 }
 

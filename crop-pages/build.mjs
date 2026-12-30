@@ -336,16 +336,20 @@ ${menu(address, elsewhere)}      <div class="page-head">
         <h2>${text(t.when)}</h2>
         <div class="rule${frost > 0.85 ? ' late' : frost < 0.12 ? ' early' : ''}" style="--frost:${frost}">
 ${rows
+  .filter(({ bar }) => bar)
   .map(
     ({ name: step, when, kind, bar }) => `          <div class="rule-row">
             <div><b>${step}</b><small>${text(when)}</small></div>
-            ${bar ? `<div class="rule-track" aria-hidden="true"><i class="${kind}" style="${bar}"></i></div>` : ''}
+            <div class="rule-track" aria-hidden="true"><i class="${kind}" style="${bar}"></i></div>
           </div>`,
   )
   .join('\n')}
           <div class="rule-frost" aria-hidden="true"><span><b>${t.frostMark[anchor]}</b></span></div>
         </div>
-        <p class="note">${text(t.whenNote)} <a href="${lang === 'ru' ? '/ru' : ''}/last-frost/${anchor === 'autumn' ? '#autumn' : ''}">${text(t.findFrost[anchor])}</a></p>
+${rows
+  .filter(({ bar }) => !bar)
+  .map(({ name: step, when }) => `        <p><b>${step}:</b> ${text(when)}.</p>\n`)
+  .join('')}        <p class="note">${text(t.whenNote)} <a href="${lang === 'ru' ? '/ru' : ''}/last-frost/${anchor === 'autumn' ? '#autumn' : ''}">${text(t.findFrost[anchor])}</a></p>
       </section>
 ${citiesOf(crop)}      <section id="needs">
         <h2>${text(t.needs)}</h2>

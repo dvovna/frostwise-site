@@ -85,7 +85,7 @@ test('the search of all crops knows how gardeners call them', () => {
     [...read(`${at}crops/index.html`).matchAll(/data-names="([^"]+)"><a href="[^"]*\/([a-z-]+)\/"/g)]
       .filter(([, names]) => words.split(' ').every((word) => names.replaceAll('ё', 'е').includes(word)))
       .map(([, , slug]) => slug);
-  for (const [words, slug] of [['помидоры', 'tomatoes'], ['картошка', 'potatoes'], ['огурцы', 'cucumbers'], ['болгарский перец', 'peppers'], ['белокочанная капуста', 'cabbage'], ['свекла', 'beetroot']])
+  for (const [words, slug] of [['помидоры', 'tomatoes'], ['картошка', 'potatoes'], ['огурцы', 'cucumbers'], ['болгарский перец', 'peppers'], ['белокочанная капуста', 'cabbage'], ['свекла', 'beetroot'], ['стручковая фасоль', 'bush-bean']])
     assert.ok(find('ru/', words).includes(slug), words);
   for (const [words, slug] of [['potatoes', 'potatoes'], ['courgette', 'zucchini'], ['beetroot', 'beetroot'], ['aubergine', 'eggplant'], ['fava beans', 'broad-bean'], ['peas', 'pea']])
     assert.ok(find('', words).includes(slug), words);

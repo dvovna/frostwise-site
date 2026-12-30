@@ -115,7 +115,7 @@ node -e "for (const [, k, b] of require('fs').readFileSync('/tmp/year.html', 'ut
 ```
 
 `home.css` styles the home page, `styles.css` what every page shares. The garden of the link
-preview and of the pages that carry it (`.page-garden`), and the bed on the home page, are drawn by
+preview and the bed on the home page are drawn by
 `node art/draw.mjs` from `art/crops.json`, the app's own crop drawings
 (`src/editor/cropIcons.ts` in the app repository): it writes `art/garden.svg`, `art/bed.svg` and
 `img/crops/`. Render the first two with Chrome, the garden on a transparent background, and save
