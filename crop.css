@@ -1,4 +1,4 @@
-/* The crops' pages: when to sow and plant them, counted from the frost. --crop is a page's drawing. */
+/* The crops' pages: when to sow and plant them, counted from the frost. */
 
 .crop-page .page-head .frame {
   padding-bottom: 40px;
@@ -497,11 +497,6 @@
 }
 
 @media (min-width: 900px) {
-  /* The garden stays under the menu, so the link to the other language is read on plain ground. */
-  .season-page .page-head {
-    overflow: clip;
-  }
-
   /* The table is the page's answer, so it takes the whole width. */
   .season-page :is(#dates, #season) > * {
     grid-column: 1 / -1;
@@ -537,6 +532,16 @@
     color: #000;
   }
 
+  /* Over the header with a plate, which plant.css lays out for the screen. */
+  .season-page .top:has(.plate) {
+    background: none;
+  }
+
+  .season-page .page-head:has(.plate) .frame {
+    display: block;
+    padding: 0;
+  }
+
   .season-page :is(.frame, .page-head .frame, .policy section) {
     display: block;
     width: 100%;
@@ -544,7 +549,7 @@
     border: 0;
   }
 
-  .season-page h1 {
+  .season-page .page-head:has(.plate) h1 {
     margin: 0;
     font-size: 26pt;
   }

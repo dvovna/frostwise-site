@@ -251,7 +251,6 @@
   .city :is(#tomato, #springs) > p {
     max-width: 760px;
   }
-
 }
 
 /* Beside the days in words the year is narrow until the window is wide. */
