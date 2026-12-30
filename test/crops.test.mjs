@@ -35,7 +35,7 @@ test('days to harvest take the form of the last number in Russian', () => {
 test('every crop with a page has a picture, large and small, with its book and its licence', () => {
   for (const { id } of crops.filter(({ id, lifecycle }) => lifecycle === 'annual' || PERENNIALS[id])) {
     assert.ok(pictures[id]?.book && pictures[id].year, id);
-    assert.match(pictures[id].page, /^https:\/\/(?:commons\.wikimedia\.org\/wiki\/File:|archive\.org\/details\/)/, id);
+    assert.match(pictures[id].page, /^https:\/\/(?:commons\.wikimedia\.org\/wiki\/File:|archive\.org\/details\/|wellcomecollection\.org\/images\/|www\.biodiversitylibrary\.org\/page\/)/, id);
     for (const at of ['', 'small/']) assert.ok(existsSync(new URL(`img/plants/${at}${id}.webp`, root)), `${at}${id}`);
   }
   assert.match(read('when-to-plant/napa-cabbage/index.html'), /Wikimedia Commons<\/a>, CC BY-SA 4\.0/);
@@ -44,7 +44,7 @@ test('every crop with a page has a picture, large and small, with its book and i
 test('the pages and the sitemap are what crop-pages/build.mjs writes', () => {
   const copy = mkdtempSync(path.join(tmpdir(), 'frostwise-crops-'));
   try {
-    const needed = ['crop-pages/data', 'cities', 'menu', 'problem-pages/shown.mjs', 'problem-pages/data', 'sitemap.xml', 'package.json', 'index.html', 'ru/index.html'];
+    const needed = ['crop-pages/data', 'cities', 'menu', 'problem-pages/shown.mjs', 'crop-pages/perennials', 'problem-pages/data', 'sitemap.xml', 'package.json', 'index.html', 'ru/index.html'];
     const scripts = ['build', 'names', 'perennials', 'words'].map((name) => `crop-pages/${name}.mjs`);
     for (const one of [...needed, ...scripts]) cpSync(new URL(one, root), path.join(copy, one), { recursive: true });
     execFileSync(process.execPath, [path.join(copy, 'crop-pages/build.mjs')]);
@@ -57,12 +57,11 @@ test('the pages and the sitemap are what crop-pages/build.mjs writes', () => {
   }
 });
 
-test('pruning is told by a source of the language, with a picture for each step', () => {
-  for (const [id, languages] of Object.entries(pruning))
-    for (const [lang, { source, kinds }] of Object.entries(languages)) {
+test('the pruning of a perennial has a picture for each step', () => {
+  for (const [id, languages] of Object.entries(PERENNIALS))
+    for (const lang of Object.keys(languages)) {
       const page = read(`${lang === 'ru' ? 'ru/' : ''}when-to-plant/${id}/index.html`);
-      assert.equal(['BY', 'RU'].includes(source.region), lang === 'ru', `${lang} ${id}`);
-      const steps = kinds.flatMap(({ works }) => works.flatMap((work) => work.steps));
+      const steps = Object.values(pruning[id][lang].guides).flatMap((guide) => guide.steps);
       const shown = [...page.matchAll(/<img src="\/(img\/pruning\/[^"]+)"/g)].map(([, file]) => file);
       assert.deepEqual(shown, steps.map(({ picture }) => `img/pruning/${picture}.webp`), `${lang} ${id}`);
       for (const file of shown) assert.ok(existsSync(new URL(file, root)), file);

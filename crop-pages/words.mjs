@@ -1,6 +1,14 @@
 /** The pages of the crops: what they say around the app's own data. */
 const weeksRu = (n, one, few, many) => (n % 10 === 1 && n % 100 !== 11 ? one : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? few : many);
 
+/** The library a picture is from, by its address. */
+const LIBRARIES = { 'commons.wikimedia.org': 'Wikimedia Commons', 'archive.org': 'Internet Archive', 'wellcomecollection.org': 'Wellcome Collection', 'www.biodiversitylibrary.org': 'Biodiversity Heritage Library' };
+function libraryOf(page) {
+  const name = LIBRARIES[new URL(page).host];
+  if (!name) throw new Error(`No name for the library of ${page}`);
+  return name;
+}
+
 export const WORDS = {
   en: {
     other: 'Русский',
@@ -75,6 +83,7 @@ export const WORDS = {
       againValue: (days) => `Every ${days === 7 ? 'week' : days % 7 === 0 ? `${days / 7} weeks` : `${days} days`}, for a longer harvest`,
     },
     planting: 'How to plant',
+    care: 'Care through the year',
     whenPicked: 'When to plant and when to pick',
     untilFrost: (from) => `from week ${from} after the last spring frost until the autumn frosts`,
     pruning: {
@@ -113,7 +122,7 @@ export const WORDS = {
     sources: 'Where this comes from',
     sourcesCount: (n) => `${n} published guides`,
     engraving: ({ book, year, page, licence, near }) =>
-      `The picture is from an old book (${book}, ${year}), coloured by us: <a href="${page}">${page.includes('archive.org') ? 'Internet Archive' : 'Wikimedia Commons'}</a>${licence ? `, ${licence}` : ''}.${near ? ' It shows a white radish close to daikon.' : ''}`,
+      `The picture is from an old book (${book}, ${year}), coloured by us: <a href="${page}">${libraryOf(page)}</a>${licence ? `, ${licence}` : ''}.${near ? ' It shows a white radish close to daikon.' : ''}`,
     abroad: 'in Russian',
     publishers: {},
   },
@@ -195,6 +204,7 @@ export const WORDS = {
         `${days === 7 ? 'Каждую неделю' : days % 7 === 0 ? `Каждые ${days / 7} ${weeksRu(days / 7, 'неделю', 'недели', 'недель')}` : `Каждые ${days} ${weeksRu(days, 'день', 'дня', 'дней')}`}, чтобы урожай шёл дольше`,
     },
     planting: 'Как посадить',
+    care: 'Уход в течение года',
     whenPicked: 'Когда сажать и собирать',
     untilFrost: (from) => `с ${from}-й недели после последнего весеннего заморозка до осенних заморозков`,
     pruning: {
@@ -232,7 +242,7 @@ export const WORDS = {
     sources: 'Откуда эти данные',
     sourcesCount: (n) => `Опубликованные руководства: ${n}`,
     engraving: ({ book, year, page, licence, near }) =>
-      `Рисунок из старой книги (${book}, ${year}), раскрашен нами: <a href="${page}">${page.includes('archive.org') ? 'Internet Archive' : 'Wikimedia Commons'}</a>${licence ? `, ${licence}` : ''}.${near ? ' На нём белая редька, близкая к дайкону.' : ''}`,
+      `Рисунок из старой книги (${book}, ${year}), раскрашен нами: <a href="${page}">${libraryOf(page)}</a>${licence ? `, ${licence}` : ''}.${near ? ' На нём белая редька, близкая к дайкону.' : ''}`,
     abroad: 'на английском',
   },
 };

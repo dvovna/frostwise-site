@@ -271,37 +271,40 @@ ${rows
   /** A text with each number kept beside its unit. */
   const units = (words) => text(words).replace(/(\d(?:<\/span>)?) (?=(?:см|кг|л|мм|м|cm|mm|in|ft|m|lb|kg)(?![a-zа-яё²]))/g, '$1&nbsp;');
 
-  function planted({ plant }) {
-    return `      <section id="planting">
-        <h2>${t.planting}</h2>
-        <ol class="plant-steps" role="list">${plant.map(([name, words]) => `<li><b>${name}</b>${units(words)}</li>`).join('')}</ol>
+  /** Works under their headings: how to plant, or what else the year asks. */
+  function works(id, heading, list) {
+    return `      <section id="${id}">
+        <h2>${heading}</h2>
+        <ol class="plant-steps" role="list">${list.map(([name, words]) => `<li><b>${name}</b>${units(words)}</li>`).join('')}</ol>
       </section>\n`;
+  }
+
+  function ofPerennial(crop, { plant, pruning: its, watering, care }) {
+    const water = watering ? `      <section id="watering">\n        <h2>${t.watering}</h2>\n        <p>${units(watering)}</p>\n      </section>\n` : '';
+    return works('planting', t.planting, plant) + pruned(crop, its) + water + (care ? works('care', t.care, care) : '');
   }
 
   /** How each kind of the crop is pruned through the year, step by step, by the advice of one publisher. */
   function pruned(crop, own) {
-    const its = pruning[crop.id][lang];
+    const { source, guides } = pruning[crop.id][lang];
     const p = t.pruning;
-    const { url } = its.source;
-    const told = its.kinds.flatMap(({ works }) => works.flatMap(({ steps }) => steps.map(({ id }) => id)));
-    for (const id of Object.keys(own.steps)) if (!told.includes(id)) throw new Error(`No step ${id} of ${crop.id}`);
+    const told = Object.values(guides).flatMap(({ steps }) => steps.map(({ id }) => id));
+    for (const id of Object.keys(own.steps ?? {})) if (!told.includes(id)) throw new Error(`No step ${id} of ${crop.id}`);
     const stepOf = ({ id, picture: name, marks, ...said }) => {
-      const { title, text: words, why, pins = {} } = own.steps[id] ?? said;
+      const { title, text: words, why, pins = {} } = own.steps?.[id] ?? said;
       const signs = Object.values(pins).map((sign, i) => `<li data-n="${i + 1}">${units(sign)}</li>`);
       const pinned = marks.map(({ at, tip }, i) => `<span style="left:${at[0]}%;top:${at[1]}%">${i + 1}</span><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M${at.join(' ')}L${tip.join(' ')}"/></svg>`);
       return `<li><div class="cane">${marks.length > 0 ? `<i aria-hidden="true">${pinned.join('')}</i>` : ''}<img src="/img/pruning/${name}.webp" width="${PRUNED.width}" height="${PRUNED.height}" alt="" loading="lazy"></div><h5>${units(title)}</h5>${signs.length > 0 ? `<ol class="told" role="list">${signs.join('')}</ol>` : ''}${[words, why].filter(Boolean).map((one) => `<p>${units(one)}</p>`).join('')}</li>`;
     };
     const work = ({ when, steps }) => `          <h4>${text(p.when[when])}</h4>\n          <ol class="prune-steps" role="list">${steps.map(stepOf).join('')}</ol>\n`;
     const also = ([when, works]) => `          <h4>${text(when)}</h4>\n          <ul class="prune-also">${works.map((one) => `<li>${units(one)}</li>`).join('')}</ul>\n`;
-    const kindOf = ({ id, tell, works }) => {
-      const parts = works.map(work);
-      parts.splice(1, 0, ...(own.also[id] ?? []).map(also));
-      return `        <div class="prune-kind">\n          <h3>${escape(own.kinds[id])}</h3>\n          <p class="tell">${text(tell)}</p>\n${parts.join('')}        </div>\n`;
-    };
+    const kindOf = ([kind, { name, tell, year }]) => `        <div class="prune-kind">
+${name ? `          <h3>${escape(name)}</h3>\n` : ''}${tell ? `          <p class="tell">${text(tell)}</p>\n` : ''}${year.map((one) => (typeof one === 'string' ? work(guides[`${kind} ${one}`]) : also(one))).join('')}        </div>\n`;
+    const by = source.url ? `<a href="${escape(source.url)}">${own.from.name}</a>` : own.from.name;
     return `      <section id="pruning">
         <h2>${p.heading}</h2>
-        <p>${text(own.about)}</p>
-${its.kinds.map(kindOf).join('')}        <p class="note">${p.source(url ? `<a href="${escape(url)}">${own.source}</a>` : own.source)}</p>
+        <p>${units(own.about)}</p>
+${Object.entries(own.kinds).map(kindOf).join('')}        <p class="note">${p.source(by)}</p>
       </section>\n`;
   }
 
@@ -413,7 +416,7 @@ ${citiesOf(crop)}      <section id="needs">
         <h2>${text(t.needs)}</h2>
         ${facts(crop)}
       </section>
-${grown ? planted(grown) + pruned(crop, grown.pruning) + `      <section id="watering">\n        <h2>${t.watering}</h2>\n        <p>${units(grown.watering)}</p>\n      </section>\n` : ''}${crop.watering && !grown ? `      <section id="watering">\n        <h2>${t.watering}</h2>\n        <p>${text(said.watering[lang][crop.watering])}</p>\n      </section>\n` : ''}${neighbours(crop)}${problems(crop)}      <section id="app">
+${grown ? ofPerennial(crop, grown) : ''}${crop.watering && !grown ? `      <section id="watering">\n        <h2>${t.watering}</h2>\n        <p>${text(said.watering[lang][crop.watering])}</p>\n      </section>\n` : ''}${neighbours(crop)}${problems(crop)}      <section id="app">
         <h2>${text(t.app)}</h2>
         <p>${text(t.appText)}</p>
         <p><a class="chip" href="${play(address)}" target="_blank" rel="noopener">${t.get}</a></p>

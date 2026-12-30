@@ -7,6 +7,8 @@ import { registerHooks } from 'node:module';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 
+import { PERENNIALS } from './perennials.mjs';
+
 const app = process.argv[2] && path.resolve(process.argv[2]);
 if (!app) throw new Error('Usage: node crop-pages/prune.mjs <the app repository>');
 // The app's own modules name each other without an extension, and @ for src/.
@@ -32,23 +34,6 @@ const programmes = json('src/data/careProgrammes.json').filter(({ topic }) => to
 const sourceOf = (id) => {
   const { title, publisher, region, url } = json('data/crops/sources.json').find((one) => one.id === id);
   return { id, title, publisher, region, url };
-};
-
-/**
- * Publishers prune a crop in different ways, so a page follows one of them, the nearest to its readers: its
- * source, and for each kind of the crop the rules in the order of the year.
- */
-const TOLD = {
-  raspberry: {
-    ru: {
-      source: 'belsad-reglament-sbornik-2010',
-      kinds: { summer: ['by-bud-swell', 'by-after-harvest'], autumn: ['by-bud-swell'] },
-    },
-    en: {
-      source: 'umn-raspberries',
-      kinds: { summer: ['umn-late-winter', 'umn-after-harvest'], autumn: ['umn-late-winter', 'umn-after-harvest'] },
-    },
-  },
 };
 
 /** The landscape is the first five layers of a picture. */
@@ -77,36 +62,23 @@ function draw(guide, state) {
   };
 }
 
-const told = Object.fromEntries(
-  Object.entries(TOLD).map(([crop, languages]) => [
-    crop,
-    Object.fromEntries(
-      Object.entries(languages).map(([lang, { source, kinds }]) => {
-        const { guide: said, plantKind } = words[lang];
-        const { rules } = programmes.find((one) => one.cropId === crop && one.sourceIds.includes(source));
-        const ruleOf = (id) => rules.find((one) => one.id === id);
-        const when = ({ start }) => start.season ?? start.stage ?? start.from;
-        return [
-          lang,
-          {
-            source: sourceOf(source),
-            kinds: Object.entries(kinds).map(([kind, ids]) => ({
-              id: kind,
-              name: plantKind[crop][kind].name,
-              tell: plantKind[crop][kind].tell,
-              works: ids.map((id) => {
-                const guide = guides.find((one) => one.cropId === crop && one.ruleId === id && one.kind === kind);
-                if (!guide) throw new Error(`No guide ${crop} ${id} ${kind}`);
-                return {
-                  when: when(ruleOf(id)),
-                  steps: guide.steps.map((step, index) => ({ id: step.words, ...said.steps[step.words], show: step.show, ...draw(guide, pictureOf(guide, index)) })),
-                };
-              }),
-            })),
-          },
-        ];
-      }),
-    ),
-  ]),
-);
+/** What a page follows, by the crop, the language and the kind: the steps of each guide its year names. */
+const told = {};
+for (const [crop, languages] of Object.entries(PERENNIALS))
+  for (const [lang, { pruning }] of Object.entries(languages)) {
+    const { from: publisher, kinds } = pruning;
+    const programme = programmes.find((one) => one.cropId === crop && one.sourceIds.includes(publisher.id));
+    const guided = Object.entries(kinds).flatMap(([kind, { year }]) =>
+      year
+        .filter((work) => typeof work === 'string')
+        .map((id) => {
+          const guide = guides.find((one) => one.cropId === crop && one.ruleId === id && (one.kind ?? 'usual') === kind);
+          if (!guide || !programme) throw new Error(`No guide ${id} of ${crop}, ${kind}, by ${publisher.id}`);
+          const { start } = programme.rules.find((one) => one.id === id);
+          const steps = guide.steps.map((step, index) => ({ id: step.words, ...words[lang].guide.steps[step.words], show: step.show, ...draw(guide, pictureOf(guide, index)) }));
+          return [`${kind} ${id}`, { when: start.season ?? start.stage ?? start.from, steps }];
+        }),
+    );
+    (told[crop] ??= {})[lang] = { source: sourceOf(publisher.id), guides: Object.fromEntries(guided) };
+  }
 writeFileSync(new URL('data/pruning.json', import.meta.url), `${JSON.stringify(told, null, 1)}\n`);

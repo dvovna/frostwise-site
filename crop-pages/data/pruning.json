@@ -8,151 +8,137 @@
     "region": "BY",
     "url": "https://belsad.by/site/images/2021/Reglament.pdf"
    },
-   "kinds": [
-    {
-     "id": "summer",
-     "name": "Летняя",
-     "tell": "Ягоды летом, на прошлогодних стеблях.",
-     "works": [
+   "guides": {
+    "summer by-bud-swell": {
+     "when": "budSwell",
+     "steps": [
       {
-       "when": "budSwell",
-       "steps": [
+       "id": "cutOldAndSickCanes",
+       "title": "Вырежьте сухое и больное",
+       "pins": {
+        "fruited": "Сухие стебли, на которых ягоды были прошлым летом, если они остались.",
+        "weak": "Больные и сломанные стебли."
+       },
+       "text": "Делайте это, когда почки начнут набухать, но ещё не раскроются. Срежьте такие стебли до земли, унесите и уничтожьте. У осенней малины, от которой нужны два урожая, оставьте стебли, на которых ягоды были только осенью: этим летом они дадут ещё урожай.",
+       "show": "cut",
+       "picture": "raspberrySpring-of-fruited-weak-tops-cut-fruited-weak",
+       "marks": [
         {
-         "id": "cutOldAndSickCanes",
-         "title": "Вырежьте сухое и больное",
-         "pins": {
-          "fruited": "Сухие стебли, на которых ягоды были прошлым летом, если они остались.",
-          "weak": "Больные и сломанные стебли."
-         },
-         "text": "Делайте это, когда почки начнут набухать, но ещё не раскроются. Срежьте такие стебли до земли, унесите и уничтожьте. У осенней малины, от которой нужны два урожая, оставьте стебли, на которых ягоды были только осенью: этим летом они дадут ещё урожай.",
-         "show": "cut",
-         "picture": "raspberrySpring-of-fruited-weak-tops-cut-fruited-weak",
-         "marks": [
-          {
-           "at": [
-            19.9,
-            7.6
-           ],
-           "tip": [
-            29.6,
-            28.2
-           ]
-          },
-          {
-           "at": [
-            39.1,
-            8.5
-           ],
-           "tip": [
-            40,
-            48
-           ]
-          }
+         "at": [
+          19.9,
+          7.6
+         ],
+         "tip": [
+          29.6,
+          28.2
          ]
         },
         {
-         "id": "shortenAfterWinter",
-         "title": "Укоротите остальные",
-         "text": "Остальные стебли укоротите на 10–15 см. Если верхушка за зиму повреждена или засохла после осеннего урожая, срежьте до живой почки. Если вы посадили малину прошлой осенью и укоротили до 20 см, сейчас её не укорачивайте.",
-         "show": "cut",
-         "picture": "raspberrySpring-of-fruited-weak-tops-cut-tops-without-fruited-weak",
-         "marks": []
-        },
-        {
-         "id": "fruitThisSummerThinInMay",
-         "title": "Что должно получиться",
-         "text": "Остались прошлогодние стебли, немного короче. У взрослой малины на них этим летом будут ягоды. В мае оставьте не больше 15 на каждом метре ряда. В июне прищипните верхушки новых стеблей летней малины на 5–10 см.",
-         "show": "result",
-         "picture": "raspberrySpring-of-fruited-weak-tops-without-fruited-weak-tops",
-         "marks": []
+         "at": [
+          39.1,
+          8.5
+         ],
+         "tip": [
+          40,
+          48
+         ]
         }
        ]
       },
       {
-       "when": "harvestDone",
-       "steps": [
-        {
-         "id": "fruitedAndNew",
-         "title": "Найдите стебли, на которых были ягоды",
-         "pins": {
-          "fruited": "С ягодами: бурый, деревянистый.",
-          "young": "Новый: зелёный, вырос в этом году."
-         },
-         "show": "signs",
-         "picture": "raspberryAfterHarvest-of-fruited",
-         "marks": [
-          {
-           "at": [
-            19.9,
-            7.6
-           ],
-           "tip": [
-            29.6,
-            28.2
-           ]
-          },
-          {
-           "at": [
-            85.9,
-            40.7
-           ],
-           "tip": [
-            78,
-            43.5
-           ]
-          }
-         ]
-        },
-        {
-         "id": "cutFruited",
-         "title": "Срежьте стебли, на которых были ягоды",
-         "text": "Срежьте их у самой земли и унесите. Зелёные не трогайте.",
-         "why": "Новым стеблям станет просторнее, а болезни уйдут вместе со старыми.",
-         "show": "cut",
-         "picture": "raspberryAfterHarvest-of-fruited-cut-fruited",
-         "marks": []
-        },
-        {
-         "id": "greenCanesLeft",
-         "title": "Что должно получиться",
-         "text": "Остались только зелёные стебли этого года. Ягоды на них будут следующим летом.",
-         "show": "result",
-         "picture": "raspberryAfterHarvest-of-fruited-without-fruited",
-         "marks": []
-        }
-       ]
+       "id": "shortenAfterWinter",
+       "title": "Укоротите остальные",
+       "text": "Остальные стебли укоротите на 10–15 см. Если верхушка за зиму повреждена или засохла после осеннего урожая, срежьте до живой почки. Если вы посадили малину прошлой осенью и укоротили до 20 см, сейчас её не укорачивайте.",
+       "show": "cut",
+       "picture": "raspberrySpring-of-fruited-weak-tops-cut-tops-without-fruited-weak",
+       "marks": []
+      },
+      {
+       "id": "fruitThisSummerThinInMay",
+       "title": "Что должно получиться",
+       "text": "Остались прошлогодние стебли, немного короче. У взрослой малины на них этим летом будут ягоды. В мае оставьте не больше 15 на каждом метре ряда. В июне прищипните верхушки новых стеблей летней малины на 5–10 см.",
+       "show": "result",
+       "picture": "raspberrySpring-of-fruited-weak-tops-without-fruited-weak-tops",
+       "marks": []
       }
      ]
     },
-    {
-     "id": "autumn",
-     "name": "Осенняя, ремонтантная",
-     "tell": "Ягоды с конца лета до заморозков, на верхушках стеблей этого года.",
-     "works": [
+    "summer by-after-harvest": {
+     "when": "harvestDone",
+     "steps": [
       {
-       "when": "budSwell",
-       "steps": [
+       "id": "fruitedAndNew",
+       "title": "Найдите стебли, на которых были ягоды",
+       "pins": {
+        "fruited": "С ягодами: бурый, деревянистый.",
+        "young": "Новый: зелёный, вырос в этом году."
+       },
+       "show": "signs",
+       "picture": "raspberryAfterHarvest-of-fruited",
+       "marks": [
         {
-         "id": "cutAllBeforeGrowth",
-         "title": "Срежьте все стебли до земли",
-         "text": "Так обрезают, если нужен только осенний урожай. Делайте это весной, до начала роста. Если вы срезали их осенью, ничего делать не нужно. Если из земли уже растут новые побеги, их не трогайте: срежьте только старые стебли. Если нужен и летний урожай, обрезайте их как летнюю малину: вернитесь назад и выберите её.",
-         "show": "cut",
-         "picture": "raspberryAutumn-of-cane-cut-cane",
-         "marks": []
+         "at": [
+          19.9,
+          7.6
+         ],
+         "tip": [
+          29.6,
+          28.2
+         ]
         },
         {
-         "id": "newThisYearKeepTwelve",
-         "title": "Что должно получиться",
-         "text": "Ряд пустой. В этом году вырастут новые стебли. Когда они будут 20–30 см высотой, оставьте на каждом метре ряда 12.",
-         "show": "result",
-         "picture": "raspberryAutumn-of-cane-without-cane",
-         "marks": []
+         "at": [
+          85.9,
+          40.7
+         ],
+         "tip": [
+          78,
+          43.5
+         ]
         }
        ]
+      },
+      {
+       "id": "cutFruited",
+       "title": "Срежьте стебли, на которых были ягоды",
+       "text": "Срежьте их у самой земли и унесите. Зелёные не трогайте.",
+       "why": "Новым стеблям станет просторнее, а болезни уйдут вместе со старыми.",
+       "show": "cut",
+       "picture": "raspberryAfterHarvest-of-fruited-cut-fruited",
+       "marks": []
+      },
+      {
+       "id": "greenCanesLeft",
+       "title": "Что должно получиться",
+       "text": "Остались только зелёные стебли этого года. Ягоды на них будут следующим летом.",
+       "show": "result",
+       "picture": "raspberryAfterHarvest-of-fruited-without-fruited",
+       "marks": []
+      }
+     ]
+    },
+    "autumn by-bud-swell": {
+     "when": "budSwell",
+     "steps": [
+      {
+       "id": "cutAllBeforeGrowth",
+       "title": "Срежьте все стебли до земли",
+       "text": "Так обрезают, если нужен только осенний урожай. Делайте это весной, до начала роста. Если вы срезали их осенью, ничего делать не нужно. Если из земли уже растут новые побеги, их не трогайте: срежьте только старые стебли. Если нужен и летний урожай, обрезайте их как летнюю малину: вернитесь назад и выберите её.",
+       "show": "cut",
+       "picture": "raspberryAutumn-of-cane-cut-cane",
+       "marks": []
+      },
+      {
+       "id": "newThisYearKeepTwelve",
+       "title": "Что должно получиться",
+       "text": "Ряд пустой. В этом году вырастут новые стебли. Когда они будут 20–30 см высотой, оставьте на каждом метре ряда 12.",
+       "show": "result",
+       "picture": "raspberryAutumn-of-cane-without-cane",
+       "marks": []
       }
      ]
     }
-   ]
+   }
   },
   "en": {
    "source": {
@@ -162,147 +148,133 @@
     "region": "US",
     "url": "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/growing-raspberries-in-the-home-garden"
    },
-   "kinds": [
-    {
-     "id": "summer",
-     "name": "Summer raspberries",
-     "tell": "Berries in summer, on last year's canes.",
-     "works": [
+   "guides": {
+    "summer umn-late-winter": {
+     "when": "lateWinter",
+     "steps": [
       {
-       "when": "lateWinter",
-       "steps": [
-        {
-         "id": "thinIfNotYet",
-         "title": "Thin the canes, if you have not yet",
-         "text": "In every 30 cm (1 ft) of row keep 4–5 of the sturdiest that came through the winter. Cut the rest to the ground.",
-         "show": "cut",
-         "picture": "raspberryLateWinter-of-weak-tops-cut-weak",
-         "marks": []
-        },
-        {
-         "id": "shortenAboveSupport",
-         "title": "Shorten the canes",
-         "text": "Cut them to about 30 cm (12 in) above the support, but take off no more than a quarter of each cane, or there will be less fruit. If they are shorter, cut nothing.",
-         "show": "cut",
-         "picture": "raspberryLateWinter-of-weak-tops-cut-tops-without-weak",
-         "marks": []
-        },
-        {
-         "id": "fruitThisSummer",
-         "title": "What you should have",
-         "text": "Last year’s canes are left. They fruit this summer.",
-         "show": "result",
-         "picture": "raspberryLateWinter-of-weak-tops-without-weak-tops",
-         "marks": []
-        }
-       ]
+       "id": "thinIfNotYet",
+       "title": "Thin the canes, if you have not yet",
+       "text": "In every 30 cm (1 ft) of row keep 4–5 of the sturdiest that came through the winter. Cut the rest to the ground.",
+       "show": "cut",
+       "picture": "raspberryLateWinter-of-weak-tops-cut-weak",
+       "marks": []
       },
       {
-       "when": "harvestDone",
-       "steps": [
-        {
-         "id": "fruitedAndNew",
-         "title": "Find the canes that have fruited",
-         "pins": {
-          "fruited": "Fruited: brown and woody.",
-          "young": "New: green, grown this year."
-         },
-         "show": "signs",
-         "picture": "raspberryAfterHarvest-of-fruited-weak",
-         "marks": [
-          {
-           "at": [
-            19.9,
-            7.6
-           ],
-           "tip": [
-            29.6,
-            28.2
-           ]
-          },
-          {
-           "at": [
-            85.9,
-            40.7
-           ],
-           "tip": [
-            78,
-            43.5
-           ]
-          }
-         ]
-        },
-        {
-         "id": "cutFruited",
-         "title": "Cut out the canes that have fruited",
-         "text": "Cut them at the ground and take them away. Leave the green ones.",
-         "why": "The new canes get more room, and diseases are carried off with the old ones.",
-         "show": "cut",
-         "picture": "raspberryAfterHarvest-of-fruited-weak-cut-fruited",
-         "marks": []
-        },
-        {
-         "id": "keepSturdy",
-         "title": "Thin the new canes",
-         "text": "In every 30 cm (1 ft) of row keep 4–5 of the sturdiest. Where winters often harm raspberries, you can wait with it until spring.",
-         "show": "cut",
-         "picture": "raspberryAfterHarvest-of-fruited-weak-cut-weak-without-fruited",
-         "marks": []
-        },
-        {
-         "id": "greenCanesLeft",
-         "title": "What you should have",
-         "text": "Only this year’s green canes are left. They fruit next summer.",
-         "show": "result",
-         "picture": "raspberryAfterHarvest-of-fruited-weak-without-fruited-weak",
-         "marks": []
-        }
-       ]
+       "id": "shortenAboveSupport",
+       "title": "Shorten the canes",
+       "text": "Cut them to about 30 cm (12 in) above the support, but take off no more than a quarter of each cane, or there will be less fruit. If they are shorter, cut nothing.",
+       "show": "cut",
+       "picture": "raspberryLateWinter-of-weak-tops-cut-tops-without-weak",
+       "marks": []
+      },
+      {
+       "id": "fruitThisSummer",
+       "title": "What you should have",
+       "text": "Last year’s canes are left. They fruit this summer.",
+       "show": "result",
+       "picture": "raspberryLateWinter-of-weak-tops-without-weak-tops",
+       "marks": []
       }
      ]
     },
-    {
-     "id": "autumn",
-     "name": "Autumn raspberries",
-     "tell": "Berries from late summer until the frost, at the tips of this year's canes.",
-     "works": [
+    "summer umn-after-harvest": {
+     "when": "harvestDone",
+     "steps": [
       {
-       "when": "lateWinter",
-       "steps": [
+       "id": "fruitedAndNew",
+       "title": "Find the canes that have fruited",
+       "pins": {
+        "fruited": "Fruited: brown and woody.",
+        "young": "New: green, grown this year."
+       },
+       "show": "signs",
+       "picture": "raspberryAfterHarvest-of-fruited-weak",
+       "marks": [
         {
-         "id": "cutAllOrTops",
-         "title": "Cut all the canes to the ground",
-         "text": "That is for an autumn harvest only. If you want a summer harvest too, cut to the ground only the dead canes that fruited last summer and the weak or sick ones. On the others cut off the dead tops, where the autumn fruit was.",
-         "show": "cut",
-         "picture": "raspberryAutumn-of-cane-cut-cane",
-         "marks": []
+         "at": [
+          19.9,
+          7.6
+         ],
+         "tip": [
+          29.6,
+          28.2
+         ]
         },
         {
-         "id": "newThisYear",
-         "title": "What you should have",
-         "text": "The row is bare. New canes grow this year, and they fruit in autumn.",
-         "show": "result",
-         "picture": "raspberryAutumn-of-cane-without-cane",
-         "marks": []
+         "at": [
+          85.9,
+          40.7
+         ],
+         "tip": [
+          78,
+          43.5
+         ]
         }
        ]
       },
       {
-       "when": "harvestDone",
-       "steps": [
-        {
-         "id": "waitForSpring",
-         "title": "Cut nothing now",
-         "text": "Leave all the canes standing. If you want only an autumn harvest, cut them all to the ground early in spring, before growth starts. Only if some canes fruited early this summer, on last year’s growth, cut those to the ground now: they are dying.",
-         "show": "wait",
-         "picture": "raspberryAutumn-of-cane",
-         "marks": []
-        }
-       ]
+       "id": "cutFruited",
+       "title": "Cut out the canes that have fruited",
+       "text": "Cut them at the ground and take them away. Leave the green ones.",
+       "why": "The new canes get more room, and diseases are carried off with the old ones.",
+       "show": "cut",
+       "picture": "raspberryAfterHarvest-of-fruited-weak-cut-fruited",
+       "marks": []
+      },
+      {
+       "id": "keepSturdy",
+       "title": "Thin the new canes",
+       "text": "In every 30 cm (1 ft) of row keep 4–5 of the sturdiest. Where winters often harm raspberries, you can wait with it until spring.",
+       "show": "cut",
+       "picture": "raspberryAfterHarvest-of-fruited-weak-cut-weak-without-fruited",
+       "marks": []
+      },
+      {
+       "id": "greenCanesLeft",
+       "title": "What you should have",
+       "text": "Only this year’s green canes are left. They fruit next summer.",
+       "show": "result",
+       "picture": "raspberryAfterHarvest-of-fruited-weak-without-fruited-weak",
+       "marks": []
+      }
+     ]
+    },
+    "autumn umn-late-winter": {
+     "when": "lateWinter",
+     "steps": [
+      {
+       "id": "cutAllOrTops",
+       "title": "Cut all the canes to the ground",
+       "text": "That is for an autumn harvest only. If you want a summer harvest too, cut to the ground only the dead canes that fruited last summer and the weak or sick ones. On the others cut off the dead tops, where the autumn fruit was.",
+       "show": "cut",
+       "picture": "raspberryAutumn-of-cane-cut-cane",
+       "marks": []
+      },
+      {
+       "id": "newThisYear",
+       "title": "What you should have",
+       "text": "The row is bare. New canes grow this year, and they fruit in autumn.",
+       "show": "result",
+       "picture": "raspberryAutumn-of-cane-without-cane",
+       "marks": []
+      }
+     ]
+    },
+    "autumn umn-after-harvest": {
+     "when": "harvestDone",
+     "steps": [
+      {
+       "id": "waitForSpring",
+       "title": "Cut nothing now",
+       "text": "Leave all the canes standing. If you want only an autumn harvest, cut them all to the ground early in spring, before growth starts. Only if some canes fruited early this summer, on last year’s growth, cut those to the ground now: they are dying.",
+       "show": "wait",
+       "picture": "raspberryAutumn-of-cane",
+       "marks": []
       }
      ]
     }
-   ]
+   }
   }
  }
 }
