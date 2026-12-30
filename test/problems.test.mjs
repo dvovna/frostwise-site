@@ -25,7 +25,7 @@ const plain = (html) =>
 test('the pages and the sitemap are what problem-pages/build.mjs writes, the pictures what draw.mjs draws', () => {
   const copy = mkdtempSync(path.join(tmpdir(), 'frostwise-problems-'));
   try {
-    for (const one of ['problem-pages', 'sitemap.xml', 'package.json'])
+    for (const one of ['problem-pages', 'img/plants/small', 'sitemap.xml', 'package.json'])
       cpSync(path.join(root, one), path.join(copy, one), { recursive: true });
     for (const script of ['draw', 'build']) execFileSync(process.execPath, [path.join(copy, `problem-pages/${script}.mjs`)]);
     const files = [
@@ -33,7 +33,7 @@ test('the pages and the sitemap are what problem-pages/build.mjs writes, the pic
       'problems/index.html',
       'ru/problems/index.html',
       ...pages.map(([lang, id]) => pageOf(lang, id)),
-      ...data.order.map((id) => `img/problems/${id}.svg`),
+      ...data.order.map((id) => `problem-pages/drawings/${id}.svg`),
     ];
     for (const file of files) assert.equal(read(file), readFileSync(path.join(copy, file), 'utf8'), file);
   } finally {

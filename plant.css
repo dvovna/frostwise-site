@@ -190,3 +190,13 @@
 .plant-page .nowrap {
   white-space: nowrap;
 }
+
+/* A pest or a disease in the list of a crop's troubles. */
+#problems .crop-links img {
+  box-sizing: border-box;
+  width: 60px;
+  height: 60px;
+  padding: 4px;
+  border-radius: 10px;
+  background: var(--cream);
+}

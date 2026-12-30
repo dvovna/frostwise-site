@@ -23,7 +23,7 @@ numbered, and what to do about it; their folders hold the list, where a plant is
 `node problem-pages/build.mjs` writes these pages and their part of the sitemap from
 `problem-pages/data/problems.json`, the app's guides (`problem-pages/take.mjs` takes them from the app
 repository, which checks them against their sources), and `problem-pages/words.mjs`, what the pages say
-around them. `node problem-pages/draw.mjs` draws the pictures into `img/problems/`; `problem-pages/pins.mjs`
+around them. `node problem-pages/draw.mjs` draws the pictures into `problem-pages/drawings/`, and `problem-pages/engrave.py <folder of PNG> img/problems` (Python with Pillow and NumPy) turns them, rendered 1400 px wide by a browser on a transparent ground, into engravings: healthy tissue is hatched, a sign of trouble keeps a clean colour; `problem-pages/pins.mjs`
 says where each sign is on them. Never edit the pages by hand. The Russian pages give the advice for Belarus
 and Russia; the English ones say in which country an advice holds. No product is named.
 `/tips/<article>/` and `/ru/tips/<article>/` are the app's articles of "Did you know?", each with its
@@ -40,7 +40,7 @@ Moscow (pogodaiklimat.ru, station 27612), and mark the date by the app's own rul
 
 The pages of the crops are written from the app's data too, except the six written by hand:
 `node crop-pages/take.mjs ../garden-planner && node crop-pages/build.mjs`. It also writes their part of
-`sitemap.xml` and the list of all crops on `/when-to-plant/`. The words around the data are in
+`sitemap.xml` the list of all crops on `/when-to-plant/` and the seed packets of the home page. The words around the data are in
 `crop-pages/words.mjs`. The pictures are old engravings from Wikimedia Commons with their ink coloured by us:
 `crop-pages/pictures/info.json` has each file's address and licence, `zones.json` the colours. To make them again,
 save the files as `engr/<crop id>.png` in an empty folder beside copies of these scripts and run `prep.py`, `ink.py`
@@ -74,7 +74,8 @@ the Russian card. After a change, render both from `og/`:
 for l in en ru; do f=; [ $l = ru ] && f='#ru'; "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --hide-scrollbars --force-device-scale-factor=1 --window-size=1200,630 --virtual-time-budget=3000 --screenshot="$PWD/$l.png" "file://$PWD/card.html$f"; done
 ```
 
-The home page opens with a cover of old engravings around the app on a phone. Further down the app's garden
+The home page opens with the app on a phone standing in a bed of old engravings; the bee, the butterfly and the
+snail are drawn by us (`art/creatures/`) and engraved the same way as the problems. Further down the app's garden
 goes through its year. `home.js` plays it, once it is on the screen: a picture a
 week from `img/year/` (00 is the week of December 28), the sky and the weather of the season, the
 month and its work over the garden, and a ruler to move through the months. The words are in the
