@@ -68,8 +68,8 @@
   justify-content: flex-start;
 }
 
-/* Each plant leads to its page. The same pages are linked right below, so these stay out of the
-   keyboard's way: at the edges some plants stand partly or wholly outside the window.
+/* Each plant leads to its page. These links stay out of the keyboard's way, since at the edges some
+   plants stand partly or wholly outside the window: every one of the pages is on the page of all crops too.
    The space between plants is part of the links, so that moving along the bed never leaves them. */
 .side a {
   position: relative;
@@ -1751,6 +1751,18 @@
   background: var(--paper);
   color: var(--forest);
   cursor: pointer;
+}
+
+@media (max-width: 359px) {
+  .film-open {
+    gap: 10px;
+    padding-right: 14px;
+  }
+
+  .film-open img {
+    width: 84px;
+    height: 68px;
+  }
 }
 
 .clip-toggle {

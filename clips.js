@@ -24,6 +24,12 @@ for (const picture of document.querySelectorAll('img[data-clip]')) {
     made.playsInline = true;
     made.poster = picture.src;
     made.src = picture.dataset.clip;
+    // Paused by the phone itself: the button has to say so.
+    made.addEventListener('pause', () => {
+      if (!seen || document.hidden) return;
+      wanted = false;
+      show();
+    });
     picture.replaceWith(made);
     return made;
   };
@@ -42,7 +48,8 @@ for (const picture of document.querySelectorAll('img[data-clip]')) {
     video ??= recording();
     video.play().catch((error) => {
       // The phone saves its battery and lets nothing play by itself: the button is there for that.
-      if (error.name !== 'NotAllowedError') return;
+      // It may have been pressed before the refusal came.
+      if (error.name !== 'NotAllowedError' || !video.paused) return;
       wanted = false;
       show();
     });
@@ -51,6 +58,9 @@ for (const picture of document.querySelectorAll('img[data-clip]')) {
   toggle.addEventListener('click', () => {
     wanted = !wanted;
     follow();
+  });
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) follow();
   });
   new IntersectionObserver(
     ([entry]) => {
