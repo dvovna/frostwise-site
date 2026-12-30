@@ -72,10 +72,10 @@ const ids = (html) => [...html.matchAll(/<section id="([^"]+)"/g)].map((m) => m[
 test('both pages carry the same sections in the same order', () => {
   for (const page of pages) {
     assert.deepEqual(ids(readPage(page)), [
+      'handbook',
       'plan',
       'planting',
       'dates',
-      'handbook',
       'year',
       'care',
       'harvest',
@@ -942,11 +942,13 @@ test('the page of all crops repeats the dates of their own pages', () => {
   }
 });
 
-test('the handbook of the home page shows the same twelve crops in both languages, each with its page', () => {
-  const plates = (home) =>
-    [...section(home, 'handbook').matchAll(/<li><a href="([^"]+)"><span><img loading="lazy" src="([^"]+)"[^>]*><\/span>([^<]+)<\/a><\/li>/g)].map((m) => m.slice(1));
-  const [en, ru] = pages.map(plates);
-  assert.equal(en.length, 12);
+test('the handbook of the home page has the same eight packets in both languages, each with its dates and its page', () => {
+  const packets = (home) =>
+    [...section(home, 'handbook').matchAll(/<li class="tint-\d"><a href="([^"]+)"><span class="art"><img loading="lazy" src="([^"]+)"[^>]*><\/span><b>([^<]+)<\/b><small>(.+?)<\/small><\/a><\/li>/g)].map((m) => m.slice(1));
+  const [en, ru] = pages.map(packets);
+  assert.equal(en.length, 8);
+  for (const [, , , when] of en) assert.match(when, /weeks (?:before|after) the last frost|once the last frost is over/);
+  for (const [, , , when] of ru) assert.match(when, /последнего заморозка/);
   assert.deepEqual(ru.map(([to, picture]) => [to, picture]), en.map(([to, picture]) => [`/ru${to}`, picture]));
   for (const [to] of [...en, ...ru]) assert.ok(existsSync(new URL(`${to.slice(1)}index.html`, root)), to);
 });
@@ -955,7 +957,7 @@ test('the home, last frost and crop pages lead to the page of all crops', () => 
   for (const [lang, prefix] of [['en', ''], ['ru', '/ru']]) {
     const index = lang === 'en' ? 0 : 1;
     const link = `<a href="${prefix}/when-to-plant/">`;
-    assert.ok(section(pages[index], 'handbook').includes(link), lang);
+    assert.ok(section(pages[index], 'handbook').includes(`<a class="chip" href="${prefix}/when-to-plant/">`), lang);
     assert.ok(section(frostPages[index], 'crops').includes(link), lang);
     for (const slug of cropSlugs) assert.ok(section(cropPage(slug, lang), 'crops').includes(link), `${lang} ${slug}`);
     assert.ok(section(seasonPages[index], 'app').includes(`<a class="chip" href="${play(seasonPages[index])}"`), lang);

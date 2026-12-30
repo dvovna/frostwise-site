@@ -1,5 +1,10 @@
 /* The home page, English and Russian. Colours, fonts and the shared parts are in styles.css. */
 
+:root {
+  --soil: #6b4a30;
+  --brick: #a8432a;
+}
+
 .home-page section p {
   margin: 0 0 16px;
 }
@@ -18,11 +23,11 @@
   gap: 24px clamp(40px, 8vw, 120px);
 }
 
-/* The cover: old engravings of what grows in a garden, and the app on a phone among them. */
+/* The cover: the app on a phone standing in a bed among old engravings of what grows in a garden. */
 .cover {
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   overflow: clip;
-  background: var(--cream);
+  background: radial-gradient(ellipse at 50% 46%, #fffaf0 0, #fffaf0 22%, #f7ead2 74%);
   color: var(--forest);
 }
 
@@ -31,9 +36,8 @@
 }
 
 .cover-text {
-  max-width: 860px;
+  max-width: 760px;
   margin-inline: auto;
-  padding-top: clamp(12px, 2vw, 28px);
   text-align: center;
 }
 
@@ -41,31 +45,61 @@
   justify-content: center;
 }
 
-.frieze {
+.plot {
+  position: relative;
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  gap: 3%;
-  margin-top: 30px;
+  height: 236px;
+  margin-top: 24px;
 }
 
-.frieze > img {
+/* The soil. */
+.plot::after,
+.bed::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 7px;
+  background: #54391f;
+}
+
+.cover::after {
+  content: '';
+  display: block;
+  height: 58px;
+  background: var(--soil);
+}
+
+.side {
+  display: flex;
+  flex: 1 1 0;
+  align-items: flex-end;
+  justify-content: flex-end;
+  gap: 4px;
+  min-width: 0;
+}
+
+.cover-phone + .side {
+  justify-content: flex-start;
+}
+
+/* --h is a plant's height beside its neighbours. */
+.side img {
   flex: none;
-  width: 27%;
-  height: auto;
-  margin-bottom: 18px;
+  width: auto;
+  height: calc(var(--h) * 0.5px);
 }
 
-.frieze > .wide {
+.side :is(.middle, .wide) {
   display: none;
 }
 
-/* The foot of the phone runs under the edge of the cover. */
 .cover-phone {
   flex: none;
-  width: 40%;
-  max-width: 236px;
-  aspect-ratio: 1 / 1.6;
+  align-self: stretch;
+  width: 132px;
+  margin-inline: 4px;
   overflow: hidden;
 }
 
@@ -73,41 +107,346 @@
   box-sizing: border-box;
   width: 100%;
   border-width: 5px;
-  border-radius: 24px;
+  border-radius: 22px;
   box-shadow: none;
 }
 
+.plot > img {
+  position: absolute;
+  height: auto;
+}
+
+.bee {
+  top: 14px;
+  left: 7%;
+  width: 44px;
+  --way: 16px;
+}
+
+.butterfly {
+  top: 26px;
+  right: 8%;
+  width: 42px;
+  --way: -16px;
+  rotate: 14deg;
+}
+
+.plot > .snail {
+  display: none;
+}
+
 @media (min-width: 700px) {
-  .frieze {
-    gap: 1%;
+  .plot {
+    height: clamp(300px, 26vw, 400px);
   }
 
-  .frieze > .wide {
+  .side {
+    gap: 10px;
+  }
+
+  .side img {
+    height: calc(var(--h) * clamp(0.6px, 0.056vw, 0.86px));
+  }
+
+  .side .middle {
     display: block;
   }
 
-  /* As much on the left of the phone as on its right, so that it stands under the middle of the words. */
-  .frieze > img {
-    width: 11%;
-  }
-
-  .frieze > img:is([src*='cabbage'], [src*='beetroot']) {
-    width: 13%;
-  }
-
-  .frieze > img[src*='tomato'] {
-    width: 15%;
-  }
-
   .cover-phone {
-    width: 20%;
-    aspect-ratio: 1 / 1.4;
+    width: clamp(170px, 17vw, 250px);
+    margin-inline: clamp(4px, 1vw, 14px);
   }
 
   .home-page .cover-phone .phone {
     border-width: 8px;
     border-radius: 32px;
   }
+
+  .bee {
+    top: -20px;
+    left: 7%;
+    width: 56px;
+    --way: 24px;
+  }
+
+  .butterfly {
+    top: 4px;
+    right: 8%;
+    width: 56px;
+    --way: -24px;
+  }
+
+  .plot > .snail {
+    display: block;
+    bottom: 5px;
+    left: 3%;
+    width: 58px;
+    scale: -1 1;
+  }
+}
+
+@media (min-width: 1000px) {
+  .side .wide {
+    display: block;
+  }
+}
+
+/* Room for them beside the words. */
+@media (min-width: 1100px) {
+  .bee {
+    left: 15%;
+    width: 62px;
+    --way: 48px;
+  }
+
+  .butterfly {
+    right: 17%;
+    width: 62px;
+    --way: -48px;
+  }
+}
+
+/* The handbook: a seed packet for each of eight crops, on a cloth with a scalloped edge. */
+.home-page main > .packets {
+  position: relative;
+  padding-block: 84px 72px;
+  background: #cfe0c6;
+  text-align: center;
+}
+
+.packets::before {
+  content: '';
+  position: absolute;
+  inset: -21px 0 auto;
+  height: 22px;
+  background: radial-gradient(circle at 22px 22px, #cfe0c6 21px, transparent 22px) 0 0 / 44px 22px;
+}
+
+.home-page .packets .over {
+  margin: 0 0 6px;
+  color: #8f3a22;
+  font-weight: 800;
+}
+
+.packets h2 {
+  margin-bottom: 12px;
+  color: var(--forest);
+}
+
+.home-page .packets .about {
+  max-width: 640px;
+  margin: 0 auto 40px;
+}
+
+.packs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 280px));
+  justify-content: center;
+  gap: 18px 14px;
+  margin: 0 0 36px;
+  padding: 0;
+  list-style: none;
+}
+
+.packs li {
+  --turn: 0.9deg;
+  rotate: var(--turn);
+}
+
+.packs li:nth-child(odd) {
+  --turn: -1.1deg;
+}
+
+.packs li:nth-child(3n) {
+  --turn: -0.5deg;
+}
+
+.packs a {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  box-sizing: border-box;
+  padding: 34px 14px 20px;
+  border-radius: 5px 5px 9px 9px;
+  background: var(--paper-tint);
+  box-shadow: 0 14px 22px -10px rgb(40 60 30 / 0.5);
+  color: var(--ink-tint);
+  text-decoration: none;
+}
+
+/* The folded top, cut in scallops, and the printed frame. */
+.packs a::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 20px;
+  border-radius: 5px 5px 0 0;
+  background: var(--ink-tint);
+  opacity: 0.85;
+  mask:
+    linear-gradient(#000 0 0) top / 100% 14px no-repeat,
+    radial-gradient(circle at 6px 13px, #000 6px, transparent 6.5px) 0 0 / 12px 20px;
+}
+
+.packs a::after {
+  content: '';
+  position: absolute;
+  inset: 28px 7px 7px;
+  border: 1.5px solid var(--ink-tint);
+  border-radius: 4px;
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.packs .art {
+  display: grid;
+  place-items: center;
+  height: 140px;
+  margin: 8px 0 12px;
+  background: radial-gradient(circle closest-side, #fffaf0 0, #fffaf0 97%, transparent 98%);
+}
+
+.packs img {
+  width: auto;
+  max-width: 88%;
+  height: auto;
+  max-height: 118px;
+}
+
+.packs b {
+  font-family: 'Frostwise Serif', Georgia, serif;
+  font-size: 23px;
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.packs small {
+  margin: 8px 4px 0;
+  color: #38362b;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.packs .nowrap {
+  white-space: nowrap;
+}
+
+@media (max-width: 359px) {
+  .packs a {
+    padding-inline: 10px;
+  }
+
+  .packs small {
+    margin-inline: 0;
+    font-weight: 500;
+  }
+}
+
+.tint-1 {
+  --paper-tint: #f4cfc2;
+  --ink-tint: #9a2c1b;
+}
+
+.tint-2 {
+  --paper-tint: #dbe8c8;
+  --ink-tint: #3c6233;
+}
+
+.tint-3 {
+  --paper-tint: #efcbd3;
+  --ink-tint: #86203d;
+}
+
+.tint-4 {
+  --paper-tint: #f8d9b0;
+  --ink-tint: #96440f;
+}
+
+.tint-5 {
+  --paper-tint: #e2eed8;
+  --ink-tint: #3f6b35;
+}
+
+.tint-6 {
+  --paper-tint: #dcd0e6;
+  --ink-tint: #4a2558;
+}
+
+.tint-7 {
+  --paper-tint: #f6d0d6;
+  --ink-tint: #9b1b38;
+}
+
+.tint-8 {
+  --paper-tint: #ebe9c2;
+  --ink-tint: #55601c;
+}
+
+.book-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 28px;
+}
+
+.book-links a:not(.chip) {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--target);
+  font-weight: 800;
+}
+
+@media (min-width: 1000px) {
+  .packs {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 32px 28px;
+  }
+
+  .packs .art {
+    height: 200px;
+  }
+
+  .packs img {
+    max-height: 170px;
+  }
+
+  .packs b {
+    font-size: 27px;
+  }
+}
+
+/* A bed grows over the foot of the page. */
+.bed {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 16px;
+  height: 186px;
+  margin-top: clamp(64px, 8vw, 112px);
+  overflow: clip;
+}
+
+.bed img {
+  flex: none;
+  width: auto;
+  height: calc(var(--h) * 1px);
+}
+
+.bed .snail {
+  position: absolute;
+  right: 16%;
+  bottom: 5px;
+  width: 62px;
+  height: auto;
+}
+
+.home-page .base {
+  margin-top: 0;
+  background: var(--soil);
 }
 
 /* The garden of the app through its year, on a card of its own. */
@@ -338,10 +677,12 @@
   min-height: 60px;
   padding-inline: 30px;
   border-radius: 30px;
-  background: var(--forest);
-  color: var(--forest-text);
+  background: var(--brick);
+  color: #fff8ec;
   font-size: 19px;
-  box-shadow: 0 10px 24px -12px rgb(47 74 52 / 0.7);
+  box-shadow:
+    0 5px 0 #7c2c19,
+    0 14px 22px -8px rgb(120 50 20 / 0.5);
   transition:
     transform 0.16s var(--ease-out),
     box-shadow 0.16s var(--ease-out);
@@ -867,63 +1208,6 @@
   object-fit: contain;
 }
 
-/* The handbook: a plate for each of twelve crops. */
-.plates {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 14px 12px;
-  margin: 28px 0 16px;
-  padding: 0;
-  list-style: none;
-}
-
-.plates a {
-  display: block;
-  color: var(--ink);
-  font-weight: 800;
-  line-height: 1.3;
-  text-align: center;
-  text-decoration: none;
-}
-
-.plates span {
-  display: grid;
-  place-items: center;
-  aspect-ratio: 1;
-  margin-bottom: 8px;
-  padding: 8%;
-  border: 1px solid var(--hairline);
-  border-radius: 14px;
-  background: var(--cream);
-}
-
-.plates img {
-  width: 100%;
-  height: 100%;
-  min-height: 0;
-  object-fit: contain;
-}
-
-.book-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 28px;
-}
-
-.book-links a {
-  display: inline-flex;
-  align-items: center;
-  min-height: var(--target);
-  font-weight: 800;
-}
-
-@media (min-width: 700px) {
-  .plates {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 20px;
-  }
-}
-
 .amounts .crop {
   font-weight: 700;
 }
@@ -1328,8 +1612,9 @@
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .plates a:hover {
-    text-decoration: underline;
+  .packs li:hover {
+    rotate: 0deg;
+    translate: 0 -8px;
   }
 
   .place-list button:hover {
@@ -1341,9 +1626,8 @@
   }
 
   .cover .chip:hover {
-    background: var(--forest);
+    background: #9a3a23;
     transform: translateY(-2px);
-    box-shadow: 0 16px 28px -12px rgb(47 74 52 / 0.75);
   }
 
   .cover .chip:hover:active {
@@ -1430,6 +1714,31 @@
       opacity: 0;
       transform: scale(0.96);
     }
+  }
+
+  /* --way is how far it goes: less on a phone, and the butterfly the other way. */
+  @keyframes flit {
+    50% {
+      translate: calc(var(--way) * 0.5) -14px;
+    }
+
+    to {
+      translate: var(--way) 8px;
+    }
+  }
+
+  .bee {
+    animation: flit 7s ease-in-out infinite alternate;
+  }
+
+  .butterfly {
+    animation: flit 6s ease-in-out infinite alternate;
+  }
+
+  .packs li {
+    transition:
+      rotate 0.25s,
+      translate 0.25s;
   }
 
   @keyframes drift {
@@ -1523,13 +1832,6 @@
       animation-timeline: --row;
       animation-range: cover 4% cover 26%;
     }
-  }
-}
-
-/* Twelve plates in two full rows. */
-@media (min-width: 1100px) {
-  .plates {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
   }
 }
 

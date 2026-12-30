@@ -12,8 +12,9 @@ for f in sorted(os.listdir('out')):
     if id=='apple': book=["The Gardener's Assistant",1910]
     near={'near':True} if id=='daikon' else {}
     P[id]=dict(near,width=im.width,height=im.height,book=book[0],year=book[1],page=v['page'],licence=None if v['lic']=='Public domain' else v['lic'])
-# Those of the home page: its cover, its handbook and its harvest.
+# Lighter copies, for a page that shows many of them.
 os.makedirs(R+'/img/plants/middle',exist_ok=True)
-for id in ['apple','beetroot','bush-bean','cabbage','carrot','cucumber','dill','eggplant','garlic','onion','pea','radish','sweet-corn','sweet-pepper','tomato','zucchini']:
+MIDDLE=['apple','basil','beetroot','bush-bean','cabbage','carrot','celery','chard','cucumber','dill','eggplant','garlic','kale','leek','lettuce','onion','pea','pole-bean','pumpkin','radish','runner-bean','sweet-corn','sweet-pepper','tomato']
+for id in MIDDLE:
     im=Image.open('out/'+id+'.png'); im.thumbnail((400,400),Image.LANCZOS); im.save(f'{R}/img/plants/middle/{id}.webp',quality=50,alpha_quality=45,method=6)
 json.dump(P,open(R+'/crop-pages/data/pictures.json','w'),ensure_ascii=False,indent=1); print(len(P))

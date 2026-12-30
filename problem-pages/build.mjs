@@ -1,6 +1,6 @@
 // Writes the pages of the problems and their part of the sitemap, from problem-pages/data/problems.json, the
 // app's own guides, and problem-pages/words.mjs, what the pages say around them.
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 
 import { PINS } from './pins.mjs';
 import { SHOWN } from './shown.mjs';
@@ -41,6 +41,9 @@ const text = (s) =>
     .replace(/(?<=^|[\s;(«])([а-яё]{1,2}) (?=\S)/gi, '$1&nbsp;');
 const capital = (s) => s[0].toUpperCase() + s.slice(1);
 const lower = (s) => s[0].toLowerCase() + s.slice(1);
+/** Whether each of these crops has an engraving: beside one without, all keep the flat icon. */
+const engraved = (ids) => ids.every((id) => existsSync(new URL(`img/plants/small/${id}.webp`, root)));
+const small = (id) => `<img class="thumb" src="/img/plants/small/${id}.webp" width="132" height="132" alt="">`;
 const icon = (id, size) => `<img src="/img/crops/${id}.svg" width="${size}" height="${size}" alt="">`;
 const play = (address) => {
   const tags = `utm_source=frostwise-site&utm_campaign=${address.replace(/^\/|\/$/g, '').replaceAll('/', '-')}`;
@@ -57,7 +60,7 @@ const picture = (id) => {
     return `<path class="under" d="${d}"/><path d="${d}"/><circle cx="${x}" cy="${y}" r="5"/>`;
   });
   const numbers = pins.map(([n, , , x, y]) => `<b style="left:${percent(x - BOX.x)};top:${percent(y - BOX.y)}">${n}</b>`);
-  return `<div class="plate" aria-hidden="true"><img src="/img/problems/${id}.svg" width="508" height="508" alt=""><svg viewBox="${BOX.x} ${BOX.y} ${BOX.size} ${BOX.size}">${lines.join('')}</svg>${numbers.join('')}</div>`;
+  return `<div class="plate" aria-hidden="true"><img src="/img/problems/${id}.webp" width="1016" height="1016" alt=""><svg viewBox="${BOX.x} ${BOX.y} ${BOX.size} ${BOX.size}">${lines.join('')}</svg>${numbers.join('')}</div>`;
 };
 
 const baseIn = (lang) => (lang === 'ru' ? '/ru/problems/' : '/problems/');
@@ -254,7 +257,7 @@ ${body}
     const h = count > 1 ? 'h3' : 'h2';
     const heading = IN_SOIL.has(id) ? names(guide.crops) : `${t.onThe} ${on(guide.crops)}`;
     return `      <section class="wide case" id="${guide.crops[0]}">
-${count > 1 ? `        <h2><span class="icons">${guide.crops.map((one) => icon(one, 56)).join('')}</span><span>${text(heading)}</span></h2>\n` : ''}        <div class="answer">
+${count > 1 ? `        <h2><span class="icons">${guide.crops.map((one) => (engraved(guide.crops) ? small(one) : icon(one, 56))).join('')}</span><span>${text(heading)}</span></h2>\n` : ''}        <div class="answer">
           <div class="signs">
             <${h} class="ask-head">${t.signs}</${h}>
             <ol>${signs.join('')}</ol>
@@ -275,7 +278,7 @@ ${count > 1 ? `        <h2><span class="icons">${guide.crops.map((one) => icon(o
     const own = { id, name: problemOf[id].name, line: firstOf(id).signs[1] };
     const leaves = [own, ...like[id]].map(
       (one) =>
-        `<li${one === own ? ' class="this"' : ''}><img src="/img/problems/leaf-${one.id}.svg" width="240" height="250" alt=""><b>${one.name[lang]}</b><span>${text(one.line[lang])}</span></li>`,
+        `<li${one === own ? ' class="this"' : ''}><img src="/img/problems/middle/leaf-${one.id}.webp" width="488" height="508" alt=""><b>${one.name[lang]}</b><span>${text(one.line[lang])}</span></li>`,
     );
     return `      <section class="wide like" id="alike">
         <h2>${t.like}</h2>
@@ -326,7 +329,7 @@ ${count > 1 ? `        <h2><span class="icons">${guide.crops.map((one) => icon(o
     const at = order.indexOf(id);
     // So that no two cards one above the other are of one colour.
     const ground = ['sage', 'sky', 'clay', 'butter'][(at + Math.floor(at / 4)) % 4];
-    return `<li class="card ${ground}" data-of="${cropsOf(id).join(' ')}"><a href="${base}${id}/"><img src="/img/problems/${id}.svg" width="508" height="508" alt="" loading="lazy"><div class="say">${lines(id, ids)}<b>${problemOf[id].name[lang]}</b></div></a></li>`;
+    return `<li class="card ${ground}" data-of="${cropsOf(id).join(' ')}"><a href="${base}${id}/"><img src="/img/problems/middle/${id}.webp" width="508" height="508" alt="" loading="lazy"><div class="say">${lines(id, ids)}<b>${problemOf[id].name[lang]}</b></div></a></li>`;
   }
 
   /** Those of the same plants, then of other trees or other vegetables, then the commonest: three. */
@@ -392,7 +395,7 @@ ${alike(id)}${app(address)}
       description: t.description,
       h1: t.h1,
       lead: t.lead,
-      plate: `<div class="trio" aria-hidden="true">${['blossom-end-rot', 'late-blight', 'cabbage-caterpillars'].map((id) => `<img src="/img/problems/${id}.svg" width="508" height="508" alt="">`).join('')}</div>`,
+      plate: `<div class="trio" aria-hidden="true">${['blossom-end-rot', 'late-blight', 'cabbage-caterpillars'].map((id) => `<img src="/img/problems/middle/${id}.webp" width="508" height="508" alt="">`).join('')}</div>`,
       body: `      <style>.finder .card span+span{display:none}${rules.join('')}</style>
       <section class="wide finder" id="find">
         <fieldset><legend>${t.which}</legend>

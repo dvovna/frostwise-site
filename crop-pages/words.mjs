@@ -21,6 +21,13 @@ export const WORDS = {
     material: { 'sweet-potato': 'slips', horseradish: 'root cuttings', 'jerusalem-artichoke': 'tubers', shallot: 'sets' },
     plantStep: (what) => `Plant ${what}`,
     more: { onion: 'Or plant sets in early spring, as soon as the soil can be worked.' },
+    /** A seed packet's line, counted from the last spring frost: shorter than `span`, and no less true. */
+    packet: (key, from, to) => {
+      const act = { sowIndoors: 'Sow indoors', plantOut: 'Plant out', plant: 'Plant', sowOutside: 'Sow outdoors' }[key];
+      if (to < 0) return `${act} ${-to}–${-from} weeks before the last frost`;
+      if (from < 0) return `${act} from ${-from} weeks before the last frost`;
+      return `${act} ${from === 0 ? 'once the last frost is over' : `${from}–${to} weeks after the last frost`}`;
+    },
     steps: {
       sowIndoors: 'Sow indoors',
       plantOut: 'Plant out',
@@ -105,6 +112,13 @@ export const WORDS = {
     material: { 'sweet-potato': 'укоренённые черенки', horseradish: 'корневые черенки', 'jerusalem-artichoke': 'клубни', shallot: 'луковицы' },
     plantStep: () => 'Посадка',
     more: { onion: 'Или посадите севок ранней весной, как только можно работать с землёй.' },
+    packet: (key, from, to) => {
+      const act = { sowIndoors: 'На рассаду', plantOut: 'В грунт', plant: 'Сажать', sowOutside: 'Сеять в грунт' }[key];
+      const weeks = (n) => weeksRu(n, 'неделю', 'недели', 'недель');
+      if (to < 0) return `${act} за ${-to}–${-from}\u00a0${weeks(-from)} до последнего заморозка`;
+      if (from < 0) return `${act} начиная за ${-from}\u00a0${weeks(-from)} до последнего заморозка`;
+      return `${act} ${from === 0 ? 'после последнего заморозка' : `через ${from}–${to}\u00a0${weeks(to)} после последнего заморозка`}`;
+    },
     steps: {
       sowIndoors: 'Посев на рассаду',
       plantOut: 'Высадка в грунт',

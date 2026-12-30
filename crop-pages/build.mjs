@@ -1,6 +1,6 @@
 // Writes the pages of the crops from crop-pages/data/crops.json, the app's own data, and
 // crop-pages/words.mjs, what the pages say around it;
-// their part of the sitemap; and the list of all crops on the page of the season.
+// their part of the sitemap; the list of all crops on the page of the season; and the packets of the home page.
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 
 import { saySpan, say } from '../cities/dates.mjs';
@@ -39,6 +39,13 @@ function picture({ id }) {
   const { width, height } = pictures[id];
   return `<img src="/img/plants/${id}.webp" width="${width}" height="${height}" alt="">`;
 }
+/** The size of the lighter copy, whose longer side is 400 px. */
+function middleOf(id) {
+  const { width, height } = pictures[id];
+  const less = 400 / Math.max(width, height);
+  return { width: Math.round(width * less), height: Math.round(height * less) };
+}
+const PACKETS = ['tomato', 'cucumber', 'beetroot', 'carrot', 'pea', 'eggplant', 'radish', 'dill'];
 const SMALL = 132;
 const small = ({ id }) => `<img class="thumb" src="/img/plants/small/${id}.webp" width="${SMALL}" height="${SMALL}" alt="" loading="lazy">`;
 
@@ -209,7 +216,7 @@ ${rows
     if (here.length === 0) return '';
     const base = lang === 'ru' ? '/ru/problems/' : '/problems/';
     const [paged, rest] = [here.filter(({ id }) => SHOWN[lang].includes(id)), here.filter(({ id }) => !SHOWN[lang].includes(id))];
-    const links = paged.map(({ id, name }) => `<li><a href="${base}${id}/"><img src="/img/problems/${id}.svg" width="48" height="48" alt="">${escape(name[lang])}</a></li>`);
+    const links = paged.map(({ id, name }) => `<li><a href="${base}${id}/"><img src="/img/problems/middle/${id}.webp" width="508" height="508" alt="" loading="lazy">${escape(name[lang])}</a></li>`);
     return `      <section id="problems">
         <h2>${t.problems}</h2>
         ${links.length > 0 ? `<ul class="crop-links" role="list">${links.join('')}</ul>` : ''}
@@ -361,7 +368,17 @@ ${list.map((one) => `          <li>${link(one)}</li>`).join('\n')}
 `;
   }
 
-  return { pages: made.map((crop) => [addressOf(crop.id, lang), page(crop)]), allCrops: allCrops() };
+  /** The seed packets of the home page: what is done first with the crop, and when. */
+  function packets() {
+    return PACKETS.map((id, n) => {
+      const crop = cropOf[id];
+      const { width, height } = middleOf(id);
+      const [{ key, window }] = stepsOf(crop, t);
+      return `            <li class="tint-${n + 1}"><a href="${addressOf(id, lang)}"><span class="art"><img loading="lazy" src="/img/plants/middle/${id}.webp" width="${width}" height="${height}" alt=""></span><b>${escape(nameOf(crop))}</b><small>${text(t.packet(key, weeks(window.start), weeks(window.end)))}</small></a></li>`;
+    }).join('\n');
+  }
+
+  return { packets: packets(), pages: made.map((crop) => [addressOf(crop.id, lang), page(crop)]), allCrops: allCrops() };
 }
 
 const written = { en: pagesIn('en'), ru: pagesIn('ru') };
@@ -378,6 +395,14 @@ for (const [lang, { allCrops }] of Object.entries(written)) {
   const app = '      <section id="app">';
   if (!season.includes(app)) throw new Error(`No place for the crops in ${file.pathname}`);
   writeFileSync(file, season.replace(app, () => allCrops + app));
+}
+
+for (const [lang, { packets }] of Object.entries(written)) {
+  const file = new URL(lang === 'ru' ? 'ru/index.html' : 'index.html', root);
+  const home = readFileSync(file, 'utf8');
+  const list = /(<ul class="packs" role="list">\n)[\s\S]*?( *<\/ul>)/;
+  if (!list.test(home)) throw new Error(`No place for the packets in ${file.pathname}`);
+  writeFileSync(file, home.replace(list, (_, open, close) => `${open}${packets}\n${close}`));
 }
 
 const ours = new Set(pages.map(([address]) => `${SITE}${address}`));

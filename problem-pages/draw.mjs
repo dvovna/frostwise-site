@@ -1,7 +1,7 @@
 // Draws the pictures of the problems: a leaf, a fruit or a root large, with the signs on it.
 import { mkdirSync, writeFileSync } from 'node:fs';
 
-const out = new URL('../img/problems/', import.meta.url);
+const out = new URL('drawings/', import.meta.url);
 mkdirSync(out, { recursive: true });
 
 let seed = 1;
