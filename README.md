@@ -77,7 +77,7 @@ the Russian card. After a change, render both from `og/`:
 for l in en ru; do f=; [ $l = ru ] && f='#ru'; "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --hide-scrollbars --force-device-scale-factor=1 --window-size=1200,630 --virtual-time-budget=3000 --screenshot="$PWD/$l.png" "file://$PWD/card.html$f"; done
 ```
 
-The home page opens with the app's Year screen playing on a phone among old engravings, each a link to
+The home page opens with the app's Today screen, where a task is ticked off, on a phone among old engravings, each a link to
 its plant's page. Further down the app's garden
 goes through its year. `home.js` plays it, once it is on the screen: a picture a
 week from `img/year/` (00 is the week of December 28), the sky and the weather of the season, the

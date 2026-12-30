@@ -27,11 +27,14 @@ for (const picture of document.querySelectorAll('img[data-clip]')) {
     made.playsInline = true;
     made.poster = picture.src;
     made.src = picture.dataset.clip;
-    // Paused by the phone itself: the button has to say so.
+    // Paused by the phone itself: the button has to say so. A page that is being left may pause it a
+    // moment before it counts as hidden, and then it goes on by itself on return.
     made.addEventListener('pause', () => {
-      if (!seen || document.hidden) return;
-      wanted = false;
-      show();
+      setTimeout(() => {
+        if (!made.paused || !seen || document.hidden) return;
+        wanted = false;
+        show();
+      }, 400);
     });
     picture.replaceWith(made);
     return made;
@@ -66,8 +69,8 @@ for (const picture of document.querySelectorAll('img[data-clip]')) {
     if (!document.hidden) follow();
   });
   const watch = new IntersectionObserver(
-    ([entry]) => {
-      seen = entry.isIntersecting;
+    (entries) => {
+      seen = entries.at(-1).isIntersecting;
       follow();
     },
     { threshold: 0.3 },

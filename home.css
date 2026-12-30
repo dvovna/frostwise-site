@@ -129,7 +129,7 @@
 .cover-phone {
   position: relative;
   flex: none;
-  width: 142px;
+  width: 136px;
   margin: 0 4px calc(-1 * var(--below));
 }
 
@@ -167,7 +167,7 @@
   }
 
   .cover-phone {
-    width: clamp(180px, 18.5vw, 272px);
+    width: clamp(172px, 17.5vw, 256px);
     margin-inline: clamp(4px, 1vw, 14px);
   }
 
@@ -1782,56 +1782,4 @@
 
 .clip-toggle[hidden] {
   display: none;
-}
-
-/* The day's tasks on a phone beside what they are about. */
-.season {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 40px clamp(32px, 5vw, 72px);
-  margin-top: 40px;
-}
-
-.season .jobs {
-  margin-top: 0;
-}
-
-.home-page .tile-today {
-  justify-content: flex-end;
-  height: auto;
-  padding-top: 40px;
-  background: #d3e2e8;
-}
-
-/* The picture ends above the app's bottom bar, so the phone runs off the tile. */
-.home-page .tile-today .phone {
-  margin-top: 0;
-  border-bottom: 0;
-  border-radius: 36px 36px 0 0;
-}
-
-/* Beside the phone, not over what the finger has just done on it. */
-@media (max-width: 699px) {
-  .home-page .tile-today .phone {
-    width: min(300px, 66vw);
-  }
-
-  .tile-today .clip-toggle {
-    right: 6px;
-  }
-}
-
-@media (min-width: 1000px) {
-  .season {
-    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-    align-items: center;
-  }
-
-  .season .jobs {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .home-page .tile-today .phone {
-    width: min(400px, 100%);
-  }
 }
