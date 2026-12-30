@@ -75,18 +75,17 @@ const ids = (html) => [...html.matchAll(/<section id="([^"]+)"/g)].map((m) => m[
 test('both pages carry the same sections in the same order', () => {
   for (const page of pages) {
     assert.deepEqual(ids(readPage(page)), [
+      'dates',
       'handbook',
       'plan',
       'planting',
-      'dates',
+      'harvest',
       'year',
       'care',
-      'harvest',
       'sources',
       'safe',
-      'install',
       'questions',
-      'data',
+      'install',
     ]);
   }
 });
@@ -614,8 +613,7 @@ test('both pages show the same screens, each in its own language, with a descrip
       },
     );
   const en = shots('index.html', 'en');
-  // Today stands on the cover and again beside what the app does after planting.
-  assert.deepEqual(en, ['today', 'plan', 'planting', 'today']);
+  assert.deepEqual(en, ['today', 'plan', 'planting']);
   assert.deepEqual(shots('ru/index.html', 'ru'), en);
 });
 

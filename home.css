@@ -5,7 +5,7 @@
 }
 
 .home-page main > section {
-  padding-block: clamp(72px, 10vw, 144px) 0;
+  padding-block: clamp(60px, 7vw, 104px) 0;
   scroll-margin-top: 0;
 }
 
@@ -131,12 +131,6 @@
   text-align: center;
 }
 
-.home-page .packets .over {
-  margin: 0 0 6px;
-  color: #8f3a22;
-  font-weight: 800;
-}
-
 .packets h2 {
   margin-bottom: 12px;
   color: var(--forest);
@@ -167,7 +161,7 @@
   border: 0;
   position: relative;
   width: min(100% - 32px, 1240px);
-  margin: clamp(72px, 10vw, 144px) auto 0;
+  margin: clamp(60px, 7vw, 104px) auto 0;
   padding: 0;
   border-radius: 28px;
   overflow: clip;
@@ -872,11 +866,6 @@
   background: var(--cream);
 }
 
-.yield-body {
-  display: grid;
-  gap: 40px clamp(40px, 6vw, 96px);
-}
-
 .small {
   color: var(--ink-soft);
   font-size: 16px;
@@ -887,22 +876,6 @@
   margin: 0;
   padding: 0;
   list-style: none;
-}
-
-.amounts li {
-  display: grid;
-  grid-template-columns: 72px 1fr;
-  align-items: center;
-  gap: 0 16px;
-  padding-block: 16px;
-  border-top: 1px solid var(--hairline);
-}
-
-.amounts img {
-  grid-row: span 2;
-  width: 100%;
-  height: 72px;
-  object-fit: contain;
 }
 
 .amounts .crop {
@@ -925,19 +898,10 @@
 }
 
 /* What the app does after planting: Today on a phone, and a line for each kind of work. */
-#care .phone {
-  margin: 40px auto 24px;
-}
-
 .jobs {
   margin: 0;
   padding: 0;
   list-style: none;
-}
-
-.jobs li {
-  padding-block: 20px;
-  border-top: 1px solid var(--hairline);
 }
 
 .jobs h3 {
@@ -948,17 +912,6 @@
 
 .jobs p {
   margin: 0;
-}
-
-.institutions li {
-  padding-block: 18px;
-  border-top: 1px solid var(--hairline);
-  font-family: 'Frostwise Serif', Georgia, serif;
-  font-weight: 600;
-  font-size: clamp(20px, 2vw, 25px);
-  line-height: 1.3;
-  text-wrap: balance;
-  hyphens: manual;
 }
 
 .home-page main > .promise {
@@ -1246,17 +1199,7 @@
     border-radius: 14px;
   }
 
-  .amounts li {
-    grid-template-columns: 96px 1fr;
-    gap: 0 28px;
-    padding-block: 20px;
-  }
-
-  .amounts img {
-    width: 96px;
-    height: 96px;
-  }
-}
+    }
 
 /* Side by side: the words on the left, the year on the right. */
 @media (min-width: 800px) {
@@ -1367,8 +1310,7 @@
     width: min(340px, 100%);
   }
 
-  .split,
-  .yield-body {
+  .split {
     grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
   }
 }
@@ -1496,4 +1438,107 @@
   .year-ticks span span {
     display: inline;
   }
+}
+
+/* A heading over what it speaks of, in the middle. */
+.intro.middle {
+  max-width: 760px;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.home-page .after {
+  margin: 28px 0 clamp(48px, 5vw, 72px);
+  text-align: center;
+}
+
+/* The harvest: the page's largest pictures and numbers. */
+.home-page main > .yield {
+  padding-block: clamp(60px, 7vw, 104px);
+}
+
+.amounts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 36px 20px;
+  margin-top: 40px;
+}
+
+.amounts li {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+}
+
+.amounts img {
+  width: min(100%, 270px);
+  height: clamp(130px, 17vw, 240px);
+  margin-bottom: 16px;
+  object-fit: contain;
+}
+
+.amounts .crop {
+  font-size: 19px;
+}
+
+.jobs {
+  display: grid;
+  gap: 32px clamp(24px, 3vw, 44px);
+  margin-top: 40px;
+}
+
+@media (min-width: 700px) {
+  .jobs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1000px) {
+  .amounts {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .jobs {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.institutions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px 36px;
+  max-width: 980px;
+  margin: 32px auto 28px;
+  text-align: center;
+}
+
+.how {
+  max-width: 760px;
+  margin-inline: auto;
+}
+
+/* The last word stands right over the bed. */
+.last {
+  text-align: center;
+}
+
+.last h2 {
+  margin-bottom: 14px;
+}
+
+.last > div {
+  max-width: 620px;
+  margin-inline: auto;
+}
+
+.home-page .last .chip {
+  min-height: 60px;
+  padding-inline: 34px;
+  border-radius: 30px;
+  font-size: 19px;
+}
+
+.home-page .base {
+  margin-top: 172px;
 }
