@@ -1,4 +1,4 @@
-// The opening of the home page: the garden goes through its year, the sky and the weather follow
+// The garden on the home page goes through its year, the sky and the weather follow
 // the season, and the ruler under the garden moves through the months. Every word comes from the
 // page, so this file is the same for both languages. Without it, and until the first pictures have
 // come, the page shows the garden in July.
@@ -32,8 +32,6 @@ const words = [...year.querySelectorAll('.year-words li')].map((li) => ({
 }));
 const skies = ['winter', 'spring', 'summer', 'autumn'].map((s) => top.querySelector(`.sky-${s}`));
 const sun = top.querySelector('.sun');
-const winterLine = top.querySelector('.line-winter');
-const summerLine = top.querySelector('.line-summer');
 
 // With less motion asked for the year stands in July until it is played; with data being saved
 // it waits at today, and a week's picture is fetched only when the year comes to it.
@@ -168,9 +166,6 @@ function draw(dt) {
   const y = Math.round(height * (0.34 - 0.3 * high));
   setStyle(sun, 'transform', `translate(${x}px, ${y}px) scale(${(0.7 + 0.5 * high).toFixed(2)})`);
   setStyle(sun, 'opacity', (0.45 + 0.55 * high).toFixed(2));
-  const month = pos * 12;
-  winterLine.classList.toggle('line-on', month >= 10.5 || month < 3);
-  summerLine.classList.toggle('line-on', month >= 5.5 && month < 9);
 
   const whole = monthAt(pos);
   if (whole !== shownMonth) {

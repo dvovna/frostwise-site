@@ -75,6 +75,8 @@ test('both pages carry the same sections in the same order', () => {
       'plan',
       'planting',
       'dates',
+      'handbook',
+      'year',
       'care',
       'harvest',
       'sources',
@@ -608,7 +610,8 @@ test('both pages show the same screens, each in its own language, with a descrip
       },
     );
   const en = shots('index.html', 'en');
-  assert.deepEqual(en, ['plan', 'planting', 'today']);
+  // Today stands on the cover and again beside what the app does after planting.
+  assert.deepEqual(en, ['today', 'plan', 'planting', 'today']);
   assert.deepEqual(shots('ru/index.html', 'ru'), en);
 });
 
@@ -763,14 +766,13 @@ test('the chart of ten springs draws the dates it names and marks the sixth', ()
   }
 });
 
-test('the home pages list every crop, and a crop page every other one', () => {
-  for (const [lang, home] of [['en', 'index.html'], ['ru', 'ru/index.html']]) {
+test('the frost pages list the crops written by hand, and a crop page every other one', () => {
+  for (const lang of ['en', 'ru']) {
     const items = (html) =>
       [...html.matchAll(/<li><a href="([^"]+)"><img (?:class="thumb" )?src="([^"]+)"[^>]*>([^<]+)<\/a><\/li>/g)].map((m) => m.slice(1));
     const expected = (list, picture = (drawing) => `/img/crops/${drawing}.svg`) =>
       list.map((crop) => [cropPath(crop.slug, lang), picture(crop.drawing), crop[lang]]);
     const engraving = (drawing) => `/img/plants/small/${drawing}.webp`;
-    assert.deepEqual(items(section(home, 'dates')), expected(crops), home);
     const frostPage = frostPages[lang === 'en' ? 0 : 1];
     assert.deepEqual(items(section(frostPage, 'crops')), expected(crops), frostPage);
     for (const { slug } of crops) {
@@ -942,11 +944,20 @@ test('the page of all crops repeats the dates of their own pages', () => {
   }
 });
 
+test('the handbook of the home page shows the same twelve crops in both languages, each with its page', () => {
+  const plates = (home) =>
+    [...section(home, 'handbook').matchAll(/<li><a href="([^"]+)"><span><img loading="lazy" src="([^"]+)"[^>]*><\/span>([^<]+)<\/a><\/li>/g)].map((m) => m.slice(1));
+  const [en, ru] = pages.map(plates);
+  assert.equal(en.length, 12);
+  assert.deepEqual(ru.map(([to, picture]) => [to, picture]), en.map(([to, picture]) => [`/ru${to}`, picture]));
+  for (const [to] of [...en, ...ru]) assert.ok(existsSync(new URL(`${to.slice(1)}index.html`, root)), to);
+});
+
 test('the home, last frost and crop pages lead to the page of all crops', () => {
   for (const [lang, prefix] of [['en', ''], ['ru', '/ru']]) {
     const index = lang === 'en' ? 0 : 1;
     const link = `<a href="${prefix}/when-to-plant/">`;
-    assert.ok(section(pages[index], 'dates').includes(link), lang);
+    assert.ok(section(pages[index], 'handbook').includes(link), lang);
     assert.ok(section(frostPages[index], 'crops').includes(link), lang);
     for (const slug of cropSlugs) assert.ok(section(cropPage(slug, lang), 'crops').includes(link), `${lang} ${slug}`);
     assert.ok(section(seasonPages[index], 'app').includes(`<a class="chip" href="${play(seasonPages[index])}"`), lang);

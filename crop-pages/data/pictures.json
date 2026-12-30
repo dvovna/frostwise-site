@@ -1,4 +1,12 @@
 {
+ "apple": {
+  "width": 720,
+  "height": 645,
+  "book": "The Gardener's Assistant",
+  "year": 1910,
+  "page": "https://commons.wikimedia.org/wiki/File:The_gardener%27s_assistant;_a_practical_and_scientific_exposition_of_the_art_of_gardening_in_all_its_branches_(1910)_(14781512241).jpg",
+  "licence": null
+ },
  "arugula": {
   "width": 720,
   "height": 712,

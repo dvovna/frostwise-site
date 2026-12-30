@@ -19,8 +19,104 @@
 }
 
 /* The opening: the sky of the app's Today, and its garden going through the year. */
+/* The cover: old engravings of what grows in a garden, and the app on a phone among them. */
+.cover {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  overflow: clip;
+  background: var(--cream);
+  color: var(--forest);
+}
+
+.cover :focus-visible {
+  outline-color: var(--forest);
+}
+
+.cover-text {
+  max-width: 860px;
+  margin-inline: auto;
+  padding-top: clamp(12px, 2vw, 28px);
+  text-align: center;
+}
+
+.cover .lead {
+  margin: 0 auto 22px;
+}
+
+.cover :is(.opening-go, .facts) {
+  justify-content: center;
+}
+
+.frieze {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 3%;
+  margin-top: 22px;
+}
+
+.frieze > img {
+  flex: none;
+  width: 27%;
+  height: auto;
+  margin-bottom: 18px;
+}
+
+.frieze > .wide {
+  display: none;
+}
+
+/* The foot of the phone runs under the edge of the cover. */
+.cover-phone {
+  flex: none;
+  width: 40%;
+  max-width: 236px;
+  height: 236px;
+  overflow: hidden;
+}
+
+.home-page .cover-phone .phone {
+  box-sizing: border-box;
+  width: 100%;
+  border-width: 5px;
+  border-radius: 24px;
+  box-shadow: none;
+}
+
+@media (min-width: 700px) {
+  .frieze {
+    gap: 1.4%;
+  }
+
+  .frieze > .wide {
+    display: block;
+  }
+
+  .frieze > img {
+    width: 12.5%;
+  }
+
+  .frieze > img[src*='tomato'] {
+    width: 17%;
+  }
+
+  .cover-phone {
+    width: 21%;
+    height: clamp(236px, 24vw, 320px);
+  }
+
+  .home-page .cover-phone .phone {
+    border-width: 8px;
+    border-radius: 32px;
+  }
+}
+
+/* The garden of the app through its year, on a card of its own. */
 .home-page .top {
   position: relative;
+  width: min(100% - 32px, 1240px);
+  margin: clamp(72px, 10vw, 144px) auto 0;
+  padding: 0;
+  border-radius: 28px;
   overflow: clip;
   background: linear-gradient(180deg, #cde2eb 0, #dae6e7 34%, #ecede2 62%, var(--sky-foot) 82%);
   color: var(--forest);
@@ -222,22 +318,15 @@
   line-height: 1.08;
 }
 
-/* Each sentence on its own line; the one of the season on screen is underlined by home.js, with
-   a stroke drawn from its left end. */
+/* Each sentence on its own line. */
 .home-page h1 span {
   display: block;
   width: fit-content;
-  padding-bottom: 4px;
-  background: linear-gradient(currentColor, currentColor) no-repeat 0 100% / 0 3px;
-  transition: background-size 0.7s var(--ease-out);
+  margin-inline: auto;
 }
 
 .home-page h1 .line-summer {
   color: #a4532c;
-}
-
-.home-page h1 .line-on {
-  background-size: 100% 3px;
 }
 
 .home-page .chip {
@@ -249,7 +338,7 @@
   transition: background-color 0.15s;
 }
 
-.home-page .top .chip {
+.cover .chip {
   gap: 12px;
   min-height: 60px;
   padding-inline: 30px;
@@ -263,7 +352,7 @@
     box-shadow 0.16s var(--ease-out);
 }
 
-.home-page .top .chip:active {
+.cover .chip:active {
   transform: scale(0.97);
 }
 
@@ -765,7 +854,7 @@
 
 .amounts li {
   display: grid;
-  grid-template-columns: 56px 1fr;
+  grid-template-columns: 72px 1fr;
   align-items: center;
   gap: 0 16px;
   padding-block: 16px;
@@ -774,8 +863,66 @@
 
 .amounts img {
   grid-row: span 2;
-  width: 56px;
-  height: 56px;
+  width: 100%;
+  height: 72px;
+  object-fit: contain;
+}
+
+/* The handbook: a plate for each of twelve crops. */
+.plates {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 96px), 1fr));
+  gap: 14px 12px;
+  margin: 28px 0 16px;
+  padding: 0;
+  list-style: none;
+}
+
+.plates a {
+  display: block;
+  color: var(--ink);
+  font-weight: 800;
+  line-height: 1.3;
+  text-align: center;
+  text-decoration: none;
+}
+
+.plates span {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  margin-bottom: 8px;
+  padding: 8%;
+  border: 1px solid var(--hairline);
+  border-radius: 14px;
+  background: var(--cream);
+}
+
+.plates img {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: contain;
+}
+
+.book-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 28px;
+}
+
+.book-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--target);
+  font-weight: 800;
+}
+
+@media (min-width: 700px) {
+  .plates {
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 20px;
+  }
 }
 
 .amounts .crop {
@@ -1182,6 +1329,10 @@
 }
 
 @media (hover: hover) and (pointer: fine) {
+  .plates a:hover {
+    text-decoration: underline;
+  }
+
   .place-list button:hover {
     background: #f3efe2;
   }
@@ -1190,13 +1341,13 @@
     background: #e2e6d3;
   }
 
-  .home-page .top .chip:hover {
+  .cover .chip:hover {
     background: var(--forest);
     transform: translateY(-2px);
     box-shadow: 0 16px 28px -12px rgb(47 74 52 / 0.75);
   }
 
-  .home-page .top .chip:hover:active {
+  .cover .chip:hover:active {
     transform: scale(0.97);
   }
 
@@ -1268,9 +1419,9 @@
       width 0.6s cubic-bezier(0.77, 0, 0.175, 1);
   }
 
+  /* The words are there from the first paint and only move: a slow page must not show an empty cover. */
   @keyframes enter {
     from {
-      opacity: 0;
       transform: translateY(14px);
     }
   }

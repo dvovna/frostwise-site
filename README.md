@@ -45,7 +45,8 @@ The pages of the crops are written from the app's data too, except the six writt
 `crop-pages/pictures/info.json` has each file's address and licence, `zones.json` the colours. To make them again,
 save the files as `engr/<crop id>.png` in an empty folder beside copies of these scripts and run `prep.py`, `ink.py`
 and `export.py <this repository>` there (Python with Pillow and NumPy). A picture that is not in the public domain is
-credited with its licence on its page.
+credited with its licence on its page. The home page takes its own lighter copies from
+`img/plants/middle/`, which `export.py` writes too.
 
 Plain HTML and CSS served by GitHub Pages with the custom domain in `CNAME`: no build step and
 nothing loaded from another host. A page may run a script of the site's own; so far only the home
