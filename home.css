@@ -1430,11 +1430,22 @@
   }
 }
 
+.crop-name img {
+  width: 48px;
+  height: 48px;
+  margin-block: -6px;
+}
+
 /* A heading over what it speaks of, in the middle. */
 .intro.middle {
   max-width: 760px;
   margin-inline: auto;
   text-align: center;
+}
+
+.intro.middle p,
+.jobs p {
+  text-wrap: balance;
 }
 
 .home-page .after {
@@ -1480,7 +1491,7 @@
 
 .jobs img {
   width: 100%;
-  height: 150px;
+  height: 170px;
   margin-bottom: 14px;
   object-fit: contain;
 }
@@ -1495,7 +1506,9 @@
   .amounts {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
+}
 
+@media (min-width: 1200px) {
   .jobs {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
@@ -1537,7 +1550,7 @@
   margin-top: 172px;
 }
 
-@media (min-width: 1100px) {
+@media (min-width: 1180px) {
   .place-row {
     grid-template-columns: 1fr auto;
   }
@@ -1548,7 +1561,10 @@
   .home-page .packs li:nth-child(n + 5) {
     display: none;
   }
+}
 
+/* On the narrowest phones a long name takes two lines, and its neighbour keeps level with it. */
+@media (max-width: 340px) {
   .amounts .crop {
     display: grid;
     min-height: 2.6em;
