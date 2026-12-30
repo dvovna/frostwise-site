@@ -206,7 +206,7 @@
   background: var(--cream);
 }
 
-.policy .prune-kind h3 {
+.policy .prune-kind .kind {
   margin: 0;
   font-family: 'Frostwise Serif', Georgia, serif;
   font-size: clamp(24px, 2.4vw, 30px);
@@ -218,12 +218,18 @@
   margin: 6px 0 0;
 }
 
-.prune-kind h4 {
+.policy .prune-kind .time {
   margin: 32px 0 16px;
   padding-top: 20px;
   border-top: 1px solid var(--hairline);
   font-size: 20px;
   font-weight: 800;
+}
+
+.policy .prune-kind .time:first-child {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
 }
 
 .prune-steps {
@@ -286,7 +292,7 @@
   translate: -50% -50%;
 }
 
-.prune-steps h5 {
+.policy .prune-steps :is(h4, h5) {
   margin: 14px 0 0;
   font-size: 18px;
   font-weight: 800;

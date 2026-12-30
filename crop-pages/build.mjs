@@ -290,16 +290,17 @@ ${rows
     const p = t.pruning;
     const told = Object.values(guides).flatMap(({ steps }) => steps.map(({ id }) => id));
     for (const id of Object.keys(own.steps ?? {})) if (!told.includes(id)) throw new Error(`No step ${id} of ${crop.id}`);
-    const stepOf = ({ id, picture: name, marks, ...said }) => {
+    // The headings go down one level at a time, with the name of a kind over them or without.
+    const stepOf = (level) => ({ id, picture: name, marks, ...said }) => {
       const { title, text: words, why, pins = {} } = own.steps?.[id] ?? said;
       const signs = Object.values(pins).map((sign, i) => `<li data-n="${i + 1}">${units(sign)}</li>`);
       const pinned = marks.map(({ at, tip }, i) => `<span style="left:${at[0]}%;top:${at[1]}%">${i + 1}</span><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M${at.join(' ')}L${tip.join(' ')}"/></svg>`);
-      return `<li><div class="cane">${marks.length > 0 ? `<i aria-hidden="true">${pinned.join('')}</i>` : ''}<img src="/img/pruning/${name}.webp" width="${PRUNED.width}" height="${PRUNED.height}" alt="" loading="lazy"></div><h5>${units(title)}</h5>${signs.length > 0 ? `<ol class="told" role="list">${signs.join('')}</ol>` : ''}${[words, why].filter(Boolean).map((one) => `<p>${units(one)}</p>`).join('')}</li>`;
+      return `<li><div class="cane">${marks.length > 0 ? `<i aria-hidden="true">${pinned.join('')}</i>` : ''}<img src="/img/pruning/${name}.webp" width="${PRUNED.width}" height="${PRUNED.height}" alt="" loading="lazy"></div><h${level + 1}>${units(title)}</h${level + 1}>${signs.length > 0 ? `<ol class="told" role="list">${signs.join('')}</ol>` : ''}${[words, why].filter(Boolean).map((one) => `<p>${units(one)}</p>`).join('')}</li>`;
     };
-    const work = ({ when, steps }) => `          <h4>${text(p.when[when])}</h4>\n          <ol class="prune-steps" role="list">${steps.map(stepOf).join('')}</ol>\n`;
-    const also = ([when, works]) => `          <h4>${text(when)}</h4>\n          <ul class="prune-also">${works.map((one) => `<li>${units(one)}</li>`).join('')}</ul>\n`;
+    const work = ({ when, steps }, level) => `          <h${level} class="time">${text(p.when[when])}</h${level}>\n          <ol class="prune-steps" role="list">${steps.map(stepOf(level)).join('')}</ol>\n`;
+    const also = ([when, works], level) => `          <h${level} class="time">${text(when)}</h${level}>\n          <ul class="prune-also">${works.map((one) => `<li>${units(one)}</li>`).join('')}</ul>\n`;
     const kindOf = ([kind, { name, tell, year }]) => `        <div class="prune-kind">
-${name ? `          <h3>${escape(name)}</h3>\n` : ''}${tell ? `          <p class="tell">${text(tell)}</p>\n` : ''}${year.map((one) => (typeof one === 'string' ? work(guides[`${kind} ${one}`]) : also(one))).join('')}        </div>\n`;
+${name ? `          <h3 class="kind">${escape(name)}</h3>\n` : ''}${tell ? `          <p class="tell">${text(tell)}</p>\n` : ''}${year.map((one) => (typeof one === 'string' ? work(guides[`${kind} ${one}`], name ? 4 : 3) : also(one, name ? 4 : 3))).join('')}        </div>\n`;
     const by = source.url ? `<a href="${escape(source.url)}">${own.from.name}</a>` : own.from.name;
     return `      <section id="pruning">
         <h2>${p.heading}</h2>
