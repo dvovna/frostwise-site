@@ -40,7 +40,7 @@ let pos = reduce ? JULY : placeOf(today.getMonth(), today.getDate(), south);
 let playing = !reduce && !saving;
 let held = false;
 let live = false;
-let onScreen = true;
+let onScreen = false;
 let running = false;
 let last = 0;
 let shownMonth = -1;
@@ -253,7 +253,7 @@ function weather(dt) {
     bit.turn += bit.sway * dt;
     bit.y += bit.fall * dt;
     bit.x += (bit.drift + Math.sin(bit.turn) * 18) * dt;
-    // They thin out towards the foot of the header, where the page begins.
+    // They thin out towards the foot of the card.
     const fade = Math.min(1, Math.max(0, (height * 0.96 - bit.y) / (height * 0.3))) * shown[bit.kind];
     if (bit.kind === 'snow') {
       air.globalAlpha = 0.85 * fade;
@@ -308,8 +308,7 @@ function setPlaying(on) {
   playing = on;
   top.classList.toggle('year-paused', !on);
   toggle.setAttribute('aria-label', on ? toggle.dataset.pause : toggle.dataset.play);
-  fill();
-  wake();
+  again();
 }
 
 function moveTo(place) {
@@ -372,7 +371,7 @@ new IntersectionObserver(([entry]) => {
   onScreen = entry.isIntersecting;
   again();
 }).observe(top);
-// The header grows when its fonts come and when the ruler is shown, not only with the window.
+// The card grows when its fonts come and when the ruler is shown, not only with the window.
 new ResizeObserver(() => {
   size();
   wake();
