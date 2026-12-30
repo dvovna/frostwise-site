@@ -759,6 +759,7 @@
 
 .months .track {
   display: grid;
+  overflow-wrap: normal;
   grid-auto-columns: 1fr;
   grid-auto-flow: column;
 }

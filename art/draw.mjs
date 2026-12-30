@@ -1,4 +1,4 @@
-// Draws the home page's garden, its close-up bed and the crop icons from art/crops.json, the app's
+// Draws the garden of the link preview and its close-up bed from art/crops.json, the app's
 // own crop drawings (src/editor/cropIcons.ts in dvovna/garden-planner).
 import { readFileSync, writeFileSync } from 'node:fs';
 
