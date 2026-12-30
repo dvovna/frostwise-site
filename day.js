@@ -8,9 +8,15 @@ const FIRST = 4;
 const EVENING = 50;
 
 const phone = document.querySelector('.cover-phone');
+const still = phone.querySelector('.day-still');
+
+// A press on the phone stops the day where it is, and another lets it go on.
+still.addEventListener('click', () => {
+  const stopped = phone.classList.toggle('stopped');
+  still.setAttribute('aria-label', stopped ? still.dataset.play : still.dataset.pause);
+});
 
 const begin = (delay) => {
-  phone.querySelector('.hours')?.remove();
   const hours = document.createElement('div');
   hours.className = 'hours';
   hours.setAttribute('aria-hidden', 'true');
@@ -28,7 +34,11 @@ const begin = (delay) => {
   hours.append(...pictures, bird);
   // Together, or the night would come before the evening. What does not come leaves the day.
   Promise.all(pictures.map((picture) => picture.decode())).then(
-    () => phone.append(hours),
+    () => {
+      phone.querySelector('.hours')?.remove();
+      phone.insertBefore(hours, still);
+      still.hidden = false;
+    },
     () => {},
   );
 };

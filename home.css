@@ -142,6 +142,22 @@
   overflow: hidden;
   border-radius: calc(22px - var(--body));
   container-type: inline-size;
+  animation: come 1.2s backwards;
+}
+
+/* Over the whole screen, with nothing to see but its focus. */
+.day-still {
+  position: absolute;
+  inset: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 22px;
+  background: none;
+  cursor: pointer;
+}
+
+.day-still[hidden] {
+  display: none;
 }
 
 .hours img {
@@ -1801,6 +1817,12 @@
   display: none;
 }
 
+@keyframes come {
+  from {
+    opacity: 0;
+  }
+}
+
 /* A day of two minutes on the cover's phone: dusk comes by the 50th second, night by the 68th,
    and it is day again by the last. day.js puts it there only where motion is welcome. */
 @keyframes dusk {
@@ -1905,4 +1927,8 @@
   animation:
     flight 10s linear var(--begins) infinite both,
     flap 0.42s steps(6) infinite;
+}
+
+.stopped .hours * {
+  animation-play-state: paused;
 }
