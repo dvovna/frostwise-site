@@ -565,7 +565,7 @@
     line-height: 1.35;
   }
 
-  .season-page :is(.menu, .lead, .how, fieldset, .notes p:nth-child(n + 3), .screen, #season, #app, .more, .base, #dates > h2) {
+  .season-page :is(.menu, .lead, .how, fieldset, .notes p:nth-child(n + 3), .screen, #season, #crops, #app, .more, .base, #dates > h2) {
     display: none;
   }
 
@@ -635,4 +635,15 @@
     display: block;
     margin-top: 6mm;
   }
+}
+
+/* An old engraving of a crop in a list of them. */
+.thumb {
+  width: 56px;
+  height: 56px;
+  padding: 4px;
+  border-radius: 10px;
+  background: var(--cream);
+  box-sizing: border-box;
+  object-fit: contain;
 }

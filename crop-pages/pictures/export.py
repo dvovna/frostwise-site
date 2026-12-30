@@ -1,0 +1,14 @@
+import json,os,sys
+from PIL import Image
+R=sys.argv[1]; info=json.load(open('info.json')); P={}
+os.makedirs(R+'/img/plants/small',exist_ok=True)
+for f in sorted(os.listdir('out')):
+    id=f[:-4]; im=Image.open('out/'+f); small=im.copy(); small.thumbnail((132,132),Image.LANCZOS); sq=Image.new('RGBA',(132,132)); sq.paste(small,((132-small.width)//2,(132-small.height)//2)); sq.save(f'{R}/img/plants/small/{id}.webp',quality=70,alpha_quality=70,method=6)
+    im.thumbnail((720,720),Image.LANCZOS); im.save(f'{R}/img/plants/{id}.webp',quality=50,alpha_quality=45,method=6)
+    v=info[id]; t=v['title']
+    book=['Vilmorin-Andrieux, Les plantes potagères',1883 if '1883' in t else 1904]
+    if id=='dill': book=['O. W. Thomé, Flora von Deutschland',1885]
+    if id=='coriander': book=['The American Cyclopædia',1879]
+    near={'near':True} if id=='daikon' else {}
+    P[id]=dict(near,width=im.width,height=im.height,book=book[0],year=book[1],page=v['page'],licence=None if v['lic']=='Public domain' else v['lic'])
+json.dump(P,open(R+'/crop-pages/data/pictures.json','w'),ensure_ascii=False,indent=1); print(len(P))
