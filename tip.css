@@ -260,8 +260,8 @@
   }
 
   .tip-list .cards h2 {
-    margin: 2px 16px 4px;
-    font-size: 19px;
+    margin: 2px 8px 4px 16px;
+    font-size: 18px;
     text-wrap: wrap;
   }
 
