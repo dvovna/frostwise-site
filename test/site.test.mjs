@@ -75,18 +75,16 @@ const ids = (html) => [...html.matchAll(/<section id="([^"]+)"/g)].map((m) => m[
 test('both pages carry the same sections in the same order', () => {
   for (const page of pages) {
     assert.deepEqual(ids(readPage(page)), [
+      'dates',
       'handbook',
       'plan',
       'planting',
-      'dates',
+      'harvest',
       'year',
       'care',
-      'harvest',
-      'sources',
       'safe',
-      'install',
       'questions',
-      'data',
+      'install',
     ]);
   }
 });
@@ -614,8 +612,7 @@ test('both pages show the same screens, each in its own language, with a descrip
       },
     );
   const en = shots('index.html', 'en');
-  // Today stands on the cover and again beside what the app does after planting.
-  assert.deepEqual(en, ['today', 'plan', 'planting', 'today']);
+  assert.deepEqual(en, ['today', 'plan', 'planting']);
   assert.deepEqual(shots('ru/index.html', 'ru'), en);
 });
 
@@ -1061,14 +1058,15 @@ test('every page has the one menu, and a page inside the way up to its section',
     const address = `/${page.replace('index.html', '')}`;
     const [, elsewhere] = html.match(/<a class="menu-lang" href="([^"]+)"/);
     assert.ok(html.includes(menu(address, elsewhere)), page);
-    assert.equal(html.includes('<nav class="way frame"'), !pages.includes(page), page);
+    // The mark in the menu is the way home.
+    assert.doesNotMatch(html, /<nav class="way frame"[^>]*><a href="\/(?:ru\/)?">/, page);
   }
   for (const [page, up] of [
     ['ru/when-to-plant/beetroot/index.html', '/ru/crops/'],
     ['ru/when-to-plant/v/minsk/index.html', '/ru/when-to-plant/v/'],
     ['problems/late-blight/index.html', '/problems/'],
     ['tips/harden-off/index.html', '/tips/'],
-  ]) assert.match(readPage(page), new RegExp(`<nav class="way frame"[^>]*>.*<a href="${up}">`), page);
+  ]) assert.match(readPage(page), new RegExp(`<nav class="way frame"[^>]*><a href="${up}">[^<]+</a></nav>`), page);
 });
 
 test('the sitemap lists every page with its other language', () => {

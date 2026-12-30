@@ -18,8 +18,8 @@ const SECTIONS = {
   ],
 };
 const SAID = {
-  en: { open: 'Menu', other: 'Русский', home: 'Home', way: 'You are here' },
-  ru: { open: 'Меню', other: 'English', home: 'Главная', way: 'Вы здесь' },
+  en: { open: 'Menu', other: 'Русский', way: 'Back to the section' },
+  ru: { open: 'Меню', other: 'English', way: 'Назад к разделу' },
 };
 
 /** The section an address belongs to. */
@@ -43,12 +43,13 @@ export function menu(address, elsewhere) {
     const here = to === address ? ' aria-current="page"' : id === own ? ' aria-current="true"' : '';
     return `<a href="${to}"${here}>${name}</a>`;
   });
+  // The mark in the menu leads home, so only a page inside a section has something above it.
   const [, up, name] = SECTIONS[lang].find(([id]) => id === own) ?? [];
   const way =
-    address === home
+    !up || up === address
       ? ''
       : `
-      <nav class="way frame" aria-label="${t.way}"><a href="${home}">${t.home}</a>${up && up !== address ? `<a href="${up}">${name}</a>` : ''}</nav>`;
+      <nav class="way frame" aria-label="${t.way}"><a href="${up}">${name}</a></nav>`;
   return `      <nav class="menu frame">
         <a class="brand" href="${home}"><img src="/mark.svg" width="40" height="40" alt="">Frostwise</a>
         <button class="menu-open" type="button" popovertarget="menu">${t.open}</button>

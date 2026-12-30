@@ -116,8 +116,8 @@ node -e "for (const [, k, b] of require('fs').readFileSync('/tmp/year.html', 'ut
 `home.css` styles the home page, `styles.css` what every page shares. The garden of the link
 preview and the bed on the home page are drawn by
 `node art/draw.mjs` from `art/crops.json`, the app's own crop drawings
-(`src/editor/cropIcons.ts` in the app repository): it writes `art/garden.svg`, `art/bed.svg` and
-`img/crops/`. Render the first two with Chrome, the garden on a transparent background, and save
+(`src/editor/cropIcons.ts` in the app repository): it writes `art/garden.svg` and
+`art/bed.svg`. Render them with Chrome, the garden on a transparent background, and save
 them as `img/garden.webp` (2160×1800) and `img/bed.webp` (1800×1140).
 
 The calendar and the harvest on the home page repeat the app's store screenshots

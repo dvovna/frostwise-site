@@ -1,6 +1,6 @@
 // Writes the pages of the problems and their part of the sitemap, from problem-pages/data/problems.json, the
 // app's own guides, and problem-pages/words.mjs, what the pages say around them.
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 
 import { menu } from '../menu/menu.mjs';
 import { PINS } from './pins.mjs';
@@ -42,10 +42,7 @@ const text = (s) =>
     .replace(/(?<=^|[\s;(«])([а-яё]{1,2}) (?=\S)/gi, '$1&nbsp;');
 const capital = (s) => s[0].toUpperCase() + s.slice(1);
 const lower = (s) => s[0].toLowerCase() + s.slice(1);
-/** Whether each of these crops has an engraving: beside one without, all keep the flat icon. */
-const engraved = (ids) => ids.every((id) => existsSync(new URL(`img/plants/small/${id}.webp`, root)));
 const small = (id) => `<img class="thumb" src="/img/plants/small/${id}.webp" width="132" height="132" alt="">`;
-const icon = (id, size) => `<img src="/img/crops/${id}.svg" width="${size}" height="${size}" alt="">`;
 const play = (address) => {
   const tags = `utm_source=frostwise-site&utm_campaign=${address.replace(/^\/|\/$/g, '').replaceAll('/', '-')}`;
   return escape(`https://play.google.com/store/apps/details?id=com.dvovna.gardenplanner&${tags}&referrer=${encodeURIComponent(tags)}`);
@@ -254,7 +251,7 @@ ${body}
     const h = count > 1 ? 'h3' : 'h2';
     const heading = IN_SOIL.has(id) ? names(guide.crops) : `${t.onThe} ${on(guide.crops)}`;
     return `      <section class="wide case" id="${guide.crops[0]}">
-${count > 1 ? `        <h2><span class="icons">${guide.crops.map((one) => (engraved(guide.crops) ? small(one) : icon(one, 56))).join('')}</span><span>${text(heading)}</span></h2>\n` : ''}        <div class="answer">
+${count > 1 ? `        <h2><span class="icons">${guide.crops.map((one) => small(one)).join('')}</span><span>${text(heading)}</span></h2>\n` : ''}        <div class="answer">
           <div class="signs">
             <${h} class="ask-head">${t.signs}</${h}>
             <ol>${signs.join('')}</ol>
@@ -379,7 +376,7 @@ ${alike(id)}${app(address)}
   function listPage() {
     const here = plants.filter((crop) => order.some((id) => cropsOf(id).includes(crop)));
     const [common, rare] = [here.filter((crop) => COMMON.includes(crop)), here.filter((crop) => !COMMON.includes(crop))];
-    const pick = (crop) => `<label><input type="radio" name="plant" value="${crop}">${icon(crop, 32)}${t.crops[crop]}</label>`;
+    const pick = (crop) => `<label><input type="radio" name="plant" value="${crop}">${small(crop)}${t.crops[crop]}</label>`;
     const chosen = (crop) => `.finder:has([value=${crop}]:checked)`;
     const rules = here.map(
       (crop) =>

@@ -466,5 +466,37 @@
   "lic": "Public domain",
   "url": "https://upload.wikimedia.org/wikipedia/commons/2/2c/The_gardener%27s_assistant%3B_a_practical_and_scientific_exposition_of_the_art_of_gardening_in_all_its_branches_%281910%29_%2814781512241%29.jpg",
   "page": "https://commons.wikimedia.org/wiki/File:The_gardener%27s_assistant;_a_practical_and_scientific_exposition_of_the_art_of_gardening_in_all_its_branches_(1910)_(14781512241).jpg"
+ },
+ "raspberry": {
+  "title": "The gardener's assistant (1910), volume 5, page 237, fig. 1034, Raspberry, Golden Queen",
+  "w": 3293,
+  "h": 5096,
+  "lic": "Public domain",
+  "url": "https://archive.org/download/gardenersassista05thom/page/n60_w2600.jpg",
+  "page": "https://archive.org/details/gardenersassista05thom/page/n60"
+ },
+ "pear": {
+  "title": "The gardener's assistant (1910), volume 4, page 141, fig. 935, Pear, Doyenné du Comice",
+  "lic": "Public domain",
+  "url": "https://archive.org/download/gardenersassista04thom/page/n172_w2600.jpg",
+  "page": "https://archive.org/details/gardenersassista04thom/page/n172"
+ },
+ "chives": {
+  "title": "The vegetable garden (1920), page 249, Chives",
+  "lic": "Public domain",
+  "url": "https://archive.org/download/vegetablegardeni00vilm/page/n274_w2600.jpg",
+  "page": "https://archive.org/details/vegetablegardeni00vilm/page/n274"
+ },
+ "cherry": {
+  "title": "May Duke cherry, coloured etching published by J. Stockdale, 1789, Wellcome Collection",
+  "lic": "Public domain",
+  "url": "https://iiif.wellcomecollection.org/image/V0044269/full/1400,/0/default.jpg",
+  "page": "https://wellcomecollection.org/images/kmkxw9ze"
+ },
+ "sweet-cherry": {
+  "title": "Cherry, fruiting branch, aquatint by G. Pera, 1832, Wellcome Collection",
+  "lic": "Public domain",
+  "url": "https://iiif.wellcomecollection.org/image/V0043150/full/1400,/0/default.jpg",
+  "page": "https://wellcomecollection.org/images/ty2jefb3"
  }
 }

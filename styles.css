@@ -289,7 +289,7 @@ a {
   flex-wrap: wrap;
   align-items: center;
   margin-block: -8px;
-  font-size: 17px;
+  font-size: 16px;
 }
 
 .way a {
@@ -297,13 +297,15 @@ a {
   align-items: center;
   min-height: var(--target);
   color: var(--ink-soft);
+  text-decoration: none;
 }
 
-.way a + a::before {
-  content: '›';
-  margin-inline: 10px;
+.way a::before {
+  content: '‹';
+  margin-right: 7px;
 }
 
+.way a:hover,
 .menu-links a:hover,
 .menu-lang:hover,
 .base a:hover {

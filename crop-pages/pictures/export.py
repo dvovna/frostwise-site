@@ -9,7 +9,10 @@ for f in sorted(os.listdir('out')):
     book=['Vilmorin-Andrieux, Les plantes potagères',1883 if '1883' in t else 1904]
     if id=='dill': book=['O. W. Thomé, Flora von Deutschland',1885]
     if id=='coriander': book=['The American Cyclopædia',1879]
-    if id=='apple': book=["The Gardener's Assistant",1910]
+    if id in ('apple','raspberry','pear'): book=["The Gardener's Assistant",1910]
+    if id=='chives': book=['Vilmorin-Andrieux, The Vegetable Garden',1920]
+    if id=='sweet-cherry': book=['Giuseppe Pera after D. del Pino, Ciliegia Acquajuola',1832]
+    if id=='cherry': book=['John Stockdale, May Duke Cherry',1789]
     near={'near':True} if id=='daikon' else {}
     P[id]=dict(near,width=im.width,height=im.height,book=book[0],year=book[1],page=v['page'],licence=None if v['lic']=='Public domain' else v['lic'])
 # Lighter copies, for a page that shows many of them.
