@@ -471,6 +471,18 @@
   border-color: #b9ab88;
 }
 
+.finder .picks .thumb {
+  width: 38px;
+  height: 38px;
+  margin: 0;
+  background: none;
+}
+
+/* Dark ink needs light paper on the dark ground of the chosen plant. */
+.finder .picks label:has(:checked) .thumb {
+  background: var(--cream);
+}
+
 /* The chosen plant is told by its ground and border; the dot would only take room. */
 .finder .picks input {
   position: absolute;
