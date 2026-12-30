@@ -770,14 +770,12 @@ test('the frost pages list the crops written by hand, and a crop page every othe
   for (const lang of ['en', 'ru']) {
     const items = (html) =>
       [...html.matchAll(/<li><a href="([^"]+)"><img (?:class="thumb" )?src="([^"]+)"[^>]*>([^<]+)<\/a><\/li>/g)].map((m) => m.slice(1));
-    const expected = (list, picture = (drawing) => `/img/crops/${drawing}.svg`) =>
-      list.map((crop) => [cropPath(crop.slug, lang), picture(crop.drawing), crop[lang]]);
-    const engraving = (drawing) => `/img/plants/small/${drawing}.webp`;
+    const expected = (list) => list.map((crop) => [cropPath(crop.slug, lang), `/img/plants/small/${crop.drawing}.webp`, crop[lang]]);
     const frostPage = frostPages[lang === 'en' ? 0 : 1];
     assert.deepEqual(items(section(frostPage, 'crops')), expected(crops), frostPage);
     for (const { slug } of crops) {
       const others = crops.filter((crop) => crop.slug !== slug);
-      assert.deepEqual(items(section(cropPage(slug, lang), 'crops')), expected(others, engraving), `${lang} ${slug}`);
+      assert.deepEqual(items(section(cropPage(slug, lang), 'crops')), expected(others), `${lang} ${slug}`);
     }
   }
 });
