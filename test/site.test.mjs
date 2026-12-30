@@ -158,7 +158,7 @@ test('each page runs the scripts it should, and they are the site\'s own', () =>
     assert.doesNotMatch(script, /['"`](?:[a-z]+:)?\/\//i, file);
     return [...script.matchAll(/\.(?:src|href)\s*=\s*([^;]+);|\bfrom\s+('[^']+')/g)].map((m) => m[1] ?? m[2]);
   });
-  assert.deepEqual(addresses, ["'./year.js'", "`/img/year/${String(week).padStart(2, '0')}.webp`", "'./frost.js'", 'picture.dataset.clip', 'phone.dataset[time]']);
+  assert.deepEqual(addresses, ["'./year.js'", "`/img/year/${String(week).padStart(2, '0')}.webp`", "'./frost.js'", 'picture.dataset.clip', 'noon.src.replace(/[a-z-]+(?=\\.webp$)/, chosen.dataset.garden + time)']);
   for (const page of pages) {
     const field = fieldOf(page);
     assert.match(field, / data-api="https:\/\/api\.frostwise\.app\/v1\/places" data-table="\/data\/frost\.json"/, page);
@@ -641,10 +641,14 @@ test('the sky has the same hours in its script and in the styles', () => {
   crossings.forEach((share, i) => assert.ok(Math.abs(share - said[i]) < 0.001, `${share} ${said[i]}`));
 });
 
-test('the cover has its phone by day, at dusk and at night, in the language of the page', () => {
+test('the cover has its phone with three gardens by day, at dusk and at night, in the language of the page', () => {
   for (const [page, lang] of [['index.html', 'en'], ['ru/index.html', 'ru']]) {
-    assert.ok(readPage(page).includes(`<div class="cover-phone" data-dusk="/img/${lang}/dusk.webp" data-night="/img/${lang}/night.webp">`), page);
-    for (const time of ['day', 'dusk', 'night']) assert.deepEqual(imageSize(`img/${lang}/${time}.webp`), [540, 960], `${lang} ${time}`);
+    const gardens = [...readPage(page).matchAll(/<button type="button" aria-pressed="(true|false)" data-garden="([a-z-]*)"(?: data-alt="([^"]{40,})")?>/g)];
+    // The first is the one on the page, with its description there.
+    assert.deepEqual(gardens.map(([, pressed, , alt]) => [pressed, alt !== undefined]), [['true', false], ['false', true], ['false', true]], page);
+    for (const [, , garden] of gardens) {
+      for (const time of ['day', 'dusk', 'night']) assert.deepEqual(imageSize(`img/${lang}/${garden}${time}.webp`), [540, 960], `${lang} ${garden}${time}`);
+    }
   }
   assert.ok(existsSync(new URL('img/crow.webp', root)));
 });

@@ -17,25 +17,25 @@ import { perchIn, birdScaleIn, scarecrowSpot } from './scarecrow';
 import { signsOf } from './signs';
 import { drawnBy, loadSkia, pictureFrom } from './testing/skia';
 import { lightOf, skyOf } from './weatherLight';
+import { gardens } from './siteGardens';
 jest.mock('@shopify/react-native-skia', () => { const m = jest.requireActual('./testing/skia').skiaModule(); return { ...m, createPicture: (draw: any, size: any) => { const r = m.Skia.PictureRecorder(); draw(r.beginRecording(m.Skia.XYWHRect(0, 0, size.width, size.height))); return r.finishRecordingAsPicture(); } }; });
 jest.mock('./heights', () => { const real = jest.requireActual('./heights'); return { ...real, heightsOf: (b: any) => b.kind === 'building' ? { ...real.heightsOf(b), eaves: 2.6, top: 2.6 + 0.95 } : real.heightsOf(b) }; });
 jest.mock('./sceneItems', () => { const r = jest.requireActual('./sceneItems'); return { ...r, sceneItems: (...a: any[]) => r.sceneItems(...a).map((i: any) => ({ ...i, seenThrough: i.object?.kind === 'greenhouse' ? i.seenThrough : false })) }; });
 beforeAll(loadSkia);
 const S = process.env.SITE_OUT!;
 const { Skia, TileMode, vec } = jest.requireMock('@shopify/react-native-skia');
-test.each(['ru', 'en'])('%s', (lang) => {
+test.each(['ru', 'en'].flatMap((lang) => (['beds', 'berries', 'orchard'] as const).map((name) => [lang, name] as const)))('%s %s', (lang, name) => {
   const season = JSON.parse(readFileSync(`${S}/season-${lang}.json`, 'utf8'));
   const u = season.garden.cellSize / 0.3;
   const spec = JSON.parse(readFileSync(`${S}/spec.json`, 'utf8'));
-  season.garden.plot.height = spec.plot * u;
-  const bushes = season.objects.filter((o: any) => o.kind === 'bush' || o.kind === 'tree');
-  bushes.forEach((o: any, i: number) => { o.center = { x: spec.bushes[i][0] * u, y: spec.bushes[i][1] * u }; });
-  // The house stands at the back, and everything else moves nearer to make room for it.
-  for (const o of season.objects) if (o.origin) o.origin = { ...o.origin, y: o.origin.y + spec.down * u };
-  const [x, y, w, h] = spec.house;
-  season.objects.push({ kind: 'building', id: 'house', name: null, origin: { x: x * u, y: y * u }, width: w * u, height: h * u });
+  const { plot, objects } = gardens(season, u)[name];
+  const said = new Set(season.objects.map(({ id }: any) => id));
+  season.garden.plot = { width: plot[0]! * u, height: plot[1]! * u };
+  season.objects = objects;
   const today = lang === 'ru' ? '2027-07-29' : '2027-07-22';
   const states = new Map(JSON.parse(readFileSync(`${S}/states-${lang}.json`, 'utf8')).map((r: any) => [r.task_key, { status: r.status, until: r.until, updatedAt: r.updated_at }]));
+  // What the store's garden lacks went in this spring.
+  for (const { id, plantings } of objects as any[]) if (plantings && !said.has(id)) for (const { cropId } of plantings) for (const step of ['sowIndoors', 'transplant', 'directSow']) states.set(`${id}:${cropId}:${step}`, { status: 'done', until: null, updatedAt: Date.parse(step === 'sowIndoors' ? '2027-04-05' : '2027-05-15') });
   const cropOf = cropLookup(season);
   const W = 432, view = sceneView(season, W, spec.tall), H = spec.top + view.height + 16;
   const scarecrow = scarecrowSpot(season, view), spots = plantSpots(season, cropOf, view.scale);
@@ -66,8 +66,8 @@ test.each(['ru', 'en'])('%s', (lang) => {
       c.save(); c.translate(0, spec.top); c.saveLayer(layer); drawOn(c, scene, images); c.restore();
       if (day === 'night') { c.saveLayer(paint()); c.drawPicture(lights); c.restore(); } c.restore();
     }, 3);
-    writeFileSync(`${S}/${lang}-${day}.png`, Buffer.from(out.png(), 'base64'));
+    writeFileSync(`${S}/${lang}-${name}-${day}.png`, Buffer.from(out.png(), 'base64'));
   }
   const perch = perchIn(season, view, scarecrow as any);
-  console.log(lang, JSON.stringify({ view, H, perch, bird: birdScaleIn(view) }));
+  console.log(lang, name, JSON.stringify({ view, H, perch, bird: birdScaleIn(view) }));
 });

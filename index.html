@@ -60,7 +60,7 @@
           <a class="middle" style="--h:140" href="/when-to-plant/carrots/" tabindex="-1"><img loading="lazy" src="/img/plants/middle/carrot.webp" width="400" height="377" alt=""><span>Carrots</span></a>
           <a style="--h:300" href="/when-to-plant/tomatoes/" tabindex="-1"><img src="/img/plants/middle/tomato.webp" width="400" height="380" alt=""><span>Tomatoes</span></a>
         </div>
-        <div class="cover-phone" data-dusk="/img/en/dusk.webp" data-night="/img/en/night.webp">
+        <div class="cover-phone">
           <img class="phone" src="/img/en/day.webp" width="540" height="960" alt="Today: the garden in July seen from above, with beds, a greenhouse and a house, and the day’s main tasks under it: harvest the gooseberries, prune the raspberries" fetchpriority="high">
           <button class="day-still" type="button" hidden aria-label="Stop the animation" data-pause="Stop the animation" data-play="Play the animation"></button>
         </div>
@@ -73,6 +73,10 @@
           <a class="wide" style="--h:96" href="/when-to-plant/lettuce/" tabindex="-1"><img loading="lazy" src="/img/plants/middle/lettuce.webp" width="400" height="246" alt=""><span>Lettuce</span></a>
           <a class="wide" style="--h:240" href="/when-to-plant/dill/" tabindex="-1"><img loading="lazy" src="/img/plants/middle/dill.webp" width="242" height="400" alt=""><span>Dill</span></a>
         </div>
+      </div>
+      <div class="gardens" role="group" aria-labelledby="gardens" hidden>
+        <span id="gardens">What does your garden look like?</span>
+        <button type="button" aria-pressed="true" data-garden="">Beds</button><button type="button" aria-pressed="false" data-garden="berries-" data-alt="Today: a garden in July seen from above, with a berry patch in rows, a greenhouse and a house, and the main tasks of the day under it">Berries</button><button type="button" aria-pressed="false" data-garden="orchard-" data-alt="Today: a garden in July seen from above, with fruit trees, a greenhouse and a house, and the main tasks of the day under it">Orchard</button>
       </div>
     </header>
     <main>

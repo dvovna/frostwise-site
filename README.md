@@ -85,11 +85,13 @@ always day. `--ground` is the colour the sky ends in, `--foot` how high over the
 
 The home page opens with the app's Today screen on a phone among old engravings, each a link to its
 plant's page. `day.js` gives the garden there the hour of the sky over the page: dusk, night with a cat in a
-lit window, and a crow that flies over every forty seconds until it is dark. The three pictures are drawn by the app's own
-scene code from the demo garden of the store pictures with a house added at the back: copy `art/day/scene.ts` to
-the app's `src/scene/site.test.ts`, run it with `SITE_OUT` naming a folder with `spec.json`, `season-<language>.json`
-and `states-<language>.json` (the newest `season_versions.doc` and the rows of `task_state`), and then
-`art/day/ui.py`. The house is drawn taller than the app draws one, for its window to be seen. Further down the app's garden
+lit window, and a crow that flies over every forty seconds until it is dark. The buttons under the
+phone show three gardens, beds, berries and an orchard, each by day, at dusk and at night. These pictures are drawn by
+the app's own scene code from the demo garden of the store pictures, laid out anew in `art/day/gardens.ts`: copy that
+file to the app's `src/scene/siteGardens.ts` and `art/day/scene.ts` to `src/scene/site.test.ts`, run the latter with `SITE_OUT` naming a
+folder with `spec.json`, `season-<language>.json` and `states-<language>.json` (the newest `season_versions.doc` and
+the rows of `task_state`), and then `art/day/ui.py`. The tasks under the garden are those of the store's
+picture, so each garden keeps the greenhouse and the bushes they name. The house is drawn taller than the app draws one, for its window to be seen. Further down the app's garden
 goes through its year. `home.js` plays it, once it is on the screen: a picture a
 week from `img/year/` (00 is the week of December 28), the sky and the weather of the season, the
 month and its work over the garden, and a ruler to move through the months. The words are in the

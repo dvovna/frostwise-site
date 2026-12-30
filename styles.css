@@ -235,7 +235,7 @@ header:is(.top, .cover)::after {
     --forest: #fbf7ee;
   }
 
-  .dark header:is(.top, .cover) :is(.plate, .side, .groups, input) {
+  .dark header:is(.top, .cover) :is(.plate, .side, .groups, .gardens, input) {
     --ink: #26332a;
     --ink-soft: #6b6a5c;
     --forest: #2f4a34;

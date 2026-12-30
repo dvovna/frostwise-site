@@ -144,6 +144,60 @@ header.cover {
   animation: come 1.2s backwards;
 }
 
+/* Another garden's picture by day lies over the first one's. */
+.hours .day {
+  opacity: 1;
+}
+
+/* Which garden the phone shows, on the page under it (day.js). */
+.gardens {
+  position: absolute;
+  top: calc(100% + var(--below) + 18px);
+  right: 0;
+  left: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 8px;
+}
+
+.gardens[hidden] {
+  display: none;
+}
+
+.gardens span {
+  width: 100%;
+  color: var(--ink);
+  font-weight: 700;
+  text-align: center;
+}
+
+.gardens button {
+  min-height: var(--target);
+  padding: 0 20px;
+  border: 1.5px solid #b9ab88;
+  border-radius: 24px;
+  background: #fffdf6;
+  color: var(--forest);
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.gardens button[aria-pressed='true'] {
+  border-color: var(--forest);
+  background: var(--forest);
+  color: var(--forest-text);
+}
+
+.gardens button:focus-visible {
+  outline-color: var(--forest);
+}
+
+.cover:has(.gardens:not([hidden])) ~ main > section:first-child {
+  padding-top: calc(var(--below) + 118px + clamp(40px, 5vw, 64px));
+}
+
 /* Over the whole screen, with nothing to see but its focus. */
 .day-still {
   position: absolute;
