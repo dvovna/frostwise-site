@@ -20,7 +20,7 @@ export const WORDS = {
     /** What is planted where it is neither seed nor a young plant raised from it, and what to say of sets. */
     material: { 'sweet-potato': 'slips', horseradish: 'root cuttings', 'jerusalem-artichoke': 'tubers', shallot: 'sets' },
     plantStep: (what) => `Plant ${what}`,
-    more: { onion: 'Or plant sets in early spring, as soon as the soil can be worked.', raspberry: 'Summer and autumn raspberries are pruned differently: the pictures below show how.' },
+    more: { onion: 'Or plant sets in early spring, as soon as the soil can be worked.' },
     /** A seed packet's line, counted from the last spring frost: shorter than `span`, and no less true. */
     packet: (key, from, to, anchor = 'spring', what = '') => {
       const frost = anchor === 'spring' ? 'the last frost' : 'the first autumn frost';
@@ -74,15 +74,13 @@ export const WORDS = {
       again: 'Sow again',
       againValue: (days) => `Every ${days === 7 ? 'week' : days % 7 === 0 ? `${days / 7} weeks` : `${days} days`}, for a longer harvest`,
     },
-    /** The harvests of a crop whose kinds are picked at their own time. */
-    ofKinds: { raspberry: { usual: 'Harvest of summer raspberries', autumn: 'Harvest of autumn raspberries' } },
+    planting: 'How to plant',
+    whenPicked: 'When to plant and when to pick',
+    untilFrost: (from) => `from week ${from} after the last spring frost until the autumn frosts`,
     pruning: {
       heading: 'How to prune',
-      kinds: { raspberry: 'Summer and autumn raspberries are pruned differently. If you are not sure which you have, think back to when the berries came, and on which canes.' },
       when: { lateWinter: 'In late winter', budSwell: 'In spring, as the buds swell', harvestDone: 'After the harvest' },
-      source: (link) => `The steps follow the advice of the ${link}. Other publishers may prune a little differently.`,
-      named: { 'umn-raspberries': 'University of Minnesota' },
-      reworded: {},
+      source: (link) => `The pruning follows the advice of the ${link}. Other publishers may prune a little differently.`,
     },
     watering: 'Watering',
     neighbours: 'What to plant beside it',
@@ -90,7 +88,7 @@ export const WORDS = {
     bad: 'Better apart',
     problems: 'Pests and diseases',
     moreProblems: 'More guides in the app:',
-    onlyProblems: 'Guides in the app:',
+    onlyProblems: 'The app tells the signs and what to do about these:',
     allProblems: 'All pests and diseases',
     app: 'The app works out your own days',
     appText:
@@ -115,7 +113,7 @@ export const WORDS = {
     sources: 'Where this comes from',
     sourcesCount: (n) => `${n} published guides`,
     engraving: ({ book, year, page, licence, near }) =>
-      `The picture is from an old book (${book}, ${year}), coloured by us: <a href="${page}">Wikimedia Commons</a>${licence ? `, ${licence}` : ''}.${near ? ' It shows a white radish close to daikon.' : ''}`,
+      `The picture is from an old book (${book}, ${year}), coloured by us: <a href="${page}">${page.includes('archive.org') ? 'Internet Archive' : 'Wikimedia Commons'}</a>${licence ? `, ${licence}` : ''}.${near ? ' It shows a white radish close to daikon.' : ''}`,
     abroad: 'in Russian',
     publishers: {},
   },
@@ -136,7 +134,7 @@ export const WORDS = {
     },
     material: { 'sweet-potato': 'укоренённые черенки', horseradish: 'корневые черенки', 'jerusalem-artichoke': 'клубни', shallot: 'луковицы' },
     plantStep: () => 'Посадка',
-    more: { onion: 'Или посадите севок ранней весной, как только можно работать с землёй.', raspberry: 'Летнюю и осеннюю малину обрезают по-разному: ниже показано, как.' },
+    more: { onion: 'Или посадите севок ранней весной, как только можно работать с землёй.' },
     packet: (key, from, to, anchor = 'spring', what = '') => {
       const frost = anchor === 'spring' ? 'последнего заморозка' : 'первого осеннего заморозка';
       const act = { sowIndoors: 'На рассаду', plantOut: 'В грунт', plant: 'Сажать', sowOutside: 'Сеять в грунт' }[key] + (what && ` ${what}`);
@@ -196,14 +194,13 @@ export const WORDS = {
       againValue: (days) =>
         `${days === 7 ? 'Каждую неделю' : days % 7 === 0 ? `Каждые ${days / 7} ${weeksRu(days / 7, 'неделю', 'недели', 'недель')}` : `Каждые ${days} ${weeksRu(days, 'день', 'дня', 'дней')}`}, чтобы урожай шёл дольше`,
     },
-    ofKinds: { raspberry: { usual: 'Урожай летней малины', autumn: 'Урожай осенней малины' } },
+    planting: 'Как посадить',
+    whenPicked: 'Когда сажать и собирать',
+    untilFrost: (from) => `с ${from}-й недели после последнего весеннего заморозка до осенних заморозков`,
     pruning: {
       heading: 'Как обрезать',
-      kinds: { raspberry: 'Летнюю и осеннюю малину обрезают по-разному. Если не знаете, какая у вас, вспомните, когда и на каких стеблях были ягоды.' },
       when: { lateWinter: 'В конце зимы', budSwell: 'Весной, когда набухают почки', harvestDone: 'После урожая' },
-      source: (link) => `Так советует ${link}. В других руководствах обрезка может немного отличаться.`,
-      named: { 'belsad-reglament-sbornik-2010': 'Институт плодоводства, Беларусь' },
-      reworded: { 'обрезайте их как летнюю малину: вернитесь назад и выберите её.': 'обрезайте её как летнюю малину.' },
+      source: (link) => `Обрезка дана по советам ${link}. В других руководствах обрезка может немного отличаться.`,
     },
     watering: 'Полив',
     neighbours: 'Что посадить рядом',
@@ -211,7 +208,7 @@ export const WORDS = {
     bad: 'Лучше не рядом',
     problems: 'Болезни и вредители',
     moreProblems: 'Ещё подсказки в приложении:',
-    onlyProblems: 'Подсказки в приложении:',
+    onlyProblems: 'В приложении есть признаки и что делать:',
     allProblems: 'Все болезни и вредители',
     app: 'Ваши сроки приложение посчитает само',
     appText:
@@ -235,7 +232,7 @@ export const WORDS = {
     sources: 'Откуда эти данные',
     sourcesCount: (n) => `Опубликованные руководства: ${n}`,
     engraving: ({ book, year, page, licence, near }) =>
-      `Рисунок из старой книги (${book}, ${year}), раскрашен нами: <a href="${page}">Wikimedia Commons</a>${licence ? `, ${licence}` : ''}.${near ? ' На нём белая редька, близкая к дайкону.' : ''}`,
+      `Рисунок из старой книги (${book}, ${year}), раскрашен нами: <a href="${page}">${page.includes('archive.org') ? 'Internet Archive' : 'Wikimedia Commons'}</a>${licence ? `, ${licence}` : ''}.${near ? ' На нём белая редька, близкая к дайкону.' : ''}`,
     abroad: 'на английском',
   },
 };

@@ -4,6 +4,7 @@ import { test } from 'node:test';
 import { runInNewContext } from 'node:vm';
 
 import { TEXTS } from '../cities/texts.mjs';
+import { PERENNIALS } from '../crop-pages/perennials.mjs';
 import { menu } from '../menu/menu.mjs';
 import { SHOWN } from '../problem-pages/shown.mjs';
 import { dateSides, dayOf, frostOf, movedChart } from '../frost.js';
@@ -11,9 +12,8 @@ import { JULY, WEEKS, at, isSouth, mixAt, monthAt, monthNamed, placeOf, seasons,
 
 const root = new URL('../', import.meta.url);
 const { tips: TIPS } = JSON.parse(readFileSync(new URL('tip-pages/data/tips.json', root), 'utf8'));
-const PRUNED = Object.keys(JSON.parse(readFileSync(new URL('crop-pages/data/pruning.json', root), 'utf8')));
 const PLANTS = JSON.parse(readFileSync(new URL('crop-pages/data/crops.json', root), 'utf8'))
-  .crops.filter(({ id, lifecycle }) => (lifecycle === 'annual' || PRUNED.includes(id)) && !['tomato', 'cucumber', 'sweet-pepper', 'potato', 'carrot', 'garlic'].includes(id))
+  .crops.filter(({ id, lifecycle }) => (lifecycle === 'annual' || PERENNIALS[id]) && !['tomato', 'cucumber', 'sweet-pepper', 'potato', 'carrot', 'garlic'].includes(id))
   .map(({ id }) => id);
 const pages = ['index.html', 'ru/index.html'];
 const policies = ['privacy/index.html', 'ru/privacy/index.html'];

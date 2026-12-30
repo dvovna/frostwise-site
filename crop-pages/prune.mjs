@@ -42,7 +42,6 @@ const TOLD = {
   raspberry: {
     ru: {
       source: 'belsad-reglament-sbornik-2010',
-      planted: 'by-after-planting',
       kinds: { summer: ['by-bud-swell', 'by-after-harvest'], autumn: ['by-bud-swell'] },
     },
     en: {
@@ -61,7 +60,8 @@ mkdirSync(drawings, { recursive: true });
 
 function draw(guide, state) {
   const { layers, pins } = plantPicture(guide.plant, rolesOn(guide), state);
-  const name = [state.plant ?? guide.plant, ...(state.cut.length > 0 ? ['cut', ...state.cut] : []), ...(state.gone.length > 0 ? ['without', ...state.gone] : [])].join('-');
+  // Another guide draws the same plant with other branches on it.
+  const name = [state.plant ?? guide.plant, 'of', ...rolesOn(guide), ...(state.cut.length > 0 ? ['cut', ...state.cut] : []), ...(state.gone.length > 0 ? ['without', ...state.gone] : [])].join('-');
   const shapes = layers
     .filter(({ color }) => !LANDSCAPE.includes(color))
     .map(({ path: d, color, stroke, isFaded }) => {
@@ -81,8 +81,8 @@ const told = Object.fromEntries(
   Object.entries(TOLD).map(([crop, languages]) => [
     crop,
     Object.fromEntries(
-      Object.entries(languages).map(([lang, { source, planted, kinds }]) => {
-        const { care, guide: said, plantKind } = words[lang];
+      Object.entries(languages).map(([lang, { source, kinds }]) => {
+        const { guide: said, plantKind } = words[lang];
         const { rules } = programmes.find((one) => one.cropId === crop && one.sourceIds.includes(source));
         const ruleOf = (id) => rules.find((one) => one.id === id);
         const when = ({ start }) => start.season ?? start.stage ?? start.from;
@@ -90,7 +90,6 @@ const told = Object.fromEntries(
           lang,
           {
             source: sourceOf(source),
-            planted: planted ? { text: care.how[ruleOf(planted).how], size: ruleOf(planted).size } : null,
             kinds: Object.entries(kinds).map(([kind, ids]) => ({
               id: kind,
               name: plantKind[crop][kind].name,
@@ -100,7 +99,7 @@ const told = Object.fromEntries(
                 if (!guide) throw new Error(`No guide ${crop} ${id} ${kind}`);
                 return {
                   when: when(ruleOf(id)),
-                  steps: guide.steps.map((step, index) => ({ ...said.steps[step.words], show: step.show, ...draw(guide, pictureOf(guide, index)) })),
+                  steps: guide.steps.map((step, index) => ({ id: step.words, ...said.steps[step.words], show: step.show, ...draw(guide, pictureOf(guide, index)) })),
                 };
               }),
             })),

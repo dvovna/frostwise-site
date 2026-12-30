@@ -315,6 +315,41 @@
   left: 0;
 }
 
+.prune-also {
+  max-width: 46em;
+}
+
+.policy .prune-also {
+  margin: 0;
+}
+
+/* The harvest goes on until a frost whose day is not known. */
+.rule-track .ripe.open {
+  border-radius: 14px 0 0 14px;
+  background: linear-gradient(to right, #c0643c 45%, #c0643c00);
+}
+
+.plant-steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.policy .plant-steps li {
+  margin: 0;
+  padding-block: 14px;
+  border-top: 1px solid var(--hairline-soft);
+}
+
+.policy .plant-steps li:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.plant-steps b {
+  display: block;
+}
+
 .prune-kind + .note {
   margin-top: 24px;
 }

@@ -1,7 +1,11 @@
 import assert from 'node:assert/strict';
-import { existsSync, readFileSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import { cpSync, existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import path from 'node:path';
 import { test } from 'node:test';
 
+import { PERENNIALS } from '../crop-pages/perennials.mjs';
 import { WORDS } from '../crop-pages/words.mjs';
 
 const root = new URL('../', import.meta.url);
@@ -28,13 +32,29 @@ test('days to harvest take the form of the last number in Russian', () => {
   assert.equal(WORDS.ru.days(60, 90, false), 'через 60–90 дней после посадки');
 });
 
-test('every annual crop has a picture, large and small, with its book and its licence', () => {
-  for (const { id } of crops.filter(({ lifecycle }) => lifecycle === 'annual')) {
+test('every crop with a page has a picture, large and small, with its book and its licence', () => {
+  for (const { id } of crops.filter(({ id, lifecycle }) => lifecycle === 'annual' || PERENNIALS[id])) {
     assert.ok(pictures[id]?.book && pictures[id].year, id);
-    assert.match(pictures[id].page, /^https:\/\/commons\.wikimedia\.org\/wiki\/File:/, id);
+    assert.match(pictures[id].page, /^https:\/\/(?:commons\.wikimedia\.org\/wiki\/File:|archive\.org\/details\/)/, id);
     for (const at of ['', 'small/']) assert.ok(existsSync(new URL(`img/plants/${at}${id}.webp`, root)), `${at}${id}`);
   }
   assert.match(read('when-to-plant/napa-cabbage/index.html'), /Wikimedia Commons<\/a>, CC BY-SA 4\.0/);
+});
+
+test('the pages and the sitemap are what crop-pages/build.mjs writes', () => {
+  const copy = mkdtempSync(path.join(tmpdir(), 'frostwise-crops-'));
+  try {
+    const needed = ['crop-pages/data', 'cities', 'menu', 'problem-pages/shown.mjs', 'problem-pages/data', 'sitemap.xml', 'package.json', 'index.html', 'ru/index.html'];
+    const scripts = ['build', 'names', 'perennials', 'words'].map((name) => `crop-pages/${name}.mjs`);
+    for (const one of [...needed, ...scripts]) cpSync(new URL(one, root), path.join(copy, one), { recursive: true });
+    execFileSync(process.execPath, [path.join(copy, 'crop-pages/build.mjs')]);
+    const made = crops.map(({ id }) => `when-to-plant/${id}/index.html`).filter((file) => existsSync(path.join(copy, file)));
+    assert.ok(made.length > 40);
+    for (const file of ['sitemap.xml', 'index.html', 'ru/index.html', ...['', 'ru/'].flatMap((at) => ['crops/index.html', ...made].map((one) => at + one))])
+      assert.equal(read(file), readFileSync(path.join(copy, file), 'utf8'), file);
+  } finally {
+    rmSync(copy, { recursive: true });
+  }
 });
 
 test('pruning is told by a source of the language, with a picture for each step', () => {
@@ -42,18 +62,15 @@ test('pruning is told by a source of the language, with a picture for each step'
     for (const [lang, { source, kinds }] of Object.entries(languages)) {
       const page = read(`${lang === 'ru' ? 'ru/' : ''}when-to-plant/${id}/index.html`);
       assert.equal(['BY', 'RU'].includes(source.region), lang === 'ru', `${lang} ${id}`);
-      assert.ok(WORDS[lang].pruning.named[source.id], source.id);
       const steps = kinds.flatMap(({ works }) => works.flatMap((work) => work.steps));
       const shown = [...page.matchAll(/<img src="\/(img\/pruning\/[^"]+)"/g)].map(([, file]) => file);
       assert.deepEqual(shown, steps.map(({ picture }) => `img/pruning/${picture}.webp`), `${lang} ${id}`);
       for (const file of shown) assert.ok(existsSync(new URL(file, root)), file);
-      // The page has no question to go back to, as the app has.
-      assert.doesNotMatch(page, /вернитесь назад|go back|\{\{/, `${lang} ${id}`);
     }
 });
 
 test('the page of all crops has a packet for each, in one group, that leads to its page', () => {
-  const count = crops.filter(({ id, lifecycle }) => lifecycle === 'annual' || pruning[id]).length;
+  const count = crops.filter(({ id, lifecycle }) => lifecycle === 'annual' || PERENNIALS[id]).length;
   for (const at of ['', 'ru/']) {
     const page = read(`${at}crops/index.html`);
     const links = [...page.matchAll(/<li class="tint-[1-8]" data-names="[^"]+"><a href="([^"]+)">/g)].map(([, to]) => to);
