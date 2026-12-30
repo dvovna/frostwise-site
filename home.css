@@ -79,25 +79,29 @@
 
 @media (min-width: 700px) {
   .frieze {
-    gap: 1.4%;
+    gap: 1%;
   }
 
   .frieze > .wide {
     display: block;
   }
 
+  /* As much on the left of the phone as on its right, so that it stands under the middle of the words. */
   .frieze > img {
-    width: 12.5%;
+    width: 11%;
+  }
+
+  .frieze > img:is([src*='cabbage'], [src*='beetroot']) {
+    width: 13%;
   }
 
   .frieze > img[src*='tomato'] {
-    width: 17%;
+    width: 15%;
   }
 
   .cover-phone {
-    width: 21%;
-    height: clamp(236px, 24vw, 320px);
-    aspect-ratio: auto;
+    width: 20%;
+    aspect-ratio: 1 / 1.4;
   }
 
   .home-page .cover-phone .phone {
@@ -866,7 +870,7 @@
 /* The handbook: a plate for each of twelve crops. */
 .plates {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 96px), 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 14px 12px;
   margin: 28px 0 16px;
   padding: 0;
@@ -915,7 +919,7 @@
 
 @media (min-width: 700px) {
   .plates {
-    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 20px;
   }
 }
