@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { test } from 'node:test';
+import { runInNewContext } from 'node:vm';
 
 import { TEXTS } from '../cities/texts.mjs';
 import { menu } from '../menu/menu.mjs';
@@ -639,6 +640,32 @@ test('the sky has the same hours in its script and in the styles', () => {
   const said = script.match(/const NIGHT = \[([\d., ]+)\];/)[1].split(', ').map(Number);
   assert.equal(crossings.length, 2);
   crossings.forEach((share, i) => assert.ok(Math.abs(share - said[i]) < 0.001, `${share} ${said[i]}`));
+});
+
+test('the words stay as the hour asks while the styles are still on their way', () => {
+  // A layer without its styles has no content and an opacity of 1, as a browser gives it.
+  const darkAt = (seconds, layer) => {
+    let dark;
+    let ready;
+    const context = {
+      Date: { now: () => seconds * 1000 },
+      matchMedia: () => ({ matches: false }),
+      getComputedStyle: () => layer,
+      setInterval: () => {},
+      document: {
+        documentElement: { style: { setProperty: () => {} }, classList: { toggle: (_, on) => (dark = on) } },
+        querySelector: () => ({}),
+        addEventListener: (_, listener) => (ready = listener),
+      },
+    };
+    runInNewContext(readPage('sky.js'), context);
+    ready();
+    return dark;
+  };
+  const without = { content: 'none', opacity: '1' };
+  assert.equal(darkAt(100, without), false);
+  assert.equal(darkAt(450, without), true);
+  assert.equal(darkAt(100, { content: '""', opacity: '1' }), true);
 });
 
 test('the cover has its phone with three gardens by day, at dusk and at night, in the language of the page', () => {
