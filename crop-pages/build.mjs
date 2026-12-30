@@ -56,7 +56,7 @@ const GROUPS = {
   cabbages: { cabbage: 2, cauliflower: 8, broccoli: 5, 'brussels-sprouts': 2, kohlrabi: 5, 'napa-cabbage': 5, kale: 2, 'pak-choi': 5 },
   onions: { onion: 4, garlic: 6, 'green-onion': 2, leek: 5, shallot: 1 },
   beans: { pea: 5, 'bush-bean': 2, 'pole-bean': 5, 'runner-bean': 7, 'broad-bean': 2 },
-  berries: { raspberry: 3 },
+  berries: { strawberry: 1, raspberry: 3, blackberry: 6, blackcurrant: 6, 'red-currant': 1, gooseberry: 5, blueberry: 2, haskap: 6, 'sea-buckthorn': 4, aronia: 7, grape: 6 },
   greens: { lettuce: 2, dill: 8, parsley: 2, spinach: 5, basil: 2, coriander: 5, arugula: 5, chard: 2, celery: 8 },
 };
 const tintOf = Object.assign({}, ...Object.values(GROUPS));
@@ -286,7 +286,9 @@ ${rows
 
   /** How each kind of the crop is pruned through the year, step by step, by the advice of one publisher. */
   function pruned(crop, own) {
-    const { source, guides } = pruning[crop.id][lang];
+    const { sources: named, guides } = pruning[crop.id][lang];
+    const source = named.find(({ id }) => id === own.from.id);
+    if (!source) throw new Error(`${crop.id}: ${own.from.id} is not among its sources`);
     const p = t.pruning;
     const told = Object.values(guides).flatMap(({ steps }) => steps.map(({ id }) => id));
     for (const id of Object.keys(own.steps ?? {})) if (!told.includes(id)) throw new Error(`No step ${id} of ${crop.id}`);
@@ -303,7 +305,7 @@ ${rows
 ${name ? `          <h3 class="kind">${escape(name)}</h3>\n` : ''}${tell ? `          <p class="tell">${text(tell)}</p>\n` : ''}${year.map((one) => (typeof one === 'string' ? work(guides[`${kind} ${one}`], name ? 4 : 3) : also(one, name ? 4 : 3))).join('')}        </div>\n`;
     const by = source.url ? `<a href="${escape(source.url)}">${own.from.name}</a>` : own.from.name;
     return `      <section id="pruning">
-        <h2>${p.heading}</h2>
+        <h2>${own.heading ?? p.heading}</h2>
         <p>${units(own.about)}</p>
 ${Object.entries(own.kinds).map(kindOf).join('')}        <p class="note">${p.source(by)}</p>
       </section>\n`;
@@ -352,8 +354,9 @@ ${Object.entries(own.kinds).map(kindOf).join('')}        <p class="note">${p.sou
   /** A source written in the page's language is named by its title alone; another by who published it. */
   function sourcesOf(crop) {
     const written = (one) => (['BY', 'RU'].includes(one.region) ? 'ru' : 'en');
-    const by = pruning[crop.id]?.[lang].source;
-    return [...sources.filter((one) => crop.sourceIds.includes(one.id) && one.id !== by?.id), ...(by ? [by] : [])]
+    // A perennial's own words name their guides themselves; of the app's facts beside them the guides are named too.
+    const own = pruning[crop.id]?.[lang].sources ?? [];
+    return [...own, ...sources.filter((one) => crop.sourceIds.includes(one.id) && !own.some(({ id }) => id === one.id))]
       .sort((a, b) => Number(written(a) !== lang) - Number(written(b) !== lang))
       .map((one) => {
         const foreign = written(one) !== lang;
@@ -372,7 +375,7 @@ ${Object.entries(own.kinds).map(kindOf).join('')}        <p class="note">${p.sou
     const steps = stepsOf(crop, t, grown);
     const { anchor, frost, rows } = rule(steps);
     const name = nameOf(crop);
-    const title = t.title(name, isSown(crop), Boolean(pruning[crop.id]));
+    const title = t.title(name, isSown(crop), Boolean(grown && !grown.pruning.heading));
     const lead = grown?.lead ?? steps
       .filter(({ key }) => t.lead[key])
       .map(({ key, when }) => t.lead[key](when, t.material[crop.id]))

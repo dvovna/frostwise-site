@@ -49,9 +49,9 @@ the packets there. The words around the data are in
 save the files as `engr/<crop id>.png` in an empty folder beside copies of these scripts and run `prep.py`, `ink.py`
 and `export.py <this repository>` there (Python with Pillow and NumPy). A picture that is not in the public domain is
 credited with its licence on its page. `node crop-pages/prune.mjs ../garden-planner` takes how to prune a crop, step by step by the advice of one publisher (`TOLD` in it), and draws
-the plant at each step into `crop-pages/drawings/`. Rendered 1400 px wide on a transparent ground, once without the
-paths of the class `line` and once with them alone, and with `stays` at half opacity, the drawings are engraved into
-`img/pruning/` by `crop-pages/pictures/pruning.py`. The home page, the frost page, the season page and the cities take lighter copies from
+the plant at each step into `crop-pages/drawings/`. `crop-pages/pictures/sheets.py`
+renders those not yet in `img/pruning/` with Chrome, the lines of the cut apart, and `crop-pages/pictures/pruning.py` engraves
+them. What a perennial's page says in its own words is in `crop-pages/perennials/<crop>.mjs`, each part with the guides it is from. The home page, the frost page, the season page and the cities take lighter copies from
 `img/plants/middle/`, which `export.py` writes too.
 
 Plain HTML and CSS served by GitHub Pages with the custom domain in `CNAME`: no build step and

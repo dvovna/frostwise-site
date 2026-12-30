@@ -1,8 +1,9 @@
 /** Raspberries: the parts of a crop's file are told in ../perennials.mjs. */
 export default {
   ru: {
-    // belsad-reglament-sbornik-2010: 6.1 the best time is autumn.
-    lead: 'Лучшее время посадки — осень, конец сентября и октябрь. Если не успели, сажайте рано весной, пока почки не раскрылись.',
+    // belsad-reglament-sbornik-2010: 6.1 the best time is autumn. Spring for cold regions, autumn for the middle belt and the south: Rosselkhoztsentr,
+    // Stavropol, «Осенняя посадка малины: организуем ягодник рационально» (rosselhoscenter.ru).
+    lead: 'Лучшее время посадки — конец сентября и октябрь. Если не успели или зимы у вас суровые, сажайте рано весной, пока почки не раскрылись.',
     packet: 'Сажать в конце сентября и октябре или рано весной',
     planting: [['Посадка', 'в конце сентября и октябре или рано весной, пока почки не раскрылись']],
     harvest: { usual: 'Урожай летней малины', autumn: 'Урожай осенней малины' },
@@ -66,6 +67,12 @@ export default {
         newThisYearKeepTwelve: { title: 'Что должно получиться', text: 'Ряд пустой. За лето вырастут новые стебли, и в конце лета и осенью на них будут ягоды.' },
       },
     },
+    sources: [
+      'belsad-reglament-sbornik-2010',
+      'rhs-raspberries',
+      'csu-raspberries-for-the-home-garden',
+      'umn-raspberries',
+    ],
   },
   en: {
     // umn-raspberries: early spring, potted plants after the frost; rhs-raspberries: November to March.
@@ -100,5 +107,9 @@ export default {
         keepSturdy: { title: 'Thin the new canes', text: 'In every 30 cm (1 ft) of row keep 4–5 of the sturdiest. Where winters often harm raspberries, you can leave this until spring.' },
       },
     },
+    sources: [
+      'umn-raspberries',
+      'rhs-raspberries',
+    ],
   },
 };

@@ -498,5 +498,85 @@
   "lic": "Public domain",
   "url": "https://iiif.wellcomecollection.org/image/V0043150/full/1400,/0/default.jpg",
   "page": "https://wellcomecollection.org/images/ty2jefb3"
+ },
+ "strawberry": {
+  "title": "The vegetable garden (1920), page 684, Docteur Veillard Strawberry",
+  "lic": "Public domain",
+  "url": "https://archive.org/download/vegetablegardeni00vilm/page/n709_w2600.jpg",
+  "page": "https://archive.org/details/vegetablegardeni00vilm/page/n709",
+  "book": "Vilmorin-Andrieux, The Vegetable Garden",
+  "year": 1920
+ },
+ "blackberry": {
+  "title": "The gardener's assistant (1910), volume 5, page 270, fig. 1055, American Blackberry",
+  "lic": "Public domain",
+  "url": "https://archive.org/download/gardenersassista05thom/page/n95_w2600.jpg",
+  "page": "https://archive.org/details/gardenersassista05thom/page/n95",
+  "book": "The Gardener's Assistant",
+  "year": 1910
+ },
+ "blackcurrant": {
+  "title": "The standard cyclopedia of horticulture, volume 2, page 919, fig. 1152, Black currant, Ribes nigrum",
+  "lic": "Public domain",
+  "url": "https://archive.org/download/standardcycloped02bailrich/page/n354_w2600.jpg",
+  "page": "https://archive.org/details/standardcycloped02bailrich/page/n354",
+  "book": "L. H. Bailey, The Standard Cyclopedia of Horticulture",
+  "year": 1919
+ },
+ "red-currant": {
+  "title": "Beerenobst (1908), page 21, Johannisbeere Rote Versailler",
+  "lic": "Public domain",
+  "url": "https://archive.org/download/betten-beerenobst-1908/page/n28_w2600.jpg",
+  "page": "https://archive.org/details/betten-beerenobst-1908/page/n28",
+  "book": "Robert Betten, Beerenobst",
+  "year": 1908
+ },
+ "gooseberry": {
+  "title": "The illustrated dictionary of gardening, volume 2, page 82, fig. 125, Fruiting Branch of Gooseberry",
+  "lic": "Public domain",
+  "url": "https://archive.org/download/illustrateddicti02nichiala/page/n97_w2600.jpg",
+  "page": "https://archive.org/details/illustrateddicti02nichiala/page/n97",
+  "book": "George Nicholson, The Illustrated Dictionary of Gardening",
+  "year": 1884
+ },
+ "blueberry": {
+  "title": "The small fruit culturist (1867), page 248, fig. 98, Swamp Huckleberry, Vaccinium corymbosum",
+  "lic": "Public domain",
+  "url": "https://archive.org/download/smallfruitcultur03full/page/n253_w2600.jpg",
+  "page": "https://archive.org/details/smallfruitcultur03full/page/n253",
+  "book": "Andrew S. Fuller, The Small Fruit Culturist",
+  "year": 1867
+ },
+ "sea-buckthorn": {
+  "title": "Histoire des plantes, volume 2, page 490, fig. 293, Hippophae rhamnoides, rameau fructifère",
+  "lic": "Public domain",
+  "url": "https://archive.org/download/mobot31753000493475/page/n491_w2600.jpg",
+  "page": "https://archive.org/details/mobot31753000493475/page/n491",
+  "book": "Henri Baillon, Histoire des plantes, vol. 2",
+  "year": 1870
+ },
+ "aronia": {
+  "title": "The standard cyclopedia of horticulture, volume 1, page 396, fig. 382, Aronia melanocarpa var. elata",
+  "lic": "Public domain",
+  "url": "https://archive.org/download/standardcycloped01bailrich/page/n441_w2600.jpg",
+  "page": "https://archive.org/details/standardcycloped01bailrich/page/n441",
+  "book": "L. H. Bailey, The Standard Cyclopedia of Horticulture",
+  "year": 1919
+ },
+ "grape": {
+  "title": "Illustrated descriptive catalogue of American grape vines (1883), page 101, Goethe",
+  "lic": "Public domain",
+  "url": "https://archive.org/download/illustrateddesc00bushrich/page/n110_w2600.jpg",
+  "page": "https://archive.org/details/illustrateddesc00bushrich/page/n110",
+  "book": "Bush & Son & Meissner, Illustrated Descriptive Catalogue of American Grape Vines",
+  "year": 1883
+ },
+ "haskap": {
+  "title": "File:Afbeeldingen der fraaiste, meest uitheemsche boomen en heesters (Plate 23) (7899769312).jpg",
+  "lic": "Public domain",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/5/59/Afbeeldingen_der_fraaiste%2C_meest_uitheemsche_boomen_en_heesters_%28Plate_23%29_%287899769312%29.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Afbeeldingen_der_fraaiste,_meest_uitheemsche_boomen_en_heesters_(Plate_23)_(7899769312).jpg",
+  "book": "J. C. Krauss, Afbeeldingen der fraaiste, meest uitheemsche boomen en heesters",
+  "year": 1802
  }
 }

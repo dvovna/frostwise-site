@@ -88,7 +88,7 @@ export const WORDS = {
     untilFrost: (from) => `from week ${from} after the last spring frost until the autumn frosts`,
     pruning: {
       heading: 'How to prune',
-      when: { lateWinter: 'In late winter', budSwell: 'In spring, as the buds swell', harvestDone: 'After the harvest' },
+      when: { lateWinter: 'In late winter', budSwell: 'In spring, as the buds swell', harvestDone: 'After the harvest', afterFrosts: 'In fall, once the leaves have dropped', leafFall: 'In fall, once the leaves have dropped' },
       source: (link) => `The pruning follows the advice of the ${link}. Other publishers may prune a little differently.`,
     },
     watering: 'Watering',
@@ -209,7 +209,7 @@ export const WORDS = {
     untilFrost: (from) => `с ${from}-й недели после последнего весеннего заморозка до осенних заморозков`,
     pruning: {
       heading: 'Как обрезать',
-      when: { lateWinter: 'В конце зимы', budSwell: 'Весной, когда набухают почки', harvestDone: 'После урожая' },
+      when: { lateWinter: 'В конце зимы', budSwell: 'Весной, когда набухают почки', harvestDone: 'После урожая', afterFrosts: 'Осенью, когда опадут листья', leafFall: 'Осенью, когда опадут листья' },
       source: (link) => `Обрезка дана по советам ${link}. В других руководствах обрезка может немного отличаться.`,
     },
     watering: 'Полив',

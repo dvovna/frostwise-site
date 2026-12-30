@@ -31,8 +31,11 @@ const words = { en: json('src/i18n/en.json'), ru: json('src/i18n/ru.json') };
 const { guides } = json('data/crops/pruning-guides.json');
 const programmes = json('src/data/careProgrammes.json').filter(({ topic }) => topic === 'pruning');
 
+const allSources = json('data/crops/sources.json');
 const sourceOf = (id) => {
-  const { title, publisher, region, url } = json('data/crops/sources.json').find((one) => one.id === id);
+  const found = allSources.find((one) => one.id === id);
+  if (!found) throw new Error(`No source ${id}`);
+  const { title, publisher, region, url } = found;
   return { id, title, publisher, region, url };
 };
 
@@ -65,7 +68,7 @@ function draw(guide, state) {
 /** What a page follows, by the crop, the language and the kind: the steps of each guide its year names. */
 const told = {};
 for (const [crop, languages] of Object.entries(PERENNIALS))
-  for (const [lang, { pruning }] of Object.entries(languages)) {
+  for (const [lang, { pruning, sources }] of Object.entries(languages)) {
     const { from: publisher, kinds } = pruning;
     const programme = programmes.find((one) => one.cropId === crop && one.sourceIds.includes(publisher.id));
     const guided = Object.entries(kinds).flatMap(([kind, { year }]) =>
@@ -79,6 +82,6 @@ for (const [crop, languages] of Object.entries(PERENNIALS))
           return [`${kind} ${id}`, { when: start.season ?? start.stage ?? start.from, steps }];
         }),
     );
-    (told[crop] ??= {})[lang] = { source: sourceOf(publisher.id), guides: Object.fromEntries(guided) };
+    (told[crop] ??= {})[lang] = { sources: sources.map(sourceOf), guides: Object.fromEntries(guided) };
   }
 writeFileSync(new URL('data/pruning.json', import.meta.url), `${JSON.stringify(told, null, 1)}\n`);
