@@ -61,10 +61,22 @@ test('the pruning of a perennial has a picture for each step', () => {
   for (const [id, languages] of Object.entries(PERENNIALS))
     for (const lang of Object.keys(languages)) {
       const page = read(`${lang === 'ru' ? 'ru/' : ''}when-to-plant/${id}/index.html`);
-      const steps = Object.values(pruning[id][lang].guides).flatMap((guide) => guide.steps);
+      const { kinds } = PERENNIALS[id][lang].pruning;
+      const named = Object.entries(kinds).flatMap(([kind, { year }]) => year.filter((work) => typeof work === 'string').map((rule) => `${kind} ${rule}`));
+      assert.deepEqual(named, Object.keys(pruning[id][lang].guides), `${lang} ${id}`);
+      const steps = named.flatMap((name) => pruning[id][lang].guides[name].steps);
       const shown = [...page.matchAll(/<img src="\/(img\/pruning\/[^"]+)"/g)].map(([, file]) => file);
       assert.deepEqual(shown, steps.map(({ picture }) => `img/pruning/${picture}.webp`), `${lang} ${id}`);
       for (const file of shown) assert.ok(existsSync(new URL(file, root)), file);
+    }
+});
+
+test('the lead of a perennial fits a search result, and the page has all its sources', () => {
+  for (const [id, languages] of Object.entries(PERENNIALS))
+    for (const [lang, { lead, sources, pruning: its }] of Object.entries(languages)) {
+      assert.ok(lead.length <= 155, `${lang} ${id}: ${lead.length}`);
+      assert.ok(sources.includes(its.from.id), `${lang} ${id}`);
+      assert.deepEqual(pruning[id][lang].sources.map((one) => one.id), sources, `${lang} ${id}`);
     }
 });
 

@@ -29,14 +29,14 @@ export default {
     // Pavlovsky 10.2, 10.3: 300–400 m³ a hectare is 30–40 l a square metre; by-bruylo-blueberry: too little spoils the next year's crop too.
     // Rainwater: rhs-blueberries.
     watering: 'Голубика не переносит ни засухи, ни застоя воды. Важнее всего полив с середины июля до середины сентября, когда зреют ягоды и закладываются почки на будущий год. На каждый поливаемый квадратный метр нужно 30–40 л, лучше дождевой воды: водопроводная обычно щелочная.',
-    // Flowers and spoons: by-bruylo-blueberry. When to feed, sulphates, sawdust, frost, birds, hares: Pavlovsky 7.6, 8.5, 9.2–9.4, 10.4, 12.1.
+    // Flowers and spoons: by-bruylo-blueberry. When and how much to feed (9.2, 60 kg of each nutrient a hectare), sulphates, sawdust, frost, birds, hares: Pavlovsky 7.6, 8.5, 9.2–9.4, 10.4, 12.1.
     care: [
       ['Первые два года', 'Обрывайте цветки, чтобы куст рос, а не тратил силы на ягоды.'],
-      ['Подкормка', 'Берите удобрения без хлора: сульфат аммония, сульфат калия, суперфосфат. Двухлетнему кусту хватит на год столовой ложки смеси, трёхлетнему двух, четырёхлетнему четырёх. Две трети дайте ранней весной, остальное в начале июня.'],
+      ['Подкормка', 'Берите удобрения без хлора: сульфат аммония, сульфат калия, суперфосфат. Двухлетнему кусту хватит на год столовой ложки смеси, трёхлетнему двух, четырёхлетнему четырёх. Взрослому дайте на квадратный метр 30 г сульфата аммония, 30 г суперфосфата и 12 г сульфата калия. Две трети дайте ранней весной, остальное в начале июня.'],
       ['Мульча', 'Когда слой осядет, досыпьте ещё 5–10 см. Если берёте свежие опилки, азотного удобрения дайте вдвое больше.'],
       ['Заморозки', 'Цветки страдают уже при −3 °C, поэтому в холодную ночь накройте куст тканью или плёнкой. Осенью так же берегите ягоды поздних сортов.'],
       ['Птицы и зайцы', 'Над ягодами натяните сетку. Если зимой к вам заходят зайцы, поставьте вокруг кустов ограду из металлической сетки высотой 1,5–2 м.'],
-      ['Сбор', 'Ягоды зреют не сразу, от трёх недель до полутора месяцев. Собирайте их каждые 5–7 дней.'],
+      ['Сбор', 'Ягоды на кусте поспевают не все сразу: сбор длится от трёх недель до полутора месяцев. Собирайте их каждые 5–7 дней.'],
     ],
     pruning: {
       // by-bruylo-blueberry: in autumn after leaf fall or early in spring; each year where many shoots grow, else every 2–3 years.
@@ -76,6 +76,7 @@ export default {
     facts: [
       ['Sun', 'Full sun; light shade means fewer berries'],
       ['Soil', 'Acidic, pH 4.5–5.5, loose and well drained'],
+      ['First harvest', 'In the third year, a full crop from the fifth'],
     ],
     // umn-blueberries: Quick facts, Using sulfur, Planting; umd-blueberries: two varieties, six months; rhs-blueberries: containers;
     // the depth, unh-growing-fruit-highbush-blueberries and ncsu-growing-blueberries-in-the-home-garden.
@@ -100,6 +101,7 @@ export default {
     pruning: {
       about: 'Blueberries fruit on last year’s growth, and the strongest shoots bear the largest berries. Prune in early spring, before growth starts, and don’t cut too much, or you lose a good part of the crop.',
       from: { id: 'umn-blueberries', name: 'University of Minnesota' },
+      when: { 'umn-early-spring': 'In early spring, before growth starts' },
       kinds: {
         usual: {
           name: null,

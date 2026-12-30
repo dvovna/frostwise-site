@@ -16,7 +16,7 @@ export default {
     ],
     plant: [
       // bc-sea-buckthorn-2001: Description, F; the wind from unr-seaberry; the varieties from gossortrf-aley-oblepikha, gossortrf-gnom-oblepikha.
-      ['Мужское и женское', 'Покупайте саженцы с названием сорта: у сеянцев пол не узнать, пока они не зацветут. Мужские сорта продают как опылители, например Алей и Гном. Пыльцу переносит ветер, поэтому мужское растение сажайте рядом с женскими, с той стороны, откуда чаще дует.'],
+      ['Мужское и женское', 'Покупайте саженцы с названием сорта: у сеянцев пол не узнать, пока они не зацветут. Мужские сорта продают как опылители, например Алей. Пыльцу переносит ветер, поэтому мужское растение сажайте рядом с женскими, с той стороны, откуда чаще дует.'],
       // vniispk-sea-buckthorn-winter-2011 (Orel, 2002–2007); fruitgrowing-minor-berries-2012.
       ['Сорт', 'В средней полосе у многих алтайских и сибирских сортов зимой подмерзают почки. Надёжнее сорта прибалтийского происхождения, например Кенигсбергская. В Беларуси в реестр включён сорт Пламенная.'],
       // bc-sea-buckthorn-2001: A, B, C; the shade from umn-sea-buckthorn.
@@ -46,8 +46,9 @@ export default {
           name: null,
           tell: null,
           year: [
-            ['Каждый год', ['Вырежьте ветви, которые перекрещиваются и загущают куст.', 'Слишком длинные ветви укоротите: на них вырастут боковые.']],
-            ['В начале зимы, когда куст уже плодоносит', ['Обрежьте ветви, которым исполнилось три года. На смену вырастут молодые, и куст дольше не состарится.']],
+            ['Каждый год', ['Вырежьте сухие ветви и те, что перекрещиваются и загущают куст.', 'Слишком длинные ветви укоротите: на них вырастут боковые.']],
+            // "Three year old branches", for renewal; early winter there is too early for our frosts, so late winter.
+            ['В конце зимы, когда куст уже плодоносит', ['Вырежьте несколько самых старых ветвей, трёхлетних и старше, но не все сразу. На смену вырастут молодые, и куст дольше не состарится.']],
           ],
         },
       },
@@ -73,8 +74,8 @@ export default {
     // bc-sea-buckthorn-2001: spring is best; unr-seaberry: bare roots in early spring.
     lead: 'Plant in early spring, before the buds open. You need at least two plants: only a female bears berries, and only with a male growing nearby.',
     packet: 'Plant in early spring, a female and a male',
-    // Before the buds open: umd-starting-home-fruit-garden.
-    planting: [['Plant', 'in early spring, before the buds open', -28, 0]],
+    // Before the buds open, the second-best time in fall: umd-starting-home-fruit-garden.
+    planting: [['Plant', 'in early spring, before the buds open; in the US the second-best time is mid-September to mid-October', -28, 0]],
     harvest: { usual: 'Harvest' },
     // Spacing: alberta-sea-buckthorn-shelterbelt and manitoba-sea-buckthorn; the first harvest: umn-sea-buckthorn, plants from cuttings.
     facts: [
@@ -88,7 +89,7 @@ export default {
       // bc-sea-buckthorn-2001: A, B, C; umn-sea-buckthorn: no shade; the height from bc-sea-buckthorn-2001 and unr-seaberry.
       ['Place', 'Give it full sun, as it cannot stand shade, and room: many varieties grow 6–13 ft (2–4 m) tall. Light, sandy soil that drains well is best. Mix compost into heavy clay before you plant.'],
       // bc-sea-buckthorn-2001: E.
-      ['Depth', 'In light soil, cover the roots with 2.5–3 in (6–8 cm) of earth. The plant will then grow a second tier of roots.'],
+      ['Depth', 'In light, sandy soil, cover the roots with 2.5–3 in (6–8 cm) of earth. The plant will then grow a second tier of roots.'],
       ['After planting', 'Water once a week while the plant settles in.'],
     ],
     // bc-sea-buckthorn-2001: C; unr-seaberry.
@@ -97,8 +98,8 @@ export default {
       // unr-seaberry; bc-sea-buckthorn-2001: D, H.
       ['Food', 'Bacteria on the roots take nitrogen from the air, so do not feed with nitrogen. Mix compost into the soil before you plant instead.'],
       ['Weeds', 'The roots are shallow. Hoe no deeper than 2–3 in (5–7 cm), or better, spread a mulch.'],
-      // ontario-sea-buckthorn.
-      ['Suckers', 'After a few years new shoots may come up from the roots. Remove them, or the plant turns into a thicket.'],
+      // ontario-sea-buckthorn; how far it spreads, uwisc-seaberry.
+      ['Suckers', 'After a few years new shoots may come up from the roots. Remove them, or the plant turns into a thicket. In moist, sandy soil it can spread over a wide area.'],
       // bc-sea-buckthorn-2001: Harvesting; umn-sea-buckthorn and uwisc-seaberry: cut branches.
       ['Picking', 'The berries are at their best for about two weeks. They hold on tightly, and the branches are thorny. One way is to cut some of the branches with their berries, freeze them and then take the berries off. A cut branch needs two years to bear again, so never cut the whole plant this way.'],
     ],

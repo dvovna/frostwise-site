@@ -78,9 +78,9 @@ function length(metres, lang) {
   return `${shown} (${cm})`;
 }
 const degrees = (c, lang) => (lang === 'ru' ? `${number(Math.round(c), lang)}&nbsp;°C` : `${number(Math.round(c * 1.8 + 32), lang)}°F (${number(Math.round(c), lang)}°C)`);
+const kilograms = ({ min, max }, lang) => `${range(min, max, lang)}&nbsp;${lang === 'ru' ? 'кг' : 'kg'}`;
 function mass({ per, min, max }, lang) {
-  const kg = `${range(min, max, lang)}&nbsp;${lang === 'ru' ? 'кг' : 'kg'}`;
-  if (lang === 'ru') return kg;
+  if (lang === 'ru') return kilograms({ min, max }, lang);
   const k = per === 'm2' ? 2.2046 / 1.0764 : 2.2046;
   const pounds = (n) => (n * k >= 10 ? Math.round(n * k) : Math.round(n * k * 2) / 2);
   return `${range(pounds(min), pounds(max), lang)}&nbsp;lb`;
@@ -209,7 +209,7 @@ ${styles.map((one) => `    <link rel="stylesheet" href="/${one}.css">\n`).join('
   }
 
   /** A text with each number kept beside its unit. */
-  const units = (words) => text(words).replace(/(\d(?:<\/span>)?) (?=(?:см|кг|л|мм|м|cm|mm|in|ft|m|lb|kg)(?![a-zа-яё²]))/g, '$1&nbsp;');
+  const units = (words) => text(words).replace(/(\d(?:<\/span>)?) (?=(?:см|кг|г|л|мм|м|cm|mm|in|ft|m|lb|kg)(?![a-zа-яё²]))/g, '$1&nbsp;');
 
   function facts(crop) {
     const f = t.facts;
@@ -229,7 +229,7 @@ ${styles.map((one) => `    <link rel="stylesheet" href="/${one}.css">\n`).join('
       crop.sowingSoilMin !== null && [isSown(crop) ? f.warmth : f.warmthPlanted, f.warmthValue(degrees(crop.sowingSoilMin, lang))],
       // A crop left in the ground until the frost, or that stands it, is not covered at such a night.
       !perennial && crop.cold > -2 && crop.timing.harvest?.anchor !== 'autumn' && [f.cold, f.coldValue(degrees(crop.cold, lang))],
-      harvest && [f.harvest, f.per[per](mass(harvest, lang))],
+      harvest && [f.harvest, f.per[per](mass(harvest, lang), kilograms(harvest, lang))],
       crop.bearing && [f.bearing, f.bearingValue(crop.bearing.first, crop.bearing.full)],
       crop.timing.successionInterval && [f.again, f.againValue(crop.timing.successionInterval)],
     ].filter(Boolean);
@@ -275,16 +275,16 @@ ${rows
   }
 
   /** Works under their headings: how to plant, or what else the year asks. */
-  function works(id, heading, list) {
+  function works(id, heading, list, tag = 'ol') {
     return `      <section id="${id}">
         <h2>${heading}</h2>
-        <ol class="plant-steps" role="list">${list.map(([name, words]) => `<li><b>${name}</b>${units(words)}</li>`).join('')}</ol>
+        <${tag} class="plant-steps" role="list">${list.map(([name, words]) => `<li><b>${name}</b> ${units(words)}</li>`).join('')}</${tag}>
       </section>\n`;
   }
 
   function ofPerennial(crop, { plant, pruning: its, watering, care }) {
     const water = watering ? `      <section id="watering">\n        <h2>${t.watering}</h2>\n        <p>${units(watering)}</p>\n      </section>\n` : '';
-    return works('planting', t.planting, plant) + pruned(crop, its) + water + (care ? works('care', t.care, care) : '');
+    return works('planting', t.planting, plant) + pruned(crop, its) + water + (care ? works('care', t.care, care, 'ul') : '');
   }
 
   /** How each kind of the crop is pruned through the year, step by step, by the advice of one publisher. */
@@ -302,10 +302,10 @@ ${rows
       const pinned = marks.map(({ at, tip }, i) => `<span style="left:${at[0]}%;top:${at[1]}%">${i + 1}</span><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M${at.join(' ')}L${tip.join(' ')}"/></svg>`);
       return `<li><div class="cane">${marks.length > 0 ? `<i aria-hidden="true">${pinned.join('')}</i>` : ''}<img src="/img/pruning/${name}.webp" width="${PRUNED.width}" height="${PRUNED.height}" alt="" loading="lazy"></div><h${level + 1}>${units(title)}</h${level + 1}>${signs.length > 0 ? `<ol class="told" role="list">${signs.join('')}</ol>` : ''}${[words, why].filter(Boolean).map((one) => `<p>${units(one)}</p>`).join('')}</li>`;
     };
-    const work = ({ when, steps }, level) => `          <h${level} class="time">${text(p.when[when])}</h${level}>\n          <ol class="prune-steps" role="list">${steps.map(stepOf(level)).join('')}</ol>\n`;
+    const work = (id, { when, steps }, level) => `          <h${level} class="time">${text(own.when?.[id] ?? p.when[when])}</h${level}>\n          <ol class="prune-steps" role="list">${steps.map(stepOf(level)).join('')}</ol>\n`;
     const also = ([when, works], level) => `          <h${level} class="time">${text(when)}</h${level}>\n          <ul class="prune-also">${works.map((one) => `<li>${units(one)}</li>`).join('')}</ul>\n`;
     const kindOf = ([kind, { name, tell, year }]) => `        <div class="prune-kind">
-${name ? `          <h3 class="kind">${escape(name)}</h3>\n` : ''}${tell ? `          <p class="tell">${text(tell)}</p>\n` : ''}${year.map((one) => (typeof one === 'string' ? work(guides[`${kind} ${one}`], name ? 4 : 3) : also(one, name ? 4 : 3))).join('')}        </div>\n`;
+${name ? `          <h3 class="kind">${escape(name)}</h3>\n` : ''}${tell ? `          <p class="tell">${text(tell)}</p>\n` : ''}${year.map((one) => (typeof one === 'string' ? work(one, guides[`${kind} ${one}`], name ? 4 : 3) : also(one, name ? 4 : 3))).join('')}        </div>\n`;
     const by = source.url ? `<a href="${escape(source.url)}">${own.from.name}</a>` : own.from.name;
     return `      <section id="pruning">
         <h2>${own.heading ?? p.heading}</h2>

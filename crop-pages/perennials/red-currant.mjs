@@ -15,7 +15,7 @@ export default {
     // belsad-red-currant-home; the slant, not after gooseberries or raspberries and the amount of water: belsad-reglament-sbornik-2010, 3.2, 3.3, 6.4, 6.5.
     plant: [
       ['Место', 'Выберите светлое место, где не стоит вода. Не сажайте после крыжовника и малины. Хватит и одного куста: красная смородина опыляется своей пыльцой.'],
-      ['Почва', 'На каждый квадратный метр внесите 8–10 кг перепревшего навоза или компоста, 50–70 г суперфосфата и калийное удобрение, под осеннюю посадку лучше без хлора. Перекопайте на 20–25 см. Если рН ниже 5,5, землю известкуйте за год до посадки.'],
+      ['Почва', 'На каждый квадратный метр внесите 8–10 кг перепревшего навоза или компоста, 50–70 г суперфосфата и 30–45 г калийной соли, а на плодородной земле меньше. Перекопайте на 20–25 см. Если рН ниже 5,5, землю известкуйте за год до посадки.'],
       ['Глубина', 'Поставьте саженец наклонно и заглубите корневую шейку на 7–10 см. Расправьте корни и засыпьте их так, чтобы не осталось пустот.'],
       ['После посадки', 'Полейте: 3–5 л воды на куст. Срежьте побеги на высоте 5 см, чтобы над землёй осталось 2–3 хорошие почки.'],
     ],
@@ -23,14 +23,14 @@ export default {
     watering: 'Красная смородина переносит засуху легче, чем чёрная. Но в сушь полейте её после цветения, за две недели до сбора ягод и после сбора. На каждый поливаемый квадратный метр нужно 25–45 л воды.',
     // belsad-red-currant-home, Внесение удобрений. Frost and birds, of which it says nothing: rhs-redcurrants.
     care: [
-      ['Подкормка', 'Если вы удобрили землю перед посадкой, первые один-два года куст не подкармливайте. С третьего года давайте азотное удобрение, 10–20 г на м² в год: треть ранней весной, треть после цветения и треть после сбора ягод. Рассыпайте его не ближе 10–15 см от куста и сразу заделывайте в землю.'],
+      ['Подкормка', 'Если вы удобрили землю перед посадкой, первые один-два года куст не подкармливайте. С третьего года давайте азотное удобрение, 10–20 г на м² в год: треть ранней весной, треть после цветения и треть после сбора ягод. Рассыпайте его не ближе 10–15 см от куста и сразу заделывайте в землю. Взрослому кусту с большим урожаем нужно в полтора-два раза больше.'],
       ['Осенью', 'Внесите на каждый квадратный метр 30 г суперфосфата и 10–15 г калийного удобрения. Каждый год добавляйте вокруг куста 2–3 кг компоста на м².'],
       ['Заморозки', 'Цветёт смородина в первой половине мая. Если обещают заморозок, накройте куст на ночь укрывным материалом, а днём снимите: цветки опыляют насекомые.'],
       ['Птицы', 'Натяните над кустом сетку, как только ягоды начнут краснеть.'],
     ],
     pruning: {
-      // belsad-reglament-sbornik-2010, 10.2: branches to 5–6 years, blackcurrants to 4–5.
-      about: 'Ветви красной смородины дают ягоды дольше, чем ветви чёрной. Вырезайте их, когда им больше пяти-шести лет.',
+      // The buds near the tips: belsad-red-currant-home. belsad-reglament-sbornik-2010, 10.2: branches to 5–6 years, blackcurrants to 4–5.
+      about: 'Ветви красной смородины дают ягоды дольше, чем ветви чёрной. Вырезайте их, когда им больше пяти-шести лет. Верхушки не укорачивайте: там больше всего цветковых почек.',
       from: { id: 'belsad-reglament-sbornik-2010', name: 'Института плодоводства в Беларуси' },
       // 10.1–10.4; the height of the cut after planting, belsad-red-currant-home.
       kinds: {
@@ -64,12 +64,12 @@ export default {
     harvest: { usual: 'Harvest' },
     // osu-coast-gooseberries-currants, Harvest.
     facts: [['First harvest', 'A light crop the year after planting, in full by the third or fourth year']],
-    // umn-currants-gooseberries: Location, Bare-root and potted plants, Initial pruning, Mulch; late frosts, rhs-redcurrants;
+    // umn-currants-gooseberries: Location, Bare-root and potted plants, Initial pruning, Mulch; late frosts, rhs-redcurrants; the clear stem, rhs-redcurrant-pruning;
     // the first blossoms, usu-red-currants-in-the-garden. White and pink currants are the same species, umn.
     plant: [
       ['Before you buy', 'One plant is enough, as red currants are self-fertile. White and pink currants grow the same way. Some US states restrict currants because of a rust that harms white pines, so check your state’s rules and choose a rust-resistant variety.'],
       ['Place', 'Choose sun or part shade, in rich soil that drains well, and away from spots where late frosts settle. In full sun you get more fruit.'],
-      ['Depth', 'Soak bare roots in water for three to four hours. Set the plant at least 1 in (2–3 cm) deeper than it grew before, so that new roots form.'],
+      ['Depth', 'Soak bare roots in water for three to four hours. Set the plant at least 1 in (2–3 cm) deeper than it grew before, so that new roots form. Do not set a bush on a short bare stem, as many are sold in Britain, any deeper: that stem has to stay clear of shoots.'],
       ['After planting', 'Cut the stems of a bare-root plant back to about six buds and take out the weak and broken ones. Water, and spread a mulch 2–4 in (5–10 cm) deep. Pick off the flowers in the first year to help the roots grow.'],
     ],
     // usu-red-currants-in-the-garden, Irrigation; rhs-redcurrants, Watering.
@@ -83,7 +83,7 @@ export default {
     ],
     pruning: {
       // The British way: rhs-redcurrant-pruning.
-      about: 'Red currants fruit on branches one to three years old. Older ones are cut out, and new ones take their place. This is for a bush with many stems from the ground. In Britain red currants are often grown on a short bare stem (a leg), and those keep 8–10 main branches that bear for years.',
+      about: 'Red currants fruit on branches one to three years old. Older ones are cut out, and new ones take their place. This is for a bush with many stems from the ground. Do not prune a bush on a short bare stem (a leg), common in Britain, this way. Keep its 8–10 main branches, shorten their new growth by a quarter to a half each winter, and cut the side shoots back to one or two buds. Every year or two let a new branch replace one or two of the oldest.',
       from: { id: 'umn-currants-gooseberries', name: 'University of Minnesota' },
       kinds: {
         usual: {
@@ -97,6 +97,11 @@ export default {
           title: 'Cut the old ones at the soil',
           text: 'From the fourth year on, cut out the oldest branches, those over three years old, as close to the ground as you can.',
           why: 'They bear very few berries now.',
+        },
+        weakYoung: {
+          title: 'Take out the weak branches',
+          text: 'Cut out the new branches that are weak, and any dead ones.',
+          why: 'Light and air reach the middle, and the bush gets fewer diseases.',
         },
       },
     },

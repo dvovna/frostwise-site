@@ -22,7 +22,7 @@ export default {
       // iastate-aronia, osu-anr-0157-aronia: site; vniispk-aronia-2016: not demanding.
       ['Место', 'К почве арония нетребовательна, но лучше растёт там, где вода не застаивается. Полутень она терпит, а больше ягод даёт на солнце. Не сажайте в низине, где собирается холодный воздух: заморозок может повредить цветки.'],
       // vniispk-aronia-2016, p. 53.
-      ['Размер', 'С годами куст раскидывается шире двух метров. Оставьте ему место сразу.'],
+      ['Размер', 'С годами куст раскидывается шире двух метров, и соседние кусты сомкнутся. Если нужен проход, сажайте реже.'],
       // ndsu-aronia-crec.
       ['Глубина', 'Посадите так, чтобы ком корней был чуть ниже поверхности: сверху хватит 1–2 см земли.'],
       ['После посадки', 'Хорошо полейте и замульчируйте: под мульчей земля дольше остаётся влажной и меньше сорняков.'],
@@ -30,8 +30,8 @@ export default {
     // iastate-aronia; the berries shed in a drought from ndsu-aronia-2015-2017.
     watering: 'Поливайте первые два года, пока куст укореняется. Взрослому вода нужна только в сильную засуху: без неё он может сбросить незрелые ягоды.',
     care: [
-      // umd-aronia: 14 g of nitrogen a plant against 3 g; in spring from osu-coast-gooseberries-currants.
-      ['Подкормка', 'Арония растёт и без удобрений, но с азотом ягод больше. Весной хватит 30 г мочевины на куст.'],
+      // umd-aronia: 7–14 g of nitrogen a plant a year; in spring from osu-coast-gooseberries-currants.
+      ['Подкормка', 'Арония растёт и без удобрений, но с азотом ягод больше. Весной дайте взрослому кусту 15–30 г мочевины, молодому не больше 15 г.'],
       // iastate-aronia: a trimmer; umd-aronia: rabbits.
       ['Молодые кусты', 'Траву рядом не косите триммером: он ранит стебли. Пока куст ниже 60 см, оградите его от зайцев.'],
       // gossortrf-chernoplodnaya-aroniya; fruitgrowing-aronia-planting-material-2014; the birds from osu-anr-0157-aronia.
@@ -70,11 +70,11 @@ export default {
     ],
   },
   en: {
-    // umd-starting-home-fruit-garden: before the buds open; uky-ccd-aronia-jujube: bare roots in spring, containers into midsummer. Self-fruitful: iastate-aronia.
+    // umd-starting-home-fruit-garden: before the buds open, the second-best time in fall; uky-ccd-aronia-jujube: bare roots in spring, containers into midsummer. Self-fruitful: iastate-aronia.
     lead: 'Plant bare-root bushes in spring, before the buds open, and potted ones until midsummer. One bush is enough: aronia needs no other to bear fruit.',
     packet: 'Plant in spring; one bush is enough',
     planting: [
-      ['Plant bare-root bushes', 'in spring, before the buds open', -28, 0],
+      ['Plant bare-root bushes', 'in spring, before the buds open; in the US the second-best time is mid-September to mid-October', -28, 0],
       ['Plant potted bushes', 'from the last frost until midsummer, if you keep them watered', 0, 70],
     ],
     harvest: { usual: 'Harvest' },
@@ -87,8 +87,8 @@ export default {
       ['Pollination', 'One bush is enough'],
     ],
     plant: [
-      // uwex-aronia-berries, iastate-aronia.
-      ['Variety', 'For berries choose Viking or Nero. Red chokeberry, Autumn Magic and Iroquois Beauty are grown for their looks.'],
+      // uwex-aronia-berries, iastate-aronia; chokecherry from iastate-aronia.
+      ['Variety', 'For berries choose Viking or Nero. Red chokeberry, Autumn Magic and Iroquois Beauty are grown for their looks. Aronia is also called chokeberry. Do not confuse it with chokecherry, whose leaves, stems and seeds are poisonous.'],
       // iastate-aronia, osu-anr-0157-aronia.
       ['Place', 'Aronia grows in most soils, best where water drains away. It stands part shade but crops best in full sun. Avoid a low spot where cold air settles, as frost can harm the flowers.'],
       // ndsu-aronia-crec.

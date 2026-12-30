@@ -13,7 +13,8 @@
 // - care: [heading, words], what else the year asks: food, mulch, winter, birds; may be missing;
 // - pruning: about; from, the publisher followed, its source in the app and its name as the sentence needs it; kinds,
 //   each with its name and its tell (null where there is one), and its year: the ids of the app's guides, shown with
-//   pictures, and [heading, [words, ...]] for a work without them; steps, by the app's ids, said in place of its words; heading, where the work is
+//   pictures, and [heading, [words, ...]] for a work without them; steps, by the app's ids, said in place of its words (the whole step); when, a guide's
+//   own heading in place of its time in the app; heading, where the work is
 //   no pruning;
 // - sources: the ids of the guides behind these words, which the page lists.
 import aronia from './perennials/aronia.mjs';

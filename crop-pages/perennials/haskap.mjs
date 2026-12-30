@@ -3,12 +3,12 @@ export default {
   ru: {
     // fruitgrowing-honeysuckle-planting-material-2014: 1.4, October is best, in spring fewer plants take; a berry or two in a hundred
     // flowers without another variety from fruitgrowing-honeysuckle-breeding-2011.
-    lead: 'Сажайте осенью, в октябре: весной жимолость приживается хуже. Нужны хотя бы два куста разных сортов, иначе ягод почти не будет.',
+    lead: 'Сажайте в октябре: весной приживаются хуже. Куст из горшка можно с весны до осени. Нужны два куста разных сортов, иначе ягод почти не будет.',
     packet: 'Сажать в октябре, хотя бы два разных сорта',
-    // Potted plants in spring: rhs-honeyberry, no text in Russian says when.
+    // Potted plants take through the whole growing season: fruitgrowing-honeysuckle-planting-material-2014.
     planting: [
       ['Посадка', 'в октябре'],
-      ['Посадка куста из горшка', 'можно и весной, когда пройдут заморозки', 0, 28],
+      ['Посадка куста из горшка', 'с весны до осени'],
     ],
     harvest: { usual: 'Урожай' },
     // Spacing in the row: fruitgrowing-minor-berries-2012; its 3 m between rows are for machines, 2–3 m from usu-haskap-in-the-garden.
@@ -33,7 +33,7 @@ export default {
     // The birds, the net, the mulch and the ripe berries: usask-gardenline-haskap and usask-growing-haskap-in-canada, no text in Russian tells of them.
     care: [
       ['Подкормка', 'Весной дайте азот: около 10 г аммиачной селитры на квадратный метр. Раз в 2–3 года осенью внесите 3–5 кг перегноя на квадратный метр. Летом азот не давайте: побеги не успеют вызреть к зиме.'],
-      ['Мульча и сорняки', 'Корни лежат у самой поверхности и плохо терпят соседство травы. Держите землю под кустом чистой и под мульчей, но не присыпайте ею сами стебли.'],
+      ['Мульча и сорняки', 'Корни лежат у самой поверхности и плохо терпят соседство травы. Выпалывайте сорняки и мульчируйте землю под кустом, но не присыпайте сами стебли.'],
       ['Птицы', 'Жимолость поспевает раньше других ягод, и птицы могут обобрать куст дочиста. Натяните сетку, пока ягоды ещё зелёные. Ячейка нужна не крупнее 12 мм, чтобы птицы в ней не застревали.'],
       // Berries that fall: fruitgrowing-honeysuckle-breeding-2011, p. 425.
       ['Сбор', 'Ягоды синеют на 5–10 дней раньше, чем поспевают. Разломите одну: у спелой мякоть тёмно-красная, у неспелой зелёная. У многих сортов спелые ягоды осыпаются, поэтому расстелите под кустом ткань.'],
@@ -73,17 +73,19 @@ export default {
     ],
   },
   en: {
-    // usu-haskap-in-the-garden: fall is best, dormant plants in spring; rhs-honeyberry: in spring when there is no risk of frost.
-    lead: 'Plant in fall (autumn) or in spring: dormant bushes early, potted ones after the last frost. You need two different varieties to get a good crop.',
+    // usu-haskap-in-the-garden: fall is best, as it helps plants through a hot summer, dormant plants in spring; rhs-honeyberry,
+    // rhs-edible-honeysuckle: in spring when there is no risk of frost.
+    lead: 'Plant dormant bushes in fall (autumn) or early spring, potted ones after the last frost. In the UK, spring is best. You need two different varieties.',
     packet: 'Plant in fall (autumn) or spring, two different varieties',
     planting: [
-      ['Plant dormant bushes', 'in fall (autumn), the best time, or in early spring before they start to grow', -28, 0],
+      // No days from the frost: it flowers six weeks before the last one, uwex-honeyberries.
+      ['Plant dormant bushes', 'in fall (autumn), best where summers are hot, or in early spring before they start to grow'],
       ['Plant potted bushes', 'in spring, once there is no risk of frost', 0, 28],
     ],
     harvest: { usual: 'Harvest' },
     // usu-haskap-in-the-garden; the crops from year 3 or 4 also in usask-growing-haskap-in-canada.
     facts: [
-      ['Spacing', '3–4 ft (1–1.2 m) between bushes, 6–10 ft (1.8–3 m) between rows'],
+      ['Spacing', '3–4 ft (0.9–1.2 m) between bushes, 6–10 ft (1.8–3 m) between rows'],
       ['First harvest', 'A handful at first, real crops from year 3 or 4'],
       ['Pollination', 'Two different varieties, close together'],
     ],

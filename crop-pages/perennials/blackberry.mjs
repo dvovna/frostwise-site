@@ -11,7 +11,7 @@ export default {
       // rhs-blackberries.
       ['Солнце', 'Солнечное место, терпит лёгкую тень'],
       // oregonstate-ec1303-blackberries-home, ncsu-blackberries-for-the-home-garden.
-      ['Расстояния', 'Прямостоячая около 1 м между кустами, остальная около 1,5 м; между рядами около 3 м'],
+      ['Расстояния', 'Между кустами около 1 м у прямостоячей и 1,5 м у остальной, между рядами около 3 м'],
       // fruitgrowing-minor-berries-2012.
       ['Урожай', 'До 3–4 кг с куста'],
       // ncsu-blackberries-for-the-home-garden.
@@ -112,8 +112,9 @@ export default {
       ['Variety', 'Cold below 5°F (−15°C) can kill the canes. Upright blackberries stand winter best, trailing ones worst. One variety is enough: it needs no other to pollinate it.'],
       // ncsu-blackberries-for-the-home-garden.
       ['Place', 'Choose full sun and soil that drains well, with a pH of 5.5–6.5. If water stands there, plant in a raised bed.'],
-      // umaine-growing-raspberries-blackberries, as its pruning asks.
-      ['Support', 'Set a sturdy post beside each plant. You can also run a wire along the posts, about 5 ft (1.5 m) above the ground.'],
+      // ncsu-blackberries-for-the-home-garden: the two wires; oregonstate-ec1303-blackberries-home: trailing canes do not support
+      // themselves; a post for each plant from umaine-growing-raspberries-blackberries.
+      ['Support', 'Stretch two wires between sturdy posts, 3 ft and 5 ft (0.9 and 1.5 m) above the ground. Trailing blackberries cannot stand without them. A single upright plant can be tied to a post.'],
       // rhs-blackberries.
       ['Depth', 'Spread the roots of a bare-root plant and set the topmost ones 2 in (5 cm) below the surface. Set a potted plant as deep as it was in the pot.'],
       ['After planting', 'Cut the stems down to 8–10 in (20–25 cm) and water well. There will be no berries in the first summer, but strong new canes.'],
@@ -134,7 +135,8 @@ export default {
       ['If yours fruits in fall', 'Everbearing blackberries bear in late summer and fall on this year’s canes. For that one crop, cut all the canes to the ground in late winter. The pruning above is for the others.'],
     ],
     pruning: {
-      about: 'A blackberry cane lives two years: it grows in the first, bears in the second and then dies. So each year the old canes are cut out and the new ones kept.',
+      // Trailing plants are not tipped: ncsu-blackberries-for-the-home-garden.
+      about: 'A blackberry cane lives two years: it grows in the first, bears in the second and then dies. So each year the old canes are cut out and the new ones kept. The pictures show an upright plant. On a trailing one, cut out the old canes the same way, but tie the new ones along the wires at full length.',
       from: { id: 'umaine-growing-raspberries-blackberries', name: 'University of Maine' },
       kinds: {
         usual: {
@@ -142,14 +144,14 @@ export default {
           tell: null,
           year: [
             'umaine-late-winter',
-            ['In summer', ['When a new cane is 4 ft (1.2 m) tall, pinch off its tip. It then grows side branches, which bear next year.']],
+            ['In summer', ['On upright blackberries, pinch off the tip of each new cane when it is 4 ft (1.2 m) tall. It then grows side branches, which bear next year. Do not pinch trailing ones.']],
             'umaine-after-harvest',
           ],
         },
       },
       steps: {
         berrySideTwelve: { title: 'Shorten the side branches', text: 'Cut each back to 12 buds, about 12 in (30 cm).' },
-        berryTiedShort: { title: 'What you should have', text: 'Sturdy canes with short side branches. Tie them to the post or the wire.' },
+        berryTiedShort: { title: 'What you should have', text: 'Sturdy canes with short side branches. Tie them to the wires or the post.' },
         // The app speaks of trailing plants left on the ground; Care does here.
         berryGreenLeft: { title: 'What you should have', text: 'Only this year’s green canes are left. They bear next summer.' },
       },

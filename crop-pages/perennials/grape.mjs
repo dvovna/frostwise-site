@@ -3,9 +3,13 @@ export default {
   ru: {
     // No guide from Belarus or Russia names the time of planting: rhs-grapes prefers early spring, for winter harms young plants, and
     // oregonstate-ec1639-table-grapes names it too. The cover from rshc-kirov-grape-cover.
-    lead: 'Сажайте рано весной, как только можно работать с землёй: за лето куст окрепнет. На зиму лозу снимают с опоры и укрывают.',
+    lead: 'Спящий саженец сажайте рано весной, а саженец с зелёными листьями, когда пройдут заморозки. На зиму лозу снимают с опоры и укрывают.',
     packet: 'Сажать рано весной, как только можно работать с землёй',
-    planting: [['Посадка', 'рано весной, как только можно работать с землёй']],
+    planting: [
+      ['Посадка спящего саженца', 'рано весной, как только можно работать с землёй'],
+      // Shoots suffer below zero: rshc-omsk-grape-uncover; "best planted while dormant": rhs-grapes.
+      ['Посадка саженца с листьями', 'когда пройдут весенние заморозки'],
+    ],
     harvest: { usual: 'Урожай' },
     facts: [
       // The plantings of polessu-grape-introduction-belarus and fruitgrowing-lored-grape-2025.
@@ -50,11 +54,11 @@ export default {
           name: null,
           tell: null,
           year: [
-            // rshc-omsk-grape-winter, rshc-kirov-grape-cover.
-            ['Осенью, когда опадут листья', ['Вырежьте слабые и повреждённые лозы и те, что не дают гроздей.', 'Здоровые крепкие лозы оставьте, снимите с опоры и укройте.']],
             // rshc-oryol-grape-spring.
-            ['Весной, после зимы', ['Удалите то, что засохло, заболело или сломалось.', 'Оставьте здоровые лозы толщиной не меньше 5 мм. Длинные подвяжите горизонтально.']],
-            ['Первые три года', ['Оставляйте на кусте только 2–3 самых крепких побега и обрезайте каждый до двух здоровых почек. Остальные вырезайте.', 'Делайте это рано весной, пока не пошёл сок.']],
+            ['Первые три года, рано весной', ['Пока не пошёл сок, оставьте на кусте только 2–3 самых крепких побега и обрежьте каждый до двух здоровых почек. Остальные вырежьте.']],
+            // rshc-omsk-grape-winter, rshc-kirov-grape-cover; that this year's canes bear next year, oregonstate-ec1639-table-grapes.
+            ['С третьей осени, когда опадут листья', ['Вырежьте слабые и повреждённые лозы и старые, которые уже отплодоносили.', 'Крепкие лозы, которые выросли этим летом, оставьте, даже если гроздей на них не было: из их почек вырастут побеги с ягодами.', 'Снимите лозы с опоры и укройте.']],
+            ['С четвёртого года, рано весной', ['Удалите то, что засохло, заболело или сломалось.', 'Оставьте здоровые лозы толщиной не меньше 5 мм. Длинные подвяжите горизонтально.']],
           ],
         },
       },
@@ -103,14 +107,15 @@ export default {
       // rhs-grapes.
       ['Mulch', 'In late winter or early spring spread 2–3 in (5–7.5 cm) of compost, not touching the stem.'],
       // umd-growing-grapes.
-      ['Black rot', 'In the eastern US this disease turns grapes into hard black mummies. Pick them all off in winter and destroy them with the prunings.'],
+      ['Black rot', 'In the eastern US this disease turns grapes into hard black mummies. Pick them all off in winter and destroy them with the prunings. That is often not enough: the University of Maryland advises a preventive fungicide too, first used in early spring before the vine flowers. Follow the label.'],
       // oregonstate-ec1639-table-grapes, rhs-grapes, umd-growing-grapes.
       ['Picking', 'Taste before you pick: grapes do not ripen off the vine. Put a net over the vine or mesh bags over the bunches, or birds may eat them first. Keep grapes away from dogs: they are harmful to them.'],
       // oregonstate-ec1639-table-grapes.
       ['Winter', 'Where winters are very cold, choose a hardy variety. European grapes need their vines covered with soil or mulch there.'],
     ],
     pruning: {
-      about: 'Grapes grow on shoots from last year’s canes. Most home vines are pruned too little: each winter about 90 percent of last year’s growth has to go. The pictures show a grown vine, from its third winter on. If a cut drips sap, it does the vine no harm.',
+      // Early winter: rhs-grapes.
+      about: 'Grapes grow on shoots from last year’s canes. Most home vines are pruned too little: each winter about 90 percent of last year’s growth has to go. The pictures show a grown vine, from its third winter on. They have two wires, but one is enough. In the UK the RHS prunes in early winter. If a cut drips sap, it does the vine no harm.',
       from: { id: 'oregonstate-ec1639-table-grapes', name: 'Oregon State University' },
       kinds: {
         usual: {
@@ -119,7 +124,7 @@ export default {
           // Training the young vine, Cane pruning, Shoot thinning.
           year: [
             ['The year you plant', ['Tie the strongest shoot to a stake: it becomes the trunk. Cut off the others before they are 12 in (30 cm) long.']],
-            ['The first winter', ['Cut the trunk 3–4 in (8–10 cm) above the wire and tie it. If it has not reached the wire, cut it back to three or four buds and let it try again.', 'Next summer lead one shoot to each side along the wire.']],
+            ['The first winter', ['Cut the trunk 3–4 in (8–10 cm) above the wire and tie it. If it has not reached the wire, cut it back to three or four buds and grow the trunk again next summer.', 'Once the trunk is at the wire, lead one shoot to each side along it the next summer. Remove all the other shoots while they are small.']],
             ['The second winter', ['Shorten these two canes to 7–10 buds each.']],
             'osu-late-winter',
             ['In spring, every year', ['When the shoots are about 6 in (15 cm) long, keep one, the longest, where several grow from the same place. Snap off the rest.']],
@@ -127,7 +132,7 @@ export default {
         },
       },
       steps: {
-        grapeStubOsu: { title: 'Leave a short spur', text: 'Close to the trunk you can also leave a stub with one or two buds, called a spur. The canes for the year after grow from it.' },
+        grapeStubOsu: { title: 'Leave a short spur', text: 'Close to the trunk you can also leave a stub with one or two buds, called a spur. Next year’s new canes grow from it.' },
         grapeTiedOsu: { title: 'What you should have', text: 'Two new canes lie along the wire, one to each side. Shorten them to 10–25 buds each, fewer on a young vine. Wrap them loosely around the wire and tie the ends.' },
       },
     },

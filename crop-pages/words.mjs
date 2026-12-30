@@ -76,7 +76,7 @@ export const WORDS = {
       cold: 'Cold',
       coldValue: (t) => `Cover when a night falls below ${t}`,
       harvest: 'Harvest',
-      per: { m2: (mass) => `${mass} per 10 sq ft`, plant: (mass) => `${mass} a plant`, bush: (mass) => `${mass} a bush`, tree: (mass) => `${mass} a tree` },
+      per: { m2: (mass, kg) => `${mass} per 10 sq ft (${kg} per m²)`, plant: (mass, kg) => `${mass} (${kg}) a plant`, bush: (mass, kg) => `${mass} (${kg}) a bush`, tree: (mass, kg) => `${mass} (${kg}) a tree` },
       bearing: 'First harvest',
       bearingValue: (first, full) => `${first === 0 ? 'The year you plant' : `Year ${first} after planting`}${first === full ? '' : `, in full from year ${full}`}`,
       again: 'Sow again',
@@ -89,7 +89,7 @@ export const WORDS = {
     pruning: {
       heading: 'How to prune',
       when: { lateWinter: 'In late winter', budSwell: 'In spring, as the buds swell', harvestDone: 'After the harvest', afterFrosts: 'In fall, once the leaves have dropped', leafFall: 'In fall, once the leaves have dropped' },
-      source: (link) => `The pruning follows the advice of the ${link}. Other publishers may prune a little differently.`,
+      source: (link) => `The pruning follows the advice of the ${link}. Other guides may differ a little.`,
     },
     watering: 'Watering',
     neighbours: 'What to plant beside it',
@@ -97,7 +97,7 @@ export const WORDS = {
     bad: 'Better apart',
     problems: 'Pests and diseases',
     moreProblems: 'More guides in the app:',
-    onlyProblems: 'The app tells the signs and what to do about these:',
+    onlyProblems: 'The app shows the signs of these and what to do:',
     allProblems: 'All pests and diseases',
     app: 'The app works out your own days',
     appText:

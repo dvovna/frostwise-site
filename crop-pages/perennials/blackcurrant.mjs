@@ -102,6 +102,7 @@ export default {
         cutThird: {
           title: 'Cut the old ones at the soil',
           text: 'From the fourth year on, cut out some of the oldest branches every winter: no more than a third of all the branches.',
+          why: 'Blackcurrants fruit best on young branches.',
         },
       },
     },

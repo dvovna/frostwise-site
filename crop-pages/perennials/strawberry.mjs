@@ -25,8 +25,8 @@ export default {
     // 10.3.
     watering: 'Если нет дождей, поливайте клубнику, когда завязываются ягоды, перед началом созревания и после сбора урожая. За один раз нужно 20–30 л на м².',
     care: [
-      // 8.1–8.3.
-      ['Подкормка', 'Подкармливайте дважды в год. Весной, при первом рыхлении, внесите азотное удобрение. После сбора ягод внесите азот, фосфор и калий.'],
+      // 8.1–8.3, from a hectare: 40 kg of nitrogen in two halves, 30 kg each of phosphorus and potassium.
+      ['Подкормка', 'Подкармливайте дважды в год. Весной, при первом рыхлении, внесите 6 г аммиачной селитры на м². После сбора ягод дайте ещё столько же, а с ней 15 г суперфосфата и 6 г сульфата калия.'],
       // 10.2; the cover overnight from rhs-strawberries.
       ['Заморозки в мае', 'Мороз губит цветки. Если во время цветения обещают заморозок, накануне полейте грядку, а на ночь укройте её нетканым материалом.'],
       // 10.5.
@@ -49,7 +49,7 @@ export default {
           tell: null,
           // 10.1, 10.4; August from mshp-orchard-summer-2015, by the same institute.
           year: [
-            ['Рано весной', ['Уберите старые листья, прошлогоднюю солому и кусты, которые подмёрзли или ослабли.']],
+            ['Рано весной', ['Уберите зимнее укрытие, старые листья, прошлогоднюю солому и кусты, которые подмёрзли или ослабли.']],
             ['Всё лето', ['Срезайте усы, пока они не укоренились. Оставьте только те, что нужны для рассады.']],
             ['В августе, после урожая', ['Удалите усы, которые отросли за время сбора ягод.', 'Если на кустах был земляничный клещ, скосите старые листья и уберите их с грядки. Не заденьте сердечко: из него вырастут новые листья.']],
           ],
@@ -100,8 +100,8 @@ export default {
     care: [
       // osu-strawberries-home; day-neutral from umd-growing-strawberries.
       ['Food', 'Feed June-bearing strawberries after harvest, not in spring: in spring it makes them grow too many leaves, and the berries rot. Feed day-neutral ones once a month from May to September.'],
-      // umn-strawberries-home, rhs-strawberries.
-      ['Frost', 'Frost kills open flowers. If it is forecast while the plants bloom, cover them for the night with row cover (fleece) or straw.'],
+      // umn-strawberries-home, rhs-strawberries; off in the morning from osu-strawberries-home.
+      ['Frost', 'Frost kills open flowers. If it is forecast while the plants bloom, cover them for the night with row cover (fleece) or straw. Take it off in the morning so that insects can reach the flowers.'],
       // rhs-strawberries; the crown from the same.
       ['Clean berries', 'When the berries begin to form, tuck straw under them and keep it off the crowns.'],
       ['Birds', 'Before the berries ripen, stretch a net tightly over a frame above the bed. Take it off after harvest.'],
@@ -118,14 +118,15 @@ export default {
         usual: {
           name: null,
           tell: null,
-          // Hill system, Matted row system, Renovation, Winter cold injury.
+          // Hill system, Matted row system, Renovation, Winter cold injury; the flowers of June-bearing ones from
+          // umd-growing-strawberries, omafra-strawberries-home.
           year: [
             ['In late winter', ['Cut the dead leaves off day-neutral strawberries and take them away. Do not do it sooner: until then they shelter the crowns.']],
-            ['Soon after planting', ['Remove the first flower stem of day-neutral and everbearing strawberries, so that the plants root well. June-bearing ones do not need this.']],
+            ['Soon after planting', ['Remove the first flower stem of day-neutral and everbearing strawberries, so that the plants root well. June-bearing ones bear little in the first year, and many guides remove their flowers then too, for a stronger bed.']],
             [
               'In summer',
               [
-                'If you grow separate plants, cut off the runners every two to three weeks, before the young plants on them take root.',
+                'If you grow separate plants, cut off the runners every two to three weeks, once the young plants on them have two or three leaves but before they take root.',
                 'If you want a full row of June-bearing strawberries, let the early runners root in the row. From September remove the new ones: they will not bear next year.',
               ],
             ],
