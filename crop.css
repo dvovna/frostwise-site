@@ -528,6 +528,7 @@
   }
 
   .season-page .top {
+    border: 0;
     background: none;
     color: #000;
   }

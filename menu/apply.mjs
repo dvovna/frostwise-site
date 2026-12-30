@@ -13,3 +13,8 @@ for (const file of readdirSync(root, { recursive: true })) {
   const own = /      <nav class="menu frame">[\s\S]*?<\/nav>\n(?:      <nav class="way frame"[\s\S]*?<\/nav>\n)?/;
   writeFileSync(new URL(file, root), html.replace(own, () => menu(address, elsewhere)));
 }
+
+// The page of a missing address has no other language of its own: it is in both, and leads to both homes.
+const missing = new URL('404.html', root);
+const page = readFileSync(missing, 'utf8');
+writeFileSync(missing, page.replace(/      <nav class="menu frame">[\s\S]*?<\/nav>\n(?:      <nav class="way frame"[\s\S]*?<\/nav>\n)?/, () => menu('/404/', '/ru/')));

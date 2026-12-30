@@ -1,10 +1,5 @@
 /* The home page, English and Russian. Colours, fonts and the shared parts are in styles.css. */
 
-:root {
-  --soil: #6b4a30;
-  --brick: #a8432a;
-}
-
 .home-page section p {
   margin: 0 0 16px;
 }
@@ -54,23 +49,6 @@
   margin-top: 24px;
 }
 
-/* The soil. */
-.plot::after,
-.bed::after {
-  content: '';
-  position: absolute;
-  inset: auto 0 0;
-  height: 7px;
-  background: #54391f;
-}
-
-.cover::after {
-  content: '';
-  display: block;
-  height: 58px;
-  background: var(--soil);
-}
-
 .side {
   display: flex;
   flex: 1 1 0;
@@ -111,30 +89,6 @@
   box-shadow: none;
 }
 
-.plot > img {
-  position: absolute;
-  height: auto;
-}
-
-.bee {
-  top: 14px;
-  left: 7%;
-  width: 44px;
-  --way: 16px;
-}
-
-.butterfly {
-  top: 26px;
-  right: 8%;
-  width: 42px;
-  --way: -16px;
-  rotate: 14deg;
-}
-
-.plot > .snail {
-  display: none;
-}
-
 @media (min-width: 700px) {
   .plot {
     height: clamp(300px, 26vw, 400px);
@@ -161,28 +115,6 @@
     border-width: 8px;
     border-radius: 32px;
   }
-
-  .bee {
-    top: -20px;
-    left: 7%;
-    width: 56px;
-    --way: 24px;
-  }
-
-  .butterfly {
-    top: 4px;
-    right: 8%;
-    width: 56px;
-    --way: -24px;
-  }
-
-  .plot > .snail {
-    display: block;
-    bottom: 5px;
-    left: 3%;
-    width: 58px;
-    scale: -1 1;
-  }
 }
 
 @media (min-width: 1000px) {
@@ -191,35 +123,12 @@
   }
 }
 
-/* Room for them beside the words. */
-@media (min-width: 1100px) {
-  .bee {
-    left: 15%;
-    width: 62px;
-    --way: 48px;
-  }
-
-  .butterfly {
-    right: 17%;
-    width: 62px;
-    --way: -48px;
-  }
-}
-
-/* The handbook: a seed packet for each of eight crops, on a cloth with a scalloped edge. */
+/* The handbook: a seed packet for each of eight crops. */
 .home-page main > .packets {
   position: relative;
   padding-block: 84px 72px;
   background: #cfe0c6;
   text-align: center;
-}
-
-.packets::before {
-  content: '';
-  position: absolute;
-  inset: -21px 0 auto;
-  height: 22px;
-  background: radial-gradient(circle at 22px 22px, #cfe0c6 21px, transparent 22px) 0 0 / 44px 22px;
 }
 
 .home-page .packets .over {
@@ -253,39 +162,9 @@
   font-weight: 800;
 }
 
-/* A bed grows over the foot of the page. */
-.bed {
-  position: relative;
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  gap: 16px;
-  height: 186px;
-  margin-top: clamp(64px, 8vw, 112px);
-  overflow: clip;
-}
-
-.bed img {
-  flex: none;
-  width: auto;
-  height: calc(var(--h) * 1px);
-}
-
-.bed .snail {
-  position: absolute;
-  right: 16%;
-  bottom: 5px;
-  width: 62px;
-  height: auto;
-}
-
-.home-page .base {
-  margin-top: 0;
-  background: var(--soil);
-}
-
 /* The garden of the app through its year, on a card of its own. */
 .home-page .top {
+  border: 0;
   position: relative;
   width: min(100% - 32px, 1240px);
   margin: clamp(72px, 10vw, 144px) auto 0;
@@ -1171,8 +1050,8 @@
   justify-content: center;
   min-height: 52px;
   border: 0;
-  background: var(--forest);
-  color: var(--forest-text);
+  background: var(--brick);
+  color: #fff8ec;
   font: inherit;
   font-weight: 800;
   cursor: pointer;
@@ -1287,8 +1166,8 @@
 /* On the narrowest phones the button's words take two lines, in the middle. */
 .place-app .chip {
   justify-content: center;
-  background: var(--forest);
-  color: var(--forest-text);
+  background: var(--brick);
+  color: #fff8ec;
   text-align: center;
 }
 
@@ -1519,26 +1398,7 @@
     }
   }
 
-  /* --way is how far it goes: less on a phone, and the butterfly the other way. */
-  @keyframes flit {
-    50% {
-      translate: calc(var(--way) * 0.5) -14px;
-    }
-
-    to {
-      translate: var(--way) 8px;
-    }
-  }
-
-  .bee {
-    animation: flit 7s ease-in-out infinite alternate;
-  }
-
-  .butterfly {
-    animation: flit 6s ease-in-out infinite alternate;
-  }
-
-  @keyframes drift {
+      @keyframes drift {
     to {
       transform: translateX(36vw);
     }

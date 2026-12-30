@@ -11,6 +11,8 @@
   --forest-text-muted: #cfd8c6;
   --frost-text: #3e5873;
   --butter: #f2d9a0;
+  --soil: #6b4a30;
+  --brick: #a8432a;
   --target: 48px;
   --radius: 16px;
 }
@@ -78,8 +80,7 @@ a {
   outline-offset: 3px;
 }
 
-/* On the dark ground of the header, the promise and the footer. */
-.top :focus-visible,
+/* On the dark ground of the promise and the footer. */
 .promise :focus-visible,
 .base :focus-visible {
   outline-color: var(--butter);
@@ -87,9 +88,11 @@ a {
 
 /* Header */
 
+/* Warm paper, lit in the middle. */
 .top {
-  background: var(--forest);
-  color: var(--forest-text);
+  border-bottom: 1px solid var(--hairline);
+  background: radial-gradient(ellipse at 60% 50%, #fffaf0 0, #fffaf0 20%, #f7ead2 78%);
+  color: var(--forest);
 }
 
 .menu {
@@ -293,7 +296,7 @@ a {
   display: inline-flex;
   align-items: center;
   min-height: var(--target);
-  color: var(--forest-text-muted);
+  color: var(--ink-soft);
 }
 
 .way a + a::before {
@@ -341,7 +344,7 @@ li {
 }
 
 .lead {
-  color: var(--forest-text-muted);
+  color: var(--ink);
   margin: 0 0 24px;
 }
 
@@ -357,10 +360,9 @@ li {
   text-decoration: none;
 }
 
-/* Below the dark header the light button would melt into the page. */
 main .chip {
-  background: var(--forest);
-  color: var(--forest-text);
+  background: var(--brick);
+  color: #fff8ec;
 }
 
 section p {
@@ -426,9 +428,20 @@ details p {
 /* Footer */
 
 .base {
-  margin-top: clamp(72px, 10vw, 144px);
-  background: var(--forest);
+  margin-top: calc(clamp(72px, 10vw, 144px) + 132px);
+  border-top: 7px solid #54391f;
+  background: var(--soil);
   color: var(--forest-text);
+}
+
+/* A bed grows over the foot of the page. */
+.base::before {
+  content: '';
+  display: block;
+  height: 132px;
+  margin-top: -139px;
+  margin-bottom: 7px;
+  background: url('img/bed-row.webp') center bottom / auto 132px repeat-x;
 }
 
 .base .frame {
@@ -571,22 +584,6 @@ details p {
 
   .page-head .lead {
     font-size: 21px;
-  }
-
-  /* The home page's garden behind the end of the heading; phones do not load it. */
-  .page-garden::before {
-    content: '';
-    position: absolute;
-    top: -260px;
-    left: max(56%, 620px);
-    width: 1080px;
-    height: 900px;
-    background: url('img/garden.webp') center / 100% 100% no-repeat;
-    rotate: -11deg;
-  }
-
-  .page-garden .frame > * {
-    max-width: 560px;
   }
 
   /* The heading beside its text. It spans more rows than any section has, so the text is not

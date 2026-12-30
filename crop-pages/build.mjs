@@ -171,7 +171,7 @@ function pagesIn(lang) {
 ${[...alternates, ['x-default', alternates[0][1]]].map(([one, to]) => `    <link rel="alternate" hreflang="${one}" href="${SITE}${to}">\n`).join('')}    <link rel="icon" href="/icon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/icons/icon-180.png">
     <link rel="manifest" href="/site.webmanifest">
-    <meta name="theme-color" content="#2f4a34">
+    <meta name="theme-color" content="#f7ead2">
     <link rel="stylesheet" href="/styles.css">
 ${styles.map((one) => `    <link rel="stylesheet" href="/${one}.css">\n`).join('')}${scripts.map((one) => `    <script type="module" src="/${one}.js"></script>\n`).join('')}  </head>
 `;
@@ -336,16 +336,20 @@ ${menu(address, elsewhere)}      <div class="page-head">
         <h2>${text(t.when)}</h2>
         <div class="rule${frost > 0.85 ? ' late' : frost < 0.12 ? ' early' : ''}" style="--frost:${frost}">
 ${rows
+  .filter(({ bar }) => bar)
   .map(
     ({ name: step, when, kind, bar }) => `          <div class="rule-row">
             <div><b>${step}</b><small>${text(when)}</small></div>
-            ${bar ? `<div class="rule-track" aria-hidden="true"><i class="${kind}" style="${bar}"></i></div>` : ''}
+            <div class="rule-track" aria-hidden="true"><i class="${kind}" style="${bar}"></i></div>
           </div>`,
   )
   .join('\n')}
           <div class="rule-frost" aria-hidden="true"><span><b>${t.frostMark[anchor]}</b></span></div>
         </div>
-        <p class="note">${text(t.whenNote)} <a href="${lang === 'ru' ? '/ru' : ''}/last-frost/${anchor === 'autumn' ? '#autumn' : ''}">${text(t.findFrost[anchor])}</a></p>
+${rows
+  .filter(({ bar }) => !bar)
+  .map(({ name: step, when }) => `        <p><b>${step}:</b> ${text(when)}.</p>\n`)
+  .join('')}        <p class="note">${text(t.whenNote)} <a href="${lang === 'ru' ? '/ru' : ''}/last-frost/${anchor === 'autumn' ? '#autumn' : ''}">${text(t.findFrost[anchor])}</a></p>
       </section>
 ${citiesOf(crop)}      <section id="needs">
         <h2>${text(t.needs)}</h2>

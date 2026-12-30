@@ -8,7 +8,7 @@ const jumps = document.querySelector('.groups');
 const plain = (name) => name.toLowerCase().replaceAll('ё', 'е').trim();
 const groups = [...document.querySelectorAll('main section')].map((section) => ({
   section,
-  packets: [...section.querySelectorAll('li')].map((packet) => ({ packet, names: plain(packet.dataset.names) })),
+  packets: [...section.querySelectorAll('li')].map((packet) => ({ packet, names: plain(`${packet.dataset.names} ${section.querySelector('h2').textContent}`) })),
 }));
 
 input.addEventListener('input', () => {

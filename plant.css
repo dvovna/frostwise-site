@@ -1,9 +1,5 @@
 /* A header with old engravings on a plate, and the pages of the crops. */
 
-.top:has(.plate) {
-  background: radial-gradient(circle at 76% 58%, #4b6d4c 0, #2f4a34 46%);
-}
-
 .page-head:has(.plate) .frame {
   display: grid;
   gap: 16px;
@@ -13,7 +9,7 @@
 .plant-page h1 small {
   display: block;
   margin-top: 10px;
-  color: var(--forest-text-muted);
+  color: var(--ink-soft);
   font-family: Nunito, system-ui, sans-serif;
   font-size: clamp(20px, 2.2vw, 26px);
   font-weight: 700;
@@ -22,7 +18,7 @@
 }
 
 .plant-page h1 .also {
-  color: var(--forest-text-muted);
+  color: var(--ink-soft);
   font-size: 0.6em;
 }
 
@@ -32,8 +28,9 @@
   width: min(100%, 400px);
   padding: 24px;
   border-radius: var(--radius);
-  background: var(--cream);
-  box-shadow: 0 18px 36px rgb(10 22 12 / 0.35);
+  border: 1px solid var(--hairline);
+  background: #fffdf6;
+  box-shadow: 0 18px 30px -14px rgb(90 60 20 / 0.4);
 }
 
 .page-head .plate img {
