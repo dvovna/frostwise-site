@@ -5,7 +5,7 @@
 {
   const DAY = 600; // seconds, as in styles.css
   const DARK = 0.4; // how much of the night's sky the words turn light on
-  const NIGHT = [0.616, 0.909]; // the share of the day at which the night reaches that
+  const NIGHT = [0.6138, 0.9063]; // the share of the day at which the night reaches that
   const COLOURS = [[191, 220, 235], [237, 199, 154], [40, 54, 90]]; // the top of the sky by day, at dusk and at night
 
   const root = document.documentElement;

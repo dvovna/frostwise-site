@@ -1,7 +1,8 @@
 // The cover's phone has the hour of the sky over the page: dusk, a night with a cat in a lit window, morning
 // again, and now and then a bird flies over until it is dark. The times are those of the animations in
 // home.css. The buttons under it show other gardens at the same hour. Without this file it stays the first
-// garden at July noon; with less motion asked for or with data being saved it is noon in all of them.
+// garden at July noon; with less motion asked for or with data being saved it is noon in all of them,
+// and so it stays where the evening's pictures do not come.
 
 const root = document.documentElement;
 const phone = document.querySelector('.cover-phone');

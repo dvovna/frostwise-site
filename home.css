@@ -474,7 +474,7 @@ header.cover {
   gap: 6px 20px;
   margin: 0;
   padding: 0;
-  color: var(--ink-soft);
+  color: var(--ink);
   font-size: 16px;
   font-weight: 700;
   list-style: none;
