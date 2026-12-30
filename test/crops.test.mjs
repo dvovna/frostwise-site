@@ -1,0 +1,64 @@
+import assert from 'node:assert/strict';
+import { existsSync, readFileSync } from 'node:fs';
+import { test } from 'node:test';
+
+import { WORDS } from '../crop-pages/words.mjs';
+
+const root = new URL('../', import.meta.url);
+const read = (file) => readFileSync(new URL(file, root), 'utf8');
+const { crops } = JSON.parse(read('crop-pages/data/crops.json'));
+const pictures = JSON.parse(read('crop-pages/data/pictures.json'));
+
+test('weeks from the frost are said in words, in both languages', () => {
+  const { span: en } = WORDS.en;
+  const { span: ru } = WORDS.ru;
+  assert.equal(en(-11, -5, 'spring'), '5 to 11 weeks before the last spring frost');
+  assert.equal(en(-1, 0, 'spring'), 'in the week before the last spring frost');
+  assert.equal(en(-2, 1, 'spring'), 'from 2 weeks before the last spring frost until 1 week after it');
+  assert.equal(en(10, 13, 'spring', true), 'from week 10 to week 13 after the last spring frost');
+  assert.equal(ru(-11, -5, 'spring'), 'за 5–11 недель до последнего весеннего заморозка');
+  assert.equal(ru(-3, 0, 'spring'), 'в последние 3 недели перед последним весенним заморозком');
+  assert.equal(ru(-2, 1, 'spring'), 'начать за 2 недели до последнего весеннего заморозка, закончить через неделю после него');
+  assert.equal(ru(0, 5, 'autumn'), 'в первые 5 недель после первого осеннего заморозка');
+});
+
+test('days to harvest take the form of the last number in Russian', () => {
+  assert.equal(WORDS.ru.days(50, 71, true), 'через 50–71 день после посева');
+  assert.equal(WORDS.ru.days(60, 90, false), 'через 60–90 дней после посадки');
+});
+
+test('every annual crop has a picture, large and small, with its book and its licence', () => {
+  for (const { id } of crops.filter(({ lifecycle }) => lifecycle === 'annual')) {
+    assert.ok(pictures[id]?.book && pictures[id].year, id);
+    assert.match(pictures[id].page, /^https:\/\/commons\.wikimedia\.org\/wiki\/File:/, id);
+    for (const at of ['', 'small/']) assert.ok(existsSync(new URL(`img/plants/${at}${id}.webp`, root)), `${at}${id}`);
+  }
+  assert.match(read('when-to-plant/napa-cabbage/index.html'), /Wikimedia Commons<\/a>, CC BY-SA 4\.0/);
+});
+
+test('the list of all crops leads to each page in the language it is read in', () => {
+  for (const [at, count] of [['', 51], ['ru/', 51]]) {
+    const [list] = read(`${at}when-to-plant/index.html`).match(/<section id="crops">[\s\S]*?<\/section>/);
+    const links = [...list.matchAll(/href="([^"]+)"/g)].map(([, to]) => to);
+    assert.equal(new Set(links).size, count);
+    for (const to of links) assert.ok(existsSync(new URL(`${to.slice(1)}index.html`, root)), to);
+  }
+});
+
+test('no page says a value it does not have', () => {
+  for (const at of ['', 'ru/'])
+    for (const { id } of crops) {
+      const file = new URL(`${at}when-to-plant/${id}/index.html`, root);
+      if (existsSync(file)) assert.doesNotMatch(readFileSync(file, 'utf8'), /undefined|null|NaN|\[object|\{\{|Every 1 |Каждые 1 /, `${at}${id}`);
+    }
+});
+
+test('a crop grown from tubers, slips, cuttings or sets says what is planted, and is never sown', () => {
+  for (const [id, what] of Object.entries(WORDS.en.material)) {
+    assert.ok(read(`when-to-plant/${id}/index.html`).includes(`Plant ${what}`), id);
+    const page = read(`ru/when-to-plant/${id}/index.html`);
+    assert.ok(page.includes(`Сажайте ${WORDS.ru.material[id]}`), id);
+    assert.doesNotMatch(page.match(/<h1>[\s\S]*?<\/h1>/)[0], /сеять/, id);
+  }
+  assert.match(read('when-to-plant/onion/index.html'), /plant sets/);
+});

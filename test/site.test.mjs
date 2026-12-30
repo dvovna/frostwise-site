@@ -9,6 +9,9 @@ import { JULY, WEEKS, at, isSouth, mixAt, monthAt, monthNamed, placeOf, seasons,
 
 const root = new URL('../', import.meta.url);
 const { tips: TIPS } = JSON.parse(readFileSync(new URL('tip-pages/data/tips.json', root), 'utf8'));
+const PLANTS = JSON.parse(readFileSync(new URL('crop-pages/data/crops.json', root), 'utf8'))
+  .crops.filter(({ id, lifecycle }) => lifecycle === 'annual' && !['tomato', 'cucumber', 'sweet-pepper', 'potato', 'carrot', 'garlic'].includes(id))
+  .map(({ id }) => id);
 const pages = ['index.html', 'ru/index.html'];
 const policies = ['privacy/index.html', 'ru/privacy/index.html'];
 const promises = ['free/index.html', 'ru/free/index.html'];
@@ -43,6 +46,8 @@ const problemPages = ['en', 'ru'].flatMap((lang) =>
 );
 // Written by tip-pages/build.mjs and checked in tips.test.mjs.
 const tipPages = ['', 'ru/'].flatMap((at) => ['', ...TIPS.map(({ id }) => `${id}/`)].map((id) => `${at}tips/${id}index.html`));
+// Written by crop-pages/build.mjs and checked in crops.test.mjs.
+const plantPages = ['', 'ru/'].flatMap((at) => PLANTS.map((id) => `${at}when-to-plant/${id}/index.html`));
 const all = [
   ...pages,
   ...policies,
@@ -53,6 +58,7 @@ const all = [
   ...cityPages,
   ...problemPages,
   ...tipPages,
+  ...plantPages,
 ];
 // GitHub Pages answers any missing address with it; it shares nothing and is not indexed.
 const notFound = '404.html';
@@ -110,7 +116,7 @@ test('nothing is loaded from another host', () => {
   // Absolute (https://host) and protocol-relative (//host) addresses in anything the browser loads.
   const loaded =
     /(?:\s(?:src|srcset|poster)="|<link [^>]*href="|url\(["']?)(?:https?:)?\/\/([^/"'\s)]+)/g;
-  for (const file of [...all, notFound, 'styles.css', 'home.css', 'crop.css', 'city.css', 'problem.css', 'tip.css']) {
+  for (const file of [...all, notFound, 'styles.css', 'home.css', 'crop.css', 'city.css', 'problem.css', 'tip.css', 'plant.css']) {
     const hosts = [...readPage(file).matchAll(loaded)]
       .map((m) => m[1])
       .filter((host) => host !== 'frostwise.app');
@@ -508,7 +514,7 @@ test('body text is at least 16px and targets at least 48px', () => {
   const css = readPage('styles.css');
   assert.match(css, /body\s*{[^}]*font-size:\s*(1[6-9]|2\d)px/);
   assert.match(css, /--target:\s*48px/);
-  for (const file of ['styles.css', 'home.css', 'crop.css', 'city.css', 'problem.css', 'tip.css']) {
+  for (const file of ['styles.css', 'home.css', 'crop.css', 'city.css', 'problem.css', 'tip.css', 'plant.css']) {
     const sizes = [...readPage(file).matchAll(/font-size:\s*(\d+)px/g)].map((m) => Number(m[1]));
     assert.ok(Math.min(...sizes) >= 16, file);
   }
@@ -881,7 +887,7 @@ function tableRows(html) {
 test('the page of all crops repeats the dates of their own pages', () => {
   for (const [index, lang] of ['en', 'ru'].entries()) {
     const page = seasonPages[index];
-    assert.deepEqual(ids(readPage(page)), ['dates', 'season', 'garlic', 'app'], page);
+    assert.deepEqual(ids(readPage(page)), ['dates', 'season', 'garlic', 'crops', 'app'], page);
     const dates = section(page, 'dates');
     const own = Object.fromEntries(crops.map((crop) => [crop[lang], tableRows(section(cropPage(crop.slug, lang), 'dates'))]));
     const frosts = FROSTS[lang].get(SPRING).filter((frost) => frost !== 'South of the equator');
