@@ -162,7 +162,7 @@ header:is(.top, .cover)::after {
       #31406300 calc(1.5 * var(--foot))
     ),
     url('img/stars.svg') 50% 0 / 1400px 450px repeat-x,
-    linear-gradient(to top, #314063 var(--foot), #28365a);
+    linear-gradient(to top, var(--ground), #314063 var(--foot), #28365a);
 }
 
 @media (prefers-reduced-motion: no-preference) {

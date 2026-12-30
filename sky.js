@@ -20,7 +20,10 @@
     const mix = (from, to, share) => from.map((value, i) => value + (to[i] - value) * share);
     // Read from the page, since a visitor may stop the day.
     const look = () => {
-      const [dusk, night] = ['::before', '::after'].map((layer) => Number(getComputedStyle(header, layer).opacity));
+      const layers = ['::before', '::after'].map((layer) => getComputedStyle(header, layer));
+      // Until the styles have come there is no sky to read, and its opacity of 1 would pass for the night.
+      if (layers.some((layer) => ['none', 'normal'].includes(layer.content))) return;
+      const [dusk, night] = layers.map((layer) => Number(layer.opacity));
       root.classList.toggle('dark', night > DARK);
       const top = mix(mix(COLOURS[0], COLOURS[1], dusk), COLOURS[2], night).map(Math.round);
       bar.content = `rgb(${top.join(' ')})`;
