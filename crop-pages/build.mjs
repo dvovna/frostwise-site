@@ -208,6 +208,9 @@ ${styles.map((one) => `    <link rel="stylesheet" href="/${one}.css">\n`).join('
 `;
   }
 
+  /** A text with each number kept beside its unit. */
+  const units = (words) => text(words).replace(/(\d(?:<\/span>)?) (?=(?:см|кг|л|мм|м|cm|mm|in|ft|m|lb|kg)(?![a-zа-яё²]))/g, '$1&nbsp;');
+
   function facts(crop) {
     const f = t.facts;
     const perennial = crop.lifecycle === 'perennial';
@@ -231,8 +234,11 @@ ${styles.map((one) => `    <link rel="stylesheet" href="/${one}.css">\n`).join('
       crop.timing.successionInterval && [f.again, f.againValue(crop.timing.successionInterval)],
     ].filter(Boolean);
     const own = PERENNIALS[crop.id]?.[lang].facts ?? [];
-    const every = [...list.filter(([name]) => !own.some(([its]) => its === name)), ...own];
-    return `<dl class="facts">${every.map(([name, value]) => `<div><dt>${name}</dt><dd>${text(value).replaceAll('&amp;nbsp;', '&nbsp;')}</dd></div>`).join('')}</dl>`;
+    // In their usual order, the guides' own in the place of the app's, and what the app does not say after them.
+    const order = [f.sun, f.soil, f.spacing, f.harvest, f.bearing];
+    const place = ([name]) => (order.includes(name) ? order.indexOf(name) : order.length);
+    const every = own.length > 0 ? [...list.filter(([name]) => !own.some(([its]) => its === name)), ...own].sort((one, two) => place(one) - place(two)) : list;
+    return `<dl class="facts">${every.map(([name, value]) => `<div><dt>${name}</dt><dd>${units(value).replaceAll('&amp;nbsp;', '&nbsp;')}</dd></div>`).join('')}</dl>`;
   }
 
   /** The cities of this language whose page has the crop, with the days the app counts there. */
@@ -267,9 +273,6 @@ ${rows
         <p class="note">${text(t.citiesNote)}</p>
       </section>\n`;
   }
-
-  /** A text with each number kept beside its unit. */
-  const units = (words) => text(words).replace(/(\d(?:<\/span>)?) (?=(?:см|кг|л|мм|м|cm|mm|in|ft|m|lb|kg)(?![a-zа-яё²]))/g, '$1&nbsp;');
 
   /** Works under their headings: how to plant, or what else the year asks. */
   function works(id, heading, list) {

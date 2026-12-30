@@ -5,7 +5,7 @@ export default {
     // oregonstate-ec1639-table-grapes names it too. The cover from rshc-kirov-grape-cover.
     lead: 'Сажайте рано весной, как только можно работать с землёй: за лето куст окрепнет. На зиму лозу снимают с опоры и укрывают.',
     packet: 'Сажать рано весной, как только можно работать с землёй',
-    planting: [['Посадка', 'рано весной, как только можно работать с землёй', -28, 0]],
+    planting: [['Посадка', 'рано весной, как только можно работать с землёй']],
     harvest: { usual: 'Урожай' },
     facts: [
       // The plantings of polessu-grape-introduction-belarus and fruitgrowing-lored-grape-2025.
@@ -74,7 +74,7 @@ export default {
     // oregonstate-ec1639-table-grapes, umd-growing-grapes: early spring; rhs-grapes: November to early March, early spring outdoors.
     lead: 'Plant grapes in early spring, as soon as the soil can be worked. Where winters are mild, you can plant from November to early March.',
     packet: 'Plant in early spring, as soon as the soil can be worked',
-    planting: [['Plant', 'in early spring, as soon as the soil can be worked, or from November to early March where winters are mild', -28, 0]],
+    planting: [['Plant', 'in early spring, as soon as the soil can be worked, or from November to early March where winters are mild']],
     harvest: { usual: 'Harvest' },
     // oregonstate-ec1639-table-grapes; the least harvest from missouri-fruit-nut-cultivars-home-plantings, the first from rhs-grapes.
     facts: [
