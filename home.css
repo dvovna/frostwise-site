@@ -1,10 +1,5 @@
 /* The home page, English and Russian. Colours, fonts and the shared parts are in styles.css. */
 
-:root {
-  --soil: #6b4a30;
-  --brick: #a8432a;
-}
-
 .home-page section p {
   margin: 0 0 16px;
 }
@@ -55,8 +50,7 @@
 }
 
 /* The soil. */
-.plot::after,
-.bed::after {
+.plot::after {
   content: '';
   position: absolute;
   inset: auto 0 0;
@@ -253,39 +247,9 @@
   font-weight: 800;
 }
 
-/* A bed grows over the foot of the page. */
-.bed {
-  position: relative;
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  gap: 16px;
-  height: 186px;
-  margin-top: clamp(64px, 8vw, 112px);
-  overflow: clip;
-}
-
-.bed img {
-  flex: none;
-  width: auto;
-  height: calc(var(--h) * 1px);
-}
-
-.bed .snail {
-  position: absolute;
-  right: 16%;
-  bottom: 5px;
-  width: 62px;
-  height: auto;
-}
-
-.home-page .base {
-  margin-top: 0;
-  background: var(--soil);
-}
-
 /* The garden of the app through its year, on a card of its own. */
 .home-page .top {
+  border: 0;
   position: relative;
   width: min(100% - 32px, 1240px);
   margin: clamp(72px, 10vw, 144px) auto 0;
