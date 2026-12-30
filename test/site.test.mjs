@@ -712,7 +712,7 @@ test("a crop's two pages carry the same sections, its name and drawing, and lead
       assert.ok(title.startsWith(h1), `${page}: ${title}`);
       assert.ok(description.length <= 155, `${page}: a description of ${description.length}`);
       assert.ok(html.includes(`<a class="chip" href="${play(page)}"`), page);
-      assert.ok(html.includes(`--crop:url('/img/crops/${drawing}.svg')`), page);
+      assert.ok(html.includes(`<div class="plate"><img src="/img/plants/${drawing}.webp"`), page);
       // Outside the list of other crops, a page links only to itself in the other language.
       const linked = [...html.replace(section(page, 'crops'), '').matchAll(/href="(\/[^"]*when-to-plant[^"]*)"/g)];
       assert.ok(linked.length > 0, page);
@@ -766,15 +766,16 @@ test('the chart of ten springs draws the dates it names and marks the sixth', ()
 test('the home pages list every crop, and a crop page every other one', () => {
   for (const [lang, home] of [['en', 'index.html'], ['ru', 'ru/index.html']]) {
     const items = (html) =>
-      [...html.matchAll(/<li><a href="([^"]+)"><img src="([^"]+)"[^>]*>([^<]+)<\/a><\/li>/g)].map((m) => m.slice(1));
-    const expected = (list) =>
-      list.map((crop) => [cropPath(crop.slug, lang), `/img/crops/${crop.drawing}.svg`, crop[lang]]);
+      [...html.matchAll(/<li><a href="([^"]+)"><img (?:class="thumb" )?src="([^"]+)"[^>]*>([^<]+)<\/a><\/li>/g)].map((m) => m.slice(1));
+    const expected = (list, picture = (drawing) => `/img/crops/${drawing}.svg`) =>
+      list.map((crop) => [cropPath(crop.slug, lang), picture(crop.drawing), crop[lang]]);
+    const engraving = (drawing) => `/img/plants/small/${drawing}.webp`;
     assert.deepEqual(items(section(home, 'dates')), expected(crops), home);
     const frostPage = frostPages[lang === 'en' ? 0 : 1];
     assert.deepEqual(items(section(frostPage, 'crops')), expected(crops), frostPage);
     for (const { slug } of crops) {
       const others = crops.filter((crop) => crop.slug !== slug);
-      assert.deepEqual(items(section(cropPage(slug, lang), 'crops')), expected(others), `${lang} ${slug}`);
+      assert.deepEqual(items(section(cropPage(slug, lang), 'crops')), expected(others, engraving), `${lang} ${slug}`);
     }
   }
 });
