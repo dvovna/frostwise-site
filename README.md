@@ -18,23 +18,46 @@ the language spoken there; their folders hold the list of the cities. `node citi
 pages and their part of the sitemap from `cities/cities.json`, the days worked out in the app repository
 (`scripts/cities/`), `cities/words.mjs`, what every city says, and `cities/texts.mjs`, a city's own words.
 Never edit the pages by hand. Before a city gets its words, compare its days with a local source.
+The menu of every page and the way up to its section are in `menu/menu.mjs`. The generators take it from there;
+after a change run them all, and `node menu/apply.mjs` for the pages written by hand.
 `/problems/<problem>/` and `/ru/problems/<problem>/` tell a disease or a pest by a picture with its signs
 numbered, and what to do about it; their folders hold the list, where a plant is chosen without a script.
 `node problem-pages/build.mjs` writes these pages and their part of the sitemap from
 `problem-pages/data/problems.json`, the app's guides (`problem-pages/take.mjs` takes them from the app
 repository, which checks them against their sources), and `problem-pages/words.mjs`, what the pages say
-around them. `node problem-pages/draw.mjs` draws the pictures into `img/problems/`; `problem-pages/pins.mjs`
+around them. `node problem-pages/draw.mjs` draws the pictures into `problem-pages/drawings/`, and `problem-pages/engrave.py <folder of PNG> img/problems` (Python with Pillow and NumPy) turns them, rendered 1400 px wide by a browser on a transparent ground, into engravings: healthy tissue is hatched, a sign of trouble keeps a clean colour; `problem-pages/pins.mjs`
 says where each sign is on them. Never edit the pages by hand. The Russian pages give the advice for Belarus
 and Russia; the English ones say in which country an advice holds. No product is named.
+`/tips/<article>/` and `/ru/tips/<article>/` are the app's articles of "Did you know?", each with its
+picture, its steps and its sources; their folders hold the list. `node tip-pages/build.mjs` writes these pages
+and their part of the sitemap from `tip-pages/data/tips.json` and `tip-pages/words.mjs`, what the pages say
+around the articles. `node tip-pages/take.mjs <the app repository>` takes the articles as the app ships them
+(`data/tips/shipped.json` there, checked against their sources), the sources they name and their pictures,
+into `img/tips/`. Never edit the pages by hand: an article is changed in the app repository and taken again.
+`tip.css` styles them.
 `/last-frost/` and `/ru/last-frost/` say how to find the date those pages count from. Their charts
 show the last spring night at 0 °C or colder in 2017–2026 at Chicago O'Hare (NOAA, 32 °F) and in
 Moscow (pogodaiklimat.ru, station 27612), and mark the date by the app's own rule
 (`src/domain/climateFromHistory.ts` in the app repository).
 
+The pages of the crops are written from the app's data too, except the six written by hand:
+`node crop-pages/take.mjs ../garden-planner && node crop-pages/build.mjs`. It also writes their part of
+`sitemap.xml` the page of all crops, `/crops/`, and the seed packets of the home page. `crops.js` looks for a name among
+the packets there. The words around the data are in
+`crop-pages/words.mjs`. The pictures are old engravings from Wikimedia Commons with their ink coloured by us:
+`crop-pages/pictures/info.json` has each file's address and licence, `zones.json` the colours. To make them again,
+save the files as `engr/<crop id>.png` in an empty folder beside copies of these scripts and run `prep.py`, `ink.py`
+and `export.py <this repository>` there (Python with Pillow and NumPy). A picture that is not in the public domain is
+credited with its licence on its page. `node crop-pages/prune.mjs ../garden-planner` takes how to prune a crop, step by step by the advice of one publisher (`TOLD` in it), and draws
+the plant at each step into `crop-pages/drawings/`. `crop-pages/pictures/sheets.py`
+renders those not yet in `img/pruning/` with Chrome, the lines of the cut apart, and `crop-pages/pictures/pruning.py` engraves
+them. What a perennial's page says in its own words is in `crop-pages/perennials/<crop>.mjs`, each part with the guides it is from. The home page, the frost page, the season page and the cities take lighter copies from
+`img/plants/middle/`, which `export.py` writes too.
+
 Plain HTML and CSS served by GitHub Pages with the custom domain in `CNAME`: no build step and
-nothing loaded from another host. A page may run a script of the site's own; so far only the home
-page does (`home.js` with the arithmetic it imports from `year.js`, and `dates.js` with `frost.js`),
-and `npm test` holds every other page of the site to none. One request leaves for another host, and
+nothing loaded from another host. A page may run a script of the site's own: every page has `sky.js`, the page of
+all crops `crops.js`, and the home page four more (`home.js` with the arithmetic it imports from `year.js`, `dates.js` with `frost.js`, `clips.js` and `day.js`),
+and `npm test` holds every page to these. One request leaves for another host, and
 only when a visitor asks: the place search of `dates.js`, to the app's server. `art/year.html` and `og/card.html` are tools, not pages: `robots.txt`
 keeps them out of search. Colours and fonts follow the app's
 Warm Garden tokens; the fonts are Lora and Nunito under the SIL Open Font License (`fonts/`).
@@ -57,7 +80,22 @@ the Russian card. After a change, render both from `og/`:
 for l in en ru; do f=; [ $l = ru ] && f='#ru'; "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --hide-scrollbars --force-device-scale-factor=1 --window-size=1200,630 --virtual-time-budget=3000 --screenshot="$PWD/$l.png" "file://$PWD/card.html$f"; done
 ```
 
-The home page opens with the app's garden going through its year. `home.js` plays it: a picture a
+The sky over every page is that of the app's Today (`src/theme/tokens.ts` there) and passes from day to dusk
+and night in ten minutes. The hours are CSS animations in `styles.css`; `sky.js`, in the head of every page
+before the styles, says which hour it is and turns the words light in the dark. The hour is counted from the
+clock, so it goes on from page to page with nothing kept in the browser. With less motion asked for it is
+always day. `--ground` is the colour the sky ends in, `--foot` how high over the edge it begins to.
+
+The home page opens with the app's Today screen on a phone among old engravings, each a link to its
+plant's page. `day.js` gives the garden there the hour of the sky over the page: dusk, night with a cat in a
+lit window, and a crow that flies over every forty seconds until it is dark. The buttons under the
+phone show three gardens, beds, berries and an orchard, each by day, at dusk and at night. These pictures are drawn by
+the app's own scene code from the demo garden of the store pictures, laid out anew in `art/day/gardens.ts`: copy that
+file to the app's `src/scene/siteGardens.ts` and `art/day/scene.ts` to `src/scene/site.test.ts`, run the latter with `SITE_OUT` naming a
+folder with `spec.json`, `season-<language>.json` and `states-<language>.json` (the newest `season_versions.doc` and
+the rows of `task_state`), and then `art/day/ui.py`. The tasks under the garden are those of the store's
+picture, so each garden keeps the greenhouse and the bushes they name. The house is drawn taller than the app draws one, for its window to be seen. Further down the app's garden
+goes through its year. `home.js` plays it, once it is on the screen: a picture a
 week from `img/year/` (00 is the week of December 28), the sky and the weather of the season, the
 month and its work over the garden, and a ruler to move through the months. The words are in the
 page, a hidden list of twelve in each language, so the script holds none. Without the script, and
@@ -67,6 +105,13 @@ long, and a playing year goes on without it. In the time zones of Australia, New
 and Antarctica the months are half a year on. With less motion asked for the year waits in July to
 be played; with data being saved (`Save-Data`) it waits at today, and a week's picture is fetched
 only when the year is moved to it.
+
+`clips.js` brings the app's screens to life: a picture with `data-clip` gives way to a recording that
+begins with that very picture once its tile is seen. With less motion asked for or with data being saved it
+waits for its button. It also opens the film about the app over the page. Both are in `video/`, a folder a
+language, without sound. They come from the recordings of the store video: `art/film/loop.swift` cuts a
+screen's loop by a JSON of what to take and where a finger touched, and writes its first frame beside it
+for `img/<language>/`; `art/film/film.swift` makes the light copy of the film. Compile them with `swiftc -O`.
 
 Over the calendar the home page asks where the visitor's garden is. `dates.js` sends the town to the
 place search of the app's server (`POST /v1/places` at `api.frostwise.app`, which allows this site's
@@ -93,10 +138,10 @@ node -e "for (const [, k, b] of require('fs').readFileSync('/tmp/year.html', 'ut
 ```
 
 `home.css` styles the home page, `styles.css` what every page shares. The garden of the link
-preview and of the pages that carry it (`.page-garden`), and the bed on the home page, are drawn by
+preview and the bed on the home page are drawn by
 `node art/draw.mjs` from `art/crops.json`, the app's own crop drawings
-(`src/editor/cropIcons.ts` in the app repository): it writes `art/garden.svg`, `art/bed.svg` and
-`img/crops/`. Render the first two with Chrome, the garden on a transparent background, and save
+(`src/editor/cropIcons.ts` in the app repository): it writes `art/garden.svg` and
+`art/bed.svg`. Render them with Chrome, the garden on a transparent background, and save
 them as `img/garden.webp` (2160×1800) and `img/bed.webp` (1800×1140).
 
 The calendar and the harvest on the home page repeat the app's store screenshots

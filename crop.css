@@ -1,21 +1,4 @@
-/* The crops' pages: when to sow and plant them, counted from the frost. --crop is a page's drawing. */
-
-/* A bed of the crop, drawn with its own plant from the app, runs off the edge of the header. */
-.crop-bed {
-  height: 132px;
-  margin-top: -8px;
-  border-block: 10px solid #8a6240;
-  background: #a3764b var(--crop) 0 50% / 92px 92px round;
-}
-
-/* The page about the frost: snowflakes between the plants. */
-.frosty {
-  --crop: url('img/crops/tomato.svg');
-  background-image: url('img/flake.svg'), var(--crop);
-  background-position: 92px 50%, 0 50%;
-  background-repeat: repeat-x;
-  background-size: 184px 92px;
-}
+/* The crops' pages: when to sow and plant them, counted from the frost. */
 
 .crop-page .page-head .frame {
   padding-bottom: 40px;
@@ -336,28 +319,8 @@
     max-width: 560px;
   }
 
-  .crop-bed {
-    position: absolute;
-    top: 96px;
-    left: max(56%, 640px);
-    width: 1100px;
-    height: 640px;
-    margin: 0;
-    border: 14px solid #8a6240;
-    border-radius: 14px;
-    background-position: 20px 20px;
-    background-size: 148px 148px;
-    rotate: -11deg;
-  }
-
-  .frosty {
-    background-position: 94px 94px, 20px 20px;
-    background-repeat: repeat;
-    background-size: 148px 148px;
-  }
-
   /* The rule is the page's answer, so it takes the whole width. */
-  .crop-page :is(#rule, #springs) > * {
+  .crop-page :is(#rule, #springs, #pruning) > * {
     grid-column: 1 / -1;
     grid-row: auto;
   }
@@ -539,11 +502,6 @@
 }
 
 @media (min-width: 900px) {
-  /* The garden stays under the menu, so the link to the other language is read on plain ground. */
-  .season-page .page-head {
-    overflow: clip;
-  }
-
   /* The table is the page's answer, so it takes the whole width. */
   .season-page :is(#dates, #season) > * {
     grid-column: 1 / -1;
@@ -570,17 +528,24 @@
     line-height: 1.35;
   }
 
-  .season-page :is(.menu, .lead, .how, fieldset, .notes p:nth-child(n + 3), .screen, #season, #app, .more, .base, #dates > h2) {
+  .season-page :is(.menu, .way, .plate, .lead, .how, fieldset, .notes p:nth-child(n + 3), .screen, #season, #crops, #app, .more, .base, #dates > h2) {
     display: none;
   }
 
   .season-page .top {
+    border: 0;
     background: none;
     color: #000;
   }
 
-  .season-page .page-garden::before {
-    display: none;
+  /* Over the header with a plate, which plant.css lays out for the screen. */
+  .season-page .top:has(.plate) {
+    background: none;
+  }
+
+  .season-page .page-head:has(.plate) .frame {
+    display: block;
+    padding: 0;
   }
 
   .season-page :is(.frame, .page-head .frame, .policy section) {
@@ -590,7 +555,7 @@
     border: 0;
   }
 
-  .season-page h1 {
+  .season-page .page-head:has(.plate) h1 {
     margin: 0;
     font-size: 26pt;
   }
@@ -640,4 +605,15 @@
     display: block;
     margin-top: 6mm;
   }
+}
+
+/* An old engraving of a crop in a list of them. */
+.thumb {
+  width: 56px;
+  height: 56px;
+  padding: 4px;
+  border-radius: 10px;
+  background: var(--cream);
+  box-sizing: border-box;
+  object-fit: contain;
 }

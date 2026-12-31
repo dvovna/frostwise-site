@@ -20,7 +20,8 @@
     <link rel="icon" href="/icon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/icons/icon-180.png">
     <link rel="manifest" href="/site.webmanifest">
-    <meta name="theme-color" content="#2f4a34">
+    <meta name="theme-color" content="#bfdceb">
+    <script src="/sky.js"></script>
     <link rel="stylesheet" href="/styles.css">
     <link rel="stylesheet" href="/crop.css">
     <link rel="stylesheet" href="/problem.css">
@@ -29,21 +30,24 @@
     <header class="top">
       <nav class="menu frame">
         <a class="brand" href="/"><img src="/mark.svg" width="40" height="40" alt="">Frostwise</a>
+        <button class="menu-open" type="button" popovertarget="menu">Menu</button>
+        <div class="menu-links" id="menu" popover><a href="/crops/">Crops</a><a href="/problems/" aria-current="true">Pests and diseases</a><a href="/tips/">Tips</a><a href="/when-to-plant/in/">Cities</a><a href="/last-frost/">Frost dates</a><a href="/#plan">The app</a></div>
         <a class="menu-lang" href="/ru/problems/late-blight/" hreflang="ru" lang="ru">Русский</a>
       </nav>
+      <nav class="way frame" aria-label="Back to the section"><a href="/problems/">Pests and diseases</a></nav>
       <div class="page-head">
         <div class="frame">
           <h1>Late blight</h1>
           <p class="lead">Blurred brown patches grow fast, leaves and fruit rot.</p>
           <nav class="jump" aria-label="Which plant is it?"><b>Which plant is it?</b><a class="chip" href="#tomato">Tomatoes</a><a class="chip" href="#potato">Potatoes</a></nav>
         </div>
-        <div class="plate" aria-hidden="true"><img src="/img/problems/late-blight.svg" width="508" height="508" alt=""><svg viewBox="-14 -22 508 508"><path class="under" d="M252 306L330 246"/><path d="M252 306L330 246"/><circle cx="252" cy="306" r="5"/><path class="under" d="M190 72L262 34"/><path d="M190 72L262 34"/><circle cx="190" cy="72" r="5"/><path class="under" d="M116 278L40 226"/><path d="M116 278L40 226"/><circle cx="116" cy="278" r="5"/><path class="under" d="M198 424L126 446"/><path d="M198 424L126 446"/><circle cx="198" cy="424" r="5"/><path class="under" d="M396 390L456 330"/><path d="M396 390L456 330"/><circle cx="396" cy="390" r="5"/></svg><b style="left:67.7%;top:52.8%">1</b><b style="left:54.3%;top:11%">2</b><b style="left:10.6%;top:48.8%">3</b><b style="left:27.6%;top:92.1%">4</b><b style="left:92.5%;top:69.3%">5</b></div>
+        <div class="plate" aria-hidden="true"><img src="/img/problems/late-blight.webp" width="1016" height="1016" alt=""><svg viewBox="-14 -22 508 508"><path class="under" d="M252 306L330 246"/><path d="M252 306L330 246"/><circle cx="252" cy="306" r="5"/><path class="under" d="M190 72L262 34"/><path d="M190 72L262 34"/><circle cx="190" cy="72" r="5"/><path class="under" d="M116 278L40 226"/><path d="M116 278L40 226"/><circle cx="116" cy="278" r="5"/><path class="under" d="M198 424L126 446"/><path d="M198 424L126 446"/><circle cx="198" cy="424" r="5"/><path class="under" d="M396 390L456 330"/><path d="M396 390L456 330"/><circle cx="396" cy="390" r="5"/></svg><b style="left:67.7%;top:52.8%">1</b><b style="left:54.3%;top:11%">2</b><b style="left:10.6%;top:48.8%">3</b><b style="left:27.6%;top:92.1%">4</b><b style="left:92.5%;top:69.3%">5</b></div>
       </div>
     </header>
     <main class="frame policy">
       <aside class="notices"><p><b>In Western Australia you must report it.</b> Late blight is not known in Western Australia. If you find it or suspect it there, you must report it to the state agriculture department, DPIRD: +61 8 9368 3080 or padis@dpird.wa.gov.au. You can also use the MyPestGuide Reporter app.</p></aside>
       <section class="wide case" id="tomato">
-        <h2><span class="icons"><img src="/img/crops/tomato.svg" width="56" height="56" alt=""></span><span>On tomatoes</span></h2>
+        <h2><span class="icons"><img class="thumb" src="/img/plants/small/tomato.webp" width="132" height="132" alt=""></span><span>On tomatoes</span></h2>
         <div class="answer">
           <div class="signs">
             <h3 class="ask-head">How to tell</h3>
@@ -57,7 +61,7 @@
         <div class="more n2"><div><h3>Good to know</h3><ul><li>Picking off the first few affected leaves may slow the disease only very slightly and will not get rid of it.</li><li>In a greenhouse, keep the leaves as dry as possible. Another disease, leaf mould, looks very similar there, but its coating is greyish brown, and it does not cause patches on the stems or much fruit rot.</li><li>Outdoors, ideally grow no tomatoes or potatoes in this spot for at least four years. After blight in a greenhouse, it is best not to grow tomatoes in the same soil the next year.</li><li>Clean plant supports and tools that have been in contact with blight with a disinfectant before you use them again.</li></ul></div><div><h3>Next year</h3><ul><li>Choose a variety sold as resistant to blight. It can still get blight in long spells of bad weather, but may give a good crop where others die.</li></ul></div></div><div class="more n1"><div><h3>In the UK</h3><ul><li>Gardeners currently have no fungicide to use against blight.</li></ul></div></div>
       </section>
       <section class="wide case" id="potato">
-        <h2><span class="icons"><img src="/img/crops/potato.svg" width="56" height="56" alt=""></span><span>On potatoes</span></h2>
+        <h2><span class="icons"><img class="thumb" src="/img/plants/small/potato.webp" width="132" height="132" alt=""></span><span>On potatoes</span></h2>
         <div class="answer">
           <div class="signs">
             <h3 class="ask-head">How to tell</h3>
@@ -73,7 +77,7 @@
       <section class="wide like" id="alike">
         <h2>Easy to confuse</h2>
         <p>These tomato diseases look alike. Look at the spots:</p>
-        <ul role="list"><li class="this"><img src="/img/problems/leaf-late-blight.svg" width="240" height="250" alt=""><b>Late blight</b><span>Dark brown blurred patches without rings, mostly at the leaf edges</span></li><li><img src="/img/problems/leaf-early-blight.svg" width="240" height="250" alt=""><b>Early blight</b><span>Brown spots with rings, like a target</span></li><li><img src="/img/problems/leaf-septoria-leaf-spot.svg" width="240" height="250" alt=""><b>Septoria leaf spot</b><span>Many small round grey spots with a dark rim</span></li></ul>
+        <ul role="list"><li class="this"><img src="/img/problems/middle/leaf-late-blight.webp" width="488" height="508" alt=""><b>Late blight</b><span>Dark brown blurred patches without rings, mostly at the leaf edges</span></li><li><img src="/img/problems/middle/leaf-early-blight.webp" width="488" height="508" alt=""><b>Early blight</b><span>Brown spots with rings, like a target</span></li><li><img src="/img/problems/middle/leaf-septoria-leaf-spot.webp" width="488" height="508" alt=""><b>Septoria leaf spot</b><span>Many small round grey spots with a dark rim</span></li></ul>
       </section>
       <section class="wide app" id="app">
         <div>
@@ -84,7 +88,7 @@
       </section>
       <section class="wide" id="others">
         <h2>Other pests and diseases</h2>
-        <ul class="cards" role="list"><li class="card clay" data-of="tomato sweet-pepper hot-pepper eggplant zucchini pumpkin watermelon"><a href="/problems/blossom-end-rot/"><img src="/img/problems/blossom-end-rot.svg" width="508" height="508" alt="" loading="lazy"><div class="say"><span>A dark patch at the end away from the stem</span><b>Blossom end rot</b></div></a></li><li class="card butter" data-of="potato eggplant"><a href="/problems/colorado-potato-beetle/"><img src="/img/problems/colorado-potato-beetle.svg" width="508" height="508" alt="" loading="lazy"><div class="say"><span>Striped beetles, eaten leaves</span><b>Colorado potato beetle</b></div></a></li><li class="card sky" data-of="potato carrot beetroot"><a href="/problems/wireworms/"><img src="/img/problems/wireworms.svg" width="508" height="508" alt="" loading="lazy"><div class="say"><span>Narrow holes in the tubers, as if made by a nail</span><b>Wireworms</b></div></a></li></ul>
+        <ul class="cards" role="list"><li class="card clay" data-of="tomato sweet-pepper hot-pepper eggplant zucchini pumpkin watermelon"><a href="/problems/blossom-end-rot/"><img src="/img/problems/middle/blossom-end-rot.webp" width="508" height="508" alt="" loading="lazy"><div class="say"><span>A dark patch at the end away from the stem</span><b>Blossom end rot</b></div></a></li><li class="card butter" data-of="potato eggplant"><a href="/problems/colorado-potato-beetle/"><img src="/img/problems/middle/colorado-potato-beetle.webp" width="508" height="508" alt="" loading="lazy"><div class="say"><span>Striped beetles, eaten leaves</span><b>Colorado potato beetle</b></div></a></li><li class="card sky" data-of="potato carrot beetroot"><a href="/problems/wireworms/"><img src="/img/problems/middle/wireworms.webp" width="508" height="508" alt="" loading="lazy"><div class="say"><span>Narrow holes in the tubers, as if made by a nail</span><b>Wireworms</b></div></a></li></ul>
         <p class="all-crops"><a href="/problems/">All pests and diseases</a></p>
       </section>
       <section id="sources">

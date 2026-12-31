@@ -1,13 +1,20 @@
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { test } from 'node:test';
+import { runInNewContext } from 'node:vm';
 
 import { TEXTS } from '../cities/texts.mjs';
+import { PERENNIALS } from '../crop-pages/perennials.mjs';
+import { menu } from '../menu/menu.mjs';
 import { SHOWN } from '../problem-pages/shown.mjs';
 import { dateSides, dayOf, frostOf, movedChart } from '../frost.js';
 import { JULY, WEEKS, at, isSouth, mixAt, monthAt, monthNamed, placeOf, seasons, weekAt } from '../year.js';
 
 const root = new URL('../', import.meta.url);
+const { tips: TIPS } = JSON.parse(readFileSync(new URL('tip-pages/data/tips.json', root), 'utf8'));
+const PLANTS = JSON.parse(readFileSync(new URL('crop-pages/data/crops.json', root), 'utf8'))
+  .crops.filter(({ id, lifecycle }) => (lifecycle === 'annual' || PERENNIALS[id]) && !['tomato', 'cucumber', 'sweet-pepper', 'potato', 'carrot', 'garlic'].includes(id))
+  .map(({ id }) => id);
 const pages = ['index.html', 'ru/index.html'];
 const policies = ['privacy/index.html', 'ru/privacy/index.html'];
 const promises = ['free/index.html', 'ru/free/index.html'];
@@ -40,7 +47,24 @@ const cityPages = [
 const problemPages = ['en', 'ru'].flatMap((lang) =>
   ['', ...SHOWN[lang].map((id) => `${id}/`)].map((id) => `${lang === 'ru' ? 'ru/' : ''}problems/${id}index.html`),
 );
-const all = [...pages, ...policies, ...promises, ...seasonPages, ...cropPages, ...frostPages, ...cityPages, ...problemPages];
+// Written by tip-pages/build.mjs and checked in tips.test.mjs.
+const tipPages = ['', 'ru/'].flatMap((at) => ['', ...TIPS.map(({ id }) => `${id}/`)].map((id) => `${at}tips/${id}index.html`));
+// Written by crop-pages/build.mjs and checked in crops.test.mjs.
+const plantPages = ['', 'ru/'].flatMap((at) => PLANTS.map((id) => `${at}when-to-plant/${id}/index.html`));
+const cropsPages = ['crops/index.html', 'ru/crops/index.html'];
+const all = [
+  ...cropsPages,
+  ...pages,
+  ...policies,
+  ...promises,
+  ...seasonPages,
+  ...cropPages,
+  ...frostPages,
+  ...cityPages,
+  ...problemPages,
+  ...tipPages,
+  ...plantPages,
+];
 // GitHub Pages answers any missing address with it; it shares nothing and is not indexed.
 const notFound = '404.html';
 
@@ -53,16 +77,16 @@ const ids = (html) => [...html.matchAll(/<section id="([^"]+)"/g)].map((m) => m[
 test('both pages carry the same sections in the same order', () => {
   for (const page of pages) {
     assert.deepEqual(ids(readPage(page)), [
+      'dates',
+      'handbook',
       'plan',
       'planting',
-      'dates',
-      'care',
       'harvest',
-      'sources',
+      'year',
+      'care',
       'safe',
-      'install',
       'questions',
-      'data',
+      'install',
     ]);
   }
 });
@@ -97,7 +121,7 @@ test('nothing is loaded from another host', () => {
   // Absolute (https://host) and protocol-relative (//host) addresses in anything the browser loads.
   const loaded =
     /(?:\s(?:src|srcset|poster)="|<link [^>]*href="|url\(["']?)(?:https?:)?\/\/([^/"'\s)]+)/g;
-  for (const file of [...all, notFound, 'styles.css', 'home.css', 'crop.css', 'city.css']) {
+  for (const file of [...all, notFound, 'styles.css', 'home.css', 'crop.css', 'city.css', 'problem.css', 'tip.css', 'plant.css', 'packs.css']) {
     const hosts = [...readPage(file).matchAll(loaded)]
       .map((m) => m[1])
       .filter((host) => host !== 'frostwise.app');
@@ -108,20 +132,25 @@ test('nothing is loaded from another host', () => {
   }
 });
 
-// The home pages run two scripts of the site's own, each with the arithmetic it imports: one plays
-// the year at their top, the other is the place field. No other page runs any. None names another
-// host; the year asks for nothing but its pictures, and the field for the two addresses its page
-// gives it: the frost table and the place search of the app's server.
-const scripts = ['home.js', 'year.js', 'dates.js', 'frost.js'];
-const tags = ['<script type="module" src="/home.js">', '<script type="module" src="/dates.js">'];
+// Every page runs sky.js, which lets the day pass over it. The home pages run four more of the site's own, two of them with the arithmetic they import: one
+// plays the year, one is the place field, one plays the app's screens and its film, and one lets the day pass on
+// the cover's phone. None keeps anything in the browser, as the privacy policy says. None names another host; the year asks for nothing but its pictures, the screens for the recordings
+// their page names, and the field for the two addresses its page gives it: the frost table and the place
+// search of the app's server. The pages of all crops run one more,
+// which looks for a name among the packets and asks for nothing.
+const scripts = ['sky.js', 'home.js', 'year.js', 'dates.js', 'frost.js', 'clips.js', 'day.js', 'crops.js'];
+const sky = '<script src="/sky.js">';
+const tags = ['<script type="module" src="/home.js">', '<script type="module" src="/dates.js">', '<script type="module" src="/clips.js">', '<script type="module" src="/day.js">'];
 
-test('only the home pages run a script, and it is the site\'s own', () => {
+test('each page runs the scripts it should, and they are the site\'s own', () => {
   for (const page of [...all, notFound]) {
-    assert.deepEqual(readPage(page).match(/<script[^>]*>/g) ?? [], pages.includes(page) ? tags : [], page);
+    assert.deepEqual(readPage(page).match(/<script[^>]*>/g) ?? [], [sky, ...(pages.includes(page) ? tags : cropsPages.includes(page) ? ['<script type="module" src="/crops.js">'] : [])], page);
+    // Before the styles, or a page opened at night would flash by day.
+    assert.ok(readPage(page).indexOf(sky) < readPage(page).indexOf('<link rel="stylesheet"'), page);
   }
   const addresses = scripts.flatMap((file) => {
     const script = readPage(file);
-    assert.doesNotMatch(script, /XMLHttpRequest|sendBeacon|WebSocket|EventSource|\bimport\(/, file);
+    assert.doesNotMatch(script, /XMLHttpRequest|sendBeacon|WebSocket|EventSource|\bimport\(|localStorage|sessionStorage|indexedDB|cookie/, file);
     assert.deepEqual(
       [...script.matchAll(/\bfetch\(([^,)]+)/g)].map((m) => m[1]),
       file === 'dates.js' ? ['say.table', 'say.api'] : [],
@@ -131,7 +160,7 @@ test('only the home pages run a script, and it is the site\'s own', () => {
     assert.doesNotMatch(script, /['"`](?:[a-z]+:)?\/\//i, file);
     return [...script.matchAll(/\.(?:src|href)\s*=\s*([^;]+);|\bfrom\s+('[^']+')/g)].map((m) => m[1] ?? m[2]);
   });
-  assert.deepEqual(addresses, ["'./year.js'", "`/img/year/${String(week).padStart(2, '0')}.webp`", "'./frost.js'"]);
+  assert.deepEqual(addresses, ["'./year.js'", "`/img/year/${String(week).padStart(2, '0')}.webp`", "'./frost.js'", 'picture.dataset.clip', 'noon.src.replace(/[a-z-]+(?=\\.webp$)/, chosen.dataset.garden + time)']);
   for (const page of pages) {
     const field = fieldOf(page);
     assert.match(field, / data-api="https:\/\/api\.frostwise\.app\/v1\/places" data-table="\/data\/frost\.json"/, page);
@@ -495,7 +524,7 @@ test('body text is at least 16px and targets at least 48px', () => {
   const css = readPage('styles.css');
   assert.match(css, /body\s*{[^}]*font-size:\s*(1[6-9]|2\d)px/);
   assert.match(css, /--target:\s*48px/);
-  for (const file of ['styles.css', 'home.css', 'crop.css', 'city.css', 'problem.css']) {
+  for (const file of ['styles.css', 'home.css', 'crop.css', 'city.css', 'problem.css', 'tip.css', 'plant.css', 'packs.css']) {
     const sizes = [...readPage(file).matchAll(/font-size:\s*(\d+)px/g)].map((m) => Number(m[1]));
     assert.ok(Math.min(...sizes) >= 16, file);
   }
@@ -595,8 +624,99 @@ test('both pages show the same screens, each in its own language, with a descrip
       },
     );
   const en = shots('index.html', 'en');
-  assert.deepEqual(en, ['plan', 'planting', 'today']);
+  assert.deepEqual(en, ['day', 'plan', 'planting']);
   assert.deepEqual(shots('ru/index.html', 'ru'), en);
+});
+
+test('the sky has the same hours in its script and in the styles', () => {
+  const [script, styles, home] = ['sky.js', 'styles.css', 'home.css'].map(readPage);
+  const day = Number(script.match(/const DAY = (\d+);/)[1]);
+  for (const css of [styles, home]) {
+    const days = [...css.matchAll(/animation: (?:dusk|night|awake) (\d+)s linear var\(--hour/g)].map(([, seconds]) => Number(seconds));
+    assert.ok(days.length >= 2);
+    assert.deepEqual([...new Set(days)], [day]);
+  }
+  // The words turn light where the night's opacity crosses DARK.
+  const dark = Number(script.match(/const DARK = ([\d.]+);/)[1]);
+  const steps = [...styles.split('@keyframes night {')[1].split('\n}\n')[0].matchAll(/((?:[\d.]+%,?\s*)+){\s*opacity: ([\d.]+)/g)]
+    .flatMap(([, at, opacity]) => at.match(/[\d.]+/g).map((share) => [Number(share) / 100, Number(opacity)]));
+  const crossings = steps.slice(1).flatMap(([to, high], i) => {
+    const [from, low] = steps[i];
+    return low < dark !== high < dark ? [from + ((dark - low) / (high - low)) * (to - from)] : [];
+  });
+  const said = script.match(/const NIGHT = \[([\d., ]+)\];/)[1].split(', ').map(Number);
+  assert.equal(crossings.length, 2);
+  crossings.forEach((share, i) => assert.ok(Math.abs(share - said[i]) < 0.001, `${share} ${said[i]}`));
+});
+
+test('the words stay as the hour asks while the styles are still on their way', () => {
+  // A layer without its styles has no content and an opacity of 1, as a browser gives it.
+  const darkAt = (seconds, layer) => {
+    let dark;
+    let ready;
+    const context = {
+      Date: { now: () => seconds * 1000 },
+      matchMedia: () => ({ matches: false }),
+      getComputedStyle: () => layer,
+      setInterval: () => {},
+      document: {
+        documentElement: { style: { setProperty: () => {} }, classList: { toggle: (_, on) => (dark = on) } },
+        querySelector: () => ({}),
+        addEventListener: (_, listener) => (ready = listener),
+      },
+    };
+    runInNewContext(readPage('sky.js'), context);
+    ready();
+    return dark;
+  };
+  const without = { content: 'none', opacity: '1' };
+  assert.equal(darkAt(100, without), false);
+  assert.equal(darkAt(450, without), true);
+  assert.equal(darkAt(100, { content: '""', opacity: '1' }), true);
+});
+
+test('the cover has its phone with three gardens by day, at dusk and at night, in the language of the page', () => {
+  for (const [page, lang] of [['index.html', 'en'], ['ru/index.html', 'ru']]) {
+    const gardens = [...readPage(page).matchAll(/<button type="button" aria-pressed="(true|false)" data-garden="([a-z-]*)"(?: data-alt="([^"]{40,})")?>/g)];
+    // The first is the one on the page, with its description there.
+    assert.deepEqual(gardens.map(([, pressed, , alt]) => [pressed, alt !== undefined]), [['true', false], ['false', true], ['false', true]], page);
+    for (const [, , garden] of gardens) {
+      for (const time of ['day', 'dusk', 'night']) assert.deepEqual(imageSize(`img/${lang}/${garden}${time}.webp`), [540, 960], `${lang} ${garden}${time}`);
+    }
+  }
+  assert.ok(existsSync(new URL('img/crow.webp', root)));
+});
+
+test('each screen that moves has its recording and a button, and the film is there in the language of the page', () => {
+  for (const [page, lang] of [['index.html', 'en'], ['ru/index.html', 'ru']]) {
+    const html = readPage(page);
+    const moving = [...html.matchAll(/src="\/img\/(\w+)\/(\w+)\.webp" data-clip="([^"]+)" width="(\d+)" height="(\d+)"/g)];
+    assert.deepEqual(moving.map(([, , name]) => name), ['plan', 'planting'], page);
+    for (const [, folder, name, clip, width, height] of moving) {
+      assert.equal(folder, lang, page);
+      assert.equal(clip, `/video/${lang}/${name}.mp4`, page);
+      assert.ok(existsSync(new URL(clip.slice(1), root)), clip);
+      assert.deepEqual(imageSize(`img/${lang}/${name}.webp`), [Number(width), Number(height)], `${page} ${name}`);
+    }
+    assert.equal(html.match(/<button class="clip-toggle" type="button" hidden aria-label="[^"]+" data-pause="[^"]+" data-play="[^"]+">/g).length, moving.length, page);
+    const film = `/video/${lang}/frostwise.mp4`;
+    assert.ok(html.includes(`<a class="film-open" href="${film}">`), page);
+    assert.match(html, new RegExp(`<video src="${film}"[^>]* controls [^>]*preload="none" aria-label="[^"]{40,}">`), page);
+    assert.ok(existsSync(new URL(film.slice(1), root)), film);
+  }
+});
+
+test('every plant of the cover leads to its own page, in the language of the page', () => {
+  for (const [page, lang] of [['index.html', ''], ['ru/index.html', '/ru']]) {
+    const plot = readPage(page).split('<div class="plot">')[1].split('</header>')[0];
+    const plants = [...plot.matchAll(/<a[^>]* href="([^"]+)" tabindex="-1"><img[^>]* src="\/img\/plants\/middle\/([a-z-]+)\.webp"[^>]*><span>([^<]+)<\/span><\/a>/g)];
+    assert.equal(plants.length, 14, page);
+    for (const [, href, plant] of plants) {
+      assert.ok(href.startsWith(`${lang}/when-to-plant/`), `${page} ${plant}`);
+      const target = readPage(`${href.slice(1)}index.html`);
+      assert.match(target, new RegExp(`/img/plants/(?:middle/|small/)?${plant}\\.webp`), `${page} ${plant}`);
+    }
+  }
 });
 
 test('the domain file names frostwise.app', () => {
@@ -699,9 +819,9 @@ test("a crop's two pages carry the same sections, its name and drawing, and lead
       assert.ok(title.startsWith(h1), `${page}: ${title}`);
       assert.ok(description.length <= 155, `${page}: a description of ${description.length}`);
       assert.ok(html.includes(`<a class="chip" href="${play(page)}"`), page);
-      assert.ok(html.includes(`--crop:url('/img/crops/${drawing}.svg')`), page);
+      assert.ok(html.includes(`<div class="plate"><img src="/img/plants/${drawing}.webp"`), page);
       // Outside the list of other crops, a page links only to itself in the other language.
-      const linked = [...html.replace(section(page, 'crops'), '').matchAll(/href="(\/[^"]*when-to-plant[^"]*)"/g)];
+      const linked = [...html.replace(section(page, 'crops'), '').replace(/<nav class="menu frame">[\s\S]*?<\/nav>/, html.match(/<a class="menu-lang"[^>]*>/)[0]).matchAll(/href="(\/[^"]*when-to-plant[^"]*)"/g)];
       assert.ok(linked.length > 0, page);
       for (const [, href] of linked) assert.equal(href, cropPath(slug, other), page);
     }
@@ -750,13 +870,11 @@ test('the chart of ten springs draws the dates it names and marks the sixth', ()
   }
 });
 
-test('the home pages list every crop, and a crop page every other one', () => {
-  for (const [lang, home] of [['en', 'index.html'], ['ru', 'ru/index.html']]) {
+test('the frost pages list the crops written by hand, and a crop page every other one', () => {
+  for (const lang of ['en', 'ru']) {
     const items = (html) =>
-      [...html.matchAll(/<li><a href="([^"]+)"><img src="([^"]+)"[^>]*>([^<]+)<\/a><\/li>/g)].map((m) => m.slice(1));
-    const expected = (list) =>
-      list.map((crop) => [cropPath(crop.slug, lang), `/img/crops/${crop.drawing}.svg`, crop[lang]]);
-    assert.deepEqual(items(section(home, 'dates')), expected(crops), home);
+      [...html.matchAll(/<li><a href="([^"]+)"><img (?:class="thumb" )?src="([^"]+)"[^>]*>([^<]+)<\/a><\/li>/g)].map((m) => m.slice(1));
+    const expected = (list) => list.map((crop) => [cropPath(crop.slug, lang), `/img/plants/small/${crop.drawing}.webp`, crop[lang]]);
     const frostPage = frostPages[lang === 'en' ? 0 : 1];
     assert.deepEqual(items(section(frostPage, 'crops')), expected(crops), frostPage);
     for (const { slug } of crops) {
@@ -928,11 +1046,22 @@ test('the page of all crops repeats the dates of their own pages', () => {
   }
 });
 
+test('the handbook of the home page has the same eight packets in both languages, each with its dates and its page', () => {
+  const packets = (home) =>
+    [...section(home, 'handbook').matchAll(/<li class="tint-\d"><a href="([^"]+)"><span class="art"><img loading="lazy" src="([^"]+)"[^>]*><\/span><b>([^<]+)<\/b><small>(.+?)<\/small><\/a><\/li>/g)].map((m) => m.slice(1));
+  const [en, ru] = pages.map(packets);
+  assert.equal(en.length, 8);
+  for (const [, , , when] of en) assert.match(when, /weeks (?:before|after) the last frost|once the last frost is over/);
+  for (const [, , , when] of ru) assert.match(when, /последнего заморозка/);
+  assert.deepEqual(ru.map(([to, picture]) => [to, picture]), en.map(([to, picture]) => [`/ru${to}`, picture]));
+  for (const [to] of [...en, ...ru]) assert.ok(existsSync(new URL(`${to.slice(1)}index.html`, root)), to);
+});
+
 test('the home, last frost and crop pages lead to the page of all crops', () => {
   for (const [lang, prefix] of [['en', ''], ['ru', '/ru']]) {
     const index = lang === 'en' ? 0 : 1;
     const link = `<a href="${prefix}/when-to-plant/">`;
-    assert.ok(section(pages[index], 'dates').includes(link), lang);
+    assert.ok(section(pages[index], 'handbook').includes(`<a class="chip" href="${prefix}/crops/">`), lang);
     assert.ok(section(frostPages[index], 'crops').includes(link), lang);
     for (const slug of cropSlugs) assert.ok(section(cropPage(slug, lang), 'crops').includes(link), `${lang} ${slug}`);
     assert.ok(section(seasonPages[index], 'app').includes(`<a class="chip" href="${play(seasonPages[index])}"`), lang);
@@ -1024,6 +1153,23 @@ test('every page names its own address as the one to index', () => {
     const canonicals = [...readPage(page).matchAll(/<link rel="canonical" href="([^"]+)">/g)].map((m) => m[1]);
     assert.deepEqual(canonicals, [`https://frostwise.app/${page.replace(/index\.html$/, '')}`], page);
   }
+});
+
+test('every page has the one menu, and a page inside the way up to its section', () => {
+  for (const page of all) {
+    const html = readPage(page);
+    const address = `/${page.replace('index.html', '')}`;
+    const [, elsewhere] = html.match(/<a class="menu-lang" href="([^"]+)"/);
+    assert.ok(html.includes(menu(address, elsewhere)), page);
+    // The mark in the menu is the way home.
+    assert.doesNotMatch(html, /<nav class="way frame"[^>]*><a href="\/(?:ru\/)?">/, page);
+  }
+  for (const [page, up] of [
+    ['ru/when-to-plant/beetroot/index.html', '/ru/crops/'],
+    ['ru/when-to-plant/v/minsk/index.html', '/ru/when-to-plant/v/'],
+    ['problems/late-blight/index.html', '/problems/'],
+    ['tips/harden-off/index.html', '/tips/'],
+  ]) assert.match(readPage(page), new RegExp(`<nav class="way frame"[^>]*><a href="${up}">[^<]+</a></nav>`), page);
 });
 
 test('the sitemap lists every page with its other language', () => {

@@ -20,7 +20,8 @@
     <link rel="icon" href="/icon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/icons/icon-180.png">
     <link rel="manifest" href="/site.webmanifest">
-    <meta name="theme-color" content="#2f4a34">
+    <meta name="theme-color" content="#bfdceb">
+    <script src="/sky.js"></script>
     <link rel="stylesheet" href="/styles.css">
     <link rel="stylesheet" href="/crop.css">
     <link rel="stylesheet" href="/problem.css">
@@ -29,20 +30,23 @@
     <header class="top">
       <nav class="menu frame">
         <a class="brand" href="/ru/"><img src="/mark.svg" width="40" height="40" alt="">Frostwise</a>
+        <button class="menu-open" type="button" popovertarget="menu">Меню</button>
+        <div class="menu-links" id="menu" popover><a href="/ru/crops/">Культуры</a><a href="/ru/problems/" aria-current="true">Болезни и вредители</a><a href="/ru/tips/">Советы</a><a href="/ru/when-to-plant/v/">Города</a><a href="/ru/last-frost/">Заморозки</a><a href="/ru/#plan">Приложение</a></div>
         <a class="menu-lang" href="/problems/powdery-mildew/" hreflang="en" lang="en">English</a>
       </nav>
+      <nav class="way frame" aria-label="Назад к разделу"><a href="/ru/problems/">Болезни и вредители</a></nav>
       <div class="page-head">
         <div class="frame">
           <h1>Мучнистая роса</h1>
           <p class="lead">Белые мучнистые пятна на&nbsp;листьях.</p>
           <nav class="jump" aria-label="Какое растение у вас?"><b>Какое растение у вас?</b><a class="chip" href="#cucumber">Огурцы</a><a class="chip" href="#zucchini">Кабачки</a><a class="chip" href="#pumpkin">Тыква</a><a class="chip" href="#celery">Сельдерей</a></nav>
         </div>
-        <div class="plate" aria-hidden="true"><img src="/img/problems/powdery-mildew.svg" width="508" height="508" alt=""><svg viewBox="-14 -22 508 508"><path class="under" d="M258 168L380 60"/><path d="M258 168L380 60"/><circle cx="258" cy="168" r="5"/></svg><b style="left:77.6%;top:16.1%">1</b></div>
+        <div class="plate" aria-hidden="true"><img src="/img/problems/powdery-mildew.webp" width="1016" height="1016" alt=""><svg viewBox="-14 -22 508 508"><path class="under" d="M258 168L380 60"/><path d="M258 168L380 60"/><circle cx="258" cy="168" r="5"/></svg><b style="left:77.6%;top:16.1%">1</b></div>
       </div>
     </header>
     <main class="frame policy">
       <section class="wide case" id="cucumber">
-        <h2><span class="icons"><img src="/img/crops/cucumber.svg" width="56" height="56" alt=""></span><span>На&nbsp;огурцах</span></h2>
+        <h2><span class="icons"><img class="thumb" src="/img/plants/small/cucumber.webp" width="132" height="132" alt=""></span><span>На&nbsp;огурцах</span></h2>
         <div class="answer">
           <div class="signs">
             <h3 class="ask-head">Как узнать</h3>
@@ -56,7 +60,7 @@
         <div class="more n1"><div><h3>На следующий год</h3><ul><li>Выберите сорта, устойчивые к&nbsp;мучнистой росе, и&nbsp;сажайте реже, чтобы растения проветривались.</li></ul></div></div>
       </section>
       <section class="wide case" id="zucchini">
-        <h2><span class="icons"><img src="/img/crops/zucchini.svg" width="56" height="56" alt=""></span><span>На&nbsp;кабачках</span></h2>
+        <h2><span class="icons"><img class="thumb" src="/img/plants/small/zucchini.webp" width="132" height="132" alt=""></span><span>На&nbsp;кабачках</span></h2>
         <div class="answer">
           <div class="signs">
             <h3 class="ask-head">Как узнать</h3>
@@ -70,7 +74,7 @@
         <div class="more n2"><div><h3>Что важно знать</h3><ul><li>Поливайте утром и&nbsp;старайтесь не&nbsp;мочить листья.</li><li>После сбора урожая уберите и&nbsp;уничтожьте все поражённые части растений. В&nbsp;компост их&nbsp;не&nbsp;кладите. Грибок зимует на&nbsp;растительных остатках.</li></ul></div><div><h3>На следующий год</h3><ul><li>Выберите сорта, устойчивые к&nbsp;мучнистой росе, и&nbsp;сажайте реже, чтобы растения проветривались.</li></ul></div></div>
       </section>
       <section class="wide case" id="pumpkin">
-        <h2><span class="icons"><img src="/img/crops/pumpkin.svg" width="56" height="56" alt=""></span><span>На&nbsp;тыкве</span></h2>
+        <h2><span class="icons"><img class="thumb" src="/img/plants/small/pumpkin.webp" width="132" height="132" alt=""></span><span>На&nbsp;тыкве</span></h2>
         <div class="answer">
           <div class="signs">
             <h3 class="ask-head">Как узнать</h3>
@@ -84,7 +88,7 @@
         <div class="more n1"><div><h3>На следующий год</h3><ul><li>Выберите сорта, устойчивые к&nbsp;мучнистой росе, и&nbsp;сажайте реже, чтобы растения проветривались.</li></ul></div></div>
       </section>
       <section class="wide case" id="celery">
-        <h2><span class="icons"><img src="/img/crops/celery.svg" width="56" height="56" alt=""></span><span>На&nbsp;сельдерее</span></h2>
+        <h2><span class="icons"><img class="thumb" src="/img/plants/small/celery.webp" width="132" height="132" alt=""></span><span>На&nbsp;сельдерее</span></h2>
         <div class="answer">
           <div class="signs">
             <h3 class="ask-head">Как узнать</h3>
@@ -106,7 +110,7 @@
       </section>
       <section class="wide" id="others">
         <h2>Другие болезни и вредители</h2>
-        <ul class="cards" role="list"><li class="card clay" data-of="tomato sweet-pepper hot-pepper eggplant zucchini pumpkin watermelon"><a href="/ru/problems/blossom-end-rot/"><img src="/img/problems/blossom-end-rot.svg" width="508" height="508" alt="" loading="lazy"><div class="say"><span>Тёмное пятно на&nbsp;конце плода, где был цветок</span><b>Вершинная гниль</b></div></a></li><li class="card butter" data-of="tomato cucumber sweet-pepper hot-pepper eggplant melon"><a href="/ru/problems/glasshouse-whitefly/"><img src="/img/problems/glasshouse-whitefly.svg" width="508" height="508" alt="" loading="lazy"><div class="say"><span>Тронешь растение, и&nbsp;взлетают белые мошки</span><b>Тепличная белокрылка</b></div></a></li><li class="card sage" data-of="tomato potato"><a href="/ru/problems/late-blight/"><img src="/img/problems/late-blight.svg" width="508" height="508" alt="" loading="lazy"><div class="say"><span>Бурые размытые пятна быстро растут, листья и&nbsp;плоды гниют</span><b>Фитофтороз</b></div></a></li></ul>
+        <ul class="cards" role="list"><li class="card clay" data-of="tomato sweet-pepper hot-pepper eggplant zucchini pumpkin watermelon"><a href="/ru/problems/blossom-end-rot/"><img src="/img/problems/middle/blossom-end-rot.webp" width="508" height="508" alt="" loading="lazy"><div class="say"><span>Тёмное пятно на&nbsp;конце плода, где был цветок</span><b>Вершинная гниль</b></div></a></li><li class="card butter" data-of="tomato cucumber sweet-pepper hot-pepper eggplant melon"><a href="/ru/problems/glasshouse-whitefly/"><img src="/img/problems/middle/glasshouse-whitefly.webp" width="508" height="508" alt="" loading="lazy"><div class="say"><span>Тронешь растение, и&nbsp;взлетают белые мошки</span><b>Тепличная белокрылка</b></div></a></li><li class="card sage" data-of="tomato potato"><a href="/ru/problems/late-blight/"><img src="/img/problems/middle/late-blight.webp" width="508" height="508" alt="" loading="lazy"><div class="say"><span>Бурые размытые пятна быстро растут, листья и&nbsp;плоды гниют</span><b>Фитофтороз</b></div></a></li></ul>
         <p class="all-crops"><a href="/ru/problems/">Все болезни и вредители</a></p>
       </section>
       <section id="sources">

@@ -1,0 +1,807 @@
+{
+ "apple": {
+  "width": 720,
+  "height": 645,
+  "book": "The Gardener's Assistant",
+  "year": 1910,
+  "page": "https://commons.wikimedia.org/wiki/File:The_gardener%27s_assistant;_a_practical_and_scientific_exposition_of_the_art_of_gardening_in_all_its_branches_(1910)_(14781512241).jpg",
+  "licence": null,
+  "middle": [
+   400,
+   358
+  ]
+ },
+ "aronia": {
+  "width": 720,
+  "height": 393,
+  "book": "L. H. Bailey, The Standard Cyclopedia of Horticulture",
+  "year": 1919,
+  "page": "https://archive.org/details/standardcycloped01bailrich/page/n441",
+  "licence": null,
+  "middle": [
+   400,
+   218
+  ]
+ },
+ "arugula": {
+  "width": 720,
+  "height": 712,
+  "book": "Vilmorin-Andrieux, Les plantes potagères",
+  "year": 1904,
+  "page": "https://commons.wikimedia.org/wiki/File:Roquette_cultiv%C3%A9e_Vilmorin-Andrieux_1904.png",
+  "licence": null,
+  "middle": [
+   400,
+   396
+  ]
+ },
+ "basil": {
+  "width": 554,
+  "height": 720,
+  "book": "Vilmorin-Andrieux, Les plantes potagères",
+  "year": 1904,
+  "page": "https://commons.wikimedia.org/wiki/File:Basilic_grand_Vilmorin-Andrieux_1904.png",
+  "licence": null,
+  "middle": [
+   308,
+   400
+  ]
+ },
+ "beetroot": {
+  "width": 700,
+  "height": 720,
+  "book": "Vilmorin-Andrieux, Les plantes potagères",
+  "year": 1904,
+  "page": "https://commons.wikimedia.org/wiki/File:Betterave_Eclipse_Vilmorin-Andrieux_1904.png",
+  "licence": null,
+  "middle": [
+   389,
+   400
+  ]
+ },
+ "blackberry": {
+  "width": 720,
+  "height": 718,
+  "book": "The Gardener's Assistant",
+  "year": 1910,
+  "page": "https://archive.org/details/gardenersassista05thom/page/n95",
+  "licence": null,
+  "middle": [
+   400,
+   399
+  ]
+ },
+ "blackcurrant": {
+  "width": 720,
+  "height": 704,
+  "book": "J. C. Krauss, Afbeeldingen der fraaiste, meest uitheemsche boomen en heesters",
+  "year": 1802,
+  "page": "https://commons.wikimedia.org/wiki/File:Afbeeldingen_der_fraaiste,_meest_uitheemsche_boomen_en_heesters_(Plate_40)_(7899781774).jpg",
+  "licence": null,
+  "middle": [
+   400,
+   391
+  ]
+ },
+ "blueberry": {
+  "width": 465,
+  "height": 720,
+  "book": "Andrew S. Fuller, The Small Fruit Culturist",
+  "year": 1867,
+  "page": "https://archive.org/details/smallfruitcultur03full/page/n253",
+  "licence": null,
+  "middle": [
+   258,
+   400
+  ]
+ },
+ "broad-bean": {
+  "width": 530,
+  "height": 372,
+  "book": "Vilmorin-Andrieux, Les plantes potagères",
+  "year": 1883,
+  "page": "https://commons.wikimedia.org/wiki/File:F%C3%A8ve_de_Windsor_Vilmorin-Andrieux_1883.png",
+  "licence": null,
+  "middle": [
+   400,
+   281
+  ]
+ },
+ "broccoli": {
+  "width": 642,
+  "height": 720,
+  "book": "Vilmorin-Andrieux, Les plantes potagères",
+  "year": 1904,
+  "page": "https://commons.wikimedia.org/wiki/File:Brocoli_branchu_violet_Vilmorin-Andrieux_1904.png",
+  "licence": null,
+  "middle": [
+   357,
+   400
+  ]
+ },
+ "brussels-sprouts": {
+  "width": 384,
+  "height": 720,
+  "book": "Vilmorin-Andrieux, Les plantes potagères",
+  "year": 1904,
+  "page": "https://commons.wikimedia.org/wiki/File:Chou_de_Bruxelles_ordinaire_Vilmorin-Andrieux_1904.png",
+  "licence": null,
+  "middle": [
+   213,
+   400
+  ]
+ },
+ "bush-bean": {
+  "width": 720,
+  "height": 596,
+  "book": "Vilmorin-Andrieux, Les plantes potagères",
+  "year": 1904,
+  "page": "https://commons.wikimedia.org/wiki/File:Haricot_flageolet_tr%C3%A8s_h%C3%A2tif_d%27%C3%89tampes_Vilmorin-Andrieux_1904.png",
+  "licence": null,
+  "middle": [
+   400,
+   331
+  ]
+ },
+ "cabbage": {
+  "width": 720,
+  "height": 428,
+  "book": "Vilmorin-Andrieux, Les plantes potagères",
+  "year": 1904,
+  "page": "https://commons.wikimedia.org/wiki/File:Chou_quintal_d%27Alsace_Vilmorin-Andrieux_1904.png",
+  "licence": null,
+  "middle": [
+   400,
+   238
+  ]
+ },
+ "carrot": {
+  "width": 720,
+  "height": 678,
+  "book": "Vilmorin-Andrieux, Les plantes potagères",
+  "year": 1904,
+  "page": "https://commons.wikimedia.org/wiki/File:Carotte_rouge_demi-longue_nantaise_Vilmorin-Andrieux_1904.png",
+  "licence": null,
+  "middle": [
+   400,
+   377
+  ]
+ },
+ "cauliflower": {
+  "width": 720,
+  "height": 645,
+  "book": "Vilmorin-Andrieux, Les plantes potagères",
+  "year": 1904,
+  "page": "https://commons.wikimedia.org/wiki/File:Chou-fleur_Lenormand_%C3%A0_pied_court_Vilmorin-Andrieux_1904.png",
+  "licence": null,
+  "middle": [
+   400,
+   358
+  ]
+ },
+ "celeriac": {
+  "width": 720,
+  "height": 645,
+  "book": "Vilmorin-Andrieux, Les plantes potagères",
+  "year": 1904,
+  "page": "https://commons.wikimedia.org/wiki/File:C%C3%A9leri-rave_g%C3%A9ant_de_Prague_Vilmorin-Andrieux_1904.png",
+  "licence": null,
+  "middle": [
+   400,
+   358
+  ]
+ },
+ "celery": {
+  "width": 424,
+  "height": 720,
+  "book": "Vilmorin-Andrieux, Les plantes potagères",
+  "year": 1904,
+  "page": "https://commons.wikimedia.org/wiki/File:C%C3%A9leri_plein_blanc_Vilmorin-Andrieux_1904.png",
+  "licence": null,
+  "middle": [
+   236,
+   400
+  ]
+ },
+ "chard": {
+  "width": 402,
+  "height": 416,
+  "book": "Vilmorin-Andrieux, Les plantes potagères",
+  "year": 1883,
+  "page": "https://commons.wikimedia.org/wiki/File:Poir%C3%A9e_blonde_%C3%A0_carde_blanche_Vilmorin-Andrieux_1883.png",
+  "licence": null,
+  "middle": [
+   387,
+   400
+  ]
+ },
+ "cherry": {
+  "width": 720,
+  "height": 502,
+  "book": "John Stockdale, May Duke Cherry",
+  "year": 1789,
+  "page": "https://wellcomecollection.org/images/kmkxw9ze",
+  "licence": null,
+  "middle": [
+   400,
+   279
+  ]
+ },
+ "chives": {
+  "width": 720,
+  "height": 676,
+  "book": "Vilmorin-Andrieux, The Vegetable Garden",
+  "year": 1920,
+  "page": "https://archive.org/details/vegetablegardeni00vilm/page/n274",
+  "licence": null,
+  "middle": [
+   400,
+   375
+  ]
+ },
+ "coriander": {
+  "width": 603,
+  "height": 720,
+  "book": "The American Cyclopædia",
+  "year": 1879,
+  "page": "https://commons.wikimedia.org/wiki/File:AmCyc_Coriander.jpg",
+  "licence": null,
+  "middle": [
+   335,
+   400
+  ]
+ },
+ "cucumber": {
+  "width": 426,
+  "height": 545,
+  "book": "Vilmorin-Andrieux, Les plantes potagères",
+  "year": 1883,
+  "page": "https://commons.wikimedia.org/wiki/File:Concombre_long_vert_d%27Ath%C3%A8nes_Vilmorin-Andrieux_1883.png",
+  "licence": null,
+  "middle": [
+   313,
+   400
+  ]
+ },
+ "daikon": {
+  "near": true,
+  "width": 720,
+  "height": 619,
+  "book": "Vilmorin-Andrieux, Les plantes potagères",
+  "year": 1883,
+  "page": "https://commons.wikimedia.org/wiki/File:Radis_demi-long_blanc_de_Strasbourg_Vilmorin-Andrieux_1883.png",
+  "licence": null,
+  "middle": [
+   400,
+   344
+  ]
+ },
+ "dill": {
+  "width": 436,
+  "height": 720,
+  "book": "O. W. Thomé, Flora von Deutschland",
+  "year": 1885,
+  "page": "https://commons.wikimedia.org/wiki/File:Illustration_Anethum_graveolens_clean.jpg",
+  "licence": null,
+  "middle": [
+   242,
+   400
+  ]
+ },
+ "eggplant": {
+  "width": 607,
+  "height": 720,
+  "book": "Vilmorin-Andrieux, Les plantes potagères",
+  "year": 1904,
+  "page": "https://commons.wikimedia.org/wiki/File:Aubergine_violette_longue_Vilmorin-Andrieux_1904.png",
+  "licence": null,
+  "middle": [
+   337,
+   400
+  ]
+ },
+ "garlic": {
+  "width": 720,
+  "height": 588,
+  "book": "Vilmorin-Andrieux, Les plantes potagères",
+  "year": 1904,
+  "page": "https://commons.wikimedia.org/wiki/File:Ail_blanc_Vilmorin-Andrieux_1904.png",
+  "licence": null,
+  "middle": [
+   400,
+   327
+  ]
+ },
+ "gooseberry": {
+  "width": 720,
+  "height": 642,
+  "book": "George Nicholson, The Illustrated Dictionary of Gardening",
+  "year": 1884,
+  "page": "https://archive.org/details/illustrateddicti02nichiala/page/n97",
+  "licence": null,
+  "middle": [
+   400,
+   356
+  ]
+ },
+ "grape": {
+  "width": 518,
+  "height": 720,
+  "book": "Bush & Son & Meissner, Illustrated Descriptive Catalogue of American Grape Vines",
+  "year": 1883,
+  "page": "https://archive.org/details/illustrateddesc00bushrich/page/n110",
+  "licence": null,
+  "middle": [
+   288,
+   400
+  ]
+ },
+ "green-onion": {
+  "width": 587,
+  "height": 614,
+  "book": "Vilmorin-Andrieux, Les plantes potagères",
+  "year": 1883,
+  "page": "https://commons.wikimedia.org/wiki/File:Ciboule_commune_Vilmorin-Andrieux_1883.png",
+  "licence": null,
+  "middle": [
+   382,
+   400
+  ]
+ },
+ "haskap": {
+  "width": 720,
+  "height": 562,
+  "book": "J. C. Krauss, Afbeeldingen der fraaiste, meest uitheemsche boomen en heesters",
+  "year": 1802,
+  "page": "https://commons.wikimedia.org/wiki/File:Afbeeldingen_der_fraaiste,_meest_uitheemsche_boomen_en_heesters_(Plate_23)_(7899769312).jpg",
+  "licence": null,
+  "middle": [
+   400,
+   312
+  ]
+ },
+ "horseradish": {
+  "width": 395,
+  "height": 720,
+  "book": "Vilmorin-Andrieux, Les plantes potagères",
+  "year": 1904,
+  "page": "https://commons.wikimedia.org/wiki/File:Raifort_sauvage_Vilmorin-Andrieux_1904.png",
+  "licence": null,
+  "middle": [
+   220,
+   400
+  ]
+ },
+ "hot-pepper": {
+  "width": 280,
+  "height": 438,
+  "book": "Vilmorin-Andrieux, Les plantes potagères",
+  "year": 1883,
+  "page": "https://commons.wikimedia.org/wiki/File:Piment_rouge_long_Vilmorin-Andrieux_1883.png",
+  "licence": null,
+  "middle": [
+   256,
+   400
+  ]
+ },
+ "jerusalem-artichoke": {
+  "width": 720,
+  "height": 585,
+  "book": "Vilmorin-Andrieux, Les plantes potagères",
+  "year": 1904,
+  "page": "https://commons.wikimedia.org/wiki/File:Topinambour_Vilmorin-Andrieux_1904.png",
+  "licence": null,
+  "middle": [
+   400,
+   325
+  ]
+ },
+ "kale": {
+  "width": 493,
+  "height": 720,
+  "book": "Vilmorin-Andrieux, Les plantes potagères",
+  "year": 1904,
+  "page": "https://commons.wikimedia.org/wiki/File:Chou_fris%C3%A9_vert_grand_Vilmorin-Andrieux_1904.png",
+  "licence": null,
+  "middle": [
+   274,
+   400
+  ]
+ },
+ "kohlrabi": {
+  "width": 634,
+  "height": 720,
+  "book": "Vilmorin-Andrieux, Les plantes potagères",
+  "year": 1904,
+  "page": "https://commons.wikimedia.org/wiki/File:Chou-rave_blanc_Vilmorin-Andrieux_1904.png",
+  "licence": null,
+  "middle": [
+   352,
+   400
+  ]
+ },
+ "leek": {
+  "width": 522,
+  "height": 720,
+  "book": "Vilmorin-Andrieux, Les plantes potagères",
+  "year": 1904,
+  "page": "https://commons.wikimedia.org/wiki/File:Poireau_tr%C3%A8s_long_d%27hiver_Vilmorin-Andrieux_1904.png",
+  "licence": null,
+  "middle": [
+   290,
+   400
+  ]
+ },
+ "lettuce": {
+  "width": 720,
+  "height": 443,
+  "book": "Vilmorin-Andrieux, Les plantes potagères",
+  "year": 1904,
+  "page": "https://commons.wikimedia.org/wiki/File:Laitue_Batavia_blonde_Vilmorin-Andrieux_1904.png",
+  "licence": null,
+  "middle": [
+   400,
+   246
+  ]
+ },
+ "melon": {
+  "width": 536,
+  "height": 364,
+  "book": "Vilmorin-Andrieux, Les plantes potagères",
+  "year": 1883,
+  "page": "https://commons.wikimedia.org/wiki/File:Melon_cantaloup_Prescott_fond_blanc_de_Paris_Vilmorin-Andrieux_1883.png",
+  "licence": null,
+  "middle": [
+   400,
+   272
+  ]
+ },
+ "napa-cabbage": {
+  "width": 720,
+  "height": 618,
+  "book": "Vilmorin-Andrieux, Les plantes potagères",
+  "year": 1904,
+  "page": "https://commons.wikimedia.org/wiki/File:Pe-tsa%C3%AF_Vilm.jpg",
+  "licence": "CC BY-SA 4.0",
+  "middle": [
+   400,
+   343
+  ]
+ },
+ "okra": {
+  "width": 487,
+  "height": 617,
+  "book": "Vilmorin-Andrieux, Les plantes potagères",
+  "year": 1883,
+  "page": "https://commons.wikimedia.org/wiki/File:Gombo_%C3%A0_fruit_long_Vilmorin-Andrieux_1883.png",
+  "licence": null,
+  "middle": [
+   316,
+   400
+  ]
+ },
+ "onion": {
+  "width": 713,
+  "height": 536,
+  "book": "Vilmorin-Andrieux, Les plantes potagères",
+  "year": 1883,
+  "page": "https://commons.wikimedia.org/wiki/File:Ognon_jaune_des_Vertus_Vilmorin-Andrieux_1883.png",
+  "licence": null,
+  "middle": [
+   400,
+   301
+  ]
+ },
+ "pak-choi": {
+  "width": 692,
+  "height": 704,
+  "book": "Vilmorin-Andrieux, Les plantes potagères",
+  "year": 1883,
+  "page": "https://commons.wikimedia.org/wiki/File:Pak-choi_Vilmorin-Andrieux_1883.png",
+  "licence": null,
+  "middle": [
+   393,
+   400
+  ]
+ },
+ "parsley": {
+  "width": 720,
+  "height": 457,
+  "book": "Vilmorin-Andrieux, Les plantes potagères",
+  "year": 1883,
+  "page": "https://commons.wikimedia.org/wiki/File:Persil_commun_Vilmorin-Andrieux_1883.png",
+  "licence": null,
+  "middle": [
+   400,
+   254
+  ]
+ },
+ "parsnip": {
+  "width": 720,
+  "height": 460,
+  "book": "Vilmorin-Andrieux, Les plantes potagères",
+  "year": 1883,
+  "page": "https://commons.wikimedia.org/wiki/File:Panais_long_Vilmorin-Andrieux_1883.png",
+  "licence": null,
+  "middle": [
+   400,
+   256
+  ]
+ },
+ "patty-pan": {
+  "width": 720,
+  "height": 548,
+  "book": "Vilmorin-Andrieux, Les plantes potagères",
+  "year": 1883,
+  "page": "https://commons.wikimedia.org/wiki/File:Patisson_Vilmorin-Andrieux_1883.png",
+  "licence": null,
+  "middle": [
+   400,
+   305
+  ]
+ },
+ "pea": {
+  "width": 467,
+  "height": 652,
+  "book": "Vilmorin-Andrieux, Les plantes potagères",
+  "year": 1883,
+  "page": "https://commons.wikimedia.org/wiki/File:Pois_prince_Albert1_Vilmorin-Andrieux_1883.png",
+  "licence": null,
+  "middle": [
+   287,
+   400
+  ]
+ },
+ "pear": {
+  "width": 538,
+  "height": 720,
+  "book": "The Gardener's Assistant",
+  "year": 1910,
+  "page": "https://archive.org/details/gardenersassista04thom/page/n172",
+  "licence": null,
+  "middle": [
+   299,
+   400
+  ]
+ },
+ "pole-bean": {
+  "width": 405,
+  "height": 720,
+  "book": "Vilmorin-Andrieux, Les plantes potagères",
+  "year": 1904,
+  "page": "https://commons.wikimedia.org/wiki/File:Haricot_de_Soissons_%C3%A0_rames_Vilmorin-Andrieux_1904.png",
+  "licence": null,
+  "middle": [
+   225,
+   400
+  ]
+ },
+ "potato": {
+  "width": 720,
+  "height": 316,
+  "book": "Vilmorin-Andrieux, Les plantes potagères",
+  "year": 1883,
+  "page": "https://commons.wikimedia.org/wiki/File:Pomme_de_terre_rose_h%C3%A2tive_Vilmorin-Andrieux_1883.png",
+  "licence": null,
+  "middle": [
+   400,
+   176
+  ]
+ },
+ "pumpkin": {
+  "width": 720,
+  "height": 604,
+  "book": "Vilmorin-Andrieux, Les plantes potagères",
+  "year": 1883,
+  "page": "https://commons.wikimedia.org/wiki/File:Potiron_rouge_vif_d%27%C3%89tampes_Vilmorin-Andrieux_1883.png",
+  "licence": null,
+  "middle": [
+   400,
+   335
+  ]
+ },
+ "radish": {
+  "width": 522,
+  "height": 536,
+  "book": "Vilmorin-Andrieux, Les plantes potagères",
+  "year": 1883,
+  "page": "https://commons.wikimedia.org/wiki/File:Radis_rond_%C3%A9carlate_Vilmorin-Andrieux_1883.png",
+  "licence": null,
+  "middle": [
+   390,
+   400
+  ]
+ },
+ "raspberry": {
+  "width": 528,
+  "height": 720,
+  "book": "The Gardener's Assistant",
+  "year": 1910,
+  "page": "https://archive.org/details/gardenersassista05thom/page/n60",
+  "licence": null,
+  "middle": [
+   294,
+   400
+  ]
+ },
+ "red-currant": {
+  "width": 720,
+  "height": 621,
+  "book": "J. C. Krauss, Afbeeldingen der fraaiste, meest uitheemsche boomen en heesters",
+  "year": 1802,
+  "page": "https://commons.wikimedia.org/wiki/File:Afbeeldingen_der_fraaiste,_meest_uitheemsche_boomen_en_heesters_(Plate_41)_(7899782486).jpg",
+  "licence": null,
+  "middle": [
+   400,
+   345
+  ]
+ },
+ "runner-bean": {
+  "width": 413,
+  "height": 720,
+  "book": "Vilmorin-Andrieux, Les plantes potagères",
+  "year": 1904,
+  "page": "https://commons.wikimedia.org/wiki/File:Haricot_d%27Espagne_Vilmorin-Andrieux_1904.png",
+  "licence": null,
+  "middle": [
+   229,
+   400
+  ]
+ },
+ "rutabaga": {
+  "width": 483,
+  "height": 567,
+  "book": "Vilmorin-Andrieux, Les plantes potagères",
+  "year": 1883,
+  "page": "https://commons.wikimedia.org/wiki/File:Rutabaga_%C3%A0_collet_violet_Vilmorin-Andrieux_1883.png",
+  "licence": null,
+  "middle": [
+   341,
+   400
+  ]
+ },
+ "sea-buckthorn": {
+  "width": 533,
+  "height": 720,
+  "book": "Henri Baillon, Histoire des plantes, vol. 2",
+  "year": 1870,
+  "page": "https://archive.org/details/mobot31753000493475/page/n491",
+  "licence": null,
+  "middle": [
+   296,
+   400
+  ]
+ },
+ "shallot": {
+  "width": 603,
+  "height": 477,
+  "book": "Vilmorin-Andrieux, Les plantes potagères",
+  "year": 1883,
+  "page": "https://commons.wikimedia.org/wiki/File:%C3%89chalote_ordinaire_Vilmorin-Andrieux_1883.png",
+  "licence": null,
+  "middle": [
+   400,
+   316
+  ]
+ },
+ "spinach": {
+  "width": 651,
+  "height": 279,
+  "book": "Vilmorin-Andrieux, Les plantes potagères",
+  "year": 1883,
+  "page": "https://commons.wikimedia.org/wiki/File:%C3%89pinard_monstrueux_de_Viroflay_Vilmorin-Andrieux_1883.png",
+  "licence": null,
+  "middle": [
+   400,
+   171
+  ]
+ },
+ "strawberry": {
+  "width": 575,
+  "height": 720,
+  "book": "Vilmorin-Andrieux, The Vegetable Garden",
+  "year": 1920,
+  "page": "https://archive.org/details/vegetablegardeni00vilm/page/n709",
+  "licence": null,
+  "middle": [
+   319,
+   400
+  ]
+ },
+ "sweet-cherry": {
+  "width": 666,
+  "height": 701,
+  "book": "Giuseppe Pera after D. del Pino, Ciliegia Acquajuola",
+  "year": 1832,
+  "page": "https://wellcomecollection.org/images/ty2jefb3",
+  "licence": null,
+  "middle": [
+   380,
+   400
+  ]
+ },
+ "sweet-corn": {
+  "width": 504,
+  "height": 521,
+  "book": "Vilmorin-Andrieux, Les plantes potagères",
+  "year": 1883,
+  "page": "https://commons.wikimedia.org/wiki/File:Ma%C3%AFs_sucr%C3%A9_Vilmorin-Andrieux_1883.png",
+  "licence": null,
+  "middle": [
+   387,
+   400
+  ]
+ },
+ "sweet-pepper": {
+  "width": 590,
+  "height": 720,
+  "book": "Vilmorin-Andrieux, Les plantes potagères",
+  "year": 1883,
+  "page": "https://commons.wikimedia.org/wiki/File:Piment_gros_carr%C3%A9_doux_Vilmorin-Andrieux_1883.png",
+  "licence": null,
+  "middle": [
+   328,
+   400
+  ]
+ },
+ "sweet-potato": {
+  "width": 696,
+  "height": 519,
+  "book": "Vilmorin-Andrieux, Les plantes potagères",
+  "year": 1883,
+  "page": "https://commons.wikimedia.org/wiki/File:Patate_rose_de_Malaga_Vilmorin-Andrieux_1883.png",
+  "licence": null,
+  "middle": [
+   400,
+   298
+  ]
+ },
+ "tomato": {
+  "width": 720,
+  "height": 684,
+  "book": "Vilmorin-Andrieux, Les plantes potagères",
+  "year": 1904,
+  "page": "https://commons.wikimedia.org/wiki/File:Tomate_rouge_grosse_h%C3%A2tive_Vilmorin-Andrieux_1904.png",
+  "licence": null,
+  "middle": [
+   400,
+   380
+  ]
+ },
+ "turnip": {
+  "width": 449,
+  "height": 700,
+  "book": "Vilmorin-Andrieux, Les plantes potagères",
+  "year": 1883,
+  "page": "https://commons.wikimedia.org/wiki/File:Navet_blanc_plat_h%C3%A2tif_Vilmorin-Andrieux_1883.png",
+  "licence": null,
+  "middle": [
+   257,
+   400
+  ]
+ },
+ "watermelon": {
+  "width": 720,
+  "height": 564,
+  "book": "Vilmorin-Andrieux, Les plantes potagères",
+  "year": 1883,
+  "page": "https://commons.wikimedia.org/wiki/File:Past%C3%A8que_%C3%A0_graine_noire_Vilmorin-Andrieux_1883.png",
+  "licence": null,
+  "middle": [
+   400,
+   314
+  ]
+ },
+ "zucchini": {
+  "width": 696,
+  "height": 441,
+  "book": "Vilmorin-Andrieux, Les plantes potagères",
+  "year": 1883,
+  "page": "https://commons.wikimedia.org/wiki/File:Courge_d%27Italie_Vilmorin-Andrieux_1883.png",
+  "licence": null,
+  "middle": [
+   400,
+   253
+  ]
+ }
+}

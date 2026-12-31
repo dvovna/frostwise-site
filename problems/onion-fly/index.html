@@ -20,7 +20,8 @@
     <link rel="icon" href="/icon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/icons/icon-180.png">
     <link rel="manifest" href="/site.webmanifest">
-    <meta name="theme-color" content="#2f4a34">
+    <meta name="theme-color" content="#bfdceb">
+    <script src="/sky.js"></script>
     <link rel="stylesheet" href="/styles.css">
     <link rel="stylesheet" href="/crop.css">
     <link rel="stylesheet" href="/problem.css">
@@ -29,20 +30,23 @@
     <header class="top">
       <nav class="menu frame">
         <a class="brand" href="/"><img src="/mark.svg" width="40" height="40" alt="">Frostwise</a>
+        <button class="menu-open" type="button" popovertarget="menu">Menu</button>
+        <div class="menu-links" id="menu" popover><a href="/crops/">Crops</a><a href="/problems/" aria-current="true">Pests and diseases</a><a href="/tips/">Tips</a><a href="/when-to-plant/in/">Cities</a><a href="/last-frost/">Frost dates</a><a href="/#plan">The app</a></div>
         <a class="menu-lang" href="/ru/problems/onion-fly/" hreflang="ru" lang="ru">Русский</a>
       </nav>
+      <nav class="way frame" aria-label="Back to the section"><a href="/problems/">Pests and diseases</a></nav>
       <div class="page-head">
         <div class="frame">
           <h1>Onion fly</h1>
           <p class="lead">White maggots in the roots or bulbs. Its larvae are called onion maggots.</p>
           <nav class="jump" aria-label="Which plant is it?"><b>Which plant is it?</b><a class="chip" href="#onion">Onions and garlic</a><a class="chip" href="#chives">Chives</a></nav>
         </div>
-        <div class="plate" aria-hidden="true"><img src="/img/problems/onion-fly.svg" width="508" height="508" alt=""><svg viewBox="-14 -22 508 508"><path class="under" d="M140 356L40 420"/><path d="M140 356L40 420"/><circle cx="140" cy="356" r="5"/><path class="under" d="M90 160L60 80"/><path d="M90 160L60 80"/><circle cx="90" cy="160" r="5"/><path class="under" d="M168 392L262 440"/><path d="M168 392L262 440"/><circle cx="168" cy="392" r="5"/></svg><b style="left:10.6%;top:87%">1</b><b style="left:14.6%;top:20.1%">2</b><b style="left:54.3%;top:90.9%">3</b></div>
+        <div class="plate" aria-hidden="true"><img src="/img/problems/onion-fly.webp" width="1016" height="1016" alt=""><svg viewBox="-14 -22 508 508"><path class="under" d="M140 356L40 420"/><path d="M140 356L40 420"/><circle cx="140" cy="356" r="5"/><path class="under" d="M90 160L60 80"/><path d="M90 160L60 80"/><circle cx="90" cy="160" r="5"/><path class="under" d="M168 392L262 440"/><path d="M168 392L262 440"/><circle cx="168" cy="392" r="5"/></svg><b style="left:10.6%;top:87%">1</b><b style="left:14.6%;top:20.1%">2</b><b style="left:54.3%;top:90.9%">3</b></div>
       </div>
     </header>
     <main class="frame policy">
       <section class="wide case" id="onion">
-        <h2><span class="icons"><img src="/img/crops/onion.svg" width="56" height="56" alt=""><img src="/img/crops/garlic.svg" width="56" height="56" alt=""></span><span>On onions and garlic</span></h2>
+        <h2><span class="icons"><img class="thumb" src="/img/plants/small/onion.webp" width="132" height="132" alt=""><img class="thumb" src="/img/plants/small/garlic.webp" width="132" height="132" alt=""></span><span>On onions and garlic</span></h2>
         <div class="answer">
           <div class="signs">
             <h3 class="ask-head">How to tell</h3>
@@ -56,7 +60,7 @@
         <div class="more n2"><div><h3>Good to know</h3><ul><li>Do not add too much organic matter to the soil.</li></ul></div><div><h3>Next year</h3><ul><li>Plant onions and garlic in another spot. The fly does more harm where they grow in the same place all the time.</li></ul></div></div><div class="more n1"><div><h3>In the US and Canada</h3><ul><li>If you have had these maggots before, use an insecticide when you plant. Choose one approved for this crop and follow its label.</li></ul></div></div>
       </section>
       <section class="wide case" id="chives">
-        <h2><span class="icons"><img src="/img/crops/chives.svg" width="56" height="56" alt=""></span><span>On chives</span></h2>
+        <h2><span class="icons"><img class="thumb" src="/img/plants/small/chives.webp" width="132" height="132" alt=""></span><span>On chives</span></h2>
         <div class="answer">
           <div class="signs">
             <h3 class="ask-head">How to tell</h3>
@@ -78,7 +82,7 @@
       </section>
       <section class="wide" id="others">
         <h2>Other pests and diseases</h2>
-        <ul class="cards" role="list"><li class="card sage" data-of="tomato potato"><a href="/problems/late-blight/"><img src="/img/problems/late-blight.svg" width="508" height="508" alt="" loading="lazy"><div class="say"><span>Blurred brown patches grow fast, leaves and fruit rot</span><b>Late blight</b></div></a></li><li class="card sky" data-of="cucumber zucchini pumpkin celery"><a href="/problems/powdery-mildew/"><img src="/img/problems/powdery-mildew.svg" width="508" height="508" alt="" loading="lazy"><div class="say"><span>White powdery patches on the leaves</span><b>Powdery mildew</b></div></a></li><li class="card clay" data-of="tomato sweet-pepper hot-pepper eggplant zucchini pumpkin watermelon"><a href="/problems/blossom-end-rot/"><img src="/img/problems/blossom-end-rot.svg" width="508" height="508" alt="" loading="lazy"><div class="say"><span>A dark patch at the end away from the stem</span><b>Blossom end rot</b></div></a></li></ul>
+        <ul class="cards" role="list"><li class="card sage" data-of="tomato potato"><a href="/problems/late-blight/"><img src="/img/problems/middle/late-blight.webp" width="508" height="508" alt="" loading="lazy"><div class="say"><span>Blurred brown patches grow fast, leaves and fruit rot</span><b>Late blight</b></div></a></li><li class="card sky" data-of="cucumber zucchini pumpkin celery"><a href="/problems/powdery-mildew/"><img src="/img/problems/middle/powdery-mildew.webp" width="508" height="508" alt="" loading="lazy"><div class="say"><span>White powdery patches on the leaves</span><b>Powdery mildew</b></div></a></li><li class="card clay" data-of="tomato sweet-pepper hot-pepper eggplant zucchini pumpkin watermelon"><a href="/problems/blossom-end-rot/"><img src="/img/problems/middle/blossom-end-rot.webp" width="508" height="508" alt="" loading="lazy"><div class="say"><span>A dark patch at the end away from the stem</span><b>Blossom end rot</b></div></a></li></ul>
         <p class="all-crops"><a href="/problems/">All pests and diseases</a></p>
       </section>
       <section id="sources">

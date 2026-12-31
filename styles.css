@@ -11,6 +11,10 @@
   --forest-text-muted: #cfd8c6;
   --frost-text: #3e5873;
   --butter: #f2d9a0;
+  --soil: #6b4a30;
+  --brick: #a8432a;
+  /* What a page stands on, and what the sky over it ends in. */
+  --ground: var(--paper);
   --target: 48px;
   --radius: 16px;
 }
@@ -78,8 +82,7 @@ a {
   outline-offset: 3px;
 }
 
-/* On the dark ground of the header, the promise and the footer. */
-.top :focus-visible,
+/* On the dark ground of the promise and the footer. */
 .promise :focus-visible,
 .base :focus-visible {
   outline-color: var(--butter);
@@ -87,9 +90,172 @@ a {
 
 /* Header */
 
-.top {
-  background: var(--forest);
-  color: var(--forest-text);
+/* The sky of the app's Today over every page: by day, at dusk and at night one over another, the last two
+   as much as the hour asks (sky.js). It ends in the colour of the page, --foot over its lower edge. */
+@property --ink {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #26332a;
+}
+
+@property --ink-soft {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #6b6a5c;
+}
+
+@property --forest {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #2f4a34;
+}
+
+header:is(.top, .cover) {
+  --foot: clamp(96px, 11vw, 150px);
+  --clouds: url('img/cloud.svg') calc(50% - 540px) 84px / 250px auto no-repeat,
+    url('img/cloud.svg') calc(50% + 590px) 190px / 300px auto no-repeat,
+    url('img/cloud.svg') calc(50% - 250px) -40px / 230px auto no-repeat;
+  --ink-soft: #4b5145;
+  position: relative;
+  isolation: isolate;
+  background:
+    var(--clouds),
+    radial-gradient(circle at 68% 0, rgb(255 244 200 / 0.95), rgb(255 244 200 / 0.5) 130px, rgb(255 244 200 / 0) 380px),
+    linear-gradient(to top, var(--ground), #e6efe2 var(--foot), #bfdceb);
+  color: var(--forest);
+  transition:
+    --ink 1.5s,
+    --ink-soft 1.5s,
+    --forest 1.5s;
+}
+
+header.top {
+  /* The words end over the foot of the sky. */
+  padding-bottom: calc(var(--foot) - 32px);
+}
+
+header:is(.top, .cover)::before,
+header:is(.top, .cover)::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: 0;
+}
+
+header:is(.top, .cover)::before {
+  background:
+    var(--clouds),
+    radial-gradient(circle at 68% 0, rgb(255 226 170 / 0.95), rgb(255 214 160 / 0) 420px),
+    linear-gradient(to top, var(--ground), #f6dfc2 var(--foot), #edc79a);
+}
+
+header:is(.top, .cover)::after {
+  background:
+    linear-gradient(
+      to top,
+      var(--ground),
+      #e9c8ae calc(0.3 * var(--foot)),
+      #c79c8e calc(0.52 * var(--foot)),
+      #6f6780 calc(0.78 * var(--foot)),
+      #314063 var(--foot),
+      #31406300 calc(1.5 * var(--foot))
+    ),
+    url('img/stars.svg') 50% 0 / 1400px 450px repeat-x,
+    linear-gradient(to top, var(--ground), #314063 var(--foot), #28365a);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  header:is(.top, .cover)::before {
+    animation: dusk 600s linear var(--hour, 0s) infinite both;
+  }
+
+  header:is(.top, .cover)::after {
+    animation: night 600s linear var(--hour, 0s) infinite both;
+  }
+}
+
+@media print {
+  header:is(.top, .cover)::before,
+  header:is(.top, .cover)::after {
+    display: none;
+  }
+}
+
+/* A day of ten minutes. The night crosses the middle sooner than the rest of its way, since neither dark
+   words nor light ones are easy to read on it. */
+@keyframes dusk {
+  0%,
+  40% {
+    opacity: 0;
+  }
+
+  52%,
+  95% {
+    opacity: 1;
+  }
+}
+
+@keyframes night {
+  0%,
+  56% {
+    opacity: 0;
+  }
+
+  61% {
+    opacity: 0.25;
+  }
+
+  62% {
+    opacity: 0.65;
+  }
+
+  68%,
+  86% {
+    opacity: 1;
+  }
+
+  90% {
+    opacity: 0.65;
+  }
+
+  91% {
+    opacity: 0.25;
+  }
+
+  95%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.stopped header:is(.top, .cover)::before,
+.stopped header:is(.top, .cover)::after {
+  animation-play-state: paused;
+}
+
+/* What stands on a ground of its own keeps its colours at any hour. */
+header:is(.top, .cover) :is(.plate, .side, .groups, .gardens, input) {
+  --ink: #26332a;
+  --ink-soft: #6b6a5c;
+  --forest: #2f4a34;
+}
+
+/* The words over the dark sky, but not on paper. */
+@media screen {
+  .dark header:is(.top, .cover) {
+    --ink: #fbf7ee;
+    --ink-soft: #dcdcd8;
+    --forest: #fbf7ee;
+  }
+
+  .dark header.top .chip {
+    color: #26332a;
+  }
+
+  .dark header.top :is(.groups a, input) {
+    outline-color: #fbf7ee;
+  }
 }
 
 .menu {
@@ -120,6 +286,193 @@ a {
   text-decoration: none;
 }
 
+.menu-links a {
+  display: flex;
+  align-items: center;
+  min-height: var(--target);
+  color: inherit;
+  text-decoration: none;
+}
+
+.menu-links a[aria-current] {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 8px;
+}
+
+.menu-open {
+  min-height: var(--target);
+  margin-left: auto;
+  padding: 0 20px;
+  border: 1.5px solid currentColor;
+  border-radius: 24px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+/* On a phone the menu opens over the page. */
+@media (max-width: 1159px) {
+  .menu {
+    gap: 12px;
+  }
+
+  .menu .menu-lang {
+    order: -1;
+    margin-left: auto;
+  }
+
+  .menu .brand {
+    order: -2;
+  }
+
+  .menu-open {
+    margin-left: 0;
+  }
+
+  .menu-links {
+    position: fixed;
+    inset: 76px 16px auto;
+    box-sizing: border-box;
+    width: auto;
+    margin: 0;
+    padding: 12px 24px;
+    border: 0;
+    border-radius: 20px;
+    background: var(--paper);
+    /* Its own ground, whatever the hour of the sky. */
+    --ink: #26332a;
+    --forest: #2f4a34;
+    color: var(--ink);
+    max-height: calc(100dvh - 92px);
+    overflow-y: auto;
+    box-shadow: 0 24px 60px rgb(20 28 20 / 0.45);
+  }
+
+  .menu-links a:focus-visible {
+    outline-color: var(--forest);
+  }
+
+  .menu-links::backdrop {
+    background: rgb(28 38 30 / 0.45);
+  }
+
+  .menu-links a {
+    min-height: 56px;
+    font-size: 20px;
+    font-weight: 800;
+  }
+
+  .menu-links a + a {
+    border-top: 1px solid var(--hairline-soft);
+  }
+}
+
+@media (min-width: 1160px) {
+  .menu-open {
+    display: none;
+  }
+
+  .menu-links {
+    position: static;
+    display: flex;
+    gap: 24px;
+    width: auto;
+    margin: 0 0 0 auto;
+    padding: 0;
+    border: 0;
+    overflow: visible;
+    background: none;
+    color: inherit;
+  }
+
+  .menu .menu-lang {
+    margin-left: 0;
+  }
+}
+
+.menu :is(a, button) {
+  white-space: nowrap;
+}
+
+@media (max-width: 359px) {
+  .menu {
+    gap: 8px;
+  }
+
+  .menu .brand {
+    gap: 6px;
+    font-size: 18px;
+  }
+
+  .menu .brand img {
+    width: 34px;
+    height: 34px;
+  }
+
+  .menu-open {
+    padding-inline: 12px;
+  }
+}
+
+/* A browser that knows no popover shows the links under the logo. */
+@supports not selector(:popover-open) {
+  @media (max-width: 1159px) {
+    .menu {
+      flex-wrap: wrap;
+    }
+
+    .menu-open {
+      display: none;
+    }
+
+    .menu-links {
+      position: static;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0 20px;
+      order: 1;
+      width: 100%;
+      padding: 0;
+      background: none;
+      color: inherit;
+      box-shadow: none;
+    }
+
+    .menu-links a + a {
+      border: 0;
+    }
+  }
+}
+
+/* The way up from a page inside. */
+.way {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-block: -8px;
+  font-size: 16px;
+}
+
+.way a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--target);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.way a::before {
+  content: '‹';
+  margin-right: 7px;
+}
+
+.way a:hover,
+.menu-links a:hover,
 .menu-lang:hover,
 .base a:hover {
   text-decoration: underline;
@@ -159,7 +512,7 @@ li {
 }
 
 .lead {
-  color: var(--forest-text-muted);
+  color: var(--ink);
   margin: 0 0 24px;
 }
 
@@ -214,10 +567,9 @@ li {
   margin: 0;
 }
 
-/* Below the dark header the light button would melt into the page. */
 main .chip {
-  background: var(--forest);
-  color: var(--forest-text);
+  background: var(--brick);
+  color: #fff8ec;
 }
 
 section p {
@@ -283,9 +635,20 @@ details p {
 /* Footer */
 
 .base {
-  margin-top: clamp(72px, 10vw, 144px);
-  background: var(--forest);
+  margin-top: calc(clamp(72px, 10vw, 144px) + 132px);
+  border-top: 7px solid #54391f;
+  background: var(--soil);
   color: var(--forest-text);
+}
+
+/* A bed grows over the foot of the page. */
+.base::before {
+  content: '';
+  display: block;
+  height: 132px;
+  margin-top: -139px;
+  margin-bottom: 7px;
+  background: url('img/bed-row.webp') center bottom / auto 132px repeat-x;
 }
 
 .base .frame {
@@ -428,22 +791,6 @@ details p {
 
   .page-head .lead {
     font-size: 21px;
-  }
-
-  /* The home page's garden behind the end of the heading; phones do not load it. */
-  .page-garden::before {
-    content: '';
-    position: absolute;
-    top: -260px;
-    left: max(56%, 620px);
-    width: 1080px;
-    height: 900px;
-    background: url('img/garden.webp') center / 100% 100% no-repeat;
-    rotate: -11deg;
-  }
-
-  .page-garden .frame > * {
-    max-width: 560px;
   }
 
   /* The heading beside its text. It spans more rows than any section has, so the text is not

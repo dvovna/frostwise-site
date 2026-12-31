@@ -1,0 +1,310 @@
+/* The pages of the articles. tip-pages/build.mjs writes them; their pictures are the app's own. */
+
+.tip-page {
+  --sage: #dfe8cd;
+  --column: 720px;
+}
+
+.tip-page .page-head .frame {
+  display: grid;
+  gap: 28px;
+  padding-block: clamp(24px, 4vw, 56px) clamp(40px, 6vw, 80px);
+}
+
+.tip-page h1 {
+  font-size: clamp(36px, 4.6vw, 58px);
+}
+
+.tip-list .say {
+  max-width: var(--column);
+}
+
+.eyebrow {
+  margin: 0 0 16px;
+  color: var(--ink-soft);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.eyebrow a {
+  /* As tall as a finger needs, without moving the line. */
+  display: inline-block;
+  margin-block: -12px;
+  padding-block: 12px;
+  color: var(--forest);
+  text-underline-offset: 4px;
+}
+
+.page-head img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 24px;
+  box-shadow: 0 18px 32px rgb(12 24 14 / 0.34);
+}
+
+@media (min-width: 900px) {
+  .tip-article .page-head .frame {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: clamp(32px, 4vw, 64px);
+    align-items: center;
+  }
+}
+
+/* The article itself: one column, as wide as is easy to read. */
+.tip-page article {
+  max-width: var(--column);
+  padding-block: clamp(40px, 5vw, 72px);
+}
+
+.tip-page article > p {
+  margin: 0 0 20px;
+}
+
+.tip-page article > :last-child {
+  margin-bottom: 0;
+}
+
+.steps {
+  margin: 0 0 28px;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+.steps li {
+  position: relative;
+  padding-left: 56px;
+  counter-increment: step;
+}
+
+.steps li + li {
+  margin-top: 24px;
+}
+
+.steps li::before {
+  content: counter(step);
+  position: absolute;
+  top: -4px;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--sage);
+  font-weight: 800;
+  line-height: 1;
+}
+
+.steps h2 {
+  margin: 0 0 6px;
+  font-family: inherit;
+  font-size: 21px;
+  font-weight: 800;
+  line-height: 1.3;
+  letter-spacing: 0;
+}
+
+.steps p {
+  margin: 0;
+}
+
+.result {
+  margin: 0 0 28px;
+  padding: clamp(20px, 3vw, 32px);
+  border-radius: 24px;
+  background: var(--sage);
+}
+
+.result h2 {
+  margin: 0 0 12px;
+  font-size: 26px;
+  line-height: 1.2;
+}
+
+.result ul {
+  margin: 0;
+  padding-left: 22px;
+}
+
+.result li + li {
+  margin-top: 8px;
+}
+
+.tip-page .app {
+  padding: clamp(24px, 4vw, 52px);
+  border-radius: 24px;
+  background: var(--forest);
+  color: var(--forest-text);
+}
+
+.tip-page .app h2,
+.tip-page main > section > h2 {
+  font-size: clamp(28px, 2.9vw, 38px);
+  line-height: 1.15;
+}
+
+.tip-page .app p {
+  max-width: var(--column);
+}
+
+.tip-page .app p:last-child {
+  margin: 20px 0 0;
+}
+
+.tip-page .app .stores {
+  max-width: 420px;
+}
+
+.tip-page .app :focus-visible {
+  outline-color: var(--butter);
+}
+
+.tip-page .app .chip {
+  background: var(--butter);
+  color: var(--ink);
+}
+
+.tip-page main > section:not(.app) {
+  padding-block: clamp(40px, 5vw, 64px);
+}
+
+.tip-page main > section:not(.app) + section:not(.app) {
+  border-top: 1px solid var(--hairline);
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+  gap: 20px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cards a {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: clip;
+  border-radius: 24px;
+  background: var(--cream);
+  color: var(--ink);
+  font-weight: 400;
+  text-decoration: none;
+}
+
+.cards img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.cards .topic {
+  padding: 16px 20px 0;
+  color: var(--ink-soft);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.cards :is(h2, h3) {
+  margin: 4px 20px 6px;
+  color: var(--forest);
+  font-size: 21px;
+  font-weight: 800;
+  line-height: 1.3;
+  font-family: inherit;
+  letter-spacing: 0;
+  text-wrap: balance;
+}
+
+.cards :is(h2, h3) + span {
+  padding: 0 20px 20px;
+  line-height: 1.4;
+}
+
+.cards a:hover :is(h2, h3) {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.cards a:focus-visible {
+  outline-offset: 2px;
+}
+
+/* On a phone a card of the list is a row, so more of them are seen at once. */
+@media (max-width: 599px) {
+  .tip-list .cards {
+    gap: 12px;
+  }
+
+  .tip-list .cards a {
+    display: grid;
+    grid-template-columns: 100px minmax(0, 1fr);
+    align-content: start;
+  }
+
+  .tip-list .cards img {
+    grid-row: 1 / span 3;
+    align-self: start;
+    width: 88px;
+    margin: 14px 0 14px 12px;
+    border-radius: 12px;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+  }
+
+  .tip-list .cards .topic {
+    padding: 12px 16px 0;
+  }
+
+  .tip-list .cards h2 {
+    margin: 2px 8px 4px 16px;
+    font-size: 18px;
+    text-wrap: wrap;
+  }
+
+  .tip-list .cards h2 + span {
+    padding: 0 16px 14px;
+  }
+}
+
+@media (min-width: 900px) {
+  #more .cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.all {
+  margin: 20px 0 0;
+}
+
+.all a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--target);
+}
+
+#sources ul {
+  max-width: var(--column);
+  margin: 0;
+  padding-left: 22px;
+  color: var(--ink-soft);
+  font-size: 17px;
+}
+
+#sources b {
+  color: var(--ink);
+}
+
+#sources a {
+  /* As tall as a finger needs, without moving the lines apart. */
+  display: inline-block;
+  margin-block: -8px;
+  padding-block: 12px;
+}
+
+#sources li + li {
+  margin-top: 4px;
+}

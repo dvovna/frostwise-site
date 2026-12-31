@@ -20,7 +20,8 @@
     <link rel="icon" href="/icon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/icons/icon-180.png">
     <link rel="manifest" href="/site.webmanifest">
-    <meta name="theme-color" content="#2f4a34">
+    <meta name="theme-color" content="#bfdceb">
+    <script src="/sky.js"></script>
     <link rel="stylesheet" href="/styles.css">
     <link rel="stylesheet" href="/crop.css">
     <link rel="stylesheet" href="/problem.css">
@@ -29,20 +30,23 @@
     <header class="top">
       <nav class="menu frame">
         <a class="brand" href="/ru/"><img src="/mark.svg" width="40" height="40" alt="">Frostwise</a>
+        <button class="menu-open" type="button" popovertarget="menu">Меню</button>
+        <div class="menu-links" id="menu" popover><a href="/ru/crops/">Культуры</a><a href="/ru/problems/" aria-current="true">Болезни и вредители</a><a href="/ru/tips/">Советы</a><a href="/ru/when-to-plant/v/">Города</a><a href="/ru/last-frost/">Заморозки</a><a href="/ru/#plan">Приложение</a></div>
         <a class="menu-lang" href="/problems/blossom-end-rot/" hreflang="en" lang="en">English</a>
       </nav>
+      <nav class="way frame" aria-label="Назад к разделу"><a href="/ru/problems/">Болезни и вредители</a></nav>
       <div class="page-head">
         <div class="frame">
           <h1>Вершинная гниль</h1>
           <p class="lead">Тёмное пятно на&nbsp;конце плода, где был цветок. Это не&nbsp;болезнь: плоду не&nbsp;хватает кальция, чаще всего из-за неровного полива.</p>
           <nav class="jump" aria-label="Какое растение у вас?"><b>Какое растение у вас?</b><a class="chip" href="#tomato">Томаты, перец, баклажаны</a><a class="chip" href="#zucchini">Кабачки, тыква, арбузы</a></nav>
         </div>
-        <div class="plate" aria-hidden="true"><img src="/img/problems/blossom-end-rot.svg" width="508" height="508" alt=""><svg viewBox="-14 -22 508 508"><path class="under" d="M150 304L56 356"/><path d="M150 304L56 356"/><circle cx="150" cy="304" r="5"/><path class="under" d="M346 346L446 390"/><path d="M346 346L446 390"/><circle cx="346" cy="346" r="5"/></svg><b style="left:13.8%;top:74.4%">1</b><b style="left:90.6%;top:81.1%">2</b></div>
+        <div class="plate" aria-hidden="true"><img src="/img/problems/blossom-end-rot.webp" width="1016" height="1016" alt=""><svg viewBox="-14 -22 508 508"><path class="under" d="M150 304L56 356"/><path d="M150 304L56 356"/><circle cx="150" cy="304" r="5"/><path class="under" d="M346 346L446 390"/><path d="M346 346L446 390"/><circle cx="346" cy="346" r="5"/></svg><b style="left:13.8%;top:74.4%">1</b><b style="left:90.6%;top:81.1%">2</b></div>
       </div>
     </header>
     <main class="frame policy">
       <section class="wide case" id="tomato">
-        <h2><span class="icons"><img src="/img/crops/tomato.svg" width="56" height="56" alt=""><img src="/img/crops/sweet-pepper.svg" width="56" height="56" alt=""><img src="/img/crops/hot-pepper.svg" width="56" height="56" alt=""><img src="/img/crops/eggplant.svg" width="56" height="56" alt=""></span><span>На&nbsp;томатах, сладком перце, остром перце и&nbsp;баклажанах</span></h2>
+        <h2><span class="icons"><img class="thumb" src="/img/plants/small/tomato.webp" width="132" height="132" alt=""><img class="thumb" src="/img/plants/small/sweet-pepper.webp" width="132" height="132" alt=""><img class="thumb" src="/img/plants/small/hot-pepper.webp" width="132" height="132" alt=""><img class="thumb" src="/img/plants/small/eggplant.webp" width="132" height="132" alt=""></span><span>На&nbsp;томатах, сладком перце, остром перце и&nbsp;баклажанах</span></h2>
         <div class="answer">
           <div class="signs">
             <h3 class="ask-head">Как узнать</h3>
@@ -56,7 +60,7 @@
         <div class="more n2"><div><h3>Что важно знать</h3><ul><li>Плоду не&nbsp;хватает кальция. Чтобы кальций дошёл до&nbsp;плода, растению нужно много воды. Если в&nbsp;почве кальция достаточно, помогает регулярный обильный полив.</li><li>Сильнее всего рискуют растения в&nbsp;горшках и&nbsp;мешках с&nbsp;грунтом: их&nbsp;поливайте чаще.</li><li>Не&nbsp;вносите удобрения, в&nbsp;которых много азота, например мочевину.</li><li>Об&nbsp;опрыскивании кальцием источники расходятся: одни пишут, что оно на&nbsp;время помогает, другие, что не&nbsp;действует. Важнее ровный полив.</li></ul></div><div><h3>На следующий год</h3><ul><li>Проверьте кислотность почвы. На&nbsp;кислой почве вершинная гниль бывает чаще.</li></ul></div></div>
       </section>
       <section class="wide case" id="zucchini">
-        <h2><span class="icons"><img src="/img/crops/zucchini.svg" width="56" height="56" alt=""><img src="/img/crops/pumpkin.svg" width="56" height="56" alt=""><img src="/img/crops/watermelon.svg" width="56" height="56" alt=""></span><span>На&nbsp;кабачках, тыкве и&nbsp;арбузах</span></h2>
+        <h2><span class="icons"><img class="thumb" src="/img/plants/small/zucchini.webp" width="132" height="132" alt=""><img class="thumb" src="/img/plants/small/pumpkin.webp" width="132" height="132" alt=""><img class="thumb" src="/img/plants/small/watermelon.webp" width="132" height="132" alt=""></span><span>На&nbsp;кабачках, тыкве и&nbsp;арбузах</span></h2>
         <div class="answer">
           <div class="signs">
             <h3 class="ask-head">Как узнать</h3>
@@ -78,7 +82,7 @@
       </section>
       <section class="wide" id="others">
         <h2>Другие болезни и вредители</h2>
-        <ul class="cards" role="list"><li class="card butter" data-of="tomato cucumber sweet-pepper hot-pepper eggplant melon"><a href="/ru/problems/glasshouse-whitefly/"><img src="/img/problems/glasshouse-whitefly.svg" width="508" height="508" alt="" loading="lazy"><div class="say"><span>Тронешь растение, и&nbsp;взлетают белые мошки</span><b>Тепличная белокрылка</b></div></a></li><li class="card sky" data-of="cucumber zucchini pumpkin celery"><a href="/ru/problems/powdery-mildew/"><img src="/img/problems/powdery-mildew.svg" width="508" height="508" alt="" loading="lazy"><div class="say"><span>Белые мучнистые пятна на&nbsp;листьях</span><b>Мучнистая роса</b></div></a></li><li class="card sage" data-of="tomato potato"><a href="/ru/problems/late-blight/"><img src="/img/problems/late-blight.svg" width="508" height="508" alt="" loading="lazy"><div class="say"><span>Бурые размытые пятна быстро растут, листья и&nbsp;плоды гниют</span><b>Фитофтороз</b></div></a></li></ul>
+        <ul class="cards" role="list"><li class="card butter" data-of="tomato cucumber sweet-pepper hot-pepper eggplant melon"><a href="/ru/problems/glasshouse-whitefly/"><img src="/img/problems/middle/glasshouse-whitefly.webp" width="508" height="508" alt="" loading="lazy"><div class="say"><span>Тронешь растение, и&nbsp;взлетают белые мошки</span><b>Тепличная белокрылка</b></div></a></li><li class="card sky" data-of="cucumber zucchini pumpkin celery"><a href="/ru/problems/powdery-mildew/"><img src="/img/problems/middle/powdery-mildew.webp" width="508" height="508" alt="" loading="lazy"><div class="say"><span>Белые мучнистые пятна на&nbsp;листьях</span><b>Мучнистая роса</b></div></a></li><li class="card sage" data-of="tomato potato"><a href="/ru/problems/late-blight/"><img src="/img/problems/middle/late-blight.webp" width="508" height="508" alt="" loading="lazy"><div class="say"><span>Бурые размытые пятна быстро растут, листья и&nbsp;плоды гниют</span><b>Фитофтороз</b></div></a></li></ul>
         <p class="all-crops"><a href="/ru/problems/">Все болезни и вредители</a></p>
       </section>
       <section id="sources">

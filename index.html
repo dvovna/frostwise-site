@@ -3,12 +3,12 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Frostwise — plant at the right time for your frost dates</title>
-    <meta name="description" content="Planting dates worked out from your local frost dates, a plan of your beds and each day's tasks. Free for iPhone and Android, no forced subscriptions.">
+    <title>Frostwise — when to plant by your local frost dates</title>
+    <meta name="description" content="When to plant each crop, how to tell pests and diseases, and garden tips. Plus a free app that plans your beds and lists each day's tasks. No ads.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://frostwise.app/">
-    <meta property="og:title" content="Frostwise — plant at the right time for your frost dates">
-    <meta property="og:description" content="Planting dates worked out from your local frost dates, a plan of your beds and each day's tasks. Free for iPhone and Android, no forced subscriptions.">
+    <meta property="og:title" content="Frostwise — when to plant by your local frost dates">
+    <meta property="og:description" content="When to plant each crop, how to tell pests and diseases, and garden tips. Plus a free app that plans your beds and lists each day's tasks. No ads.">
     <meta property="og:image" content="https://frostwise.app/og/en.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
@@ -20,96 +20,70 @@
     <link rel="icon" href="/icon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/icons/icon-180.png">
     <link rel="manifest" href="/site.webmanifest">
-    <meta name="theme-color" content="#2f4a34">
+    <meta name="theme-color" content="#bfdceb">
+    <script src="/sky.js"></script>
     <link rel="stylesheet" href="/styles.css">
     <link rel="stylesheet" href="/home.css">
+    <link rel="stylesheet" href="/packs.css">
     <link rel="modulepreload" href="/year.js">
     <script type="module" src="/home.js"></script>
     <script type="module" src="/dates.js"></script>
+    <script type="module" src="/clips.js"></script>
+    <script type="module" src="/day.js"></script>
   </head>
   <body class="home-page">
-    <header class="top">
-      <i class="sky sky-winter"></i><i class="sky sky-spring"></i><i class="sky sky-summer"></i><i class="sky sky-autumn"></i>
-      <i class="sun"></i>
-      <i class="cloud cloud-1"></i><i class="cloud cloud-2"></i><i class="cloud cloud-3"></i>
-      <canvas class="weather" aria-hidden="true"></canvas>
+    <header class="cover">
       <nav class="menu frame">
         <a class="brand" href="/"><img src="/mark.svg" width="40" height="40" alt="">Frostwise</a>
-        <span class="menu-links"><a href="#plan">The app</a><a href="#dates">Frost dates</a><a href="#questions">Questions</a></span>
+        <button class="menu-open" type="button" popovertarget="menu">Menu</button>
+        <div class="menu-links" id="menu" popover><a href="/crops/">Crops</a><a href="/problems/">Pests and diseases</a><a href="/tips/">Tips</a><a href="/when-to-plant/in/">Cities</a><a href="/last-frost/">Frost dates</a><a href="/#plan">The app</a></div>
         <a class="menu-lang" href="/ru/" hreflang="ru" lang="ru">Русский</a>
       </nav>
-      <div class="frame opening">
-        <div class="opening-text">
+      <div class="frame">
+        <div class="cover-text">
           <h1><span class="line-winter">Plan in winter.</span> <span class="line-summer">Harvest in summer.</span></h1>
-          <p class="lead">Frostwise works out when to sow and plant from your local frost dates, and tells you each week what needs doing.</p>
+          <p class="lead"><b>A free app for your vegetable garden.</b> Frostwise works out when to sow and plant from your local frost dates, and tells you each week what needs doing.</p>
           <p class="stores"><a class="chip" href="https://apps.apple.com/app/id6853134671" target="_blank" rel="noopener"><span><small>Download on the</small> App Store</span></a><a class="chip" href="https://play.google.com/store/apps/details?id=com.dvovna.gardenplanner&amp;utm_source=frostwise-site&amp;utm_campaign=home&amp;referrer=utm_source%3Dfrostwise-site%26utm_campaign%3Dhome" target="_blank" rel="noopener"><span><small>Get it on</small> Google Play</span></a></p>
           <p class="opening-go">
             <a class="opening-more" href="#plan">What the app does</a>
           </p>
           <ul class="facts" role="list"><li>Free</li><li>No ads</li><li>No sign-up needed</li></ul>
         </div>
-        <figure class="year">
-          <p class="year-now"><b>July</b><span>first cucumbers and berries</span></p>
-          <div class="year-plot">
-            <img src="/img/year/30.webp" width="800" height="550" alt="A garden in the app, seen from above: five beds of vegetables and flowers, a greenhouse, berry bushes and two apple trees" fetchpriority="high">
-            <canvas width="800" height="550" aria-hidden="true" hidden></canvas>
-          </div>
-          <div class="year-ruler" hidden>
-            <button class="year-toggle" type="button" aria-label="Pause" data-pause="Pause" data-play="Play">
-              <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="1" width="4.5" height="14" rx="1.5" fill="currentColor"/><rect x="9.5" y="1" width="4.5" height="14" rx="1.5" fill="currentColor"/></svg>
-              <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.8v12.4c0 .8.9 1.3 1.6.9l10-6.2c.6-.4.6-1.4 0-1.8l-10-6.2C3.9.5 3 1 3 1.8z" fill="currentColor"/></svg>
-            </button>
-            <div class="year-track">
-              <input type="range" min="0" max="1000" value="570" aria-label="Month of the year">
-              <div class="year-ticks" aria-hidden="true"><span>J<span>an</span></span><span>F<span>eb</span></span><span>M<span>ar</span></span><span>A<span>pr</span></span><span>M<span>ay</span></span><span>J<span>un</span></span><span>J<span>ul</span></span><span>A<span>ug</span></span><span>S<span>ep</span></span><span>O<span>ct</span></span><span>N<span>ov</span></span><span>D<span>ec</span></span></div>
-            </div>
-          </div>
-          <figcaption>An example garden from the app.<span class="year-hint" hidden>Drag the dot to move through the year.</span></figcaption>
-          <ol class="year-words" hidden>
-              <li data-month="January">planning the beds</li>
-              <li data-month="February">sowing peppers indoors</li>
-              <li data-month="March">sowing tomatoes indoors</li>
-              <li data-month="April">first sowings outdoors</li>
-              <li data-month="May">planting out seedlings</li>
-              <li data-month="June">staking and feeding</li>
-              <li data-month="July">first cucumbers and berries</li>
-              <li data-month="August">tomatoes, peppers, apples</li>
-              <li data-month="September">bringing in the harvest</li>
-              <li data-month="October">planting garlic</li>
-              <li data-month="November">mulching and covering beds</li>
-              <li data-month="December">the garden rests</li>
-          </ol>
-        </figure>
+      </div>
+      <div class="plot">
+        <div class="side" aria-hidden="true">
+          <a class="wide" style="--h:84" href="/when-to-plant/garlic/" tabindex="-1"><img loading="lazy" src="/img/plants/middle/garlic.webp" width="400" height="327" alt=""><span>Garlic</span></a>
+          <a class="wide" style="--h:232" href="/when-to-plant/kale/" tabindex="-1"><img loading="lazy" src="/img/plants/middle/kale.webp" width="274" height="400" alt=""><span>Kale</span></a>
+          <a class="middle" style="--h:116" href="/when-to-plant/cabbage/" tabindex="-1"><img loading="lazy" src="/img/plants/middle/cabbage.webp" width="400" height="238" alt=""><span>Cabbage</span></a>
+          <a class="wide" style="--h:352" href="/when-to-plant/pole-bean/" tabindex="-1"><img loading="lazy" src="/img/plants/middle/pole-bean.webp" width="225" height="400" alt=""><span>Pole beans</span></a>
+          <a class="middle" style="--h:172" href="/when-to-plant/beetroot/" tabindex="-1"><img loading="lazy" src="/img/plants/middle/beetroot.webp" width="389" height="400" alt=""><span>Beet</span></a>
+          <a class="middle" style="--h:140" href="/when-to-plant/carrots/" tabindex="-1"><img loading="lazy" src="/img/plants/middle/carrot.webp" width="400" height="377" alt=""><span>Carrots</span></a>
+          <a style="--h:300" href="/when-to-plant/tomatoes/" tabindex="-1"><img src="/img/plants/middle/tomato.webp" width="400" height="380" alt=""><span>Tomatoes</span></a>
+        </div>
+        <div class="cover-phone">
+          <img class="phone" src="/img/en/day.webp" width="540" height="960" alt="Today: the garden in July seen from above, with beds, a greenhouse and a house, and the day’s main tasks under it: harvest the gooseberries, prune the raspberries" fetchpriority="high">
+          <button class="day-still" type="button" hidden aria-label="Stop the animation" data-pause="Stop the animation" data-play="Play the animation"></button>
+        </div>
+        <div class="side" aria-hidden="true">
+          <a style="--h:262" href="/when-to-plant/sweet-corn/" tabindex="-1"><img src="/img/plants/middle/sweet-corn.webp" width="387" height="400" alt=""><span>Sweet corn</span></a>
+          <a class="middle" style="--h:120" href="/when-to-plant/radish/" tabindex="-1"><img loading="lazy" src="/img/plants/middle/radish.webp" width="390" height="400" alt=""><span>Radish</span></a>
+          <a class="middle" style="--h:214" href="/when-to-plant/eggplant/" tabindex="-1"><img loading="lazy" src="/img/plants/middle/eggplant.webp" width="337" height="400" alt=""><span>Eggplant</span></a>
+          <a class="middle" style="--h:150" href="/when-to-plant/pumpkin/" tabindex="-1"><img loading="lazy" src="/img/plants/middle/pumpkin.webp" width="400" height="335" alt=""><span>Pumpkin</span></a>
+          <a class="wide" style="--h:356" href="/when-to-plant/runner-bean/" tabindex="-1"><img loading="lazy" src="/img/plants/middle/runner-bean.webp" width="229" height="400" alt=""><span>Runner beans</span></a>
+          <a class="wide" style="--h:96" href="/when-to-plant/lettuce/" tabindex="-1"><img loading="lazy" src="/img/plants/middle/lettuce.webp" width="400" height="246" alt=""><span>Lettuce</span></a>
+          <a class="wide" style="--h:240" href="/when-to-plant/dill/" tabindex="-1"><img loading="lazy" src="/img/plants/middle/dill.webp" width="242" height="400" alt=""><span>Dill</span></a>
+        </div>
+      </div>
+      <div class="gardens" role="group" aria-labelledby="gardens" hidden>
+        <span id="gardens">Every garden is different</span>
+        <button type="button" aria-pressed="true" data-garden="">Beds</button><button type="button" aria-pressed="false" data-garden="berries-" data-alt="Today: a garden in July seen from above, with a berry patch in rows, a greenhouse and a house, and the main tasks of the day under it">Berries</button><button type="button" aria-pressed="false" data-garden="orchard-" data-alt="Today: a garden in July seen from above, with fruit trees, a greenhouse and a house, and the main tasks of the day under it">Orchard</button>
       </div>
     </header>
     <main>
-      <div class="frame pair">
-        <section id="plan" class="tile tile-plan">
-          <h2>Draw the plot as it is</h2>
-          <p>Beds of any shape, a greenhouse, paths, trees and bushes, in feet or metres. Growing on a larger scale? A plantation holds up to 10,000 bushes or trees in rows. Every change is saved as you make it.</p>
-          <img class="phone" loading="lazy" src="/img/en/plan.webp" width="810" height="1440" alt="The garden plan: five beds, a greenhouse, a path, three berry bushes and an apple tree">
-        </section>
-        <section id="planting" class="tile tile-planting">
-          <h2>Plant by squares or in rows</h2>
-          <p>Over 80 vegetables, herbs, berries and fruit trees. The app counts the plants and the seeds, and says what grows well side by side. Something missing? Add a crop of your own, with its spacing and dates.</p>
-          <img class="phone" loading="lazy" src="/img/en/planting.webp" width="810" height="1440" alt="Planting arugula in a bed by squares, beside lettuce, radish, onion and dill, with a button that fills the free squares">
-        </section>
-      </div>
       <section id="dates" class="frame">
-        <div class="intro">
-          <h2>Dates for your place, not a zone</h2>
+        <div class="intro middle">
+          <h2>Planting dates for your own garden</h2>
           <p>The last spring frost and the first autumn frost come from long-term weather where your garden is, and you can correct them. Every sowing and planting date follows from them.</p>
-          <h3>When to plant</h3>
-          <ul class="crop-links" role="list">
-            <li><a href="/when-to-plant/tomatoes/"><img src="/img/crops/tomato.svg" width="40" height="40" alt="">Tomatoes</a></li>
-            <li><a href="/when-to-plant/cucumbers/"><img src="/img/crops/cucumber.svg" width="40" height="40" alt="">Cucumbers</a></li>
-            <li><a href="/when-to-plant/peppers/"><img src="/img/crops/sweet-pepper.svg" width="40" height="40" alt="">Sweet peppers</a></li>
-            <li><a href="/when-to-plant/potatoes/"><img src="/img/crops/potato.svg" width="40" height="40" alt="">Potatoes</a></li>
-            <li><a href="/when-to-plant/carrots/"><img src="/img/crops/carrot.svg" width="40" height="40" alt="">Carrots</a></li>
-            <li><a href="/when-to-plant/garlic/"><img src="/img/crops/garlic.svg" width="40" height="40" alt="">Garlic</a></li>
-          </ul>
-          <p class="all-crops"><a href="/when-to-plant/">All six crops on one page</a></p>
-          <p><a href="/last-frost/">How to find your last frost date</a></p>
         </div>
         <div class="place" hidden data-api="https://api.frostwise.app/v1/places" data-table="/data/frost.json"
           data-months="Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec" data-months-short="Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec" data-months-long="January February March April May June July August September October November December"
@@ -146,90 +120,42 @@
           <div class="calendar-chart" role="img" aria-label="The season of seven crops in an example garden: onion, sweet pepper, lettuce, tomato and basil start indoors in winter and spring and move to the garden; pea and arugula are sown outdoors. All are harvested between April and August, before the first autumn frost.">
             <div class="crop-row months"><span class="crop-name"></span><span class="track"><span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span><span>Jul</span><span>Aug</span><span>Sep</span><span>Oct</span><span>Nov</span></span></div>
             <div class="crop-row">
-              <span class="crop-name"><img src="/img/crops/onion.svg" width="40" height="40" alt="">Onion</span>
+              <span class="crop-name"><img src="/img/plants/small/onion.webp" width="132" height="132" alt="" loading="lazy">Onion</span>
               <span class="track"><i class="span span-indoors" style="left:2.5%;width:21.0%"></i><i class="span span-garden" style="left:23.5%;width:27.0%"></i><i class="span span-harvest" style="left:50.5%;width:15.4%"></i></span>
             </div>
             <div class="crop-row">
-              <span class="crop-name"><img src="/img/crops/sweet-pepper.svg" width="40" height="40" alt="">Sweet pepper</span>
+              <span class="crop-name"><img src="/img/plants/small/sweet-pepper.webp" width="132" height="132" alt="" loading="lazy">Sweet pepper</span>
               <span class="track"><i class="span span-indoors" style="left:12.1%;width:24.0%"></i><i class="span span-garden" style="left:36.1%;width:21.2%"></i><i class="span span-harvest" style="left:57.3%;width:8.6%"></i></span>
             </div>
             <div class="crop-row">
-              <span class="crop-name"><img src="/img/crops/lettuce.svg" width="40" height="40" alt="">Lettuce</span>
+              <span class="crop-name"><img src="/img/plants/small/lettuce.webp" width="132" height="132" alt="" loading="lazy">Lettuce</span>
               <span class="track"><i class="span span-indoors" style="left:15.2%;width:10.6%"></i><i class="span span-garden" style="left:25.8%;width:13.4%"></i><i class="span span-harvest" style="left:39.1%;width:19.9%"></i></span>
             </div>
             <div class="crop-row">
-              <span class="crop-name"><img src="/img/crops/tomato.svg" width="40" height="40" alt="">Tomato</span>
+              <span class="crop-name"><img src="/img/plants/small/tomato.webp" width="132" height="132" alt="" loading="lazy">Tomato</span>
               <span class="track"><i class="span span-indoors" style="left:16.2%;width:18.2%"></i><i class="span span-garden" style="left:34.3%;width:17.7%"></i><i class="span span-harvest" style="left:52.0%;width:9.6%"></i></span>
             </div>
             <div class="crop-row">
-              <span class="crop-name"><img src="/img/crops/basil.svg" width="40" height="40" alt="">Basil</span>
+              <span class="crop-name"><img src="/img/plants/small/basil.webp" width="132" height="132" alt="" loading="lazy">Basil</span>
               <span class="track"><i class="span span-indoors" style="left:19.4%;width:16.7%"></i><i class="span span-garden" style="left:36.1%;width:9.1%"></i><i class="span span-harvest" style="left:45.2%;width:8.8%"></i></span>
             </div>
             <div class="crop-row">
-              <span class="crop-name"><img src="/img/crops/pea.svg" width="40" height="40" alt="">Pea</span>
+              <span class="crop-name"><img src="/img/plants/small/pea.webp" width="132" height="132" alt="" loading="lazy">Pea</span>
               <span class="track"><i class="span span-garden" style="left:21.7%;width:16.4%"></i><i class="span span-harvest" style="left:38.1%;width:12.9%"></i></span>
             </div>
             <div class="crop-row">
-              <span class="crop-name"><img src="/img/crops/arugula.svg" width="40" height="40" alt="">Arugula</span>
+              <span class="crop-name"><img src="/img/plants/small/arugula.webp" width="132" height="132" alt="" loading="lazy">Arugula</span>
               <span class="track"><i class="span span-garden" style="left:23.7%;width:8.8%"></i><i class="span span-harvest" style="left:32.6%;width:20.5%"></i></span>
             </div>
             <div class="frosts"><span class="frost" style="left:32.1%"><b><span>Last frost </span>≈ Apr 18</b></span><span class="frost" style="left:88.6%"><b><span>First frost </span>≈ Oct 24</b></span></div>
           </div>
           <figcaption><span class="keys" aria-hidden="true"><span class="key key-indoors">Indoors</span><span class="key key-garden">In the garden</span><span class="key key-harvest">Harvest</span></span><span class="calendar-says">An example garden from the app: the last frost comes around April 18, the first around October 24.</span></figcaption>
         </figure>
-      </section>
-      <section id="care" class="frame split">
-        <div>
-          <h2>What to do all season</h2>
-          <p>Tick off what you have planted, and the app tells you what comes next. Today’s main tasks are on the first screen.</p>
-          <img class="phone" loading="lazy" src="/img/en/today.webp" width="810" height="1440" alt="Today: the garden in July seen from above, and the day's main tasks under it: harvest the gooseberries, prune the raspberries">
-        </div>
-        <ul class="jobs" role="list">
-          <li>
-            <h3>The year by weeks</h3>
-            <p>See which weeks are busy and which leave time to rest. You can also play the whole year and watch your garden change week by week.</p>
-          </li>
-          <li>
-            <h3>Care</h3>
-            <p>Feeding, side shoots, supports, mulch and winter cover. Every piece of advice comes from a published guide.</p>
-          </li>
-          <li>
-            <h3>Pruning, step by step</h3>
-            <p>Each step has a picture: what to cut, where, and what to leave. For 12 fruit trees and berries, from apples and cherries to raspberries, currants and grapes.</p>
-          </li>
-          <li>
-            <h3>Pests and diseases</h3>
-            <p>Choose what it looks like, check the signs, and add the work to your tasks. There are guides for 49 crops. <a href="/problems/">See the commonest ones with pictures</a></p>
-          </li>
-          <li>
-            <h3>Your own tasks</h3>
-            <p>Write down any job, for one day or repeating. It joins the rest of your tasks, and the app can remind you on the day.</p>
-          </li>
-        </ul>
-      </section>
-      <section id="harvest" class="yield">
-        <div class="frame yield-body">
-          <div class="intro">
-            <h2>What to expect at harvest</h2>
-            <p>A rough harvest for each crop, with good care and ordinary weather. Write down what you picked and compare it next year.</p>
-            <p class="small">From an example garden.</p>
-          </div>
-          <ul class="amounts" role="list">
-            <li><img src="/img/crops/apple.svg" width="72" height="72" alt="" loading="lazy"><span class="crop">Apple</span><span class="amount">44–155 <small>lb</small></span></li>
-            <li><img src="/img/crops/bush-bean.svg" width="72" height="72" alt="" loading="lazy"><span class="crop">Bush bean</span><span class="amount">29–59 <small>lb</small></span></li>
-            <li><img src="/img/crops/carrot.svg" width="72" height="72" alt="" loading="lazy"><span class="crop">Carrot</span><span class="amount">32–53 <small>lb</small></span></li>
-            <li><img src="/img/crops/beetroot.svg" width="72" height="72" alt="" loading="lazy"><span class="crop">Beet</span><span class="amount">13–20 <small>lb</small></span></li>
-          </ul>
-        </div>
-      </section>
-      <section id="sources" class="frame split">
-        <div>
-          <h2>Where the dates come from</h2>
+        <p class="after">Already worked out: <a href="/when-to-plant/in/">planting dates for ten US cities</a>. <a href="/last-frost/">How to find your last frost date</a>.</p>
+        <details class="how">
+          <summary>Where the dates come from</summary>
           <p>Frost dates are worked out from the daily weather in your garden's area over the last ten years, from the ERA5-Land climate archive through Open-Meteo. If you know your garden is colder or warmer, correct them, and every date in the plan moves with them.</p>
           <p>When to sow and plant out each crop, the temperatures at which it needs cover or shade, and the varieties offered come from published growing guides. The app lists every guide on the More tab, under Crop data.</p>
-          <p class="note">A date is a guide, not a promise: the weather in any one year can shift it.</p>
-        </div>
-        <div>
           <p>The guides are published by:</p>
           <ul class="institutions" role="list">
             <li>University extension services in the United States</li>
@@ -239,7 +165,134 @@
             <li>The National Academy of Sciences of Belarus</li>
             <li>Russian and Belarusian agricultural universities</li>
           </ul>
+          <p class="note">A date is a guide, not a promise: the weather in any one year can shift it.</p>
+        </details>
+      </section>
+      <section id="handbook" class="packets">
+        <div class="frame">
+          <h2>What shall we plant?</h2>
+          <p class="about">Pick a packet: inside are the dates, the good neighbours and all that the plant needs. The advice comes from published guides.</p>
+          <ul class="packs" role="list">
+            <li class="tint-1"><a href="/when-to-plant/tomatoes/"><span class="art"><img loading="lazy" src="/img/plants/middle/tomato.webp" width="400" height="380" alt=""></span><b>Tomato</b><small>Sow indoors <span class="nowrap">4–8</span> weeks before the last frost</small></a></li>
+            <li class="tint-2"><a href="/when-to-plant/cucumbers/"><span class="art"><img loading="lazy" src="/img/plants/middle/cucumber.webp" width="313" height="400" alt=""></span><b>Cucumber</b><small>Sow indoors from 2 weeks before the last frost</small></a></li>
+            <li class="tint-3"><a href="/when-to-plant/beetroot/"><span class="art"><img loading="lazy" src="/img/plants/middle/beetroot.webp" width="389" height="400" alt=""></span><b>Beet</b><small>Sow outdoors from 2 weeks before the last frost</small></a></li>
+            <li class="tint-4"><a href="/when-to-plant/carrots/"><span class="art"><img loading="lazy" src="/img/plants/middle/carrot.webp" width="400" height="377" alt=""></span><b>Carrot</b><small>Sow outdoors from 3 weeks before the last frost</small></a></li>
+            <li class="tint-5"><a href="/when-to-plant/pea/"><span class="art"><img loading="lazy" src="/img/plants/middle/pea.webp" width="287" height="400" alt=""></span><b>Pea</b><small>Sow outdoors <span class="nowrap">1–5</span> weeks before the last frost</small></a></li>
+            <li class="tint-6"><a href="/when-to-plant/eggplant/"><span class="art"><img loading="lazy" src="/img/plants/middle/eggplant.webp" width="337" height="400" alt=""></span><b>Eggplant</b><small>Sow indoors <span class="nowrap">5–9</span> weeks before the last frost</small></a></li>
+            <li class="tint-7"><a href="/when-to-plant/radish/"><span class="art"><img loading="lazy" src="/img/plants/middle/radish.webp" width="390" height="400" alt=""></span><b>Radish</b><small>Sow outdoors from 3 weeks before the last frost</small></a></li>
+            <li class="tint-8"><a href="/when-to-plant/dill/"><span class="art"><img loading="lazy" src="/img/plants/middle/dill.webp" width="242" height="400" alt=""></span><b>Dill</b><small>Sow outdoors from 3 weeks before the last frost</small></a></li>
+          </ul>
+          <p class="book-links">
+            <a class="chip" href="/crops/">All crops</a>
+            <a href="/problems/">Pests and diseases</a>
+            <a href="/tips/">Tips for winter and early spring</a>
+          </p>
         </div>
+      </section>
+      <div class="frame pair">
+        <a class="film-open" href="/video/en/frostwise.mp4"><img src="/img/year/30.webp" width="800" height="550" alt="" loading="lazy"><i><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.8v12.4c0 .8.9 1.3 1.6.9l10-6.2c.6-.4.6-1.4 0-1.8l-10-6.2C3.9.5 3 1 3 1.8z" fill="currentColor"/></svg></i><span>The app in 30 seconds</span></a>
+        <dialog class="film" closedby="any" aria-label="The app in 30 seconds">
+          <form method="dialog"><button class="film-close" aria-label="Close"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="m2 2 12 12M14 2 2 14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button></form>
+          <video src="/video/en/frostwise.mp4" width="720" height="1280" controls playsinline preload="none" aria-label="Frostwise in 30 seconds, without sound: a garden through its year, a bed in the plan, planting by squares, the planting calendar, the day's tasks, a frost warning and the harvest"></video>
+        </dialog>
+        <section id="plan" class="tile tile-plan">
+          <h2>Draw the plot as it is</h2>
+          <p>Beds of any shape, a greenhouse, paths, trees and bushes, in feet or metres. Growing on a larger scale? A plantation holds up to 10,000 bushes or trees in rows. Every change is saved as you make it.</p>
+          <img class="phone" loading="lazy" src="/img/en/plan.webp" data-clip="/video/en/plan.mp4" width="648" height="1152" alt="An empty bed in the garden plan, beside planted beds, a path and a greenhouse; its corners are dragged to change its size">
+          <button class="clip-toggle" type="button" hidden aria-label="Pause: garden plan" data-pause="Pause: garden plan" data-play="Play: garden plan"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="1" width="4.5" height="14" rx="1.5" fill="currentColor"/><rect x="9.5" y="1" width="4.5" height="14" rx="1.5" fill="currentColor"/></svg><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.8v12.4c0 .8.9 1.3 1.6.9l10-6.2c.6-.4.6-1.4 0-1.8l-10-6.2C3.9.5 3 1 3 1.8z" fill="currentColor"/></svg></button>
+        </section>
+        <section id="planting" class="tile tile-planting">
+          <h2>Plant by squares or in rows</h2>
+          <p>Over 80 vegetables, herbs, berries and fruit trees. The app counts the plants and the seeds, and says what grows well side by side. Something missing? Add a crop of your own, with its spacing and dates.</p>
+          <img class="phone" loading="lazy" src="/img/en/planting.webp" data-clip="/video/en/planting.mp4" width="648" height="1152" alt="Planting tomatoes in an empty bed: tap a square to put a plant in it">
+          <button class="clip-toggle" type="button" hidden aria-label="Pause: planting" data-pause="Pause: planting" data-play="Play: planting"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="1" width="4.5" height="14" rx="1.5" fill="currentColor"/><rect x="9.5" y="1" width="4.5" height="14" rx="1.5" fill="currentColor"/></svg><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.8v12.4c0 .8.9 1.3 1.6.9l10-6.2c.6-.4.6-1.4 0-1.8l-10-6.2C3.9.5 3 1 3 1.8z" fill="currentColor"/></svg></button>
+        </section>
+      </div>
+      <section id="harvest" class="yield">
+        <div class="frame">
+          <div class="intro middle">
+            <h2>What to expect at harvest</h2>
+            <p>The app works out the season’s harvest from your plan, crop by crop. This is what our example garden gives, with good care and ordinary weather.</p>
+          </div>
+          <ul class="amounts" role="list">
+            <li><img loading="lazy" src="/img/plants/middle/apple.webp" width="400" height="358" alt=""><span class="crop">Apple</span><span class="amount">44–155 <small>lb</small></span></li>
+            <li><img loading="lazy" src="/img/plants/middle/bush-bean.webp" width="400" height="331" alt=""><span class="crop">Bush bean</span><span class="amount">29–59 <small>lb</small></span></li>
+            <li><img loading="lazy" src="/img/plants/middle/carrot.webp" width="400" height="377" alt=""><span class="crop">Carrot</span><span class="amount">32–53 <small>lb</small></span></li>
+            <li><img loading="lazy" src="/img/plants/middle/beetroot.webp" width="389" height="400" alt=""><span class="crop">Beet</span><span class="amount">13–20 <small>lb</small></span></li>
+          </ul>
+        </div>
+      </section>
+      <section id="year" class="top">
+        <i class="sky sky-winter"></i><i class="sky sky-spring"></i><i class="sky sky-summer"></i><i class="sky sky-autumn"></i>
+        <i class="sun"></i>
+        <i class="cloud cloud-1"></i><i class="cloud cloud-2"></i><i class="cloud cloud-3"></i>
+        <canvas class="weather" aria-hidden="true"></canvas>
+        <div class="frame opening">
+          <div class="opening-text">
+            <h2>The garden, all year round</h2>
+            <p>The app shows which weeks are busy and which leave time to rest. You can play the year of your own garden there too, week by week.</p>
+          </div>
+          <figure class="year">
+            <p class="year-now"><b>July</b><span>first cucumbers and berries</span></p>
+            <div class="year-plot">
+              <img src="/img/year/30.webp" width="800" height="550" alt="A garden in the app, seen from above: five beds of vegetables and flowers, a greenhouse, berry bushes and two apple trees" loading="lazy">
+              <canvas width="800" height="550" aria-hidden="true" hidden></canvas>
+            </div>
+            <div class="year-ruler" hidden>
+              <button class="year-toggle" type="button" aria-label="Pause" data-pause="Pause" data-play="Play">
+                <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="1" width="4.5" height="14" rx="1.5" fill="currentColor"/><rect x="9.5" y="1" width="4.5" height="14" rx="1.5" fill="currentColor"/></svg>
+                <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.8v12.4c0 .8.9 1.3 1.6.9l10-6.2c.6-.4.6-1.4 0-1.8l-10-6.2C3.9.5 3 1 3 1.8z" fill="currentColor"/></svg>
+              </button>
+              <div class="year-track">
+                <input type="range" min="0" max="1000" value="570" aria-label="Month of the year">
+                <div class="year-ticks" aria-hidden="true"><span>J<span>an</span></span><span>F<span>eb</span></span><span>M<span>ar</span></span><span>A<span>pr</span></span><span>M<span>ay</span></span><span>J<span>un</span></span><span>J<span>ul</span></span><span>A<span>ug</span></span><span>S<span>ep</span></span><span>O<span>ct</span></span><span>N<span>ov</span></span><span>D<span>ec</span></span></div>
+              </div>
+            </div>
+            <figcaption>An example garden from the app.<span class="year-hint" hidden>Drag the dot to move through the year.</span></figcaption>
+            <ol class="year-words" hidden>
+                <li data-month="January">planning the beds</li>
+                <li data-month="February">sowing peppers indoors</li>
+                <li data-month="March">sowing tomatoes indoors</li>
+                <li data-month="April">first sowings outdoors</li>
+                <li data-month="May">planting out seedlings</li>
+                <li data-month="June">staking and feeding</li>
+                <li data-month="July">first cucumbers and berries</li>
+                <li data-month="August">tomatoes, peppers, apples</li>
+                <li data-month="September">bringing in the harvest</li>
+                <li data-month="October">planting garlic</li>
+                <li data-month="November">mulching and covering beds</li>
+                <li data-month="December">the garden rests</li>
+            </ol>
+          </figure>
+        </div>
+      </section>
+      <section id="care" class="frame">
+        <div class="intro middle">
+          <h2>What to do all season</h2>
+          <p>Tick off what you have planted, and the app tells you what comes next. Today’s main tasks are on the first screen.</p>
+        </div>
+        <ul class="jobs" role="list">
+          <li>
+            <img loading="lazy" src="/img/plants/middle/tomato.webp" width="400" height="380" alt="">
+            <h3>Care</h3>
+            <p>Feeding, side shoots, supports, mulch and winter cover.</p>
+          </li>
+          <li>
+            <img loading="lazy" src="/img/plants/middle/raspberry.webp" width="294" height="400" alt="">
+            <h3>Pruning, step by step</h3>
+            <p>Each step has a picture: what to cut, where, and what to leave. For 12 fruit trees and berries, from apples and cherries to raspberries, currants and grapes.</p>
+          </li>
+          <li>
+            <img loading="lazy" src="/img/problems/middle/colorado-potato-beetle.webp" width="508" height="508" alt="">
+            <h3>Pests and diseases</h3>
+            <p>Choose what it looks like, check the signs, and add the work to your tasks. There are guides for 49 crops. <a href="/problems/">See the commonest ones with pictures</a></p>
+          </li>
+          <li>
+            <img loading="lazy" src="/img/plants/middle/garlic.webp" width="400" height="327" alt="">
+            <h3>Your own tasks</h3>
+            <p>Write down any job, for one day or repeating. It joins the rest of your tasks, and the app can remind you on the day.</p>
+          </li>
+        </ul>
       </section>
       <section id="safe" class="promise">
         <div class="frame split">
@@ -248,13 +301,6 @@
             <p>No ads, and keeping your garden safe is never something to pay for. Reminders, if you turn them on, come at most once a day, and a frost in the forecast comes with a warning. Save a copy of the garden to a file, or sign in to keep a copy in your Frostwise account.</p>
             <p><a href="/free/">What stays free</a></p>
           </div>
-        </div>
-      </section>
-      <section id="install" class="frame split">
-        <h2>Start with one bed</h2>
-        <div>
-          <p>Frostwise is free, and you can start without an account. It works on an iPhone with iOS 16.4 or newer and on phones with Android 7 or newer.</p>
-          <p class="stores"><a class="chip" href="https://apps.apple.com/app/id6853134671" target="_blank" rel="noopener"><span><small>Download on the</small> App Store</span></a><a class="chip" href="https://play.google.com/store/apps/details?id=com.dvovna.gardenplanner&amp;utm_source=frostwise-site&amp;utm_campaign=home&amp;referrer=utm_source%3Dfrostwise-site%26utm_campaign%3Dhome" target="_blank" rel="noopener"><span><small>Get it on</small> Google Play</span></a></p>
         </div>
       </section>
       <section id="questions" class="frame split">
@@ -277,14 +323,17 @@
             <p>No. Without one the garden stays on your phone, and you can save a copy to a file. If you sign in, with Apple on an iPhone or with Google on Android, a copy is kept in your Frostwise account and comes back on a new phone. You can delete the account on the More tab.</p>
           </details>
           <details>
-            <summary>I was in the closed test. What now?</summary>
-            <p>Nothing changes: the app updates from Google Play as before, and your garden stays on the phone. You can leave the testers group whenever you like.</p>
+            <summary>Where is my data kept?</summary>
+            <p>Your garden is kept on your phone. If you sign in, a copy is kept in your Frostwise account too. What the app sends and keeps, and how to delete it, is in the <a href="/privacy/">privacy policy</a>.</p>
           </details>
         </div>
       </section>
-      <section id="data" class="frame split">
-        <h2>Your data</h2>
-        <p>Your garden is kept on your phone. If you sign in, a copy is kept in your Frostwise account too. What the app sends and keeps, and how to delete it, is in the <a href="/privacy/">privacy policy</a>.</p>
+      <section id="install" class="frame last">
+        <h2>Start with one bed</h2>
+        <div>
+          <p>Frostwise is free, and you can start without an account. It works on an iPhone with iOS 16.4 or newer and on phones with Android 7 or newer.</p>
+          <p class="stores"><a class="chip" href="https://apps.apple.com/app/id6853134671" target="_blank" rel="noopener"><span><small>Download on the</small> App Store</span></a><a class="chip" href="https://play.google.com/store/apps/details?id=com.dvovna.gardenplanner&amp;utm_source=frostwise-site&amp;utm_campaign=home&amp;referrer=utm_source%3Dfrostwise-site%26utm_campaign%3Dhome" target="_blank" rel="noopener"><span><small>Get it on</small> Google Play</span></a></p>
+        </div>
       </section>
     </main>
     <footer class="base">

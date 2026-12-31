@@ -20,7 +20,8 @@
     <link rel="icon" href="/icon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/icons/icon-180.png">
     <link rel="manifest" href="/site.webmanifest">
-    <meta name="theme-color" content="#2f4a34">
+    <meta name="theme-color" content="#bfdceb">
+    <script src="/sky.js"></script>
     <link rel="stylesheet" href="/styles.css">
     <link rel="stylesheet" href="/crop.css">
     <link rel="stylesheet" href="/problem.css">
@@ -29,15 +30,18 @@
     <header class="top">
       <nav class="menu frame">
         <a class="brand" href="/ru/"><img src="/mark.svg" width="40" height="40" alt="">Frostwise</a>
+        <button class="menu-open" type="button" popovertarget="menu">Меню</button>
+        <div class="menu-links" id="menu" popover><a href="/ru/crops/">Культуры</a><a href="/ru/problems/" aria-current="true">Болезни и вредители</a><a href="/ru/tips/">Советы</a><a href="/ru/when-to-plant/v/">Города</a><a href="/ru/last-frost/">Заморозки</a><a href="/ru/#plan">Приложение</a></div>
         <a class="menu-lang" href="/problems/cherry-fruit-fly/" hreflang="en" lang="en">English</a>
       </nav>
+      <nav class="way frame" aria-label="Назад к разделу"><a href="/ru/problems/">Болезни и вредители</a></nav>
       <div class="page-head">
         <div class="frame">
           <h1>Вишнёвая муха</h1>
           <p class="lead">В&nbsp;мякоти у&nbsp;косточки белая личинка.</p>
           <p class="jump"><a class="chip" href="#now">Что сделать</a></p>
         </div>
-        <div class="plate" aria-hidden="true"><img src="/img/problems/cherry-fruit-fly.svg" width="508" height="508" alt=""><svg viewBox="-14 -22 508 508"><path class="under" d="M302 284L372 160"/><path d="M302 284L372 160"/><circle cx="302" cy="284" r="5"/><path class="under" d="M138 324L50 408"/><path d="M138 324L50 408"/><circle cx="138" cy="324" r="5"/></svg><b style="left:76%;top:35.8%">1</b><b style="left:12.6%;top:84.6%">2</b></div>
+        <div class="plate" aria-hidden="true"><img src="/img/problems/cherry-fruit-fly.webp" width="1016" height="1016" alt=""><svg viewBox="-14 -22 508 508"><path class="under" d="M302 284L372 160"/><path d="M302 284L372 160"/><circle cx="302" cy="284" r="5"/><path class="under" d="M138 324L50 408"/><path d="M138 324L50 408"/><circle cx="138" cy="324" r="5"/></svg><b style="left:76%;top:35.8%">1</b><b style="left:12.6%;top:84.6%">2</b></div>
       </div>
     </header>
     <main class="frame policy">
@@ -63,7 +67,7 @@
       </section>
       <section class="wide" id="others">
         <h2>Другие болезни и вредители</h2>
-        <ul class="cards" role="list"><li class="card sky" data-of="apple pear"><a href="/ru/problems/codling-moth/"><img src="/img/problems/codling-moth.svg" width="508" height="508" alt="" loading="lazy"><div class="say"><span>Дырка с&nbsp;бурой трухой и&nbsp;ход до&nbsp;сердцевины</span><b>Яблонная плодожорка</b></div></a></li><li class="card sage" data-of="tomato potato"><a href="/ru/problems/late-blight/"><img src="/img/problems/late-blight.svg" width="508" height="508" alt="" loading="lazy"><div class="say"><span>Бурые размытые пятна быстро растут, листья и&nbsp;плоды гниют</span><b>Фитофтороз</b></div></a></li><li class="card sky" data-of="cucumber zucchini pumpkin celery"><a href="/ru/problems/powdery-mildew/"><img src="/img/problems/powdery-mildew.svg" width="508" height="508" alt="" loading="lazy"><div class="say"><span>Белые мучнистые пятна на&nbsp;листьях</span><b>Мучнистая роса</b></div></a></li></ul>
+        <ul class="cards" role="list"><li class="card sky" data-of="apple pear"><a href="/ru/problems/codling-moth/"><img src="/img/problems/middle/codling-moth.webp" width="508" height="508" alt="" loading="lazy"><div class="say"><span>Дырка с&nbsp;бурой трухой и&nbsp;ход до&nbsp;сердцевины</span><b>Яблонная плодожорка</b></div></a></li><li class="card sage" data-of="tomato potato"><a href="/ru/problems/late-blight/"><img src="/img/problems/middle/late-blight.webp" width="508" height="508" alt="" loading="lazy"><div class="say"><span>Бурые размытые пятна быстро растут, листья и&nbsp;плоды гниют</span><b>Фитофтороз</b></div></a></li><li class="card sky" data-of="cucumber zucchini pumpkin celery"><a href="/ru/problems/powdery-mildew/"><img src="/img/problems/middle/powdery-mildew.webp" width="508" height="508" alt="" loading="lazy"><div class="say"><span>Белые мучнистые пятна на&nbsp;листьях</span><b>Мучнистая роса</b></div></a></li></ul>
         <p class="all-crops"><a href="/ru/problems/">Все болезни и вредители</a></p>
       </section>
       <section id="sources">

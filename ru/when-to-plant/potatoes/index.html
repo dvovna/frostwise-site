@@ -20,22 +20,29 @@
     <link rel="icon" href="/icon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/icons/icon-180.png">
     <link rel="manifest" href="/site.webmanifest">
-    <meta name="theme-color" content="#2f4a34">
+    <meta name="theme-color" content="#bfdceb">
+    <script src="/sky.js"></script>
     <link rel="stylesheet" href="/styles.css">
     <link rel="stylesheet" href="/crop.css">
+    <link rel="stylesheet" href="/plant.css">
   </head>
-  <body class="crop-page">
+  <body class="crop-page plant-page">
     <header class="top">
       <nav class="menu frame">
         <a class="brand" href="/ru/"><img src="/mark.svg" width="40" height="40" alt="">Frostwise</a>
+        <button class="menu-open" type="button" popovertarget="menu">Меню</button>
+        <div class="menu-links" id="menu" popover><a href="/ru/crops/" aria-current="true">Культуры</a><a href="/ru/problems/">Болезни и вредители</a><a href="/ru/tips/">Советы</a><a href="/ru/when-to-plant/v/">Города</a><a href="/ru/last-frost/">Заморозки</a><a href="/ru/#plan">Приложение</a></div>
         <a class="menu-lang" href="/when-to-plant/potatoes/" hreflang="en" lang="en">English</a>
       </nav>
+      <nav class="way frame" aria-label="Назад к разделу"><a href="/ru/crops/">Культуры</a></nav>
       <div class="page-head">
         <div class="frame">
-          <h1>Когда сажать картофель</h1>
-          <p class="lead">Начинайте за 2 недели до последнего весеннего заморозка, если почва прогрелась, а заканчивайте через 2 недели после него.</p>
+          <div class="say">
+            <h1>Когда сажать картофель</h1>
+            <p class="lead">Начинайте за 2 недели до последнего весеннего заморозка, если почва прогрелась, а заканчивайте через 2 недели после него.</p>
+          </div>
+          <div class="plate"><img src="/img/plants/potato.webp" width="720" height="316" alt=""></div>
         </div>
-        <div class="crop-bed" style="--crop:url('/img/crops/potato.svg')"></div>
       </div>
     </header>
     <main class="frame policy">
@@ -111,10 +118,10 @@
       <section id="problems">
         <h2>Болезни и вредители</h2>
         <ul class="crop-links" role="list">
-          <li><a href="/ru/problems/late-blight/"><img src="/img/problems/late-blight.svg" width="48" height="48" alt="">Фитофтороз</a></li>
-          <li><a href="/ru/problems/colorado-potato-beetle/"><img src="/img/problems/colorado-potato-beetle.svg" width="48" height="48" alt="">Колорадский жук</a></li>
-          <li><a href="/ru/problems/wireworms/"><img src="/img/problems/wireworms.svg" width="48" height="48" alt="">Проволочник</a></li>
-          <li><a href="/ru/problems/mole-cricket/"><img src="/img/problems/mole-cricket.svg" width="48" height="48" alt="">Медведка</a></li>
+          <li><a href="/ru/problems/late-blight/"><img src="/img/problems/middle/late-blight.webp" width="508" height="508" alt="" loading="lazy">Фитофтороз</a></li>
+          <li><a href="/ru/problems/colorado-potato-beetle/"><img src="/img/problems/middle/colorado-potato-beetle.webp" width="508" height="508" alt="" loading="lazy">Колорадский жук</a></li>
+          <li><a href="/ru/problems/wireworms/"><img src="/img/problems/middle/wireworms.webp" width="508" height="508" alt="" loading="lazy">Проволочник</a></li>
+          <li><a href="/ru/problems/mole-cricket/"><img src="/img/problems/middle/mole-cricket.webp" width="508" height="508" alt="" loading="lazy">Медведка</a></li>
         </ul>
         <p class="all-crops"><a href="/ru/problems/">Все болезни и вредители</a></p>
       </section>
@@ -128,13 +135,13 @@
       <section id="crops">
         <h2>Другие культуры</h2>
         <ul class="crop-links" role="list">
-          <li><a href="/ru/when-to-plant/tomatoes/"><img src="/img/crops/tomato.svg" width="40" height="40" alt="">Томаты</a></li>
-          <li><a href="/ru/when-to-plant/cucumbers/"><img src="/img/crops/cucumber.svg" width="40" height="40" alt="">Огурцы</a></li>
-          <li><a href="/ru/when-to-plant/peppers/"><img src="/img/crops/sweet-pepper.svg" width="40" height="40" alt="">Сладкий перец</a></li>
-          <li><a href="/ru/when-to-plant/carrots/"><img src="/img/crops/carrot.svg" width="40" height="40" alt="">Морковь</a></li>
-          <li><a href="/ru/when-to-plant/garlic/"><img src="/img/crops/garlic.svg" width="40" height="40" alt="">Чеснок</a></li>
+          <li><a href="/ru/when-to-plant/tomatoes/"><img class="thumb" src="/img/plants/small/tomato.webp" width="132" height="132" alt="" loading="lazy">Томаты</a></li>
+          <li><a href="/ru/when-to-plant/cucumbers/"><img class="thumb" src="/img/plants/small/cucumber.webp" width="132" height="132" alt="" loading="lazy">Огурцы</a></li>
+          <li><a href="/ru/when-to-plant/peppers/"><img class="thumb" src="/img/plants/small/sweet-pepper.webp" width="132" height="132" alt="" loading="lazy">Сладкий перец</a></li>
+          <li><a href="/ru/when-to-plant/carrots/"><img class="thumb" src="/img/plants/small/carrot.webp" width="132" height="132" alt="" loading="lazy">Морковь</a></li>
+          <li><a href="/ru/when-to-plant/garlic/"><img class="thumb" src="/img/plants/small/garlic.webp" width="132" height="132" alt="" loading="lazy">Чеснок</a></li>
         </ul>
-        <p class="all-crops"><a href="/ru/when-to-plant/">Все шесть культур на одной странице</a></p>
+        <p class="all-crops"><a href="/ru/crops/">Все культуры</a> · <a href="/ru/when-to-plant/">Все шесть культур на одной странице</a></p>
       </section>
 
       <section id="sources">
@@ -148,6 +155,7 @@
           <li><a href="https://www.rhs.org.uk/vegetables/potatoes/grow-your-own">Королевское садоводческое общество</a> (на английском): ранние сорта, окучивание, расстояния</li>
           <li><a href="https://cals.cornell.edu/school-integrative-plant-science/school-sections/horticulture-section/outreach-and-extension/pandemic-vegetable-gardening/pandemic-vegetable-gardening-2021-archive/square-foot-gardening">Корнеллский университет</a>, <a href="https://gardeningsolutions.ifas.ufl.edu/design/landscaping-for-specific-sites/square-foot-gardening/">Университет Флориды</a> и <a href="https://wpcdn.web.wsu.edu/wp-extension/uploads/sites/2056/2018/10/Square-Foot-Gardening.pdf">Университет штата Вашингтон</a> (на английском): посадка по квадратам</li>
         </ul>
+        <p class="note">Рисунок из старой книги (Vilmorin-Andrieux, Les plantes potagères, 1883), раскрашен нами: <a href="https://commons.wikimedia.org/wiki/File:Pomme_de_terre_rose_h%C3%A2tive_Vilmorin-Andrieux_1883.png">Wikimedia Commons</a>.</p>
       </section>
     </main>
     <footer class="base">

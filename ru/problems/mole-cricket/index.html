@@ -17,7 +17,8 @@
     <link rel="icon" href="/icon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/icons/icon-180.png">
     <link rel="manifest" href="/site.webmanifest">
-    <meta name="theme-color" content="#2f4a34">
+    <meta name="theme-color" content="#bfdceb">
+    <script src="/sky.js"></script>
     <link rel="stylesheet" href="/styles.css">
     <link rel="stylesheet" href="/crop.css">
     <link rel="stylesheet" href="/problem.css">
@@ -26,20 +27,23 @@
     <header class="top">
       <nav class="menu frame">
         <a class="brand" href="/ru/"><img src="/mark.svg" width="40" height="40" alt="">Frostwise</a>
+        <button class="menu-open" type="button" popovertarget="menu">Меню</button>
+        <div class="menu-links" id="menu" popover><a href="/ru/crops/">Культуры</a><a href="/ru/problems/" aria-current="true">Болезни и вредители</a><a href="/ru/tips/">Советы</a><a href="/ru/when-to-plant/v/">Города</a><a href="/ru/last-frost/">Заморозки</a><a href="/ru/#plan">Приложение</a></div>
         <a class="menu-lang" href="/problems/" hreflang="en" lang="en">English</a>
       </nav>
+      <nav class="way frame" aria-label="Назад к разделу"><a href="/ru/problems/">Болезни и вредители</a></nav>
       <div class="page-head">
         <div class="frame">
           <h1>Медведка</h1>
           <p class="lead">Клубни и&nbsp;корнеплоды обгрызены, в&nbsp;земле ходы.</p>
           <nav class="jump" aria-label="Какое растение у вас?"><b>Какое растение у вас?</b><a class="chip" href="#potato">Картофель, свёкла и морковь</a><a class="chip" href="#cabbage">Капуста</a></nav>
         </div>
-        <div class="plate" aria-hidden="true"><img src="/img/problems/mole-cricket.svg" width="508" height="508" alt=""><svg viewBox="-14 -22 508 508"><path class="under" d="M372 178L444 160"/><path d="M372 178L444 160"/><circle cx="372" cy="178" r="5"/><path class="under" d="M424 222L452 300"/><path d="M424 222L452 300"/><circle cx="424" cy="222" r="5"/><path class="under" d="M300 334L372 424"/><path d="M300 334L372 424"/><circle cx="300" cy="334" r="5"/><path class="under" d="M116 66L196 40"/><path d="M116 66L196 40"/><circle cx="116" cy="66" r="5"/></svg><b style="left:90.2%;top:35.8%">1</b><b style="left:91.7%;top:63.4%">2</b><b style="left:76%;top:87.8%">3</b><b style="left:41.3%;top:12.2%">5</b></div>
+        <div class="plate" aria-hidden="true"><img src="/img/problems/mole-cricket.webp" width="1016" height="1016" alt=""><svg viewBox="-14 -22 508 508"><path class="under" d="M372 178L444 160"/><path d="M372 178L444 160"/><circle cx="372" cy="178" r="5"/><path class="under" d="M424 222L452 300"/><path d="M424 222L452 300"/><circle cx="424" cy="222" r="5"/><path class="under" d="M300 334L372 424"/><path d="M300 334L372 424"/><circle cx="300" cy="334" r="5"/><path class="under" d="M116 66L196 40"/><path d="M116 66L196 40"/><circle cx="116" cy="66" r="5"/></svg><b style="left:90.2%;top:35.8%">1</b><b style="left:91.7%;top:63.4%">2</b><b style="left:76%;top:87.8%">3</b><b style="left:41.3%;top:12.2%">5</b></div>
       </div>
     </header>
     <main class="frame policy">
       <section class="wide case" id="potato">
-        <h2><span class="icons"><img src="/img/crops/potato.svg" width="56" height="56" alt=""><img src="/img/crops/beetroot.svg" width="56" height="56" alt=""><img src="/img/crops/carrot.svg" width="56" height="56" alt=""></span><span>Картофель, свёкла и&nbsp;морковь</span></h2>
+        <h2><span class="icons"><img class="thumb" src="/img/plants/small/potato.webp" width="132" height="132" alt=""><img class="thumb" src="/img/plants/small/beetroot.webp" width="132" height="132" alt=""><img class="thumb" src="/img/plants/small/carrot.webp" width="132" height="132" alt=""></span><span>Картофель, свёкла и&nbsp;морковь</span></h2>
         <div class="answer">
           <div class="signs">
             <h3 class="ask-head">Как узнать</h3>
@@ -53,7 +57,7 @@
         <div class="more n2"><div><h3>Что важно знать</h3><ul><li>Медведка вредит в&nbsp;основном в&nbsp;низких сырых местах.</li></ul></div><div><h3>На следующий год</h3><ul><li>Осенью выкопайте яму 70 × 70 × 70&nbsp;см&nbsp;и&nbsp;заложите её&nbsp;навозом на&nbsp;2/3. С&nbsp;первыми заморозками разбросайте навоз и&nbsp;уничтожьте медведок в&nbsp;нём.</li></ul></div></div>
       </section>
       <section class="wide case" id="cabbage">
-        <h2><span class="icons"><img src="/img/crops/cabbage.svg" width="56" height="56" alt=""></span><span>Капуста</span></h2>
+        <h2><span class="icons"><img class="thumb" src="/img/plants/small/cabbage.webp" width="132" height="132" alt=""></span><span>Капуста</span></h2>
         <div class="answer">
           <div class="signs">
             <h3 class="ask-head">Как узнать</h3>
@@ -75,7 +79,7 @@
       </section>
       <section class="wide" id="others">
         <h2>Другие болезни и вредители</h2>
-        <ul class="cards" role="list"><li class="card sky" data-of="potato carrot beetroot"><a href="/ru/problems/wireworms/"><img src="/img/problems/wireworms.svg" width="508" height="508" alt="" loading="lazy"><div class="say"><span>В&nbsp;клубнях узкие дырки, как от&nbsp;гвоздя</span><b>Проволочник</b></div></a></li><li class="card sage" data-of="tomato potato"><a href="/ru/problems/late-blight/"><img src="/img/problems/late-blight.svg" width="508" height="508" alt="" loading="lazy"><div class="say"><span>Листья быстро гниют и&nbsp;буреют</span><b>Фитофтороз</b></div></a></li><li class="card butter" data-of="potato eggplant"><a href="/ru/problems/colorado-potato-beetle/"><img src="/img/problems/colorado-potato-beetle.svg" width="508" height="508" alt="" loading="lazy"><div class="say"><span>Полосатые жуки, листья объедены</span><b>Колорадский жук</b></div></a></li></ul>
+        <ul class="cards" role="list"><li class="card sky" data-of="potato carrot beetroot"><a href="/ru/problems/wireworms/"><img src="/img/problems/middle/wireworms.webp" width="508" height="508" alt="" loading="lazy"><div class="say"><span>В&nbsp;клубнях узкие дырки, как от&nbsp;гвоздя</span><b>Проволочник</b></div></a></li><li class="card sage" data-of="tomato potato"><a href="/ru/problems/late-blight/"><img src="/img/problems/middle/late-blight.webp" width="508" height="508" alt="" loading="lazy"><div class="say"><span>Листья быстро гниют и&nbsp;буреют</span><b>Фитофтороз</b></div></a></li><li class="card butter" data-of="potato eggplant"><a href="/ru/problems/colorado-potato-beetle/"><img src="/img/problems/middle/colorado-potato-beetle.webp" width="508" height="508" alt="" loading="lazy"><div class="say"><span>Полосатые жуки, листья объедены</span><b>Колорадский жук</b></div></a></li></ul>
         <p class="all-crops"><a href="/ru/problems/">Все болезни и вредители</a></p>
       </section>
       <section id="sources">

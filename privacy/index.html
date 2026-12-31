@@ -20,19 +20,22 @@
     <link rel="icon" href="/icon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/icons/icon-180.png">
     <link rel="manifest" href="/site.webmanifest">
-    <meta name="theme-color" content="#2f4a34">
+    <meta name="theme-color" content="#bfdceb">
+    <script src="/sky.js"></script>
     <link rel="stylesheet" href="/styles.css">
   </head>
   <body>
     <header class="top">
       <nav class="menu frame">
         <a class="brand" href="/"><img src="/mark.svg" width="40" height="40" alt="">Frostwise</a>
+        <button class="menu-open" type="button" popovertarget="menu">Menu</button>
+        <div class="menu-links" id="menu" popover><a href="/crops/">Crops</a><a href="/problems/">Pests and diseases</a><a href="/tips/">Tips</a><a href="/when-to-plant/in/">Cities</a><a href="/last-frost/">Frost dates</a><a href="/#plan">The app</a></div>
         <a class="menu-lang" href="/ru/privacy/" hreflang="ru" lang="ru">Русский</a>
       </nav>
       <div class="page-head">
         <div class="frame">
           <h1>Privacy policy</h1>
-          <p class="lead">Last updated 28 December 2026</p>
+          <p class="lead">Last updated 31 December 2026</p>
         </div>
       </div>
     </header>
@@ -71,10 +74,10 @@
         <p>Apple tells our server your email address, or one it makes for you if you choose to hide yours, and a number that stands for you in our app. We do not ask for your name. We keep the address and the number for the same reasons, with a token from Apple that lets us end the app's access there when you delete the account. If you sign in with both, under the same address, it is one account.</p>
 
         <h3>The copy of your garden in your account</h3>
-        <p>While you are signed in, the app keeps a copy of your garden on our server: the beds, plantings and notes of each season, the garden's name, place and frost dates, which tasks you marked done or put off, the tasks you wrote yourself, the problems you noted on your plants, with any description of your own, the water you gave to your beds and your harvest records. It is there so you get your garden back on a new phone and do not lose it. We keep the latest copy of each season only; earlier versions stay on your phone.</p>
+        <p>While you are signed in, the app keeps a copy of your garden on our server: the beds and plantings of each season with the varieties and crops you added, the garden's name, place and frost dates, which tasks you marked done or put off, the tasks you wrote yourself, the problems you noted on your plants, with any description of your own, the water you gave to your beds and your harvest records. It also holds your notes, each with its day, its text and, if you chose them, its place in the garden and its crop; your answers on whether to grow a crop or a variety again, with any short note you added; and the seeds and other planting material you have at home: how much, the day you wrote it down, the year on the packet, and the names of the crop and the variety. The copy is there so you get your garden back on a new phone and do not lose it. We keep the latest copy of each season only; earlier versions stay on your phone.</p>
 
         <h3>Usage statistics</h3>
-        <p>To see which parts of the app are used, the app sends events such as "the app was opened" or "a task was ticked off", each with the calendar day and a random number made for this install. Nothing else: no time of day, account, email, place, garden, phone model or advertising ID. The random number is not linked to your account. Our server does not keep your IP address with them.</p>
+        <p>To see which parts of the app are used, the app sends events such as "the app was opened", "a task was ticked off" or "a note was added", each with the calendar day and a random number made for this install. Nothing else: no text you wrote, time of day, account, email, place, garden, phone model or advertising ID. The random number is not linked to your account. Our server does not keep your IP address with them.</p>
         <p>Statistics are on unless you turn them off in <strong>More → Usage statistics</strong>. Turning them off deletes the random number and anything not yet sent; turning them on again starts a new number.</p>
 
         <h3>Crash reports</h3>
@@ -137,7 +140,7 @@
 
       <section id="delete">
         <h2>Deleting your account</h2>
-        <p>Deleting the account removes it, your email address, the copy of your garden, your task marks, your own tasks, the problems you noted, your watering records and your harvest records from our server at once. Backups that still hold them expire within 30 days. The garden on your phone stays until you delete the app.</p>
+        <p>Deleting the account removes it, your email address, the copy of your garden, your task marks, your own tasks, the problems you noted, your watering records, your harvest records, your notes, your answers on what to grow again and your records of seeds at home from our server at once. Backups that still hold them expire within 30 days. The garden on your phone stays until you delete the app.</p>
         <ul>
           <li><strong>In the app:</strong> More → Account → Delete account. With an account made with Apple, this also ends the app's access at Apple.</li>
           <li><strong>On the web, without the app:</strong> open <a href="https://api.frostwise.app/v1/account/delete">api.frostwise.app/v1/account/delete</a>, sign in with the same Google account, check it is yours and delete it. An account made with Apple is deleted in the app or by mail.</li>
@@ -159,7 +162,7 @@
 
       <section id="site">
         <h2>This site and the test</h2>
-        <p>This site sets no cookies and keeps nothing in your browser. Its home page runs scripts of our own: one plays the garden's year, the other is the place field described above. Nothing is loaded from other companies. GitHub, which hosts the site, sees your IP address when you open it.</p>
+        <p>This site sets no cookies and keeps nothing in your browser. Its pages run scripts of our own: one lets the sky over the page pass from day to night, one looks for a crop among the packets, and those of the home page animate its pictures, play its recordings and work the place field described above. Nothing is loaded from other companies. GitHub, which hosts the site, sees your IP address when you open it.</p>
         <p>Links from this site to Google Play say which page they are on. Google Play shows us how many people came from each page, not who they are.</p>
         <p>Testers join a Google Group, which shows us the Google address each member joined with. We use it only to let you into the test on Google Play, and you can leave the group at any time.</p>
       </section>

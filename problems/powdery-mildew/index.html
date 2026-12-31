@@ -20,7 +20,8 @@
     <link rel="icon" href="/icon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/icons/icon-180.png">
     <link rel="manifest" href="/site.webmanifest">
-    <meta name="theme-color" content="#2f4a34">
+    <meta name="theme-color" content="#bfdceb">
+    <script src="/sky.js"></script>
     <link rel="stylesheet" href="/styles.css">
     <link rel="stylesheet" href="/crop.css">
     <link rel="stylesheet" href="/problem.css">
@@ -29,20 +30,23 @@
     <header class="top">
       <nav class="menu frame">
         <a class="brand" href="/"><img src="/mark.svg" width="40" height="40" alt="">Frostwise</a>
+        <button class="menu-open" type="button" popovertarget="menu">Menu</button>
+        <div class="menu-links" id="menu" popover><a href="/crops/">Crops</a><a href="/problems/" aria-current="true">Pests and diseases</a><a href="/tips/">Tips</a><a href="/when-to-plant/in/">Cities</a><a href="/last-frost/">Frost dates</a><a href="/#plan">The app</a></div>
         <a class="menu-lang" href="/ru/problems/powdery-mildew/" hreflang="ru" lang="ru">Русский</a>
       </nav>
+      <nav class="way frame" aria-label="Back to the section"><a href="/problems/">Pests and diseases</a></nav>
       <div class="page-head">
         <div class="frame">
           <h1>Powdery mildew</h1>
           <p class="lead">White powdery patches on the leaves.</p>
           <nav class="jump" aria-label="Which plant is it?"><b>Which plant is it?</b><a class="chip" href="#cucumber">Cucumbers</a><a class="chip" href="#zucchini">Zucchini (courgettes)</a><a class="chip" href="#pumpkin">Pumpkins</a><a class="chip" href="#celery">Celery</a></nav>
         </div>
-        <div class="plate" aria-hidden="true"><img src="/img/problems/powdery-mildew.svg" width="508" height="508" alt=""><svg viewBox="-14 -22 508 508"><path class="under" d="M258 168L380 60"/><path d="M258 168L380 60"/><circle cx="258" cy="168" r="5"/></svg><b style="left:77.6%;top:16.1%">1</b></div>
+        <div class="plate" aria-hidden="true"><img src="/img/problems/powdery-mildew.webp" width="1016" height="1016" alt=""><svg viewBox="-14 -22 508 508"><path class="under" d="M258 168L380 60"/><path d="M258 168L380 60"/><circle cx="258" cy="168" r="5"/></svg><b style="left:77.6%;top:16.1%">1</b></div>
       </div>
     </header>
     <main class="frame policy">
       <section class="wide case" id="cucumber">
-        <h2><span class="icons"><img src="/img/crops/cucumber.svg" width="56" height="56" alt=""></span><span>On cucumbers</span></h2>
+        <h2><span class="icons"><img class="thumb" src="/img/plants/small/cucumber.webp" width="132" height="132" alt=""></span><span>On cucumbers</span></h2>
         <div class="answer">
           <div class="signs">
             <h3 class="ask-head">How to tell</h3>
@@ -56,7 +60,7 @@
         <div class="more n1"><div><h3>Next year</h3><ul><li>Choose varieties resistant to powdery mildew and space the plants more widely, so that air can move between them.</li></ul></div></div><div class="more n1"><div><h3>In the US and Canada</h3><ul><li>Consider a fungicide at the first signs. Choose one approved for this crop and follow its label.</li></ul></div></div>
       </section>
       <section class="wide case" id="zucchini">
-        <h2><span class="icons"><img src="/img/crops/zucchini.svg" width="56" height="56" alt=""></span><span>On zucchini</span></h2>
+        <h2><span class="icons"><img class="thumb" src="/img/plants/small/zucchini.webp" width="132" height="132" alt=""></span><span>On zucchini</span></h2>
         <div class="answer">
           <div class="signs">
             <h3 class="ask-head">How to tell</h3>
@@ -70,7 +74,7 @@
         <div class="more n2"><div><h3>Good to know</h3><ul><li>Water in the morning and try not to wet the leaves.</li><li>After the harvest, remove and destroy all affected parts of the plants. Do not compost them. The fungus survives the winter on plant remains.</li></ul></div><div><h3>Next year</h3><ul><li>Choose varieties resistant to powdery mildew and space the plants more widely, so that air can move between them.</li></ul></div></div><div class="more n1"><div><h3>In the US and Canada</h3><ul><li>Consider a fungicide at the first signs. Choose one approved for this crop and follow its label.</li></ul></div></div>
       </section>
       <section class="wide case" id="pumpkin">
-        <h2><span class="icons"><img src="/img/crops/pumpkin.svg" width="56" height="56" alt=""></span><span>On pumpkins</span></h2>
+        <h2><span class="icons"><img class="thumb" src="/img/plants/small/pumpkin.webp" width="132" height="132" alt=""></span><span>On pumpkins</span></h2>
         <div class="answer">
           <div class="signs">
             <h3 class="ask-head">How to tell</h3>
@@ -84,7 +88,7 @@
         <div class="more n1"><div><h3>Next year</h3><ul><li>Choose varieties resistant to powdery mildew and space the plants more widely, so that air can move between them.</li></ul></div></div><div class="more n1"><div><h3>In the US and Canada</h3><ul><li>Consider a fungicide at the first signs. Choose one approved for this crop and follow its label.</li></ul></div></div>
       </section>
       <section class="wide case" id="celery">
-        <h2><span class="icons"><img src="/img/crops/celery.svg" width="56" height="56" alt=""></span><span>On celery</span></h2>
+        <h2><span class="icons"><img class="thumb" src="/img/plants/small/celery.webp" width="132" height="132" alt=""></span><span>On celery</span></h2>
         <div class="answer">
           <div class="signs">
             <h3 class="ask-head">How to tell</h3>
@@ -106,7 +110,7 @@
       </section>
       <section class="wide" id="others">
         <h2>Other pests and diseases</h2>
-        <ul class="cards" role="list"><li class="card clay" data-of="tomato sweet-pepper hot-pepper eggplant zucchini pumpkin watermelon"><a href="/problems/blossom-end-rot/"><img src="/img/problems/blossom-end-rot.svg" width="508" height="508" alt="" loading="lazy"><div class="say"><span>A dark patch at the end away from the stem</span><b>Blossom end rot</b></div></a></li><li class="card clay" data-of="tomato cucumber sweet-pepper hot-pepper eggplant melon"><a href="/problems/glasshouse-whitefly/"><img src="/img/problems/glasshouse-whitefly.svg" width="508" height="508" alt="" loading="lazy"><div class="say"><span>A cloud of tiny white insects when touched</span><b>Glasshouse whitefly</b></div></a></li><li class="card sage" data-of="tomato potato"><a href="/problems/late-blight/"><img src="/img/problems/late-blight.svg" width="508" height="508" alt="" loading="lazy"><div class="say"><span>Blurred brown patches grow fast, leaves and fruit rot</span><b>Late blight</b></div></a></li></ul>
+        <ul class="cards" role="list"><li class="card clay" data-of="tomato sweet-pepper hot-pepper eggplant zucchini pumpkin watermelon"><a href="/problems/blossom-end-rot/"><img src="/img/problems/middle/blossom-end-rot.webp" width="508" height="508" alt="" loading="lazy"><div class="say"><span>A dark patch at the end away from the stem</span><b>Blossom end rot</b></div></a></li><li class="card clay" data-of="tomato cucumber sweet-pepper hot-pepper eggplant melon"><a href="/problems/glasshouse-whitefly/"><img src="/img/problems/middle/glasshouse-whitefly.webp" width="508" height="508" alt="" loading="lazy"><div class="say"><span>A cloud of tiny white insects when touched</span><b>Glasshouse whitefly</b></div></a></li><li class="card sage" data-of="tomato potato"><a href="/problems/late-blight/"><img src="/img/problems/middle/late-blight.webp" width="508" height="508" alt="" loading="lazy"><div class="say"><span>Blurred brown patches grow fast, leaves and fruit rot</span><b>Late blight</b></div></a></li></ul>
         <p class="all-crops"><a href="/problems/">All pests and diseases</a></p>
       </section>
       <section id="sources">

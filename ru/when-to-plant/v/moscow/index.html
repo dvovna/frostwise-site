@@ -18,23 +18,30 @@
     <link rel="icon" href="/icon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/icons/icon-180.png">
     <link rel="manifest" href="/site.webmanifest">
-    <meta name="theme-color" content="#2f4a34">
+    <meta name="theme-color" content="#bfdceb">
+    <script src="/sky.js"></script>
     <link rel="stylesheet" href="/styles.css">
     <link rel="stylesheet" href="/crop.css">
+    <link rel="stylesheet" href="/plant.css">
     <link rel="stylesheet" href="/city.css">
   </head>
   <body class="crop-page city">
     <header class="top">
       <nav class="menu frame">
         <a class="brand" href="/ru/"><img src="/mark.svg" width="40" height="40" alt="">Frostwise</a>
+        <button class="menu-open" type="button" popovertarget="menu">Меню</button>
+        <div class="menu-links" id="menu" popover><a href="/ru/crops/">Культуры</a><a href="/ru/problems/">Болезни и вредители</a><a href="/ru/tips/">Советы</a><a href="/ru/when-to-plant/v/" aria-current="true">Города</a><a href="/ru/last-frost/">Заморозки</a><a href="/ru/#plan">Приложение</a></div>
         <a class="menu-lang" href="/when-to-plant/in/" hreflang="en" lang="en">English</a>
       </nav>
+      <nav class="way frame" aria-label="Назад к разделу"><a href="/ru/when-to-plant/v/">Города</a></nav>
       <div class="page-head">
         <div class="frame">
-          <h1>Когда сажать томаты и другие овощи в&nbsp;Москве</h1>
-          <p class="lead">Томаты высаживают с&nbsp;21&nbsp;мая, огурцы&nbsp;— с&nbsp;28&nbsp;мая. Морковь сеют с&nbsp;26&nbsp;апреля, картофель сажают с&nbsp;26&nbsp;апреля.</p>
+          <div class="say">
+            <h1>Когда сажать томаты и другие овощи в&nbsp;Москве</h1>
+            <p class="lead">Томаты высаживают с&nbsp;21&nbsp;мая, огурцы&nbsp;— с&nbsp;28&nbsp;мая. Морковь сеют с&nbsp;26&nbsp;апреля, картофель сажают с&nbsp;26&nbsp;апреля.</p>
+          </div>
+          <div class="plate row"><img src="/img/plants/middle/carrot.webp" width="400" height="377" alt=""><img src="/img/plants/middle/tomato.webp" width="400" height="380" alt=""><img src="/img/plants/middle/beetroot.webp" width="389" height="400" alt=""></div>
         </div>
-        <div class="crop-bed"></div>
       </div>
     </header>
     <main class="frame policy">
@@ -63,42 +70,42 @@
             <div class="group-head"><div><h3>Их сажают раньше</h3><p>Небольшой холод им не страшен, но подождите, пока земля оттает и просохнет. Всходы картофеля перед заморозком окучьте или укройте.</p></div><div class="months" aria-hidden="true"><span style="left:5.1%">фев</span><span style="left:13.5%">мар</span><span style="left:22.8%">апр</span><span style="left:31.7%">май</span><span style="left:41%">июн</span><span style="left:50%">июл</span><span style="left:59.3%">авг</span><span style="left:68.6%">сен</span><span style="left:77.5%">окт</span><span style="left:86.8%">ноя</span></div></div>
             <ul role="list">
               <li data-crop="pea">
-                <h4><img src="/img/crops/pea.svg" width="44" height="44" alt="">Горох</h4>
+                <h4><img class="thumb" src="/img/plants/small/pea.webp" width="132" height="132" alt="" loading="lazy"><a href="/ru/when-to-plant/pea/">Горох</a></h4>
                 <dl><div><dt>Посев в грунт</dt><dd>21&nbsp;апреля&nbsp;– 19&nbsp;мая</dd></div><div><dt>Первый урожай</dt><dd>с&nbsp;20&nbsp;июня</dd></div></dl>
                 <div class="track" aria-hidden="true"><i class="plant" style="left:28.7%;width:8.7%"></i><i class="ripe" style="left:46.7%"></i></div>
               </li>
               <li data-crop="lettuce">
-                <h4><img src="/img/crops/lettuce.svg" width="44" height="44" alt="">Салат</h4>
+                <h4><img class="thumb" src="/img/plants/small/lettuce.webp" width="132" height="132" alt="" loading="lazy"><a href="/ru/when-to-plant/lettuce/">Салат</a></h4>
                 <dl><div><dt>На рассаду</dt><dd>10&nbsp;марта&nbsp;– 7&nbsp;апреля</dd></div><div><dt>Высадка</dt><dd>14&nbsp;апреля&nbsp;– 5&nbsp;мая</dd></div><div><dt>Посев в грунт</dt><dd>14&nbsp;апреля&nbsp;– 4&nbsp;июня</dd></div><div><dt>Первый урожай</dt><dd>с&nbsp;25&nbsp;июня</dd></div></dl>
                 <div class="track" aria-hidden="true"><i class="sow" style="left:16.2%;width:8.7%"></i><i class="plant" style="left:26.6%;width:15.6%"></i><i class="ripe" style="left:48.2%"></i></div>
               </li>
               <li data-crop="carrot">
-                <h4><img src="/img/crops/carrot.svg" width="44" height="44" alt=""><a href="/ru/when-to-plant/carrots/">Морковь</a></h4>
+                <h4><img class="thumb" src="/img/plants/small/carrot.webp" width="132" height="132" alt="" loading="lazy"><a href="/ru/when-to-plant/carrots/">Морковь</a></h4>
                 <dl><div><dt>Посев в грунт</dt><dd>26&nbsp;апреля&nbsp;– 4&nbsp;июля</dd></div><div><dt>Первый урожай</dt><dd>с&nbsp;4&nbsp;августа</dd></div></dl>
                 <div class="track" aria-hidden="true"><i class="plant" style="left:30.2%;width:21%"></i><i class="ripe" style="left:60.2%"></i></div>
               </li>
               <li data-crop="potato">
-                <h4><img src="/img/crops/potato.svg" width="44" height="44" alt=""><a href="/ru/when-to-plant/potatoes/">Картофель</a></h4>
+                <h4><img class="thumb" src="/img/plants/small/potato.webp" width="132" height="132" alt="" loading="lazy"><a href="/ru/when-to-plant/potatoes/">Картофель</a></h4>
                 <dl><div><dt>Посадка</dt><dd>26&nbsp;апреля&nbsp;– 24&nbsp;мая</dd></div><div><dt>Первый урожай</dt><dd>с&nbsp;24&nbsp;июля</dd></div></dl>
                 <div class="track" aria-hidden="true"><i class="plant" style="left:30.2%;width:8.7%"></i><i class="ripe" style="left:56.9%"></i></div>
               </li>
               <li data-crop="beetroot">
-                <h4><img src="/img/crops/beetroot.svg" width="44" height="44" alt="">Свёкла</h4>
+                <h4><img class="thumb" src="/img/plants/small/beetroot.webp" width="132" height="132" alt="" loading="lazy"><a href="/ru/when-to-plant/beetroot/">Свёкла</a></h4>
                 <dl><div><dt>Посев в грунт</dt><dd>26&nbsp;апреля&nbsp;– 4&nbsp;июля</dd></div><div><dt>Первый урожай</dt><dd>с&nbsp;13&nbsp;июля</dd></div></dl>
                 <div class="track" aria-hidden="true"><i class="plant" style="left:30.2%;width:21%"></i><i class="ripe" style="left:53.6%"></i></div>
               </li>
               <li data-crop="radish">
-                <h4><img src="/img/crops/radish.svg" width="44" height="44" alt="">Редис</h4>
+                <h4><img class="thumb" src="/img/plants/small/radish.webp" width="132" height="132" alt="" loading="lazy"><a href="/ru/when-to-plant/radish/">Редис</a></h4>
                 <dl><div><dt>Посев в грунт</dt><dd>14&nbsp;апреля&nbsp;– 26&nbsp;мая</dd></div><div><dt>Первый урожай</dt><dd>с&nbsp;29&nbsp;мая</dd></div></dl>
                 <div class="track" aria-hidden="true"><i class="plant" style="left:26.6%;width:12.9%"></i><i class="ripe" style="left:40.1%"></i></div>
               </li>
               <li data-crop="cabbage">
-                <h4><img src="/img/crops/cabbage.svg" width="44" height="44" alt="">Капуста</h4>
+                <h4><img class="thumb" src="/img/plants/small/cabbage.webp" width="132" height="132" alt="" loading="lazy"><a href="/ru/when-to-plant/cabbage/">Капуста</a></h4>
                 <dl><div><dt>На рассаду</dt><dd>7&nbsp;марта&nbsp;– 17&nbsp;апреля</dd></div><div><dt>Высадка</dt><dd><span class="nowrap">1–22&nbsp;мая</span></dd></div><div><dt>Первый урожай</dt><dd>с&nbsp;6&nbsp;июля</dd></div></dl>
                 <div class="track" aria-hidden="true"><i class="sow" style="left:15.3%;width:12.6%"></i><i class="plant" style="left:31.7%;width:6.6%"></i><i class="ripe" style="left:51.5%"></i></div>
               </li>
               <li data-crop="dill">
-                <h4><img src="/img/crops/dill.svg" width="44" height="44" alt="">Укроп</h4>
+                <h4><img class="thumb" src="/img/plants/small/dill.webp" width="132" height="132" alt="" loading="lazy"><a href="/ru/when-to-plant/dill/">Укроп</a></h4>
                 <dl><div><dt>Посев в грунт</dt><dd>14&nbsp;апреля&nbsp;– 4&nbsp;июля</dd></div><div><dt>Первый урожай</dt><dd>с&nbsp;29&nbsp;июня</dd></div></dl>
                 <div class="track" aria-hidden="true"><i class="plant" style="left:26.6%;width:24.6%"></i><i class="ripe" style="left:49.4%"></i></div>
               </li>
@@ -108,27 +115,27 @@
             <div class="group-head"><div><h3>Ждут тепла</h3><p>Если ночью обещают холод, укройте их.</p></div><div class="months" aria-hidden="true"><span style="left:5.1%">фев</span><span style="left:13.5%">мар</span><span style="left:22.8%">апр</span><span style="left:31.7%">май</span><span style="left:41%">июн</span><span style="left:50%">июл</span><span style="left:59.3%">авг</span><span style="left:68.6%">сен</span><span style="left:77.5%">окт</span><span style="left:86.8%">ноя</span></div></div>
             <ul role="list">
               <li data-crop="tomato">
-                <h4><img src="/img/crops/tomato.svg" width="44" height="44" alt=""><a href="/ru/when-to-plant/tomatoes/">Томаты</a></h4>
+                <h4><img class="thumb" src="/img/plants/small/tomato.webp" width="132" height="132" alt="" loading="lazy"><a href="/ru/when-to-plant/tomatoes/">Томаты</a></h4>
                 <dl><div><dt>На рассаду</dt><dd>22&nbsp;марта&nbsp;– 16&nbsp;апреля</dd></div><div><dt>Высадка</dt><dd>с&nbsp;21&nbsp;мая</dd></div><div><dt>Первый урожай</dt><dd>с&nbsp;3&nbsp;августа</dd></div></dl>
                 <div class="track" aria-hidden="true"><i class="sow" style="left:19.8%;width:7.8%"></i><i class="plant on" style="left:37.7%;width:2.4%"></i><i class="ripe" style="left:59.9%"></i></div>
               </li>
               <li data-crop="bush-bean">
-                <h4><img src="/img/crops/bush-bean.svg" width="44" height="44" alt="">Фасоль</h4>
+                <h4><img class="thumb" src="/img/plants/small/bush-bean.webp" width="132" height="132" alt="" loading="lazy"><a href="/ru/when-to-plant/bush-bean/">Фасоль</a></h4>
                 <dl><div><dt>Посев в грунт</dt><dd>с&nbsp;21&nbsp;мая</dd></div><div><dt>Первый урожай</dt><dd>с&nbsp;7&nbsp;августа</dd></div></dl>
                 <div class="track" aria-hidden="true"><i class="plant on" style="left:37.7%;width:16.2%"></i><i class="ripe" style="left:61.1%"></i></div>
               </li>
               <li data-crop="cucumber">
-                <h4><img src="/img/crops/cucumber.svg" width="44" height="44" alt=""><a href="/ru/when-to-plant/cucumbers/">Огурцы</a></h4>
+                <h4><img class="thumb" src="/img/plants/small/cucumber.webp" width="132" height="132" alt="" loading="lazy"><a href="/ru/when-to-plant/cucumbers/">Огурцы</a></h4>
                 <dl><div><dt>На рассаду</dt><dd>28&nbsp;апреля&nbsp;– 22&nbsp;мая</dd></div><div><dt>Высадка</dt><dd>с&nbsp;28&nbsp;мая</dd></div><div><dt>Посев в грунт</dt><dd>с&nbsp;28&nbsp;мая</dd></div><div><dt>Первый урожай</dt><dd>с&nbsp;3&nbsp;августа</dd></div></dl>
                 <div class="track" aria-hidden="true"><i class="sow" style="left:30.8%;width:7.5%"></i><i class="plant on" style="left:39.8%;width:6.6%"></i><i class="ripe" style="left:59.9%"></i></div>
               </li>
               <li data-crop="zucchini">
-                <h4><img src="/img/crops/zucchini.svg" width="44" height="44" alt="">Кабачки</h4>
+                <h4><img class="thumb" src="/img/plants/small/zucchini.webp" width="132" height="132" alt="" loading="lazy"><a href="/ru/when-to-plant/zucchini/">Кабачки</a></h4>
                 <dl><div><dt>На рассаду</dt><dd>23&nbsp;апреля&nbsp;– 21&nbsp;мая</dd></div><div><dt>Высадка</dt><dd>с&nbsp;28&nbsp;мая</dd></div><div><dt>Посев в грунт</dt><dd>с&nbsp;28&nbsp;мая</dd></div><div><dt>Первый урожай</dt><dd>с&nbsp;30&nbsp;июля</dd></div></dl>
                 <div class="track" aria-hidden="true"><i class="sow" style="left:29.3%;width:8.7%"></i><i class="plant on" style="left:39.8%;width:6.6%"></i><i class="ripe" style="left:58.7%"></i></div>
               </li>
               <li data-crop="sweet-pepper">
-                <h4><img src="/img/crops/sweet-pepper.svg" width="44" height="44" alt=""><a href="/ru/when-to-plant/peppers/">Сладкий перец</a></h4>
+                <h4><img class="thumb" src="/img/plants/small/sweet-pepper.webp" width="132" height="132" alt="" loading="lazy"><a href="/ru/when-to-plant/peppers/">Сладкий перец</a></h4>
                 <dl><div><dt>На рассаду</dt><dd>9&nbsp;марта&nbsp;– 16&nbsp;апреля</dd></div><div><dt>Высадка</dt><dd>с&nbsp;28&nbsp;мая</dd></div><div><dt>Первый урожай</dt><dd>с&nbsp;5&nbsp;сентября</dd></div></dl>
                 <div class="track" aria-hidden="true"><i class="sow" style="left:15.9%;width:11.7%"></i><i class="plant on" style="left:39.8%;width:4.5%"></i><i class="ripe" style="left:69.8%"></i></div>
               </li>

@@ -20,22 +20,29 @@
     <link rel="icon" href="/icon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/icons/icon-180.png">
     <link rel="manifest" href="/site.webmanifest">
-    <meta name="theme-color" content="#2f4a34">
+    <meta name="theme-color" content="#bfdceb">
+    <script src="/sky.js"></script>
     <link rel="stylesheet" href="/styles.css">
     <link rel="stylesheet" href="/crop.css">
+    <link rel="stylesheet" href="/plant.css">
   </head>
-  <body class="crop-page">
+  <body class="crop-page plant-page">
     <header class="top">
       <nav class="menu frame">
         <a class="brand" href="/"><img src="/mark.svg" width="40" height="40" alt="">Frostwise</a>
+        <button class="menu-open" type="button" popovertarget="menu">Menu</button>
+        <div class="menu-links" id="menu" popover><a href="/crops/" aria-current="true">Crops</a><a href="/problems/">Pests and diseases</a><a href="/tips/">Tips</a><a href="/when-to-plant/in/">Cities</a><a href="/last-frost/">Frost dates</a><a href="/#plan">The app</a></div>
         <a class="menu-lang" href="/ru/when-to-plant/carrots/" hreflang="ru" lang="ru">Русский</a>
       </nav>
+      <nav class="way frame" aria-label="Back to the section"><a href="/crops/">Crops</a></nav>
       <div class="page-head">
         <div class="frame">
-          <h1>When to plant carrots</h1>
-          <p class="lead">Sow straight into the garden from 3 weeks before your last spring frost, and keep sowing until about 9 weeks after it.</p>
+          <div class="say">
+            <h1>When to plant carrots</h1>
+            <p class="lead">Sow straight into the garden from 3 weeks before your last spring frost, and keep sowing until about 9 weeks after it.</p>
+          </div>
+          <div class="plate"><img src="/img/plants/carrot.webp" width="720" height="678" alt=""></div>
         </div>
-        <div class="crop-bed" style="--crop:url('/img/crops/carrot.svg')"></div>
       </div>
     </header>
     <main class="frame policy">
@@ -111,8 +118,8 @@
       <section id="problems">
         <h2>Pests and diseases</h2>
         <ul class="crop-links" role="list">
-          <li><a href="/problems/wireworms/"><img src="/img/problems/wireworms.svg" width="48" height="48" alt="">Wireworms</a></li>
-          <li><a href="/problems/carrot-fly/"><img src="/img/problems/carrot-fly.svg" width="48" height="48" alt="">Carrot fly</a></li>
+          <li><a href="/problems/wireworms/"><img src="/img/problems/middle/wireworms.webp" width="508" height="508" alt="" loading="lazy">Wireworms</a></li>
+          <li><a href="/problems/carrot-fly/"><img src="/img/problems/middle/carrot-fly.webp" width="508" height="508" alt="" loading="lazy">Carrot fly</a></li>
         </ul>
         <p class="all-crops"><a href="/problems/">All pests and diseases</a></p>
       </section>
@@ -126,13 +133,13 @@
       <section id="crops">
         <h2>Other crops</h2>
         <ul class="crop-links" role="list">
-          <li><a href="/when-to-plant/tomatoes/"><img src="/img/crops/tomato.svg" width="40" height="40" alt="">Tomatoes</a></li>
-          <li><a href="/when-to-plant/cucumbers/"><img src="/img/crops/cucumber.svg" width="40" height="40" alt="">Cucumbers</a></li>
-          <li><a href="/when-to-plant/peppers/"><img src="/img/crops/sweet-pepper.svg" width="40" height="40" alt="">Sweet peppers</a></li>
-          <li><a href="/when-to-plant/potatoes/"><img src="/img/crops/potato.svg" width="40" height="40" alt="">Potatoes</a></li>
-          <li><a href="/when-to-plant/garlic/"><img src="/img/crops/garlic.svg" width="40" height="40" alt="">Garlic</a></li>
+          <li><a href="/when-to-plant/tomatoes/"><img class="thumb" src="/img/plants/small/tomato.webp" width="132" height="132" alt="" loading="lazy">Tomatoes</a></li>
+          <li><a href="/when-to-plant/cucumbers/"><img class="thumb" src="/img/plants/small/cucumber.webp" width="132" height="132" alt="" loading="lazy">Cucumbers</a></li>
+          <li><a href="/when-to-plant/peppers/"><img class="thumb" src="/img/plants/small/sweet-pepper.webp" width="132" height="132" alt="" loading="lazy">Sweet peppers</a></li>
+          <li><a href="/when-to-plant/potatoes/"><img class="thumb" src="/img/plants/small/potato.webp" width="132" height="132" alt="" loading="lazy">Potatoes</a></li>
+          <li><a href="/when-to-plant/garlic/"><img class="thumb" src="/img/plants/small/garlic.webp" width="132" height="132" alt="" loading="lazy">Garlic</a></li>
         </ul>
-        <p class="all-crops"><a href="/when-to-plant/">All six crops on one page</a></p>
+        <p class="all-crops"><a href="/crops/">All crops</a> · <a href="/when-to-plant/">All six crops on one page</a></p>
       </section>
 
       <section id="sources">
@@ -146,6 +153,7 @@
           <li><a href="https://www.vavilovsar.ru/files/pages/14691/14327968187.pdf">Saratov State Agrarian University</a> (in Russian): frost</li>
           <li><a href="https://dongau.ru/obuchenie/nauchnaya-biblioteka/Ucheb_posobiya/2019/%D0%9E%D0%B2%D0%BE%D1%89%D0%B5%D0%B2%D0%BE%D0%B4%D1%81%D1%82%D0%B2%D0%BE_%D0%93%D0%B0%D0%B1%D0%B8%D0%B1%D0%BE%D0%B2%D0%B0_%D0%95%D0%9D_2019_180%20%D1%81.pdf">Don State Agrarian University</a> (in Russian): peas and beans</li>
         </ul>
+        <p class="note">The picture is from an old book (Vilmorin-Andrieux, Les plantes potagères, 1904), coloured by us: <a href="https://commons.wikimedia.org/wiki/File:Carotte_rouge_demi-longue_nantaise_Vilmorin-Andrieux_1904.png">Wikimedia Commons</a>.</p>
       </section>
     </main>
     <footer class="base">

@@ -1,6 +1,6 @@
-// Draws the home page's garden, its close-up bed and the crop icons from art/crops.json, the app's
+// Draws the garden of the link preview and its close-up bed from art/crops.json, the app's
 // own crop drawings (src/editor/cropIcons.ts in dvovna/garden-planner).
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 
 const root = new URL('../', import.meta.url);
 const crops = JSON.parse(readFileSync(new URL('art/crops.json', root), 'utf8'));
@@ -97,10 +97,3 @@ const closeUp = bed(-20, 0, 1240, 760, [
 
 writeFileSync(new URL('art/garden.svg', root), svg(1800, 1500, garden));
 writeFileSync(new URL('art/bed.svg', root), svg(1200, 760, closeUp));
-mkdirSync(new URL('img/crops/', root), { recursive: true });
-for (const id of ['onion', 'sweet-pepper', 'lettuce', 'tomato', 'basil', 'pea', 'arugula', 'apple', 'bush-bean', 'carrot', 'beetroot', 'cucumber', 'potato', 'garlic', 'cabbage', 'zucchini', 'radish', 'dill', 'kale']) {
-  writeFileSync(
-    new URL(`img/crops/${id}.svg`, root),
-    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">${crops[id].map(shape).join('')}</svg>\n`,
-  );
-}
