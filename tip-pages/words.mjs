@@ -20,7 +20,6 @@ export const WORDS = {
     app: 'One tip a week, when it is due',
     appText:
       'In the cold season the Frostwise app shows one of these articles a week, chosen by the frost dates of your garden and by what grows in it. The app is free and has no ads.',
-    get: 'Get it on Google Play',
     more: 'More tips',
     all: 'All tips',
     sources: 'Where this advice comes from',
@@ -46,7 +45,6 @@ export const WORDS = {
     app: 'Каждому совету своя неделя',
     appText:
       'В холодное время года приложение Frostwise раз в неделю показывает одну из этих статей: ту, что подходит по срокам заморозков в ваших краях и по тому, что у вас растёт. Приложение бесплатное и без рекламы.',
-    get: 'Скачать в Google Play',
     more: 'Ещё советы',
     all: 'Все советы',
     sources: 'Откуда эти советы',

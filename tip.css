@@ -153,6 +153,10 @@
   margin: 20px 0 0;
 }
 
+.tip-page .app .stores {
+  max-width: 420px;
+}
+
 .tip-page .app :focus-visible {
   outline-color: var(--butter);
 }

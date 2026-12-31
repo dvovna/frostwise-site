@@ -7,6 +7,7 @@ import { saySpan, say } from '../cities/dates.mjs';
 import { cityAddress } from '../cities/page.mjs';
 import { TEXTS } from '../cities/texts.mjs';
 import { menu } from '../menu/menu.mjs';
+import { storeButtons, storeLinks } from '../stores.mjs';
 import { SHOWN } from '../problem-pages/shown.mjs';
 import { NAMES } from './names.mjs';
 import { PERENNIALS } from './perennials.mjs';
@@ -31,10 +32,6 @@ const text = (s) =>
     .replace(/(?<=^|[ \n;(«])(?!(?:ли|же|бы) )([а-яё]{1,2}) (?=\S)/gi, '$1&nbsp;')
     .replace(/[\d.,]*\d–\d[\d.,]*\d|\d–\d/g, '<span class="nowrap">$&</span>');
 const capital = (s) => s[0].toUpperCase() + s.slice(1);
-const play = (address) => {
-  const tags = `utm_source=frostwise-site&utm_campaign=${address.replace(/^\/|\/$/g, '').replaceAll('/', '-')}`;
-  return escape(`https://play.google.com/store/apps/details?id=com.dvovna.gardenplanner&${tags}&referrer=${encodeURIComponent(tags)}`);
-};
 const baseIn = (lang) => (lang === 'ru' ? '/ru/when-to-plant/' : '/when-to-plant/');
 const cropsIn = (lang) => (lang === 'ru' ? '/ru/crops/' : '/crops/');
 const addressOf = (id, lang) => `${baseIn(lang)}${BY_HAND[id] ?? id}/`;
@@ -197,7 +194,7 @@ ${styles.map((one) => `    <link rel="stylesheet" href="/${one}.css">\n`).join('
     return `    <footer class="base">
       <div class="frame">
         <a class="brand" href="${home}"><img src="/mark.svg" width="40" height="40" alt="">Frostwise</a>
-        <a href="${play(address)}" target="_blank" rel="noopener">Google Play</a>
+        ${storeLinks(address).join('\n        ')}
         <a href="mailto:support@frostwise.app">support@frostwise.app</a>
         <a href="${home}">${t.home}</a>
         <a href="${elsewhere}" hreflang="${other}" lang="${other}">${t.other}</a>
@@ -426,7 +423,7 @@ ${citiesOf(crop)}      <section id="needs">
 ${grown ? ofPerennial(crop, grown) : ''}${crop.watering && !grown ? `      <section id="watering">\n        <h2>${t.watering}</h2>\n        <p>${text(said.watering[lang][crop.watering])}</p>\n      </section>\n` : ''}${neighbours(crop)}${problems(crop)}      <section id="app">
         <h2>${text(t.app)}</h2>
         <p>${text(t.appText)}</p>
-        <p><a class="chip" href="${play(address)}" target="_blank" rel="noopener">${t.get}</a></p>
+        ${storeButtons(lang, address)}
       </section>
       <section id="crops">
         <h2>${t.others}</h2>

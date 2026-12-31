@@ -102,7 +102,6 @@ export const WORDS = {
     app: 'The app works out your own days',
     appText:
       'Frostwise finds the frost dates of your garden from years of weather and puts the days for sowing and planting everything you grow into one calendar. The app is free.',
-    get: 'Get it on Google Play',
     others: 'Other crops',
     all: 'All crops',
     /** What the packets of these say is planted, and what else may be. */
@@ -223,7 +222,6 @@ export const WORDS = {
     app: 'Ваши сроки приложение посчитает само',
     appText:
       'Frostwise находит даты заморозков по многолетней погоде там, где ваш огород, и собирает в один календарь дни посева и высадки всего, что вы растите. Приложение бесплатное.',
-    get: 'Скачать в Google Play',
     others: 'Другие культуры',
     all: 'Все культуры',
     planted: { potato: 'клубни', garlic: 'зубчики', 'sweet-potato': 'черенки', shallot: 'луковицы', horseradish: 'черенки', 'jerusalem-artichoke': 'клубни' },

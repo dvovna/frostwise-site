@@ -24,7 +24,7 @@ const plain = (html) =>
 test('the pages and the sitemap are what tip-pages/build.mjs writes', () => {
   const copy = mkdtempSync(path.join(tmpdir(), 'frostwise-tips-'));
   try {
-    for (const one of ['tip-pages', 'menu', 'sitemap.xml', 'package.json']) cpSync(path.join(root, one), path.join(copy, one), { recursive: true });
+    for (const one of ['tip-pages', 'menu', 'stores.mjs', 'sitemap.xml', 'package.json']) cpSync(path.join(root, one), path.join(copy, one), { recursive: true });
     execFileSync(process.execPath, [path.join(copy, 'tip-pages/build.mjs')]);
     const files = ['sitemap.xml', ...LANGS.map((lang) => pageOf(lang, null)), ...pages.map(([lang, { id }]) => pageOf(lang, id))];
     for (const file of files) assert.equal(read(file), readFileSync(path.join(copy, file), 'utf8'), file);
@@ -68,7 +68,7 @@ test('each page is in its own language, up to its sources', () => {
     const said = plain(html.split('<main class="frame">')[1].split('<section id="sources">')[0]);
     if (lang === 'en') assert.doesNotMatch(said, /[а-яё]/i, id);
     // An article names the society as its country does.
-    else assert.doesNotMatch(said.replaceAll(/Frostwise|Google Play|RHS/g, ''), /[a-z]{3,}/i, id);
+    else assert.doesNotMatch(said.replaceAll(/Frostwise|App Store|Google Play|RHS/g, ''), /[a-z]{3,}/i, id);
   }
 });
 

@@ -44,7 +44,7 @@ test('every crop with a page has a picture, large and small, with its book and i
 test('the pages and the sitemap are what crop-pages/build.mjs writes', () => {
   const copy = mkdtempSync(path.join(tmpdir(), 'frostwise-crops-'));
   try {
-    const needed = ['crop-pages/data', 'cities', 'menu', 'problem-pages/shown.mjs', 'crop-pages/perennials', 'problem-pages/data', 'sitemap.xml', 'package.json', 'index.html', 'ru/index.html'];
+    const needed = ['crop-pages/data', 'cities', 'menu', 'stores.mjs', 'problem-pages/shown.mjs', 'crop-pages/perennials', 'problem-pages/data', 'sitemap.xml', 'package.json', 'index.html', 'ru/index.html'];
     const scripts = ['build', 'names', 'perennials', 'words'].map((name) => `crop-pages/${name}.mjs`);
     for (const one of [...needed, ...scripts]) cpSync(new URL(one, root), path.join(copy, one), { recursive: true });
     execFileSync(process.execPath, [path.join(copy, 'crop-pages/build.mjs')]);

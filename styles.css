@@ -528,6 +528,45 @@ li {
   text-decoration: none;
 }
 
+/* The two stores side by side, of one width, or one under the other where the words do not fit. */
+.stores {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  width: 100%;
+  max-width: 420px;
+}
+
+.stores .chip {
+  flex: 1 1 146px;
+  justify-content: center;
+  min-height: 60px;
+  padding: 8px;
+  border-radius: 30px;
+  font-size: 18px;
+  line-height: 1.15;
+  text-align: center;
+}
+
+.stores small {
+  display: block;
+  font-size: 16px;
+  font-weight: 600;
+  opacity: 0.85;
+  white-space: nowrap;
+}
+
+/* The pages set the width of their paragraphs. */
+.policy .stores {
+  max-width: 420px;
+}
+
+/* The owners of the stores' names, on a line of their own. */
+.marks {
+  flex-basis: 100%;
+  margin: 0;
+}
+
 main .chip {
   background: var(--brick);
   color: #fff8ec;

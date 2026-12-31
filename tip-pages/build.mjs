@@ -3,6 +3,7 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 
 import { menu } from '../menu/menu.mjs';
+import { storeButtons, storeLinks } from '../stores.mjs';
 import { WORDS } from './words.mjs';
 
 const root = new URL('../', import.meta.url);
@@ -14,10 +15,6 @@ const PICTURE = 'width="1170" height="690"';
 const escape = (s) => s.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('"', '&quot;');
 /** A short Russian word stays with the next one; a particle belongs to the word before it. */
 const text = (s) => escape(s).replace(/(?<=^|[ \n;(«])(?!(?:ли|же|бы) )([а-яё]{1,2}) (?=\S)/gi, '$1&nbsp;');
-const play = (address) => {
-  const tags = `utm_source=frostwise-site&utm_campaign=${address.replace(/^\/|\/$/g, '').replaceAll('/', '-')}`;
-  return escape(`https://play.google.com/store/apps/details?id=com.dvovna.gardenplanner&${tags}&referrer=${encodeURIComponent(tags)}`);
-};
 const baseIn = (lang) => (lang === 'ru' ? '/ru/tips/' : '/tips/');
 const picture = (id, more = '') => `<img src="/img/tips/${id}.webp" ${PICTURE} alt=""${more}>`;
 
@@ -71,7 +68,7 @@ ${body}
     <footer class="base">
       <div class="frame">
         <a class="brand" href="${home}"><img src="/mark.svg" width="40" height="40" alt="">Frostwise</a>
-        <a href="${play(address)}" target="_blank" rel="noopener">Google Play</a>
+        ${storeLinks(address).join('\n        ')}
         <a href="mailto:support@frostwise.app">support@frostwise.app</a>
         <a href="${home}">${t.home}</a>
         <a href="${elsewhere}" hreflang="${other}" lang="${other}">${t.other}</a>
@@ -85,7 +82,7 @@ ${body}
   const app = (address) => `      <section class="app" id="app">
         <h2>${text(t.app)}</h2>
         <p>${text(t.appText)}</p>
-        <p><a class="chip" href="${play(address)}" target="_blank" rel="noopener">${t.get}</a></p>
+        ${storeButtons(lang, address)}
       </section>`;
 
   /** An article as a card: its picture, the topic, the title and the line the app has under it. */

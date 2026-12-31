@@ -1276,7 +1276,7 @@ header.cover {
   color: var(--ink);
 }
 
-.place-app span {
+.place-app > span {
   flex: 1 1 220px;
 }
 
@@ -1539,6 +1539,7 @@ header.cover {
 
   .home-page h1 span,
   .home-page .lead,
+  .cover .stores,
   .opening-go,
   .facts {
     animation: enter 0.7s var(--ease-out) backwards;
@@ -1556,6 +1557,7 @@ header.cover {
     animation-delay: 0.2s;
   }
 
+  .cover .stores,
   .opening-go {
     animation-delay: 0.27s;
   }
@@ -1629,6 +1631,21 @@ header.cover {
   .year-ticks span span {
     display: inline;
   }
+}
+
+/* In the middle of the cover, over the line about the app. */
+.cover .stores {
+  margin: 0 auto 18px;
+}
+
+.home-page .stores .chip {
+  gap: 0;
+  padding: 8px;
+  line-height: 1.15;
+}
+
+.place-app .stores {
+  flex: 1 1 300px;
 }
 
 .crop-name img {
@@ -1745,6 +1762,10 @@ header.cover {
   padding-inline: 34px;
   border-radius: 30px;
   font-size: 19px;
+}
+
+.last .stores {
+  margin-inline: auto;
 }
 
 .home-page .base {

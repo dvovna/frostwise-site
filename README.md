@@ -1,7 +1,7 @@
 # frostwise.app
 
-The home page of Frostwise, a garden planner for Android: English at `/`, Russian at `/ru/`.
-It shows the app's screens and leads to its page on Google Play.
+The home page of Frostwise, a garden planner for iPhone and Android: English at `/`, Russian at `/ru/`.
+It shows the app's screens and leads to its pages in the App Store and on Google Play.
 The privacy policy of the app and the site is at `/privacy/` and `/ru/privacy/`; the app's
 Data safety answers in Play Console match it (`docs/play-console.md` in the app repository).
 What stays free is promised at `/free/` and `/ru/free/`.
@@ -153,7 +153,9 @@ Android); render them again with Chrome, as for the preview cards, if the icon c
 Each link to Google Play carries the page it is on, so that Play Console's report of the store listing
 shows which pages bring gardeners: `utm_source=frostwise-site` and the page's address with dashes as
 `utm_campaign` (`ru-when-to-plant-tomatoes`), once as plain parameters and once inside `referrer`.
-`npm test` checks them. A page with few visitors is counted there under Other.
+`npm test` checks them. A page with few visitors is counted there under Other. The link to the App Store
+carries no page: Apple counts a campaign only with a provider's token, which is not set up. The builders
+take both from `stores.mjs`; `npm test` holds every page to one link to each store beside the other.
 
 `sitemap.xml` lists every page with its other language; `robots.txt` points to it.
 Each page names its own address as canonical, since GitHub Pages also serves it at `index.html`.
