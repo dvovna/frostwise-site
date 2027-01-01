@@ -6,7 +6,8 @@
 // - lead: when to plant, in one to three sentences; also the page's description, at most 155 characters;
 // - packet: the same in a few words, for the packet on the page of all crops;
 // - planting: [what, when], with the days from the last spring frost it lasts from and to where a guide counts so;
-// - harvest: the name of the harvest's line, `usual` and, of a crop with kinds, each by its id in the app;
+// - harvest: the name of the harvest's line, `usual` and, of a crop with kinds, each by its id in the app; days, from
+//   and to, where a guide of these readers differs from the app's;
 // - facts: [name, value], in place of the app's fact of that name or besides them;
 // - plant: [heading, words], how to plant, in the order of the work;
 // - watering: when water matters most and how much; null where no guide says;
@@ -17,28 +18,50 @@
 //   own heading in place of its time in the app; heading, where the work is
 //   no pruning;
 // - sources: the ids of the guides behind these words, which the page lists.
+import apple from './perennials/apple.mjs';
+import apricot from './perennials/apricot.mjs';
 import aronia from './perennials/aronia.mjs';
 import blackberry from './perennials/blackberry.mjs';
 import blackcurrant from './perennials/blackcurrant.mjs';
 import blueberry from './perennials/blueberry.mjs';
+import cherry from './perennials/cherry.mjs';
+import cherryPlum from './perennials/cherry-plum.mjs';
+import fig from './perennials/fig.mjs';
 import gooseberry from './perennials/gooseberry.mjs';
 import grape from './perennials/grape.mjs';
 import haskap from './perennials/haskap.mjs';
+import hazel from './perennials/hazel.mjs';
+import peach from './perennials/peach.mjs';
+import pear from './perennials/pear.mjs';
+import plum from './perennials/plum.mjs';
+import quince from './perennials/quince.mjs';
 import raspberry from './perennials/raspberry.mjs';
 import redCurrant from './perennials/red-currant.mjs';
 import seaBuckthorn from './perennials/sea-buckthorn.mjs';
 import strawberry from './perennials/strawberry.mjs';
+import sweetCherry from './perennials/sweet-cherry.mjs';
 
 export const PERENNIALS = {
+  apple,
+  apricot,
   aronia,
   blackberry,
   blackcurrant,
   blueberry,
+  cherry,
+  'cherry-plum': cherryPlum,
+  fig,
   gooseberry,
   grape,
   haskap,
+  hazel,
+  peach,
+  pear,
+  plum,
+  quince,
   raspberry,
   'red-currant': redCurrant,
   'sea-buckthorn': seaBuckthorn,
   strawberry,
+  'sweet-cherry': sweetCherry,
 };

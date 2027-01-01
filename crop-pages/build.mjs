@@ -16,6 +16,8 @@ import { WORDS } from './words.mjs';
 const root = new URL('../', import.meta.url);
 const read = (file) => JSON.parse(readFileSync(new URL(file, root), 'utf8'));
 const { crops, sources, said } = read('crop-pages/data/crops.json');
+/** Guides their publisher has taken off its site, and where a copy of each is kept. */
+const ARCHIVED = { 'rhs-fruit-production-chart': 'https://web.archive.org/web/20251117200810/https://www.rhs.org.uk/advice/pdfs/fruitproductionchart.pdf' };
 /** The engraving of each crop that has one: its size, and its file on Wikimedia Commons. */
 const pictures = read('crop-pages/data/pictures.json');
 const pruning = read('crop-pages/data/pruning.json');
@@ -54,6 +56,7 @@ const GROUPS = {
   onions: { onion: 4, garlic: 6, 'green-onion': 2, leek: 5, shallot: 1 },
   beans: { pea: 5, 'bush-bean': 2, 'pole-bean': 5, 'runner-bean': 7, 'broad-bean': 2 },
   berries: { strawberry: 1, raspberry: 3, blackberry: 6, blackcurrant: 6, 'red-currant': 1, gooseberry: 5, blueberry: 2, haskap: 6, 'sea-buckthorn': 4, aronia: 7, grape: 6 },
+  trees: { apple: 1, pear: 5, quince: 4, cherry: 7, 'sweet-cherry': 3, plum: 6, 'cherry-plum': 4, apricot: 1, peach: 3, hazel: 8, fig: 6 },
   greens: { lettuce: 2, dill: 8, parsley: 2, spinach: 5, basil: 2, coriander: 5, arugula: 5, chard: 2, celery: 8 },
 };
 const tintOf = Object.assign({}, ...Object.values(GROUPS));
@@ -101,7 +104,8 @@ function stepsOf(crop, t, grown) {
     timing.directSow && { key: outKey, kind: timing.transplant ? 'sow' : 'plant', window: timing.directSow },
   ].filter(Boolean);
   if (grown) {
-    const { harvest } = timing;
+    const [start, end] = grown.harvest.days ?? [timing.harvest.start, timing.harvest.end];
+    const harvest = { ...timing.harvest, start, end };
     const pick = (name, window, when, isOpen) => ({ key: 'harvest', kind: isOpen ? 'ripe open' : 'ripe', name, window, when });
     return [
       ...grown.planting.map(([name, when, start = null, end]) => ({ key: 'plant', kind: 'plant', name, window: start === null ? null : { anchor: 'spring', start, end }, when })),
@@ -206,7 +210,7 @@ ${styles.map((one) => `    <link rel="stylesheet" href="/${one}.css">\n`).join('
   }
 
   /** A text with each number kept beside its unit. */
-  const units = (words) => text(words).replace(/(\d(?:<\/span>)?) (?=(?:см|кг|г|л|мм|м|cm|mm|in|ft|m|lb|kg)(?![a-zа-яё²]))/g, '$1&nbsp;');
+  const units = (words) => text(words).replace(/(\d(?:<\/span>)?) (?=(?:°C|°F|см|кг|г|л|мм|м|cm|mm|in|ft|m|lb|kg)(?![a-zа-яё²]))/g, '$1&nbsp;');
 
   function facts(crop) {
     const f = t.facts;
@@ -345,8 +349,10 @@ ${Object.entries(own.kinds).map(kindOf).join('')}        <p class="note">${p.sou
   /** Of its family first, then those grown the same way. */
   function others(crop) {
     const near = (one) => Number(one.family === crop.family) * 2 + Number(one.lifecycle === crop.lifecycle && one.crownForm === crop.crownForm);
-    return crops
-      .filter((one) => one !== crop && hasPage(one.id))
+    // From the one after it on, so that each of a large family is named on some page.
+    const at = crops.indexOf(crop);
+    return [...crops.slice(at + 1), ...crops.slice(0, at)]
+      .filter((one) => hasPage(one.id))
       .sort((a, b) => near(b) - near(a))
       .slice(0, 6);
   }
@@ -362,7 +368,8 @@ ${Object.entries(own.kinds).map(kindOf).join('')}        <p class="note">${p.sou
         const foreign = written(one) !== lang;
         const its = foreign ? ` lang="${written(one)}"` : '';
         const title = escape(one.title.replace(/ [([][^)\]]*[)\]]$/, ''));
-        const named = one.url ? `<a href="${escape(one.url)}"${its}>${title}</a>` : `<span${its}>${title}</span>`;
+        const url = ARCHIVED[one.id] ?? one.url;
+        const named = url ? `<a href="${escape(url)}"${its}>${title}</a>` : `<span${its}>${title}</span>`;
         const publisher = lang === 'en' || foreign ? `<b${lang === 'ru' ? ' lang="en"' : ''}>${escape(one.publisher)}</b>${foreign ? ` (${t.abroad})` : ''}: ` : '';
         return `<li>${publisher}${named}</li>`;
       });
@@ -435,7 +442,7 @@ ${grown ? ofPerennial(crop, grown) : ''}${crop.watering && !grown ? `      <sect
       <section id="sources">
         <h2>${text(t.sources)}</h2>
         <details><summary>${t.sourcesCount(sourcesOf(crop).length)}</summary><ul>${sourcesOf(crop).join('')}</ul></details>
-        <p class="note">${t.engraving(pictures[crop.id])}</p>
+        <p class="note">${t.engraving(pictures[crop.id], crop.id)}</p>
       </section>
     </main>
 ${footOf(address, elsewhere)}`;

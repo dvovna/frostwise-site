@@ -116,12 +116,12 @@ export const WORDS = {
       found: 'Found: {n}',
       nothing: 'No such crop here yet. Try another name.',
       jump: 'Groups of crops',
-      groups: { fruit: 'Tomatoes, cucumbers and squash', roots: 'Roots and tubers', cabbages: 'Cabbages and their kin', onions: 'Onions and garlic', beans: 'Peas and beans', berries: 'Berries', greens: 'Salads and herbs' },
+      groups: { fruit: 'Tomatoes, cucumbers and squash', roots: 'Roots and tubers', cabbages: 'Cabbages and their kin', onions: 'Onions and garlic', beans: 'Peas and beans', berries: 'Berries', trees: 'Fruit and nut trees', greens: 'Salads and herbs' },
     },
     sources: 'Where this comes from',
     sourcesCount: (n) => `${n} published guides`,
-    engraving: ({ book, year, page, licence, near }) =>
-      `The picture is from an old book (${book}, ${year}), coloured by us: <a href="${page}">${libraryOf(page)}</a>${licence ? `, ${licence}` : ''}.${near ? ' It shows a white radish close to daikon.' : ''}`,
+    engraving: ({ book, year, page, licence, near }, id) =>
+      `The picture is from an old book (${book}, ${year}), coloured by us: <a href="${page}">${libraryOf(page)}</a>${licence ? `, ${licence}` : ''}.${near ? ` ${{ daikon: 'It shows a white radish close to daikon.', 'cherry-plum': 'It shows a mirabelle, a small plum close to cherry plum.' }[id]}` : ''}`,
     abroad: 'in Russian',
     publishers: {},
   },
@@ -209,7 +209,7 @@ export const WORDS = {
     pruning: {
       heading: 'Как обрезать',
       when: { lateWinter: 'В конце зимы', budSwell: 'Весной, когда набухают почки', harvestDone: 'После урожая', afterFrosts: 'Осенью, когда опадут листья', leafFall: 'Осенью, когда опадут листья' },
-      source: (link) => `Обрезка дана по советам ${link}. В других руководствах обрезка может немного отличаться.`,
+      source: (link) => `Обрезка описана по советам ${link}. В других руководствах обрезка может немного отличаться.`,
     },
     watering: 'Полив',
     neighbours: 'Что посадить рядом',
@@ -235,12 +235,12 @@ export const WORDS = {
       found: 'Нашлось: {n}',
       nothing: 'Такой культуры здесь пока нет. Попробуйте другое название.',
       jump: 'Группы культур',
-      groups: { fruit: 'Томаты, огурцы, тыквы', roots: 'Корнеплоды и клубни', cabbages: 'Капуста', onions: 'Лук и чеснок', beans: 'Горох, фасоль, бобы', berries: 'Ягоды', greens: 'Салаты и зелень' },
+      groups: { fruit: 'Томаты, огурцы, тыквы', roots: 'Корнеплоды и клубни', cabbages: 'Капуста', onions: 'Лук и чеснок', beans: 'Горох, фасоль, бобы', berries: 'Ягоды', trees: 'Деревья и фундук', greens: 'Салаты и зелень' },
     },
     sources: 'Откуда эти данные',
     sourcesCount: (n) => `Опубликованные руководства: ${n}`,
-    engraving: ({ book, year, page, licence, near }) =>
-      `Рисунок из старой книги (${book}, ${year}), раскрашен нами: <a href="${page}">${libraryOf(page)}</a>${licence ? `, ${licence}` : ''}.${near ? ' На нём белая редька, близкая к дайкону.' : ''}`,
+    engraving: ({ book, year, page, licence, near }, id) =>
+      `Рисунок из старой книги (${book}, ${year}), раскрашен нами: <a href="${page}">${libraryOf(page)}</a>${licence ? `, ${licence}` : ''}.${near ? ` ${{ daikon: 'На нём белая редька, близкая к дайкону.', 'cherry-plum': 'На нём мирабель, мелкая слива, близкая к алыче.' }[id]}` : ''}`,
     abroad: 'на английском',
   },
 };

@@ -1,4 +1,675 @@
 {
+ "apple": {
+  "ru": {
+   "sources": [
+    {
+     "id": "belsad-reglament-sbornik-2010",
+     "title": "Возделывание плодовых и ягодных культур: сборник отраслевых регламентов",
+     "publisher": "Institute of Fruit Growing, National Academy of Sciences of Belarus",
+     "region": "BY",
+     "url": "https://belsad.by/site/images/2021/Reglament.pdf"
+    },
+    {
+     "id": "rshc-kchr-apple-autumn-planting-2025",
+     "title": "Как посадить яблоню осенью?",
+     "publisher": "Russian Agricultural Centre (FGBU Rosselkhoztsentr, Ministry of Agriculture of Russia), Karachay-Cherkess Republic branch",
+     "region": "RU",
+     "url": "https://rosselhoscenter.ru/ob-uchrezhdenii/filialy/severo-kavkazskiy/karachaevo-cherkesskaya-respublika/kak-posadit-yablonyu-osenyu-/"
+    },
+    {
+     "id": "rshc-tyva-fruit-trees-autumn-planting-2023",
+     "title": "Как правильно сажать плодовые деревья осенью",
+     "publisher": "Russian Agricultural Centre (FGBU Rosselkhoztsentr, Ministry of Agriculture of Russia), Republic of Tyva branch",
+     "region": "RU",
+     "url": "https://rosselhoscenter.ru/ob-uchrezhdenii/filialy/sibirskiy/respublika-tyva/kak-pravilno-sazhat-plodovye-derevya-osenyu/"
+    },
+    {
+     "id": "rshc-omsk-fruit-trees-planting-2024",
+     "title": "Когда и как лучше сажать плодовые деревья говорят специалисты Россельхозцентра по Омской области",
+     "publisher": "Russian Agricultural Centre (FGBU Rosselkhoztsentr, Ministry of Agriculture of Russia), Omsk Oblast branch",
+     "region": "RU",
+     "url": "https://rosselhoscenter.ru/ob-uchrezhdenii/filialy/sibirskiy/omskaya-oblast/kogda-i-kak-luchshe-sazhat-plodovye-derevya-govoryat-spetsialisty-rosselkhoztsentra-po-omskoy-oblast/"
+    },
+    {
+     "id": "mshp-orchard-spring-2015",
+     "title": "Рекомендации по проведению комплекса работ в садах в связи с особенностями начала вегетационного сезона",
+     "publisher": "Institute of Fruit Growing, National Academy of Sciences of Belarus",
+     "region": "BY",
+     "url": "https://mshp.gov.by/print/information/materials/kart-ov/fruit-growing/fe234cf956d9bbe2.html"
+    },
+    {
+     "id": "mshp-orchard-summer-2015",
+     "title": "Рекомендации по работе в садах и ягодниках на июнь-август 2015",
+     "publisher": "Institute of Fruit Growing, National Academy of Sciences of Belarus",
+     "region": "BY",
+     "url": "https://mshp.gov.by/print/information/materials/kart-ov/fruit-growing/ae8a8b86afb5e157.html"
+    },
+    {
+     "id": "ggau-apple-clonal-rootstocks-brest-2019",
+     "title": "Результаты изучения интродуцированных клоновых подвоев яблони в саду РУП «Брестская ОСХОС НАН Беларуси» (Е. В. Поух, Т. П. Кобринец, О. С. Иванова, В. Г. Тимощенко)",
+     "publisher": "Grodno State Agrarian University",
+     "region": "BY",
+     "url": "https://elib.ggau.by/bitstream/123456789/404/1/93-99.pdf"
+    },
+    {
+     "id": "umn-apples-home",
+     "title": "Growing apples in the home garden (reviewed 2026)",
+     "publisher": "University of Minnesota Extension",
+     "region": "US",
+     "url": "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/growing-apples"
+    },
+    {
+     "id": "umn-pears",
+     "title": "Growing pears in the home garden",
+     "publisher": "University of Minnesota Extension",
+     "region": "US",
+     "url": "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/growing-pears"
+    },
+    {
+     "id": "rhs-apples",
+     "title": "How to grow apples",
+     "publisher": "Royal Horticultural Society",
+     "region": "GB",
+     "url": "https://www.rhs.org.uk/fruit/apples/grow-your-own"
+    },
+    {
+     "id": "rhs-pears",
+     "title": "How to grow pears",
+     "publisher": "Royal Horticultural Society",
+     "region": "GB",
+     "url": "https://www.rhs.org.uk/fruit/pears/grow-your-own"
+    },
+    {
+     "id": "rhs-apple-pear-new-trees",
+     "title": "Apples and pears: pruning new trees (RHS Advice Guide)",
+     "publisher": "Royal Horticultural Society",
+     "region": "GB",
+     "url": "https://www.rhs.org.uk/fruit/apples/pruning-new-trees"
+    },
+    {
+     "id": "rhs-apple-pear-winter-pruning",
+     "title": "Apples and pears: winter pruning (RHS Advice Guide)",
+     "publisher": "Royal Horticultural Society",
+     "region": "GB",
+     "url": "https://www.rhs.org.uk/fruit/apples/winter-pruning"
+    },
+    {
+     "id": "umd-growing-apple-and-pear-trees",
+     "title": "Growing Apple and Pear Trees in a Home Garden",
+     "publisher": "University of Maryland Extension",
+     "region": "US",
+     "url": "https://extension.umd.edu/resource/growing-apple-and-pear-trees-home-garden"
+    },
+    {
+     "id": "umd-starting-home-fruit-garden",
+     "title": "Starting a Home Fruit Garden",
+     "publisher": "University of Maryland Extension",
+     "region": "US",
+     "url": "https://extension.umd.edu/resource/starting-home-fruit-garden"
+    }
+   ],
+   "guides": {
+    "usual umn-late-winter": {
+     "when": "lateWinter",
+     "steps": [
+      {
+       "id": "treeDeadFirst",
+       "title": "Вырежьте сухое, сломанное и больное",
+       "text": "Каждую такую ветвь убирайте целиком, там, где она начинается. Срезайте как можно меньше, особенно у молодого дерева: сильная обрезка отодвигает урожай и гонит листву.",
+       "show": "cut",
+       "picture": "treeWithLeader-of-dead-crossing-low-upright-sucker-cut-dead",
+       "marks": []
+      },
+      {
+       "id": "treeCrossingAndLow",
+       "title": "Уберите то, что мешает",
+       "pins": {
+        "crossing": "Две ветви скрещиваются, переплелись или мешают друг другу: одну срежьте у основания.",
+        "low": "Ветви, которые растут вниз."
+       },
+       "text": "Уберите и боковую ветвь, если она становится толще ствола.",
+       "show": "cut",
+       "picture": "treeWithLeader-of-dead-crossing-low-upright-sucker-cut-crossing-low-without-dead",
+       "marks": [
+        {
+         "at": [
+          90.4,
+          20.3
+         ],
+         "tip": [
+          63.1,
+          24.7
+         ]
+        },
+        {
+         "at": [
+          90.4,
+          62.7
+         ],
+         "tip": [
+          75,
+          68.1
+         ]
+        }
+       ]
+      },
+      {
+       "id": "treeUprightAndSuckers",
+       "title": "Вырежьте волчки и поросль",
+       "pins": {
+        "upright": "Волчки: сильные побеги, которые растут прямо вверх.",
+        "sucker": "Поросль от корней и внизу ствола."
+       },
+       "text": "Верхушку самого ствола не срезайте: на нём держится всё дерево.",
+       "show": "cut",
+       "picture": "treeWithLeader-of-dead-crossing-low-upright-sucker-cut-upright-sucker-without-dead-crossing-low",
+       "marks": [
+        {
+         "at": [
+          14.1,
+          30.5
+         ],
+         "tip": [
+          30.1,
+          35.7
+         ]
+        },
+        {
+         "at": [
+          22.4,
+          71.2
+         ],
+         "tip": [
+          39.2,
+          68.6
+         ]
+        }
+       ]
+      },
+      {
+       "id": "treePyramid",
+       "title": "Что должно получиться",
+       "text": "Один главный ствол до самого верха и боковые ветви примерно через 30 см. Дерево похоже на пирамиду.",
+       "show": "result",
+       "picture": "treeWithLeader-of-dead-crossing-low-upright-sucker-without-dead-crossing-low-upright-sucker",
+       "marks": []
+      }
+     ]
+    }
+   }
+  },
+  "en": {
+   "sources": [
+    {
+     "id": "umn-apples-home",
+     "title": "Growing apples in the home garden (reviewed 2026)",
+     "publisher": "University of Minnesota Extension",
+     "region": "US",
+     "url": "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/growing-apples"
+    },
+    {
+     "id": "rhs-apples",
+     "title": "How to grow apples",
+     "publisher": "Royal Horticultural Society",
+     "region": "GB",
+     "url": "https://www.rhs.org.uk/fruit/apples/grow-your-own"
+    },
+    {
+     "id": "rhs-apple-pear-new-trees",
+     "title": "Apples and pears: pruning new trees (RHS Advice Guide)",
+     "publisher": "Royal Horticultural Society",
+     "region": "GB",
+     "url": "https://www.rhs.org.uk/fruit/apples/pruning-new-trees"
+    },
+    {
+     "id": "rhs-apple-pear-winter-pruning",
+     "title": "Apples and pears: winter pruning (RHS Advice Guide)",
+     "publisher": "Royal Horticultural Society",
+     "region": "GB",
+     "url": "https://www.rhs.org.uk/fruit/apples/winter-pruning"
+    },
+    {
+     "id": "umd-starting-home-fruit-garden",
+     "title": "Starting a Home Fruit Garden",
+     "publisher": "University of Maryland Extension",
+     "region": "US",
+     "url": "https://extension.umd.edu/resource/starting-home-fruit-garden"
+    },
+    {
+     "id": "umd-growing-apple-and-pear-trees",
+     "title": "Growing Apple and Pear Trees in a Home Garden",
+     "publisher": "University of Maryland Extension",
+     "region": "US",
+     "url": "https://extension.umd.edu/resource/growing-apple-and-pear-trees-home-garden"
+    },
+    {
+     "id": "oregonstate-ec819-tree-fruits-nuts-home",
+     "title": "Growing tree fruits and nuts at home (EC 819)",
+     "publisher": "Oregon State University Extension Service",
+     "region": "US",
+     "url": "https://extension.oregonstate.edu/sites/default/files/catalog/auto/EC819.pdf"
+    },
+    {
+     "id": "usu-critical-temperatures-fruit-trees",
+     "title": "Critical Temperatures for Frost Damage on Fruit Trees (Marion Murray)",
+     "publisher": "Utah State University Extension",
+     "region": "US",
+     "url": "https://extension.usu.edu/productionhort/files/CriticalTemperaturesFrostDamageFruitTrees.pdf"
+    }
+   ],
+   "guides": {
+    "notYet rhs-young": {
+     "when": "lateWinter",
+     "steps": [
+      {
+       "id": "youngFirstShoots",
+       "title": "Choose three or four side shoots",
+       "pins": {
+        "upright": "The stem over the top shoot you keep: cut it just above that shoot, at about 75 cm (30 in) from the ground, or higher if the tree was sold with a tall trunk.",
+        "extra": "Shoots below those you keep: cut them off, so that the trunk is clear."
+       },
+       "text": "Keep strong, evenly spaced shoots that grow outwards at a wide angle. If the tree is a bare stem without side shoots, only cut it above a bud at that height, with three or four healthy buds below, and do the rest next winter. On the dwarfing M27 rootstock the height is 60 cm (2 ft).",
+       "show": "cut",
+       "picture": "treeJustPlanted-of-upright-extra-tops-cut-upright-extra",
+       "marks": [
+        {
+         "at": [
+          67.3,
+          9.3
+         ],
+         "tip": [
+          50.2,
+          15.7
+         ]
+        },
+        {
+         "at": [
+          19.2,
+          62.7
+         ],
+         "tip": [
+          35.7,
+          59
+         ]
+        }
+       ]
+      },
+      {
+       "id": "youngShortenHalf",
+       "title": "Shorten the shoots you keep",
+       "text": "Cut off a half to two-thirds of each, just above a bud that faces outwards.",
+       "why": "Left long, the branches would bend under the fruit, and the tree would not get a good shape.",
+       "show": "cut",
+       "picture": "treeJustPlanted-of-upright-extra-tops-cut-tops-without-upright-extra",
+       "marks": []
+      },
+      {
+       "id": "youngFirstShape",
+       "title": "What you should have",
+       "text": "A clear trunk with three or four short shoots at the top that go out to all sides, like the ribs of a half-open umbrella turned upside down.",
+       "show": "result",
+       "picture": "treeJustPlanted-of-upright-extra-tops-without-upright-extra-tops",
+       "marks": []
+      }
+     ]
+    },
+    "lastWinter rhs-young": {
+     "when": "lateWinter",
+     "steps": [
+      {
+       "id": "youngMainShoots",
+       "title": "Choose eight to ten shoots",
+       "pins": {
+        "upright": "A strong upright shoot in the centre: cut it out whole.",
+        "extra": "Shoots you do not need for main branches, and those too close together: cut them out whole."
+       },
+       "text": "The three or four branches you kept last winter stay. Choose among the shoots that have grown on them, and keep those that are well spaced: they will be the main branches for good.",
+       "show": "cut",
+       "picture": "treeAfterOneSummer-of-upright-extra-tops-cut-upright-extra",
+       "marks": [
+        {
+         "at": [
+          42.3,
+          5.9
+         ],
+         "tip": [
+          50.3,
+          12.2
+         ]
+        },
+        {
+         "at": [
+          17.9,
+          70.3
+         ],
+         "tip": [
+          33.5,
+          66.5
+         ]
+        }
+       ]
+      },
+      {
+       "id": "youngShortenThird",
+       "title": "Shorten the shoots you keep",
+       "text": "Cut off a third to a half of each, just above a healthy bud that faces outwards. If a shoot lies flat or bends down, cut above a bud that faces upwards.",
+       "show": "cut",
+       "picture": "treeAfterOneSummer-of-upright-extra-tops-cut-tops-without-upright-extra",
+       "marks": []
+      },
+      {
+       "id": "youngMainBranches",
+       "title": "What you should have",
+       "text": "Eight to ten well-spaced main branches, and an open centre.",
+       "show": "result",
+       "picture": "treeAfterOneSummer-of-upright-extra-tops-without-upright-extra-tops",
+       "marks": []
+      }
+     ]
+    },
+    "usual rhs-winter": {
+     "when": "lateWinter",
+     "steps": [
+      {
+       "id": "treeDeadDamaged",
+       "title": "Cut out dead, sick and damaged ones",
+       "text": "Shoots and branches alike. You need secateurs, loppers and a pruning saw. In all the steps together, take out about 10–20% of the crown: after hard pruning the tree throws up many strong upright shoots.",
+       "show": "cut",
+       "picture": "treeOpen-of-dead-crossing-inward-low-tops-cut-dead",
+       "marks": []
+      },
+      {
+       "id": "treeRubbing",
+       "title": "Cut out shoots that rub",
+       "text": "Where shoots cross and rub, keep the better placed one that grows outwards, unless it is badly damaged.",
+       "show": "cut",
+       "picture": "treeOpen-of-dead-crossing-inward-low-tops-cut-crossing-without-dead",
+       "marks": []
+      },
+      {
+       "id": "treeInwardAndLow",
+       "title": "Open the middle",
+       "pins": {
+        "inward": "Strong shoots that grow towards the centre. Weaker ones, up to 20 cm (8 in) long, can stay.",
+        "low": "Low branches that grow downwards: cut back to a branch that grows upwards, or to the trunk."
+       },
+       "why": "Light and air reach every part of the tree.",
+       "show": "cut",
+       "picture": "treeOpen-of-dead-crossing-inward-low-tops-cut-inward-low-without-dead-crossing",
+       "marks": [
+        {
+         "at": [
+          64.1,
+          6.8
+         ],
+         "tip": [
+          47.6,
+          19.4
+         ]
+        },
+        {
+         "at": [
+          10.9,
+          62.7
+         ],
+         "tip": [
+          24.1,
+          67.7
+         ]
+        }
+       ]
+      },
+      {
+       "id": "treeShortenLastYear",
+       "title": "Shorten last year’s growth",
+       "text": "On each main branch, cut off a quarter to a third of what grew last year, just above a bud that faces outwards. Leave the young side shoots, unless they cross or are too crowded: fruit buds will form on them. Take off less from a variety that fruits at the tips of its shoots.",
+       "why": "The main branches will send out side shoots and short fruiting ones.",
+       "show": "cut",
+       "picture": "treeOpen-of-dead-crossing-inward-low-tops-cut-tops-without-dead-crossing-inward-low",
+       "marks": []
+      },
+      {
+       "id": "treeOpenCentre",
+       "title": "What you should have",
+       "text": "The middle is open, and well-spaced main branches go out from the trunk: the crown is like a goblet.",
+       "show": "result",
+       "picture": "treeOpen-of-dead-crossing-inward-low-tops-without-dead-crossing-inward-low-tops",
+       "marks": []
+      }
+     ]
+    }
+   }
+  }
+ },
+ "apricot": {
+  "ru": {
+   "sources": [
+    {
+     "id": "rshc-omsk-fruit-trees-planting-2024",
+     "title": "Когда и как лучше сажать плодовые деревья говорят специалисты Россельхозцентра по Омской области",
+     "publisher": "Russian Agricultural Centre (FGBU Rosselkhoztsentr, Ministry of Agriculture of Russia), Omsk Oblast branch",
+     "region": "RU",
+     "url": "https://rosselhoscenter.ru/ob-uchrezhdenii/filialy/sibirskiy/omskaya-oblast/kogda-i-kak-luchshe-sazhat-plodovye-derevya-govoryat-spetsialisty-rosselkhoztsentra-po-omskoy-oblast/"
+    },
+    {
+     "id": "rshc-tyva-fruit-trees-autumn-planting-2023",
+     "title": "Как правильно сажать плодовые деревья осенью",
+     "publisher": "Russian Agricultural Centre (FGBU Rosselkhoztsentr, Ministry of Agriculture of Russia), Republic of Tyva branch",
+     "region": "RU",
+     "url": "https://rosselhoscenter.ru/ob-uchrezhdenii/filialy/sibirskiy/respublika-tyva/kak-pravilno-sazhat-plodovye-derevya-osenyu/"
+    },
+    {
+     "id": "belsad-cherry-home",
+     "title": "Технология возделывания вишни и черешни на приусадебных участках",
+     "publisher": "Institute of Fruit Growing, National Academy of Sciences of Belarus",
+     "region": "BY",
+     "url": "https://belsad.by/site/images/2022/Technologii/%D0%92%D0%B8%D1%88%D0%BD%D1%8F.pdf"
+    },
+    {
+     "id": "belsad-reglament-sbornik-2010",
+     "title": "Возделывание плодовых и ягодных культур: сборник отраслевых регламентов",
+     "publisher": "Institute of Fruit Growing, National Academy of Sciences of Belarus",
+     "region": "BY",
+     "url": "https://belsad.by/site/images/2021/Reglament.pdf"
+    },
+    {
+     "id": "mshp-orchard-summer-2015",
+     "title": "Рекомендации по работе в садах и ягодниках на июнь-август 2015",
+     "publisher": "Institute of Fruit Growing, National Academy of Sciences of Belarus",
+     "region": "BY",
+     "url": "https://mshp.gov.by/print/information/materials/kart-ov/fruit-growing/ae8a8b86afb5e157.html"
+    },
+    {
+     "id": "ggau-apricot-varieties-belarus-2011",
+     "title": "Сорта абрикоса для возделывания в Беларуси (В. А. Борисевич, А. А. Гамбарян)",
+     "publisher": "Grodno State Agrarian University",
+     "region": "BY",
+     "url": "https://elib.ggau.by/bitstream/123456789/8860/1/16-18.pdf"
+    },
+    {
+     "id": "ggau-apricot-collection-2013",
+     "title": "Оценка продуктивности и качества плодов коллекции абрикоса (Н. Л. Рудницкая, М. Н. Васильева)",
+     "publisher": "Grodno State Agrarian University",
+     "region": "BY",
+     "url": "https://elib.ggau.by/bitstream/123456789/6932/1/130-131.pdf"
+    },
+    {
+     "id": "vniispk-apricot-tsarskii",
+     "title": "Сорт: Абрикос, Царский",
+     "publisher": "All-Russian Research Institute of Fruit Crop Breeding (VNIISPK)",
+     "region": "RU",
+     "url": "https://vniispk.ru/varieties/tsarskii"
+    },
+    {
+     "id": "vniispk-apricot-orlovchanin",
+     "title": "Сорт: Абрикос, Орловчанин",
+     "publisher": "All-Russian Research Institute of Fruit Crop Breeding (VNIISPK)",
+     "region": "RU",
+     "url": "https://vniispk.ru/varieties/orlovchanin"
+    },
+    {
+     "id": "vniispk-apricot-triumf-severnyi",
+     "title": "Сорт: Абрикос, Триумф Северный",
+     "publisher": "All-Russian Research Institute of Fruit Crop Breeding (VNIISPK)",
+     "region": "RU",
+     "url": "https://vniispk.ru/varieties/triumf-severnyi"
+    },
+    {
+     "id": "rhs-apricots",
+     "title": "How to Grow Apricots",
+     "publisher": "Royal Horticultural Society",
+     "region": "GB",
+     "url": "https://www.rhs.org.uk/fruit/apricots/grow-your-own"
+    },
+    {
+     "id": "rhs-plums-pruning",
+     "title": "Plums: pruning (RHS Advice Guide)",
+     "publisher": "Royal Horticultural Society",
+     "region": "GB",
+     "url": "https://www.rhs.org.uk/fruit/plums/pruning"
+    },
+    {
+     "id": "rhs-apple-pear-new-trees",
+     "title": "Apples and pears: pruning new trees (RHS Advice Guide)",
+     "publisher": "Royal Horticultural Society",
+     "region": "GB",
+     "url": "https://www.rhs.org.uk/fruit/apples/pruning-new-trees"
+    },
+    {
+     "id": "rhs-silver-leaf",
+     "title": "Silver leaf (RHS Advice Guide)",
+     "publisher": "Royal Horticultural Society",
+     "region": "GB",
+     "url": "https://www.rhs.org.uk/disease/silver-leaf"
+    },
+    {
+     "id": "rhs-fruit-trees-choosing",
+     "title": "Fruit trees: choosing the best",
+     "publisher": "Royal Horticultural Society",
+     "region": "GB",
+     "url": "https://www.rhs.org.uk/fruit/fruit-trees/choosing-the-best"
+    },
+    {
+     "id": "usu-apricots-in-the-home-garden",
+     "title": "How to Grow Apricots in Your Home Garden",
+     "publisher": "Utah State University Extension",
+     "region": "US",
+     "url": "https://extension.usu.edu/yardandgarden/research/apricots-in-the-home-garden.php"
+    },
+    {
+     "id": "usu-backyard-fruit-production",
+     "title": "Backyard Fruit Production in Utah's High Mountain Valleys",
+     "publisher": "Utah State University Extension",
+     "region": "US",
+     "url": "https://extension.usu.edu/yardandgarden/research/backyard-fruit-production-in-utah.pdf"
+    },
+    {
+     "id": "usu-critical-temperatures-fruit-trees",
+     "title": "Critical Temperatures for Frost Damage on Fruit Trees (Marion Murray)",
+     "publisher": "Utah State University Extension",
+     "region": "US",
+     "url": "https://extension.usu.edu/productionhort/files/CriticalTemperaturesFrostDamageFruitTrees.pdf"
+    },
+    {
+     "id": "umd-starting-home-fruit-garden",
+     "title": "Starting a Home Fruit Garden",
+     "publisher": "University of Maryland Extension",
+     "region": "US",
+     "url": "https://extension.umd.edu/resource/starting-home-fruit-garden"
+    },
+    {
+     "id": "umd-growing-stone-fruits",
+     "title": "Growing Stone Fruits in a Home Garden - Cherries, Peaches, Plums",
+     "publisher": "University of Maryland Extension",
+     "region": "US",
+     "url": "https://extension.umd.edu/resource/growing-stone-fruits-home-garden-cherries-peaches-plums"
+    }
+   ],
+   "guides": {}
+  },
+  "en": {
+   "sources": [
+    {
+     "id": "usu-apricots-in-the-home-garden",
+     "title": "How to Grow Apricots in Your Home Garden",
+     "publisher": "Utah State University Extension",
+     "region": "US",
+     "url": "https://extension.usu.edu/yardandgarden/research/apricots-in-the-home-garden.php"
+    },
+    {
+     "id": "umd-growing-stone-fruits",
+     "title": "Growing Stone Fruits in a Home Garden - Cherries, Peaches, Plums",
+     "publisher": "University of Maryland Extension",
+     "region": "US",
+     "url": "https://extension.umd.edu/resource/growing-stone-fruits-home-garden-cherries-peaches-plums"
+    },
+    {
+     "id": "umd-starting-home-fruit-garden",
+     "title": "Starting a Home Fruit Garden",
+     "publisher": "University of Maryland Extension",
+     "region": "US",
+     "url": "https://extension.umd.edu/resource/starting-home-fruit-garden"
+    },
+    {
+     "id": "rhs-apricots",
+     "title": "How to Grow Apricots",
+     "publisher": "Royal Horticultural Society",
+     "region": "GB",
+     "url": "https://www.rhs.org.uk/fruit/apricots/grow-your-own"
+    },
+    {
+     "id": "rhs-fruit-trees-choosing",
+     "title": "Fruit trees: choosing the best",
+     "publisher": "Royal Horticultural Society",
+     "region": "GB",
+     "url": "https://www.rhs.org.uk/fruit/fruit-trees/choosing-the-best"
+    },
+    {
+     "id": "vt-tree-fruit-home",
+     "title": "Tree Fruit in the Home Garden (Rongcai Yuan)",
+     "publisher": "Virginia Cooperative Extension, Virginia Tech",
+     "region": "US",
+     "url": "https://www.pubs.ext.vt.edu/426/426-841/426-841.html"
+    },
+    {
+     "id": "usu-backyard-fruit-production",
+     "title": "Backyard Fruit Production in Utah's High Mountain Valleys",
+     "publisher": "Utah State University Extension",
+     "region": "US",
+     "url": "https://extension.usu.edu/yardandgarden/research/backyard-fruit-production-in-utah.pdf"
+    },
+    {
+     "id": "rhs-fruit-production-chart",
+     "title": "Fruit production chart",
+     "publisher": "Royal Horticultural Society",
+     "region": "GB",
+     "url": "https://www.rhs.org.uk/advice/pdfs/fruitproductionchart.pdf"
+    },
+    {
+     "id": "usu-critical-temperatures-fruit-trees",
+     "title": "Critical Temperatures for Frost Damage on Fruit Trees (Marion Murray)",
+     "publisher": "Utah State University Extension",
+     "region": "US",
+     "url": "https://extension.usu.edu/productionhort/files/CriticalTemperaturesFrostDamageFruitTrees.pdf"
+    },
+    {
+     "id": "illinois-fruit-trees-management",
+     "title": "Management | Fruit Trees for Home Gardens",
+     "publisher": "University of Illinois Extension",
+     "region": "US",
+     "url": "https://extension.illinois.edu/fruit-trees/management"
+    },
+    {
+     "id": "nmsu-why-fruit-trees-fail-to-bear-h308",
+     "title": "Why Fruit Trees Fail To Bear",
+     "publisher": "New Mexico State University Cooperative Extension Service",
+     "region": "US",
+     "url": "https://pubs.nmsu.edu/_h/H308/"
+    }
+   ],
+   "guides": {}
+  }
+ },
  "aronia": {
   "ru": {
    "sources": [
@@ -792,6 +1463,778 @@
    }
   }
  },
+ "cherry": {
+  "ru": {
+   "sources": [
+    {
+     "id": "belsad-cherry-home",
+     "title": "Технология возделывания вишни и черешни на приусадебных участках",
+     "publisher": "Institute of Fruit Growing, National Academy of Sciences of Belarus",
+     "region": "BY",
+     "url": "https://belsad.by/site/images/2022/Technologii/%D0%92%D0%B8%D1%88%D0%BD%D1%8F.pdf"
+    },
+    {
+     "id": "belsad-reglament-sbornik-2010",
+     "title": "Возделывание плодовых и ягодных культур: сборник отраслевых регламентов",
+     "publisher": "Institute of Fruit Growing, National Academy of Sciences of Belarus",
+     "region": "BY",
+     "url": "https://belsad.by/site/images/2021/Reglament.pdf"
+    },
+    {
+     "id": "mshp-orchard-summer-2015",
+     "title": "Рекомендации по работе в садах и ягодниках на июнь-август 2015",
+     "publisher": "Institute of Fruit Growing, National Academy of Sciences of Belarus",
+     "region": "BY",
+     "url": "https://mshp.gov.by/print/information/materials/kart-ov/fruit-growing/ae8a8b86afb5e157.html"
+    },
+    {
+     "id": "rshc-omsk-fruit-trees-planting-2024",
+     "title": "Когда и как лучше сажать плодовые деревья говорят специалисты Россельхозцентра по Омской области",
+     "publisher": "Russian Agricultural Centre (FGBU Rosselkhoztsentr, Ministry of Agriculture of Russia), Omsk Oblast branch",
+     "region": "RU",
+     "url": "https://rosselhoscenter.ru/ob-uchrezhdenii/filialy/sibirskiy/omskaya-oblast/kogda-i-kak-luchshe-sazhat-plodovye-derevya-govoryat-spetsialisty-rosselkhoztsentra-po-omskoy-oblast/"
+    },
+    {
+     "id": "rshc-tyva-fruit-trees-autumn-planting-2023",
+     "title": "Как правильно сажать плодовые деревья осенью",
+     "publisher": "Russian Agricultural Centre (FGBU Rosselkhoztsentr, Ministry of Agriculture of Russia), Republic of Tyva branch",
+     "region": "RU",
+     "url": "https://rosselhoscenter.ru/ob-uchrezhdenii/filialy/sibirskiy/respublika-tyva/kak-pravilno-sazhat-plodovye-derevya-osenyu/"
+    },
+    {
+     "id": "vniispk-stone-fruit-assortment-2013",
+     "title": "Улучшение сортимента косточковых культур в средней полосе России (Е. Н. Джигадло, А. А. Гуляева)",
+     "publisher": "All-Russian Research Institute of Fruit Crop Breeding (VNIISPK)",
+     "region": "RU",
+     "url": "https://old.journal-vniispk.ru/pdf/2013/4/2.pdf"
+    },
+    {
+     "id": "gossortrf-lyubskaya-vishnya-obyknovennaya",
+     "title": "ЛЮБСКАЯ — Вишня обыкновенная (Prunus cerasus L.). Государственный реестр селекционных достижений, допущенных к использованию. Том 1. Сорта растений",
+     "publisher": "State Commission for Variety Testing (Russia)",
+     "region": "RU",
+     "url": "https://gossortrf.ru/registry/gosudarstvennyy-reestr-selektsionnykh-dostizheniy-dopushchennykh-k-ispolzovaniyu-tom-1-sorta-rasteni/lyubskaya-vishnya-obyknovennaya-4001044/"
+    },
+    {
+     "id": "gossortrf-vladimirskaya-vishnya-obyknovennaya",
+     "title": "ВЛАДИМИРСКАЯ — Вишня обыкновенная (Prunus cerasus L.). Государственный реестр селекционных достижений, допущенных к использованию. Том 1. Сорта растений",
+     "publisher": "State Commission for Variety Testing (Russia)",
+     "region": "RU",
+     "url": "https://gossortrf.ru/registry/gosudarstvennyy-reestr-selektsionnykh-dostizheniy-dopushchennykh-k-ispolzovaniyu-tom-1-sorta-rasteni/vladimirskaya-vishnya-obyknovennaya-3900533/"
+    },
+    {
+     "id": "rhs-cherries",
+     "title": "How to grow cherries",
+     "publisher": "Royal Horticultural Society",
+     "region": "GB",
+     "url": "https://www.rhs.org.uk/fruit/cherries/grow-your-own"
+    },
+    {
+     "id": "rhs-plums",
+     "title": "How to grow plums",
+     "publisher": "Royal Horticultural Society",
+     "region": "GB",
+     "url": "https://www.rhs.org.uk/fruit/plums/grow-your-own"
+    },
+    {
+     "id": "rhs-silver-leaf",
+     "title": "Silver leaf (RHS Advice Guide)",
+     "publisher": "Royal Horticultural Society",
+     "region": "GB",
+     "url": "https://www.rhs.org.uk/disease/silver-leaf"
+    },
+    {
+     "id": "isu-cherries",
+     "title": "Growing Cherries in the Home Garden",
+     "publisher": "Iowa State University Extension and Outreach",
+     "region": "US",
+     "url": "https://yardandgarden.extension.iastate.edu/how-to/growing-cherries-home-garden"
+    },
+    {
+     "id": "psu-cherries-garden",
+     "title": "Cherries in the Garden and the Kitchen (updated Jan 2024)",
+     "publisher": "Penn State Extension",
+     "region": "US",
+     "url": "https://extension.psu.edu/cherries-in-the-garden-and-the-kitchen"
+    },
+    {
+     "id": "umd-starting-home-fruit-garden",
+     "title": "Starting a Home Fruit Garden",
+     "publisher": "University of Maryland Extension",
+     "region": "US",
+     "url": "https://extension.umd.edu/resource/starting-home-fruit-garden"
+    },
+    {
+     "id": "isu-protecting-trees-winter",
+     "title": "Protecting Trees and Shrubs in Winter",
+     "publisher": "Iowa State University Extension and Outreach",
+     "region": "US",
+     "url": "https://yardandgarden.extension.iastate.edu/how-to/protecting-trees-and-shrubs-winter"
+    },
+    {
+     "id": "ucipm-watering-fruit-and-nut-trees",
+     "title": "Watering Fruit and Nut Trees",
+     "publisher": "UC Statewide IPM Program, University of California Agriculture and Natural Resources",
+     "region": "US",
+     "url": "https://ipm.ucanr.edu/home-and-landscape/watering-fruit-and-nut-trees/"
+    },
+    {
+     "id": "umn-pears",
+     "title": "Growing pears in the home garden",
+     "publisher": "University of Minnesota Extension",
+     "region": "US",
+     "url": "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/growing-pears"
+    }
+   ],
+   "guides": {}
+  },
+  "en": {
+   "sources": [
+    {
+     "id": "isu-cherries",
+     "title": "Growing Cherries in the Home Garden",
+     "publisher": "Iowa State University Extension and Outreach",
+     "region": "US",
+     "url": "https://yardandgarden.extension.iastate.edu/how-to/growing-cherries-home-garden"
+    },
+    {
+     "id": "rhs-cherries",
+     "title": "How to grow cherries",
+     "publisher": "Royal Horticultural Society",
+     "region": "GB",
+     "url": "https://www.rhs.org.uk/fruit/cherries/grow-your-own"
+    },
+    {
+     "id": "psu-cherries-garden",
+     "title": "Cherries in the Garden and the Kitchen (updated Jan 2024)",
+     "publisher": "Penn State Extension",
+     "region": "US",
+     "url": "https://extension.psu.edu/cherries-in-the-garden-and-the-kitchen"
+    },
+    {
+     "id": "umd-starting-home-fruit-garden",
+     "title": "Starting a Home Fruit Garden",
+     "publisher": "University of Maryland Extension",
+     "region": "US",
+     "url": "https://extension.umd.edu/resource/starting-home-fruit-garden"
+    },
+    {
+     "id": "umd-growing-stone-fruits",
+     "title": "Growing Stone Fruits in a Home Garden - Cherries, Peaches, Plums",
+     "publisher": "University of Maryland Extension",
+     "region": "US",
+     "url": "https://extension.umd.edu/resource/growing-stone-fruits-home-garden-cherries-peaches-plums"
+    },
+    {
+     "id": "missouri-fruit-nut-cultivars-home-plantings",
+     "title": "Fruit and Nut Cultivars for Home Plantings (MU Guide G6005)",
+     "publisher": "University of Missouri Extension",
+     "region": "US",
+     "url": "https://mospace.umsystem.edu/bitstreams/55a7e35b-0fd5-4042-b9d7-25d43b30730c/download"
+    },
+    {
+     "id": "rhs-fruit-production-chart",
+     "title": "Fruit production chart",
+     "publisher": "Royal Horticultural Society",
+     "region": "GB",
+     "url": "https://www.rhs.org.uk/advice/pdfs/fruitproductionchart.pdf"
+    },
+    {
+     "id": "usu-backyard-fruit-production",
+     "title": "Backyard Fruit Production in Utah's High Mountain Valleys",
+     "publisher": "Utah State University Extension",
+     "region": "US",
+     "url": "https://extension.usu.edu/yardandgarden/research/backyard-fruit-production-in-utah.pdf"
+    },
+    {
+     "id": "rhs-plums-pruning",
+     "title": "Plums: pruning (RHS Advice Guide)",
+     "publisher": "Royal Horticultural Society",
+     "region": "GB",
+     "url": "https://www.rhs.org.uk/fruit/plums/pruning"
+    },
+    {
+     "id": "rhs-apple-pear-new-trees",
+     "title": "Apples and pears: pruning new trees (RHS Advice Guide)",
+     "publisher": "Royal Horticultural Society",
+     "region": "GB",
+     "url": "https://www.rhs.org.uk/fruit/apples/pruning-new-trees"
+    },
+    {
+     "id": "psu-open-center-home-fruit-trees",
+     "title": "Pruning and Training Home Fruit Trees to an Open Center",
+     "publisher": "Penn State Extension",
+     "region": "US",
+     "url": "https://extension.psu.edu/pruning-and-training-home-fruit-trees-to-an-open-center"
+    },
+    {
+     "id": "isu-protecting-trees-winter",
+     "title": "Protecting Trees and Shrubs in Winter",
+     "publisher": "Iowa State University Extension and Outreach",
+     "region": "US",
+     "url": "https://yardandgarden.extension.iastate.edu/how-to/protecting-trees-and-shrubs-winter"
+    }
+   ],
+   "guides": {
+    "neverPruned rhs-young": {
+     "when": "springGrowth",
+     "steps": [
+      {
+       "id": "stoneFirstShoots",
+       "title": "Choose three or four side shoots",
+       "pins": {
+        "upright": "The stem over the top shoot you keep: cut it just above that shoot, at about 75 cm (30 in) from the ground, or higher if the tree was sold with a tall trunk.",
+        "extra": "Shoots below those you keep: cut them off, so that the trunk is clear."
+       },
+       "text": "Prune in early spring once the buds have opened, never in winter, on a dry day with two more to come: disease gets in through the cuts. Keep strong, evenly spaced shoots that grow outwards at a wide angle. If the tree is a bare stem without side shoots, only cut it above a bud at that height, with three or four healthy buds below, and do the rest next spring.",
+       "show": "cut",
+       "picture": "treeJustPlanted-of-upright-extra-tops-cut-upright-extra",
+       "marks": [
+        {
+         "at": [
+          67.3,
+          9.3
+         ],
+         "tip": [
+          50.2,
+          15.7
+         ]
+        },
+        {
+         "at": [
+          19.2,
+          62.7
+         ],
+         "tip": [
+          35.7,
+          59
+         ]
+        }
+       ]
+      },
+      {
+       "id": "youngShortenHalf",
+       "title": "Shorten the shoots you keep",
+       "text": "Cut off a half to two-thirds of each, just above a bud that faces outwards.",
+       "why": "Left long, the branches would bend under the fruit, and the tree would not get a good shape.",
+       "show": "cut",
+       "picture": "treeJustPlanted-of-upright-extra-tops-cut-tops-without-upright-extra",
+       "marks": []
+      },
+      {
+       "id": "youngFirstShape",
+       "title": "What you should have",
+       "text": "A clear trunk with three or four short shoots at the top that go out to all sides, like the ribs of a half-open umbrella turned upside down.",
+       "show": "result",
+       "picture": "treeJustPlanted-of-upright-extra-tops-without-upright-extra-tops",
+       "marks": []
+      }
+     ]
+    },
+    "lastSpring rhs-young": {
+     "when": "springGrowth",
+     "steps": [
+      {
+       "id": "stoneMainShoots",
+       "title": "Choose eight to ten shoots",
+       "pins": {
+        "upright": "A strong upright shoot in the centre: cut it out whole.",
+        "extra": "Shoots you do not need for main branches, and those too close together: cut them out whole."
+       },
+       "text": "Prune in early spring once the buds have opened, never in winter, on a dry day with two more to come. The three or four branches you kept last spring stay. Choose among the shoots that have grown on them.",
+       "show": "cut",
+       "picture": "treeAfterOneSummer-of-upright-extra-tops-cut-upright-extra",
+       "marks": [
+        {
+         "at": [
+          42.3,
+          5.9
+         ],
+         "tip": [
+          50.3,
+          12.2
+         ]
+        },
+        {
+         "at": [
+          17.9,
+          70.3
+         ],
+         "tip": [
+          33.5,
+          66.5
+         ]
+        }
+       ]
+      },
+      {
+       "id": "youngShortenThird",
+       "title": "Shorten the shoots you keep",
+       "text": "Cut off a third to a half of each, just above a healthy bud that faces outwards. If a shoot lies flat or bends down, cut above a bud that faces upwards.",
+       "show": "cut",
+       "picture": "treeAfterOneSummer-of-upright-extra-tops-cut-tops-without-upright-extra",
+       "marks": []
+      },
+      {
+       "id": "youngMainBranches",
+       "title": "What you should have",
+       "text": "Eight to ten well-spaced main branches, and an open centre.",
+       "show": "result",
+       "picture": "treeAfterOneSummer-of-upright-extra-tops-without-upright-extra-tops",
+       "marks": []
+      }
+     ]
+    },
+    "usual rhs-after-harvest": {
+     "when": "harvestDone",
+     "steps": [
+      {
+       "id": "cherrySickAndCrossing",
+       "title": "Cut out sick and crossing branches",
+       "pins": {
+        "dead": "Sick and dry branches.",
+        "crossing": "Branches that cross: take one of them out."
+       },
+       "text": "Prune as soon as the harvest is over, on a dry day with two more to come. Not from the middle of autumn to the end of winter: silver leaf and bacterial canker get in through the cuts then.",
+       "show": "cut",
+       "picture": "treeOpenInLeaf-of-dead-crossing-weak-upright-sucker-cut-dead-crossing",
+       "marks": [
+        {
+         "at": [
+          91,
+          62.7
+         ],
+         "tip": [
+          73,
+          65.9
+         ]
+        },
+        {
+         "at": [
+          12.8,
+          16.1
+         ],
+         "tip": [
+          30.1,
+          23.7
+         ]
+        }
+       ]
+      },
+      {
+       "id": "cherryWeakAndUpright",
+       "title": "Take out weak and upright shoots",
+       "pins": {
+        "weak": "Weak, sickly shoots. Leave the healthy ones that grew this summer: they will fruit next year.",
+        "upright": "Shoots that grow straight up."
+       },
+       "text": "If the tree has not been pruned for years, spread the work over several summers.",
+       "show": "cut",
+       "picture": "treeOpenInLeaf-of-dead-crossing-weak-upright-sucker-cut-weak-upright-without-dead-crossing",
+       "marks": [
+        {
+         "at": [
+          93.6,
+          14.4
+         ],
+         "tip": [
+          84.1,
+          22
+         ]
+        },
+        {
+         "at": [
+          48.1,
+          5.1
+         ],
+         "tip": [
+          40,
+          12.1
+         ]
+        }
+       ]
+      },
+      {
+       "id": "stonePullSuckers",
+       "title": "Pull off the suckers",
+       "text": "Carefully pull off the shoots that come from the rootstock, at the foot of the trunk. Rub off with your fingers any buds low on the trunk.",
+       "show": "cut",
+       "picture": "treeOpenInLeaf-of-dead-crossing-weak-upright-sucker-cut-sucker-without-dead-crossing-weak-upright",
+       "marks": []
+      },
+      {
+       "id": "stoneGoblet",
+       "title": "What you should have",
+       "text": "Three or four main branches go out from the top of the trunk, and the centre is open, like a goblet.",
+       "show": "result",
+       "picture": "treeOpenInLeaf-of-dead-crossing-weak-upright-sucker-without-dead-crossing-weak-upright-sucker",
+       "marks": []
+      }
+     ]
+    }
+   }
+  }
+ },
+ "cherry-plum": {
+  "ru": {
+   "sources": [
+    {
+     "id": "belsad-reglament-sbornik-2010",
+     "title": "Возделывание плодовых и ягодных культур: сборник отраслевых регламентов",
+     "publisher": "Institute of Fruit Growing, National Academy of Sciences of Belarus",
+     "region": "BY",
+     "url": "https://belsad.by/site/images/2021/Reglament.pdf"
+    },
+    {
+     "id": "ggau-cherry-plum-varieties-2005",
+     "title": "Перспективные сорта алычи (Н. М. Цынгалев)",
+     "publisher": "Grodno State Agrarian University",
+     "region": "BY",
+     "url": "https://elib.ggau.by/bitstream/123456789/11585/1/254-257.pdf"
+    },
+    {
+     "id": "fruitgrowing-diploid-plum-crowns-2011",
+     "title": "Влияние формирования кроны деревьев на рост и урожайность сливы диплоидной (Е. С. Боровик, И. С. Леонович)",
+     "publisher": "Institute of Fruit Growing, National Academy of Sciences of Belarus",
+     "region": "BY",
+     "url": "https://fruit.belal.by/jour/article/download/512/511"
+    },
+    {
+     "id": "belsad-cherry-home",
+     "title": "Технология возделывания вишни и черешни на приусадебных участках",
+     "publisher": "Institute of Fruit Growing, National Academy of Sciences of Belarus",
+     "region": "BY",
+     "url": "https://belsad.by/site/images/2022/Technologii/%D0%92%D0%B8%D1%88%D0%BD%D1%8F.pdf"
+    },
+    {
+     "id": "mshp-orchard-spring-2015",
+     "title": "Рекомендации по проведению комплекса работ в садах в связи с особенностями начала вегетационного сезона",
+     "publisher": "Institute of Fruit Growing, National Academy of Sciences of Belarus",
+     "region": "BY",
+     "url": "https://mshp.gov.by/print/information/materials/kart-ov/fruit-growing/fe234cf956d9bbe2.html"
+    },
+    {
+     "id": "mshp-orchard-summer-2015",
+     "title": "Рекомендации по работе в садах и ягодниках на июнь-август 2015",
+     "publisher": "Institute of Fruit Growing, National Academy of Sciences of Belarus",
+     "region": "BY",
+     "url": "https://mshp.gov.by/print/information/materials/kart-ov/fruit-growing/ae8a8b86afb5e157.html"
+    },
+    {
+     "id": "rshc-omsk-fruit-trees-planting-2024",
+     "title": "Когда и как лучше сажать плодовые деревья говорят специалисты Россельхозцентра по Омской области",
+     "publisher": "Russian Agricultural Centre (FGBU Rosselkhoztsentr, Ministry of Agriculture of Russia), Omsk Oblast branch",
+     "region": "RU",
+     "url": "https://rosselhoscenter.ru/ob-uchrezhdenii/filialy/sibirskiy/omskaya-oblast/kogda-i-kak-luchshe-sazhat-plodovye-derevya-govoryat-spetsialisty-rosselkhoztsentra-po-omskoy-oblast/"
+    },
+    {
+     "id": "rshc-tyva-fruit-trees-autumn-planting-2023",
+     "title": "Как правильно сажать плодовые деревья осенью",
+     "publisher": "Russian Agricultural Centre (FGBU Rosselkhoztsentr, Ministry of Agriculture of Russia), Republic of Tyva branch",
+     "region": "RU",
+     "url": "https://rosselhoscenter.ru/ob-uchrezhdenii/filialy/sibirskiy/respublika-tyva/kak-pravilno-sazhat-plodovye-derevya-osenyu/"
+    },
+    {
+     "id": "vniispk-cherry-plum-mara",
+     "title": "Сорт: Алыча, Мара",
+     "publisher": "All-Russian Research Institute of Fruit Crop Breeding (VNIISPK)",
+     "region": "RU",
+     "url": "https://vniispk.ru/varieties/mara"
+    },
+    {
+     "id": "vniispk-cherry-plum-kubanskaya-kometa",
+     "title": "Сорт: Алыча, Кубанская Комета",
+     "publisher": "All-Russian Research Institute of Fruit Crop Breeding (VNIISPK)",
+     "region": "RU",
+     "url": "https://vniispk.ru/varieties/kubanskaya-kometa"
+    },
+    {
+     "id": "rhs-plums",
+     "title": "How to grow plums",
+     "publisher": "Royal Horticultural Society",
+     "region": "GB",
+     "url": "https://www.rhs.org.uk/fruit/plums/grow-your-own"
+    },
+    {
+     "id": "rhs-cherry-plum",
+     "title": "Prunus cerasifera (F)",
+     "publisher": "Royal Horticultural Society",
+     "region": "GB",
+     "url": "https://www.rhs.org.uk/plants/94416/prunus-cerasifera/details"
+    },
+    {
+     "id": "rhs-silver-leaf",
+     "title": "Silver leaf (RHS Advice Guide)",
+     "publisher": "Royal Horticultural Society",
+     "region": "GB",
+     "url": "https://www.rhs.org.uk/disease/silver-leaf"
+    },
+    {
+     "id": "isu-plums",
+     "title": "Growing Plums in the Home Garden",
+     "publisher": "Iowa State University Extension and Outreach",
+     "region": "US",
+     "url": "https://yardandgarden.extension.iastate.edu/how-to/growing-plums-home-garden"
+    },
+    {
+     "id": "umd-starting-home-fruit-garden",
+     "title": "Starting a Home Fruit Garden",
+     "publisher": "University of Maryland Extension",
+     "region": "US",
+     "url": "https://extension.umd.edu/resource/starting-home-fruit-garden"
+    },
+    {
+     "id": "isu-protecting-trees-winter",
+     "title": "Protecting Trees and Shrubs in Winter",
+     "publisher": "Iowa State University Extension and Outreach",
+     "region": "US",
+     "url": "https://yardandgarden.extension.iastate.edu/how-to/protecting-trees-and-shrubs-winter"
+    },
+    {
+     "id": "ucipm-watering-fruit-and-nut-trees",
+     "title": "Watering Fruit and Nut Trees",
+     "publisher": "UC Statewide IPM Program, University of California Agriculture and Natural Resources",
+     "region": "US",
+     "url": "https://ipm.ucanr.edu/home-and-landscape/watering-fruit-and-nut-trees/"
+    },
+    {
+     "id": "umn-pears",
+     "title": "Growing pears in the home garden",
+     "publisher": "University of Minnesota Extension",
+     "region": "US",
+     "url": "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/growing-pears"
+    }
+   ],
+   "guides": {}
+  },
+  "en": {
+   "sources": [
+    {
+     "id": "rhs-cherry-plum-golden-sphere",
+     "title": "Prunus cerasifera 'Golden Sphere' (F)",
+     "publisher": "Royal Horticultural Society",
+     "region": "GB",
+     "url": "https://www.rhs.org.uk/plants/219667/prunus-cerasifera-golden-sphere-f/details"
+    },
+    {
+     "id": "rhs-cherry-plum",
+     "title": "Prunus cerasifera (F)",
+     "publisher": "Royal Horticultural Society",
+     "region": "GB",
+     "url": "https://www.rhs.org.uk/plants/94416/prunus-cerasifera/details"
+    },
+    {
+     "id": "rhs-cherry-plum-gypsy",
+     "title": "Prunus cerasifera 'Gypsy' (F)",
+     "publisher": "Royal Horticultural Society",
+     "region": "GB",
+     "url": "https://www.rhs.org.uk/plants/219666/prunus-cerasifera-gypsy-f/details"
+    },
+    {
+     "id": "rhs-hedgerow-fruit",
+     "title": "Foraging Hedgerow Fruit: Edible Finds in Nature",
+     "publisher": "Royal Horticultural Society",
+     "region": "GB",
+     "url": "https://www.rhs.org.uk/fruit/hedgerow"
+    },
+    {
+     "id": "rhs-plums",
+     "title": "How to grow plums",
+     "publisher": "Royal Horticultural Society",
+     "region": "GB",
+     "url": "https://www.rhs.org.uk/fruit/plums/grow-your-own"
+    },
+    {
+     "id": "rhs-plums-pruning",
+     "title": "Plums: pruning (RHS Advice Guide)",
+     "publisher": "Royal Horticultural Society",
+     "region": "GB",
+     "url": "https://www.rhs.org.uk/fruit/plums/pruning"
+    },
+    {
+     "id": "rhs-apple-pear-new-trees",
+     "title": "Apples and pears: pruning new trees (RHS Advice Guide)",
+     "publisher": "Royal Horticultural Society",
+     "region": "GB",
+     "url": "https://www.rhs.org.uk/fruit/apples/pruning-new-trees"
+    },
+    {
+     "id": "ggau-cherry-plum-varieties-2005",
+     "title": "Перспективные сорта алычи (Н. М. Цынгалев)",
+     "publisher": "Grodno State Agrarian University",
+     "region": "BY",
+     "url": "https://elib.ggau.by/bitstream/123456789/11585/1/254-257.pdf"
+    },
+    {
+     "id": "fruitgrowing-diploid-plum-crowns-2011",
+     "title": "Влияние формирования кроны деревьев на рост и урожайность сливы диплоидной (Е. С. Боровик, И. С. Леонович)",
+     "publisher": "Institute of Fruit Growing, National Academy of Sciences of Belarus",
+     "region": "BY",
+     "url": "https://fruit.belal.by/jour/article/download/512/511"
+    },
+    {
+     "id": "umd-starting-home-fruit-garden",
+     "title": "Starting a Home Fruit Garden",
+     "publisher": "University of Maryland Extension",
+     "region": "US",
+     "url": "https://extension.umd.edu/resource/starting-home-fruit-garden"
+    },
+    {
+     "id": "umd-growing-stone-fruits",
+     "title": "Growing Stone Fruits in a Home Garden - Cherries, Peaches, Plums",
+     "publisher": "University of Maryland Extension",
+     "region": "US",
+     "url": "https://extension.umd.edu/resource/growing-stone-fruits-home-garden-cherries-peaches-plums"
+    },
+    {
+     "id": "isu-plums",
+     "title": "Growing Plums in the Home Garden",
+     "publisher": "Iowa State University Extension and Outreach",
+     "region": "US",
+     "url": "https://yardandgarden.extension.iastate.edu/how-to/growing-plums-home-garden"
+    },
+    {
+     "id": "isu-cherries",
+     "title": "Growing Cherries in the Home Garden",
+     "publisher": "Iowa State University Extension and Outreach",
+     "region": "US",
+     "url": "https://yardandgarden.extension.iastate.edu/how-to/growing-cherries-home-garden"
+    },
+    {
+     "id": "usu-backyard-fruit-production",
+     "title": "Backyard Fruit Production in Utah's High Mountain Valleys",
+     "publisher": "Utah State University Extension",
+     "region": "US",
+     "url": "https://extension.usu.edu/yardandgarden/research/backyard-fruit-production-in-utah.pdf"
+    },
+    {
+     "id": "isu-protecting-trees-winter",
+     "title": "Protecting Trees and Shrubs in Winter",
+     "publisher": "Iowa State University Extension and Outreach",
+     "region": "US",
+     "url": "https://yardandgarden.extension.iastate.edu/how-to/protecting-trees-and-shrubs-winter"
+    }
+   ],
+   "guides": {}
+  }
+ },
+ "fig": {
+  "ru": {
+   "sources": [
+    {
+     "id": "gossort-fig-nina-arendt",
+     "title": "Нина Арендт (Инжир). Государственный реестр селекционных достижений",
+     "publisher": "State Commission for Variety Testing (Russia)",
+     "region": "RU",
+     "url": "https://gossortrf.ru/registry/gosudarstvennyy-reestr-selektsionnykh-dostizheniy-dopushchennykh-k-ispolzovaniyu-tom-1-sorta-rasteni/nina-arendt-inzhir-7552986/"
+    },
+    {
+     "id": "gossort-fig-krymskii-zheltyi",
+     "title": "Крымский желтый (Инжир). Государственный реестр селекционных достижений",
+     "publisher": "State Commission for Variety Testing (Russia)",
+     "region": "RU",
+     "url": "https://gossortrf.ru/registry/gosudarstvennyy-reestr-selektsionnykh-dostizheniy-dopushchennykh-k-ispolzovaniyu-tom-1-sorta-rasteni/krymskiy-zheltyy-inzhir-7552985/"
+    },
+    {
+     "id": "rhs-figs",
+     "title": "How to grow Figs",
+     "publisher": "Royal Horticultural Society",
+     "region": "GB",
+     "url": "https://www.rhs.org.uk/fruit/figs/grow-your-own"
+    },
+    {
+     "id": "umd-figs",
+     "title": "Growing Figs in Maryland",
+     "publisher": "University of Maryland Extension",
+     "region": "US",
+     "url": "https://extension.umd.edu/resource/growing-figs-maryland"
+    },
+    {
+     "id": "vt-spes-760-figs",
+     "title": "Backyard Figs in Virginia: A Grower’s Guide (SPES-760)",
+     "publisher": "Virginia Cooperative Extension, Virginia Tech",
+     "region": "US",
+     "url": "https://www.pubs.ext.vt.edu/content/dam/pubs_ext_vt_edu/spes/spes-760/SPES-760.pdf"
+    },
+    {
+     "id": "rutgers-fs1198-figs",
+     "title": "Figs in the Home Garden (FS1198, Jerry Frecon, Daniel Ward)",
+     "publisher": "Rutgers New Jersey Agricultural Experiment Station",
+     "region": "US",
+     "url": "https://njaes.rutgers.edu/FS1198"
+    },
+    {
+     "id": "uga-figs",
+     "title": "Home Garden Figs (C 945, Bob Westerfield)",
+     "publisher": "University of Georgia Cooperative Extension",
+     "region": "US",
+     "url": "https://fieldreport.caes.uga.edu/publications/C945/home-garden-figs/"
+    },
+    {
+     "id": "tamu-figs",
+     "title": "Figs: Texas Fruit and Nut Production (EHT-019)",
+     "publisher": "Texas A&M AgriLife Extension Service",
+     "region": "US",
+     "url": "https://agrilifeextension.tamu.edu/wp-content/uploads/2025/05/Figs.pdf"
+    }
+   ],
+   "guides": {}
+  },
+  "en": {
+   "sources": [
+    {
+     "id": "uga-figs",
+     "title": "Home Garden Figs (C 945, Bob Westerfield)",
+     "publisher": "University of Georgia Cooperative Extension",
+     "region": "US",
+     "url": "https://fieldreport.caes.uga.edu/publications/C945/home-garden-figs/"
+    },
+    {
+     "id": "umd-figs",
+     "title": "Growing Figs in Maryland",
+     "publisher": "University of Maryland Extension",
+     "region": "US",
+     "url": "https://extension.umd.edu/resource/growing-figs-maryland"
+    },
+    {
+     "id": "vt-spes-760-figs",
+     "title": "Backyard Figs in Virginia: A Grower’s Guide (SPES-760)",
+     "publisher": "Virginia Cooperative Extension, Virginia Tech",
+     "region": "US",
+     "url": "https://www.pubs.ext.vt.edu/content/dam/pubs_ext_vt_edu/spes/spes-760/SPES-760.pdf"
+    },
+    {
+     "id": "rutgers-fs1198-figs",
+     "title": "Figs in the Home Garden (FS1198, Jerry Frecon, Daniel Ward)",
+     "publisher": "Rutgers New Jersey Agricultural Experiment Station",
+     "region": "US",
+     "url": "https://njaes.rutgers.edu/FS1198"
+    },
+    {
+     "id": "tamu-figs",
+     "title": "Figs: Texas Fruit and Nut Production (EHT-019)",
+     "publisher": "Texas A&M AgriLife Extension Service",
+     "region": "US",
+     "url": "https://agrilifeextension.tamu.edu/wp-content/uploads/2025/05/Figs.pdf"
+    },
+    {
+     "id": "lsu-figs-thrive",
+     "title": "Figs thrive in Louisiana landscapes (Dan Gill)",
+     "publisher": "LSU AgCenter",
+     "region": "US",
+     "url": "https://www.lsuagcenter.com/portals/communications/news/news_archive/2015/february/get-it-growing/figs-thrive-in-louisiana-landscapes"
+    },
+    {
+     "id": "rhs-figs",
+     "title": "How to grow Figs",
+     "publisher": "Royal Horticultural Society",
+     "region": "GB",
+     "url": "https://www.rhs.org.uk/fruit/figs/grow-your-own"
+    }
+   ],
+   "guides": {}
+  }
+ },
  "gooseberry": {
   "ru": {
    "sources": [
@@ -1246,6 +2689,1163 @@
      "publisher": "Royal Horticultural Society",
      "region": "GB",
      "url": "https://www.rhs.org.uk/plants/honeysuckle/edible/growing-guide"
+    }
+   ],
+   "guides": {}
+  }
+ },
+ "hazel": {
+  "ru": {
+   "sources": [
+    {
+     "id": "fruitgrowing-hazelnut-belarusian-varieties-2025",
+     "title": "Хозяйственные особенности сортов фундука белорусской селекции и пищевая ценность орехов (В. В. Васеха, Л. Ю. Тычинская, Е. Д. Скаковский, С. Е. Богушевич, И. Н. Остапчук)",
+     "publisher": "Institute of Fruit Growing, National Academy of Sciences of Belarus",
+     "region": "BY",
+     "url": "https://fruit.belal.by/jour/article/download/781/738"
+    },
+    {
+     "id": "fruitgrowing-hazelnut-spacing-2022",
+     "title": "Рост и развитие растений фундука в различных конструкциях насаждений до вступления в плодоношение (И. С. Леонович, Н. Г. Капичникова, К. А. Будилович, А. В. Буймистрова)",
+     "publisher": "Institute of Fruit Growing, National Academy of Sciences of Belarus",
+     "region": "BY",
+     "url": "https://fruit.belal.by/jour/article/download/651/654"
+    },
+    {
+     "id": "fruitgrowing-hazelnut-nitrogen-2025",
+     "title": "Влияние азота на показатели урожайности и роста фундука в условиях Беларуси (И. С. Леонович, Н. Г. Капичникова)",
+     "publisher": "Institute of Fruit Growing, National Academy of Sciences of Belarus",
+     "region": "BY",
+     "url": "https://fruit.belal.by/jour/article/download/784/741"
+    },
+    {
+     "id": "vniispk-hazelnut-michurinsk-2023",
+     "title": "Перспективные генотипы фундука из коллекции ФНЦ им И.В. Мичурина для использования в селекции (Н.Н. Савельева, А.Н. Юшков, А.С. Земисов, В.В. Чивилев, Р.Е. Богданов, Н.В. Борзых)",
+     "publisher": "All-Russian Research Institute of Fruit Crop Breeding (VNIISPK)",
+     "region": "RU",
+     "url": "https://old.journal-vniispk.ru/pdf/2023/4/29.pdf"
+    },
+    {
+     "id": "gossortrf-shchelkunchik-funduk",
+     "title": "Щелкунчик (Фундук). Государственный реестр селекционных достижений, допущенных к использованию. Том 1. Сорта растений",
+     "publisher": "State Commission for Variety Testing (Russia)",
+     "region": "RU",
+     "url": "https://gossortrf.ru/registry/gosudarstvennyy-reestr-selektsionnykh-dostizheniy-dopushchennykh-k-ispolzovaniyu-tom-1-sorta-rasteni/shchelkunchik-funduk-8154758/"
+    },
+    {
+     "id": "rhs-cobnuts-filberts",
+     "title": "Cobnuts and Filberts: Growing Guide",
+     "publisher": "Royal Horticultural Society",
+     "region": "GB",
+     "url": "https://www.rhs.org.uk/nuts/cobnuts-filberts"
+    },
+    {
+     "id": "usu-hazelnuts-home-orchard",
+     "title": "Hazelnuts in the Home Orchard (Taun Beddes, Steve Renquist, Michael Kuhns, Michael Pace)",
+     "publisher": "Utah State University Extension",
+     "region": "US",
+     "url": "https://extension.usu.edu/yardandgarden/research/hazelnuts-in-the-home-orchard.php"
+    },
+    {
+     "id": "oregonstate-em9077",
+     "title": "Growing Hazelnuts in the Pacific Northwest: Orchard Design",
+     "publisher": "Oregon State University Extension Service",
+     "region": "US",
+     "url": "https://extension.oregonstate.edu/sites/default/files/documents/em9077.pdf"
+    },
+    {
+     "id": "omafra-pub863",
+     "title": "Guide to Hazelnut Production in Ontario (Publication 863)",
+     "publisher": "Ontario Ministry of Agriculture, Food and Rural Affairs",
+     "region": "CA",
+     "url": "https://www.ontario.ca/files/2022-10/omafra-guide-to-hazelnut-production-in-ontario-en-2022-10-13.pdf"
+    }
+   ],
+   "guides": {}
+  },
+  "en": {
+   "sources": [
+    {
+     "id": "rhs-cobnuts-filberts",
+     "title": "Cobnuts and Filberts: Growing Guide",
+     "publisher": "Royal Horticultural Society",
+     "region": "GB",
+     "url": "https://www.rhs.org.uk/nuts/cobnuts-filberts"
+    },
+    {
+     "id": "usu-hazelnuts-home-orchard",
+     "title": "Hazelnuts in the Home Orchard (Taun Beddes, Steve Renquist, Michael Kuhns, Michael Pace)",
+     "publisher": "Utah State University Extension",
+     "region": "US",
+     "url": "https://extension.usu.edu/yardandgarden/research/hazelnuts-in-the-home-orchard.php"
+    },
+    {
+     "id": "oregonstate-em9077",
+     "title": "Growing Hazelnuts in the Pacific Northwest: Orchard Design",
+     "publisher": "Oregon State University Extension Service",
+     "region": "US",
+     "url": "https://extension.oregonstate.edu/sites/default/files/documents/em9077.pdf"
+    },
+    {
+     "id": "oregonstate-ec819-tree-fruits-nuts-home",
+     "title": "Growing tree fruits and nuts at home (EC 819)",
+     "publisher": "Oregon State University Extension Service",
+     "region": "US",
+     "url": "https://extension.oregonstate.edu/sites/default/files/catalog/auto/EC819.pdf"
+    },
+    {
+     "id": "omafra-pub863",
+     "title": "Guide to Hazelnut Production in Ontario (Publication 863)",
+     "publisher": "Ontario Ministry of Agriculture, Food and Rural Affairs",
+     "region": "CA",
+     "url": "https://www.ontario.ca/files/2022-10/omafra-guide-to-hazelnut-production-in-ontario-en-2022-10-13.pdf"
+    }
+   ],
+   "guides": {}
+  }
+ },
+ "peach": {
+  "ru": {
+   "sources": [
+    {
+     "id": "rshc-omsk-fruit-trees-planting-2024",
+     "title": "Когда и как лучше сажать плодовые деревья говорят специалисты Россельхозцентра по Омской области",
+     "publisher": "Russian Agricultural Centre (FGBU Rosselkhoztsentr, Ministry of Agriculture of Russia), Omsk Oblast branch",
+     "region": "RU",
+     "url": "https://rosselhoscenter.ru/ob-uchrezhdenii/filialy/sibirskiy/omskaya-oblast/kogda-i-kak-luchshe-sazhat-plodovye-derevya-govoryat-spetsialisty-rosselkhoztsentra-po-omskoy-oblast/"
+    },
+    {
+     "id": "rshc-tyva-fruit-trees-autumn-planting-2023",
+     "title": "Как правильно сажать плодовые деревья осенью",
+     "publisher": "Russian Agricultural Centre (FGBU Rosselkhoztsentr, Ministry of Agriculture of Russia), Republic of Tyva branch",
+     "region": "RU",
+     "url": "https://rosselhoscenter.ru/ob-uchrezhdenii/filialy/sibirskiy/respublika-tyva/kak-pravilno-sazhat-plodovye-derevya-osenyu/"
+    },
+    {
+     "id": "belsad-cherry-home",
+     "title": "Технология возделывания вишни и черешни на приусадебных участках",
+     "publisher": "Institute of Fruit Growing, National Academy of Sciences of Belarus",
+     "region": "BY",
+     "url": "https://belsad.by/site/images/2022/Technologii/%D0%92%D0%B8%D1%88%D0%BD%D1%8F.pdf"
+    },
+    {
+     "id": "belsad-reglament-sbornik-2010",
+     "title": "Возделывание плодовых и ягодных культур: сборник отраслевых регламентов",
+     "publisher": "Institute of Fruit Growing, National Academy of Sciences of Belarus",
+     "region": "BY",
+     "url": "https://belsad.by/site/images/2021/Reglament.pdf"
+    },
+    {
+     "id": "mshp-orchard-summer-2015",
+     "title": "Рекомендации по работе в садах и ягодниках на июнь-август 2015",
+     "publisher": "Institute of Fruit Growing, National Academy of Sciences of Belarus",
+     "region": "BY",
+     "url": "https://mshp.gov.by/print/information/materials/kart-ov/fruit-growing/ae8a8b86afb5e157.html"
+    },
+    {
+     "id": "fruitgrowing-peach-loiko-2022",
+     "title": "Гадавы цыкл дыферэнцыяцыі зачаткаў кветак персіка пасля суровай зімы 2020–2021 гг. (В. В. Васеха, В. А. Мацвееў, М. М. Барысенка, К. А. Чарнавокая)",
+     "publisher": "Institute of Fruit Growing, National Academy of Sciences of Belarus",
+     "region": "BY",
+     "url": "https://fruit.belal.by/jour/article/download/642/645"
+    },
+    {
+     "id": "vniispk-peach-pushistyi-rannii",
+     "title": "Сорт: Персик, Пушистый Ранний",
+     "publisher": "All-Russian Research Institute of Fruit Crop Breeding (VNIISPK)",
+     "region": "RU",
+     "url": "https://vniispk.ru/varieties/pushistyi-rannii"
+    },
+    {
+     "id": "vniispk-peach-zolotoi-ubilei",
+     "title": "Сорт: Персик, Золотой Юбилей",
+     "publisher": "All-Russian Research Institute of Fruit Crop Breeding (VNIISPK)",
+     "region": "RU",
+     "url": "https://vniispk.ru/varieties/zolotoi-ubilei"
+    },
+    {
+     "id": "vniispk-peach-osvezhayuschiy",
+     "title": "Сорт: Персик, Освежающий",
+     "publisher": "All-Russian Research Institute of Fruit Crop Breeding (VNIISPK)",
+     "region": "RU",
+     "url": "https://vniispk.ru/varieties/osvezhayuschiy"
+    },
+    {
+     "id": "rhs-peaches",
+     "title": "How to Grow Peaches",
+     "publisher": "Royal Horticultural Society",
+     "region": "GB",
+     "url": "https://www.rhs.org.uk/fruit/peaches/grow-your-own"
+    },
+    {
+     "id": "rhs-plums-pruning",
+     "title": "Plums: pruning (RHS Advice Guide)",
+     "publisher": "Royal Horticultural Society",
+     "region": "GB",
+     "url": "https://www.rhs.org.uk/fruit/plums/pruning"
+    },
+    {
+     "id": "rhs-apple-pear-new-trees",
+     "title": "Apples and pears: pruning new trees (RHS Advice Guide)",
+     "publisher": "Royal Horticultural Society",
+     "region": "GB",
+     "url": "https://www.rhs.org.uk/fruit/apples/pruning-new-trees"
+    },
+    {
+     "id": "rhs-silver-leaf",
+     "title": "Silver leaf (RHS Advice Guide)",
+     "publisher": "Royal Horticultural Society",
+     "region": "GB",
+     "url": "https://www.rhs.org.uk/disease/silver-leaf"
+    },
+    {
+     "id": "rhs-fruit-trees-choosing",
+     "title": "Fruit trees: choosing the best",
+     "publisher": "Royal Horticultural Society",
+     "region": "GB",
+     "url": "https://www.rhs.org.uk/fruit/fruit-trees/choosing-the-best"
+    },
+    {
+     "id": "rhs-fruit-production-chart",
+     "title": "Fruit production chart",
+     "publisher": "Royal Horticultural Society",
+     "region": "GB",
+     "url": "https://www.rhs.org.uk/advice/pdfs/fruitproductionchart.pdf"
+    },
+    {
+     "id": "usu-peaches-in-the-garden",
+     "title": "How to Grow Peaches in Your Garden",
+     "publisher": "Utah State University Extension",
+     "region": "US",
+     "url": "https://extension.usu.edu/yardandgarden/research/peaches-in-the-garden.php"
+    },
+    {
+     "id": "usu-backyard-fruit-production",
+     "title": "Backyard Fruit Production in Utah's High Mountain Valleys",
+     "publisher": "Utah State University Extension",
+     "region": "US",
+     "url": "https://extension.usu.edu/yardandgarden/research/backyard-fruit-production-in-utah.pdf"
+    },
+    {
+     "id": "usu-critical-temperatures-fruit-trees",
+     "title": "Critical Temperatures for Frost Damage on Fruit Trees (Marion Murray)",
+     "publisher": "Utah State University Extension",
+     "region": "US",
+     "url": "https://extension.usu.edu/productionhort/files/CriticalTemperaturesFrostDamageFruitTrees.pdf"
+    },
+    {
+     "id": "umd-starting-home-fruit-garden",
+     "title": "Starting a Home Fruit Garden",
+     "publisher": "University of Maryland Extension",
+     "region": "US",
+     "url": "https://extension.umd.edu/resource/starting-home-fruit-garden"
+    },
+    {
+     "id": "umd-growing-stone-fruits",
+     "title": "Growing Stone Fruits in a Home Garden - Cherries, Peaches, Plums",
+     "publisher": "University of Maryland Extension",
+     "region": "US",
+     "url": "https://extension.umd.edu/resource/growing-stone-fruits-home-garden-cherries-peaches-plums"
+    },
+    {
+     "id": "rhs-peach-leaf-curl",
+     "title": "Peach leaf curl",
+     "publisher": "Royal Horticultural Society",
+     "region": "GB",
+     "url": "https://www.rhs.org.uk/disease/peach-leaf-curl"
+    }
+   ],
+   "guides": {}
+  },
+  "en": {
+   "sources": [
+    {
+     "id": "illinois-fruit-trees-management",
+     "title": "Management | Fruit Trees for Home Gardens",
+     "publisher": "University of Illinois Extension",
+     "region": "US",
+     "url": "https://extension.illinois.edu/fruit-trees/management"
+    },
+    {
+     "id": "umd-growing-stone-fruits",
+     "title": "Growing Stone Fruits in a Home Garden - Cherries, Peaches, Plums",
+     "publisher": "University of Maryland Extension",
+     "region": "US",
+     "url": "https://extension.umd.edu/resource/growing-stone-fruits-home-garden-cherries-peaches-plums"
+    },
+    {
+     "id": "umd-starting-home-fruit-garden",
+     "title": "Starting a Home Fruit Garden",
+     "publisher": "University of Maryland Extension",
+     "region": "US",
+     "url": "https://extension.umd.edu/resource/starting-home-fruit-garden"
+    },
+    {
+     "id": "usu-peaches-in-the-garden",
+     "title": "How to Grow Peaches in Your Garden",
+     "publisher": "Utah State University Extension",
+     "region": "US",
+     "url": "https://extension.usu.edu/yardandgarden/research/peaches-in-the-garden.php"
+    },
+    {
+     "id": "uga-home-garden-peaches-c1063",
+     "title": "Home Garden Peaches",
+     "publisher": "University of Georgia Cooperative Extension",
+     "region": "US",
+     "url": "https://fieldreport.caes.uga.edu/publications/C1063/home-garden-peaches/"
+    },
+    {
+     "id": "rhs-peaches",
+     "title": "How to Grow Peaches",
+     "publisher": "Royal Horticultural Society",
+     "region": "GB",
+     "url": "https://www.rhs.org.uk/fruit/peaches/grow-your-own"
+    },
+    {
+     "id": "rhs-peach-leaf-curl",
+     "title": "Peach leaf curl",
+     "publisher": "Royal Horticultural Society",
+     "region": "GB",
+     "url": "https://www.rhs.org.uk/disease/peach-leaf-curl"
+    },
+    {
+     "id": "rhs-fruit-production-chart",
+     "title": "Fruit production chart",
+     "publisher": "Royal Horticultural Society",
+     "region": "GB",
+     "url": "https://www.rhs.org.uk/advice/pdfs/fruitproductionchart.pdf"
+    },
+    {
+     "id": "usu-backyard-fruit-production",
+     "title": "Backyard Fruit Production in Utah's High Mountain Valleys",
+     "publisher": "Utah State University Extension",
+     "region": "US",
+     "url": "https://extension.usu.edu/yardandgarden/research/backyard-fruit-production-in-utah.pdf"
+    },
+    {
+     "id": "usu-critical-temperatures-fruit-trees",
+     "title": "Critical Temperatures for Frost Damage on Fruit Trees (Marion Murray)",
+     "publisher": "Utah State University Extension",
+     "region": "US",
+     "url": "https://extension.usu.edu/productionhort/files/CriticalTemperaturesFrostDamageFruitTrees.pdf"
+    }
+   ],
+   "guides": {}
+  }
+ },
+ "pear": {
+  "ru": {
+   "sources": [
+    {
+     "id": "belsad-reglament-sbornik-2010",
+     "title": "Возделывание плодовых и ягодных культур: сборник отраслевых регламентов",
+     "publisher": "Institute of Fruit Growing, National Academy of Sciences of Belarus",
+     "region": "BY",
+     "url": "https://belsad.by/site/images/2021/Reglament.pdf"
+    },
+    {
+     "id": "rshc-tyva-fruit-trees-autumn-planting-2023",
+     "title": "Как правильно сажать плодовые деревья осенью",
+     "publisher": "Russian Agricultural Centre (FGBU Rosselkhoztsentr, Ministry of Agriculture of Russia), Republic of Tyva branch",
+     "region": "RU",
+     "url": "https://rosselhoscenter.ru/ob-uchrezhdenii/filialy/sibirskiy/respublika-tyva/kak-pravilno-sazhat-plodovye-derevya-osenyu/"
+    },
+    {
+     "id": "rshc-omsk-fruit-trees-planting-2024",
+     "title": "Когда и как лучше сажать плодовые деревья говорят специалисты Россельхозцентра по Омской области",
+     "publisher": "Russian Agricultural Centre (FGBU Rosselkhoztsentr, Ministry of Agriculture of Russia), Omsk Oblast branch",
+     "region": "RU",
+     "url": "https://rosselhoscenter.ru/ob-uchrezhdenii/filialy/sibirskiy/omskaya-oblast/kogda-i-kak-luchshe-sazhat-plodovye-derevya-govoryat-spetsialisty-rosselkhoztsentra-po-omskoy-oblast/"
+    },
+    {
+     "id": "mshp-orchard-spring-2015",
+     "title": "Рекомендации по проведению комплекса работ в садах в связи с особенностями начала вегетационного сезона",
+     "publisher": "Institute of Fruit Growing, National Academy of Sciences of Belarus",
+     "region": "BY",
+     "url": "https://mshp.gov.by/print/information/materials/kart-ov/fruit-growing/fe234cf956d9bbe2.html"
+    },
+    {
+     "id": "mshp-orchard-summer-2015",
+     "title": "Рекомендации по работе в садах и ягодниках на июнь-август 2015",
+     "publisher": "Institute of Fruit Growing, National Academy of Sciences of Belarus",
+     "region": "BY",
+     "url": "https://mshp.gov.by/print/information/materials/kart-ov/fruit-growing/ae8a8b86afb5e157.html"
+    },
+    {
+     "id": "ifg-nasb-pear-crown-training-2011",
+     "title": "Влияние различных приемов формирования кроны на рост и плодоношение деревьев груши (Н. Г. Капичникова, В. А. Хаткевич)",
+     "publisher": "Institute of Fruit Growing of the National Academy of Sciences of Belarus",
+     "region": "BY",
+     "url": "https://fruit.belal.by/jour/article/download/507/506"
+    },
+    {
+     "id": "gossortrf-chizhovskaya-grusha",
+     "title": "ЧИЖОВСКАЯ — Груша (Pyrus communis L.). Государственный реестр селекционных достижений, допущенных к использованию. Том 1. Сорта растений",
+     "publisher": "State Commission for Variety Testing (Russia)",
+     "region": "RU",
+     "url": "https://gossortrf.ru/registry/gosudarstvennyy-reestr-selektsionnykh-dostizheniy-dopushchennykh-k-ispolzovaniyu-tom-1-sorta-rasteni/chizhovskaya-grusha-8007900/"
+    },
+    {
+     "id": "gossortrf-lada-grusha",
+     "title": "ЛАДА — Груша (Pyrus communis L.). Государственный реестр селекционных достижений, допущенных к использованию. Том 1. Сорта растений",
+     "publisher": "State Commission for Variety Testing (Russia)",
+     "region": "RU",
+     "url": "https://gossortrf.ru/registry/gosudarstvennyy-reestr-selektsionnykh-dostizheniy-dopushchennykh-k-ispolzovaniyu-tom-1-sorta-rasteni/lada-grusha-8007810/"
+    },
+    {
+     "id": "umn-pears",
+     "title": "Growing pears in the home garden",
+     "publisher": "University of Minnesota Extension",
+     "region": "US",
+     "url": "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/growing-pears"
+    },
+    {
+     "id": "rhs-pears",
+     "title": "How to grow pears",
+     "publisher": "Royal Horticultural Society",
+     "region": "GB",
+     "url": "https://www.rhs.org.uk/fruit/pears/grow-your-own"
+    },
+    {
+     "id": "unh-pears-home",
+     "title": "Growing Fruits: Growing Pears in the Home Orchard (fact sheet)",
+     "publisher": "University of New Hampshire Extension",
+     "region": "US",
+     "url": "https://extension.unh.edu/resource/growing-fruits-growing-pears-home-orchard-fact-sheet"
+    },
+    {
+     "id": "uconn-fruit-trees-fail-to-bear",
+     "title": "Fruit Trees that Fail to Bear",
+     "publisher": "University of Connecticut, Home Garden Education Office",
+     "region": "US",
+     "url": "https://homegarden.cahnr.uconn.edu/factsheets/fruit-trees-that-fail-to-bear"
+    },
+    {
+     "id": "rhs-apple-pear-new-trees",
+     "title": "Apples and pears: pruning new trees (RHS Advice Guide)",
+     "publisher": "Royal Horticultural Society",
+     "region": "GB",
+     "url": "https://www.rhs.org.uk/fruit/apples/pruning-new-trees"
+    },
+    {
+     "id": "rhs-apple-pear-winter-pruning",
+     "title": "Apples and pears: winter pruning (RHS Advice Guide)",
+     "publisher": "Royal Horticultural Society",
+     "region": "GB",
+     "url": "https://www.rhs.org.uk/fruit/apples/winter-pruning"
+    },
+    {
+     "id": "umd-growing-apple-and-pear-trees",
+     "title": "Growing Apple and Pear Trees in a Home Garden",
+     "publisher": "University of Maryland Extension",
+     "region": "US",
+     "url": "https://extension.umd.edu/resource/growing-apple-and-pear-trees-home-garden"
+    }
+   ],
+   "guides": {
+    "usual umn-late-winter": {
+     "when": "lateWinter",
+     "steps": [
+      {
+       "id": "pearDeadFirst",
+       "title": "Вырежьте сухое, сломанное и больное",
+       "text": "Каждую такую ветвь убирайте целиком, там, где она начинается. Срезайте как можно меньше, особенно у молодого дерева: сильная обрезка отодвигает урожай и гонит листву. Если кора потемнела от бактериального ожога, режьте не меньше чем на 15 см ниже этого места и после каждого среза обеззараживайте инструмент.",
+       "show": "cut",
+       "picture": "treeWithLeader-of-dead-crossing-low-upright-sucker-cut-dead",
+       "marks": []
+      },
+      {
+       "id": "treeCrossingAndLow",
+       "title": "Уберите то, что мешает",
+       "pins": {
+        "crossing": "Две ветви скрещиваются, переплелись или мешают друг другу: одну срежьте у основания.",
+        "low": "Ветви, которые растут вниз."
+       },
+       "text": "Уберите и боковую ветвь, если она становится толще ствола.",
+       "show": "cut",
+       "picture": "treeWithLeader-of-dead-crossing-low-upright-sucker-cut-crossing-low-without-dead",
+       "marks": [
+        {
+         "at": [
+          90.4,
+          20.3
+         ],
+         "tip": [
+          63.1,
+          24.7
+         ]
+        },
+        {
+         "at": [
+          90.4,
+          62.7
+         ],
+         "tip": [
+          75,
+          68.1
+         ]
+        }
+       ]
+      },
+      {
+       "id": "treeUprightAndSuckers",
+       "title": "Вырежьте волчки и поросль",
+       "pins": {
+        "upright": "Волчки: сильные побеги, которые растут прямо вверх.",
+        "sucker": "Поросль от корней и внизу ствола."
+       },
+       "text": "Верхушку самого ствола не срезайте: на нём держится всё дерево.",
+       "show": "cut",
+       "picture": "treeWithLeader-of-dead-crossing-low-upright-sucker-cut-upright-sucker-without-dead-crossing-low",
+       "marks": [
+        {
+         "at": [
+          14.1,
+          30.5
+         ],
+         "tip": [
+          30.1,
+          35.7
+         ]
+        },
+        {
+         "at": [
+          22.4,
+          71.2
+         ],
+         "tip": [
+          39.2,
+          68.6
+         ]
+        }
+       ]
+      },
+      {
+       "id": "treePyramid",
+       "title": "Что должно получиться",
+       "text": "Один главный ствол до самого верха и боковые ветви примерно через 30 см. Дерево похоже на пирамиду.",
+       "show": "result",
+       "picture": "treeWithLeader-of-dead-crossing-low-upright-sucker-without-dead-crossing-low-upright-sucker",
+       "marks": []
+      }
+     ]
+    }
+   }
+  },
+  "en": {
+   "sources": [
+    {
+     "id": "umn-pears",
+     "title": "Growing pears in the home garden",
+     "publisher": "University of Minnesota Extension",
+     "region": "US",
+     "url": "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/growing-pears"
+    },
+    {
+     "id": "rhs-pears",
+     "title": "How to grow pears",
+     "publisher": "Royal Horticultural Society",
+     "region": "GB",
+     "url": "https://www.rhs.org.uk/fruit/pears/grow-your-own"
+    },
+    {
+     "id": "unh-pears-home",
+     "title": "Growing Fruits: Growing Pears in the Home Orchard (fact sheet)",
+     "publisher": "University of New Hampshire Extension",
+     "region": "US",
+     "url": "https://extension.unh.edu/resource/growing-fruits-growing-pears-home-orchard-fact-sheet"
+    },
+    {
+     "id": "vt-tree-fruit-home",
+     "title": "Tree Fruit in the Home Garden (Rongcai Yuan)",
+     "publisher": "Virginia Cooperative Extension, Virginia Tech",
+     "region": "US",
+     "url": "https://www.pubs.ext.vt.edu/426/426-841/426-841.html"
+    },
+    {
+     "id": "usu-critical-temperatures-fruit-trees",
+     "title": "Critical Temperatures for Frost Damage on Fruit Trees (Marion Murray)",
+     "publisher": "Utah State University Extension",
+     "region": "US",
+     "url": "https://extension.usu.edu/productionhort/files/CriticalTemperaturesFrostDamageFruitTrees.pdf"
+    },
+    {
+     "id": "rhs-apple-pear-new-trees",
+     "title": "Apples and pears: pruning new trees (RHS Advice Guide)",
+     "publisher": "Royal Horticultural Society",
+     "region": "GB",
+     "url": "https://www.rhs.org.uk/fruit/apples/pruning-new-trees"
+    },
+    {
+     "id": "rhs-apple-pear-winter-pruning",
+     "title": "Apples and pears: winter pruning (RHS Advice Guide)",
+     "publisher": "Royal Horticultural Society",
+     "region": "GB",
+     "url": "https://www.rhs.org.uk/fruit/apples/winter-pruning"
+    },
+    {
+     "id": "umd-growing-apple-and-pear-trees",
+     "title": "Growing Apple and Pear Trees in a Home Garden",
+     "publisher": "University of Maryland Extension",
+     "region": "US",
+     "url": "https://extension.umd.edu/resource/growing-apple-and-pear-trees-home-garden"
+    },
+    {
+     "id": "isu-plums",
+     "title": "Growing Plums in the Home Garden",
+     "publisher": "Iowa State University Extension and Outreach",
+     "region": "US",
+     "url": "https://yardandgarden.extension.iastate.edu/how-to/growing-plums-home-garden"
+    },
+    {
+     "id": "rhs-fruit-production-chart",
+     "title": "Fruit production chart",
+     "publisher": "Royal Horticultural Society",
+     "region": "GB",
+     "url": "https://www.rhs.org.uk/advice/pdfs/fruitproductionchart.pdf"
+    }
+   ],
+   "guides": {
+    "usual umn-late-winter": {
+     "when": "lateWinter",
+     "steps": [
+      {
+       "id": "pearDeadFirst",
+       "title": "Cut out dead, broken and sick branches",
+       "text": "Take each one off whole, where it begins. Cut out as little as you can, above all from a young tree: hard pruning puts off the fruit and brings on leaves. If fire blight has discoloured the bark, cut at least 15 cm (6 in) below that place, and disinfect the tool after each cut.",
+       "show": "cut",
+       "picture": "treeWithLeader-of-dead-crossing-low-upright-sucker-cut-dead",
+       "marks": []
+      },
+      {
+       "id": "treeCrossingAndLow",
+       "title": "Take out what is in the way",
+       "pins": {
+        "crossing": "Two branches that cross, tangle or compete for one place: cut one of them off at its base.",
+        "low": "Branches that grow downwards."
+       },
+       "text": "Also take out a side branch that is getting thicker than the trunk.",
+       "show": "cut",
+       "picture": "treeWithLeader-of-dead-crossing-low-upright-sucker-cut-crossing-low-without-dead",
+       "marks": [
+        {
+         "at": [
+          90.4,
+          20.3
+         ],
+         "tip": [
+          63.1,
+          24.7
+         ]
+        },
+        {
+         "at": [
+          90.4,
+          62.7
+         ],
+         "tip": [
+          75,
+          68.1
+         ]
+        }
+       ]
+      },
+      {
+       "id": "treeUprightAndSuckers",
+       "title": "Cut out the strong upright shoots",
+       "pins": {
+        "upright": "Water sprouts: strong shoots that grow straight up.",
+        "sucker": "Suckers: shoots from the roots or low on the trunk."
+       },
+       "text": "Do not cut the top of the trunk itself: the whole tree is built on it.",
+       "show": "cut",
+       "picture": "treeWithLeader-of-dead-crossing-low-upright-sucker-cut-upright-sucker-without-dead-crossing-low",
+       "marks": [
+        {
+         "at": [
+          14.1,
+          30.5
+         ],
+         "tip": [
+          30.1,
+          35.7
+         ]
+        },
+        {
+         "at": [
+          22.4,
+          71.2
+         ],
+         "tip": [
+          39.2,
+          68.6
+         ]
+        }
+       ]
+      },
+      {
+       "id": "treePyramid",
+       "title": "What you should have",
+       "text": "One trunk that leads to the top, with side branches about 30 cm (12 in) apart. The tree has the shape of a pyramid.",
+       "show": "result",
+       "picture": "treeWithLeader-of-dead-crossing-low-upright-sucker-without-dead-crossing-low-upright-sucker",
+       "marks": []
+      }
+     ]
+    }
+   }
+  }
+ },
+ "plum": {
+  "ru": {
+   "sources": [
+    {
+     "id": "belsad-reglament-sbornik-2010",
+     "title": "Возделывание плодовых и ягодных культур: сборник отраслевых регламентов",
+     "publisher": "Institute of Fruit Growing, National Academy of Sciences of Belarus",
+     "region": "BY",
+     "url": "https://belsad.by/site/images/2021/Reglament.pdf"
+    },
+    {
+     "id": "belsad-cherry-home",
+     "title": "Технология возделывания вишни и черешни на приусадебных участках",
+     "publisher": "Institute of Fruit Growing, National Academy of Sciences of Belarus",
+     "region": "BY",
+     "url": "https://belsad.by/site/images/2022/Technologii/%D0%92%D0%B8%D1%88%D0%BD%D1%8F.pdf"
+    },
+    {
+     "id": "mshp-orchard-spring-2015",
+     "title": "Рекомендации по проведению комплекса работ в садах в связи с особенностями начала вегетационного сезона",
+     "publisher": "Institute of Fruit Growing, National Academy of Sciences of Belarus",
+     "region": "BY",
+     "url": "https://mshp.gov.by/print/information/materials/kart-ov/fruit-growing/fe234cf956d9bbe2.html"
+    },
+    {
+     "id": "rshc-omsk-fruit-trees-planting-2024",
+     "title": "Когда и как лучше сажать плодовые деревья говорят специалисты Россельхозцентра по Омской области",
+     "publisher": "Russian Agricultural Centre (FGBU Rosselkhoztsentr, Ministry of Agriculture of Russia), Omsk Oblast branch",
+     "region": "RU",
+     "url": "https://rosselhoscenter.ru/ob-uchrezhdenii/filialy/sibirskiy/omskaya-oblast/kogda-i-kak-luchshe-sazhat-plodovye-derevya-govoryat-spetsialisty-rosselkhoztsentra-po-omskoy-oblast/"
+    },
+    {
+     "id": "rshc-tyva-fruit-trees-autumn-planting-2023",
+     "title": "Как правильно сажать плодовые деревья осенью",
+     "publisher": "Russian Agricultural Centre (FGBU Rosselkhoztsentr, Ministry of Agriculture of Russia), Republic of Tyva branch",
+     "region": "RU",
+     "url": "https://rosselhoscenter.ru/ob-uchrezhdenii/filialy/sibirskiy/respublika-tyva/kak-pravilno-sazhat-plodovye-derevya-osenyu/"
+    },
+    {
+     "id": "gossortrf-skorospelka-krasnaya-sliva-domashnyaya",
+     "title": "СКОРОСПЕЛКА КРАСНАЯ — Слива домашняя (Prunus domestica L.). Государственный реестр селекционных достижений, допущенных к использованию. Том 1. Сорта растений",
+     "publisher": "State Commission for Variety Testing (Russia)",
+     "region": "RU",
+     "url": "https://gossortrf.ru/registry/gosudarstvennyy-reestr-selektsionnykh-dostizheniy-dopushchennykh-k-ispolzovaniyu-tom-1-sorta-rasteni/skorospelka-krasnaya-sliva-domashnyaya-4800591/"
+    },
+    {
+     "id": "gossortrf-renklod-kolkhoznyy-sliva-domashnyaya",
+     "title": "РЕНКЛОД КОЛХОЗНЫЙ — Слива домашняя (Prunus domestica L.). Государственный реестр селекционных достижений, допущенных к использованию. Том 1. Сорта растений",
+     "publisher": "State Commission for Variety Testing (Russia)",
+     "region": "RU",
+     "url": "https://gossortrf.ru/registry/gosudarstvennyy-reestr-selektsionnykh-dostizheniy-dopushchennykh-k-ispolzovaniyu-tom-1-sorta-rasteni/renklod-kolkhoznyy-sliva-domashnyaya-4100590/"
+    },
+    {
+     "id": "fruitgrowing-plum-cherry-plum-new-2018",
+     "title": "Новые перспективные сорта сливы и алычи для промышленного производства в Республике Беларусь (М. Н. Васильева, В. А. Матвеев)",
+     "publisher": "Institute of Fruit Growing, National Academy of Sciences of Belarus",
+     "region": "BY",
+     "url": "https://fruit.belal.by/jour/article/download/86/86"
+    },
+    {
+     "id": "rhs-plums",
+     "title": "How to grow plums",
+     "publisher": "Royal Horticultural Society",
+     "region": "GB",
+     "url": "https://www.rhs.org.uk/fruit/plums/grow-your-own"
+    },
+    {
+     "id": "rhs-silver-leaf",
+     "title": "Silver leaf (RHS Advice Guide)",
+     "publisher": "Royal Horticultural Society",
+     "region": "GB",
+     "url": "https://www.rhs.org.uk/disease/silver-leaf"
+    },
+    {
+     "id": "isu-plums",
+     "title": "Growing Plums in the Home Garden",
+     "publisher": "Iowa State University Extension and Outreach",
+     "region": "US",
+     "url": "https://yardandgarden.extension.iastate.edu/how-to/growing-plums-home-garden"
+    },
+    {
+     "id": "uconn-plums",
+     "title": "Plums (fact sheet, revised 2016)",
+     "publisher": "University of Connecticut, Home & Garden Education Center",
+     "region": "US",
+     "url": "https://homegarden.cahnr.uconn.edu/factsheets/plums/"
+    },
+    {
+     "id": "usu-plums-in-the-home-garden",
+     "title": "How to Grow Plums in Your Home Garden",
+     "publisher": "Utah State University Extension",
+     "region": "US",
+     "url": "https://extension.usu.edu/yardandgarden/research/plums-in-the-home-garden.pdf"
+    },
+    {
+     "id": "umd-starting-home-fruit-garden",
+     "title": "Starting a Home Fruit Garden",
+     "publisher": "University of Maryland Extension",
+     "region": "US",
+     "url": "https://extension.umd.edu/resource/starting-home-fruit-garden"
+    },
+    {
+     "id": "isu-protecting-trees-winter",
+     "title": "Protecting Trees and Shrubs in Winter",
+     "publisher": "Iowa State University Extension and Outreach",
+     "region": "US",
+     "url": "https://yardandgarden.extension.iastate.edu/how-to/protecting-trees-and-shrubs-winter"
+    },
+    {
+     "id": "ucipm-watering-fruit-and-nut-trees",
+     "title": "Watering Fruit and Nut Trees",
+     "publisher": "UC Statewide IPM Program, University of California Agriculture and Natural Resources",
+     "region": "US",
+     "url": "https://ipm.ucanr.edu/home-and-landscape/watering-fruit-and-nut-trees/"
+    },
+    {
+     "id": "umn-pears",
+     "title": "Growing pears in the home garden",
+     "publisher": "University of Minnesota Extension",
+     "region": "US",
+     "url": "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/growing-pears"
+    }
+   ],
+   "guides": {}
+  },
+  "en": {
+   "sources": [
+    {
+     "id": "isu-plums",
+     "title": "Growing Plums in the Home Garden",
+     "publisher": "Iowa State University Extension and Outreach",
+     "region": "US",
+     "url": "https://yardandgarden.extension.iastate.edu/how-to/growing-plums-home-garden"
+    },
+    {
+     "id": "rhs-plums",
+     "title": "How to grow plums",
+     "publisher": "Royal Horticultural Society",
+     "region": "GB",
+     "url": "https://www.rhs.org.uk/fruit/plums/grow-your-own"
+    },
+    {
+     "id": "rhs-plums-pruning",
+     "title": "Plums: pruning (RHS Advice Guide)",
+     "publisher": "Royal Horticultural Society",
+     "region": "GB",
+     "url": "https://www.rhs.org.uk/fruit/plums/pruning"
+    },
+    {
+     "id": "usu-plums-in-the-home-garden",
+     "title": "How to Grow Plums in Your Home Garden",
+     "publisher": "Utah State University Extension",
+     "region": "US",
+     "url": "https://extension.usu.edu/yardandgarden/research/plums-in-the-home-garden.pdf"
+    },
+    {
+     "id": "uconn-plums",
+     "title": "Plums (fact sheet, revised 2016)",
+     "publisher": "University of Connecticut, Home & Garden Education Center",
+     "region": "US",
+     "url": "https://homegarden.cahnr.uconn.edu/factsheets/plums/"
+    },
+    {
+     "id": "umd-starting-home-fruit-garden",
+     "title": "Starting a Home Fruit Garden",
+     "publisher": "University of Maryland Extension",
+     "region": "US",
+     "url": "https://extension.umd.edu/resource/starting-home-fruit-garden"
+    },
+    {
+     "id": "umd-growing-stone-fruits",
+     "title": "Growing Stone Fruits in a Home Garden - Cherries, Peaches, Plums",
+     "publisher": "University of Maryland Extension",
+     "region": "US",
+     "url": "https://extension.umd.edu/resource/growing-stone-fruits-home-garden-cherries-peaches-plums"
+    },
+    {
+     "id": "missouri-fruit-nut-cultivars-home-plantings",
+     "title": "Fruit and Nut Cultivars for Home Plantings (MU Guide G6005)",
+     "publisher": "University of Missouri Extension",
+     "region": "US",
+     "url": "https://mospace.umsystem.edu/bitstreams/55a7e35b-0fd5-4042-b9d7-25d43b30730c/download"
+    },
+    {
+     "id": "rhs-fruit-production-chart",
+     "title": "Fruit production chart",
+     "publisher": "Royal Horticultural Society",
+     "region": "GB",
+     "url": "https://www.rhs.org.uk/advice/pdfs/fruitproductionchart.pdf"
+    },
+    {
+     "id": "usu-backyard-fruit-production",
+     "title": "Backyard Fruit Production in Utah's High Mountain Valleys",
+     "publisher": "Utah State University Extension",
+     "region": "US",
+     "url": "https://extension.usu.edu/yardandgarden/research/backyard-fruit-production-in-utah.pdf"
+    },
+    {
+     "id": "isu-cherries",
+     "title": "Growing Cherries in the Home Garden",
+     "publisher": "Iowa State University Extension and Outreach",
+     "region": "US",
+     "url": "https://yardandgarden.extension.iastate.edu/how-to/growing-cherries-home-garden"
+    },
+    {
+     "id": "isu-protecting-trees-winter",
+     "title": "Protecting Trees and Shrubs in Winter",
+     "publisher": "Iowa State University Extension and Outreach",
+     "region": "US",
+     "url": "https://yardandgarden.extension.iastate.edu/how-to/protecting-trees-and-shrubs-winter"
+    }
+   ],
+   "guides": {
+    "usual isu-young": {
+     "when": "budSwell",
+     "steps": [
+      {
+       "id": "plumYoungBranches",
+       "title": "Choose three to five main branches",
+       "pins": {
+        "upright": "The top of the stem over the branches you keep, and strong upright shoots that compete with them. If the crown is open already, leave the stem.",
+        "extra": "Branches you do not need, those at a narrow angle to the trunk first."
+       },
+       "text": "In the first few years keep the branches that are well spaced round the trunk. If it is still a bare stem, only cut it at 75–90 cm (30–36 in) and choose the branches next spring. Prune from when the buds swell until the petals fall.",
+       "show": "cut",
+       "picture": "treeJustPlanted-of-upright-extra-cut-upright-extra",
+       "marks": [
+        {
+         "at": [
+          67.3,
+          9.3
+         ],
+         "tip": [
+          50.2,
+          15.7
+         ]
+        },
+        {
+         "at": [
+          19.2,
+          62.7
+         ],
+         "tip": [
+          35.7,
+          59
+         ]
+        }
+       ]
+      },
+      {
+       "id": "plumOpenCentre",
+       "title": "What you should have",
+       "text": "Three to five well-spaced main branches round the trunk, and an open centre.",
+       "show": "result",
+       "picture": "treeJustPlanted-of-upright-extra-without-upright-extra",
+       "marks": []
+      }
+     ]
+    },
+    "usual isu-bud-swell": {
+     "when": "budSwell",
+     "steps": [
+      {
+       "id": "plumDead",
+       "title": "Cut out dead, sick and damaged branches",
+       "text": "Prune from when the buds swell until the petals fall, not earlier: before that canker gets in more easily. If you find rough black swellings, a sign of the disease called black knot, cut at least 8–10 cm (3–4 in) below them and destroy what you cut off.",
+       "show": "cut",
+       "picture": "treeOpen-of-dead-crossing-inward-sucker-cut-dead",
+       "marks": []
+      },
+      {
+       "id": "stoneCrossingAndCrowded",
+       "title": "Thin the crown",
+       "pins": {
+        "crossing": "Branches that cross: take one of them out.",
+        "inward": "Branches that crowd the crown."
+       },
+       "why": "Light and air get in, and brown rot does less harm.",
+       "show": "cut",
+       "picture": "treeOpen-of-dead-crossing-inward-sucker-cut-crossing-inward-without-dead",
+       "marks": [
+        {
+         "at": [
+          12.8,
+          16.1
+         ],
+         "tip": [
+          30.1,
+          23.7
+         ]
+        },
+        {
+         "at": [
+          64.1,
+          6.8
+         ],
+         "tip": [
+          47.6,
+          19.4
+         ]
+        }
+       ]
+      },
+      {
+       "id": "plumSuckersAtOrigin",
+       "title": "Take out the suckers",
+       "text": "Cut each one off where it begins, not at the level of the soil: from there it grows back.",
+       "show": "cut",
+       "picture": "treeOpen-of-dead-crossing-inward-sucker-cut-sucker-without-dead-crossing-inward",
+       "marks": []
+      },
+      {
+       "id": "plumOpenCentre",
+       "title": "What you should have",
+       "text": "Three to five well-spaced main branches round the trunk, and an open centre.",
+       "show": "result",
+       "picture": "treeOpen-of-dead-crossing-inward-sucker-without-dead-crossing-inward-sucker",
+       "marks": []
+      }
+     ]
+    }
+   }
+  }
+ },
+ "quince": {
+  "ru": {
+   "sources": [
+    {
+     "id": "polessu-quince",
+     "title": "Айва обыкновенная (И.Э. Бученков)",
+     "publisher": "Polessky State University (repository); author at the Belarusian State Pedagogical University",
+     "region": "BY",
+     "url": "https://rep.polessu.by/bitstream/123456789/32781/1/Aiva_obyknovennaia.pdf"
+    },
+    {
+     "id": "vavilov-quince-krasnodar-2017",
+     "title": "Комплексная оценка сортового фонда айвы (Cydonia oblonga Mill.) в условиях Краснодарского края (Т.Г. Причко, Л.Д. Чалая, Н.В. Можар)",
+     "publisher": "North Caucasian Regional Research Institute of Horticulture and Viticulture",
+     "region": "RU",
+     "url": "https://vavilov.elpub.ru/jour/article/viewFile/929/894"
+    },
+    {
+     "id": "gossortrf-yantarnaya-krasnodarskaya-ayva",
+     "title": "Янтарная краснодарская (Айва). Государственный реестр селекционных достижений, допущенных к использованию. Том 1. Сорта растений",
+     "publisher": "State Commission for Variety Testing (Russia)",
+     "region": "RU",
+     "url": "https://gossortrf.ru/registry/gosudarstvennyy-reestr-selektsionnykh-dostizheniy-dopushchennykh-k-ispolzovaniyu-tom-1-sorta-rasteni/yantarnaya-krasnodarskaya-ayva-6002242/"
+    },
+    {
+     "id": "rshc-omsk-fruit-trees-planting-2024",
+     "title": "Когда и как лучше сажать плодовые деревья говорят специалисты Россельхозцентра по Омской области",
+     "publisher": "Russian Agricultural Centre (FGBU Rosselkhoztsentr, Ministry of Agriculture of Russia), Omsk Oblast branch",
+     "region": "RU",
+     "url": "https://rosselhoscenter.ru/ob-uchrezhdenii/filialy/sibirskiy/omskaya-oblast/kogda-i-kak-luchshe-sazhat-plodovye-derevya-govoryat-spetsialisty-rosselkhoztsentra-po-omskoy-oblast/"
+    },
+    {
+     "id": "rshc-tyva-fruit-trees-autumn-planting-2023",
+     "title": "Как правильно сажать плодовые деревья осенью",
+     "publisher": "Russian Agricultural Centre (FGBU Rosselkhoztsentr, Ministry of Agriculture of Russia), Republic of Tyva branch",
+     "region": "RU",
+     "url": "https://rosselhoscenter.ru/ob-uchrezhdenii/filialy/sibirskiy/respublika-tyva/kak-pravilno-sazhat-plodovye-derevya-osenyu/"
+    },
+    {
+     "id": "mshp-orchard-spring-2015",
+     "title": "Рекомендации по проведению комплекса работ в садах в связи с особенностями начала вегетационного сезона",
+     "publisher": "Institute of Fruit Growing, National Academy of Sciences of Belarus",
+     "region": "BY",
+     "url": "https://mshp.gov.by/print/information/materials/kart-ov/fruit-growing/fe234cf956d9bbe2.html"
+    },
+    {
+     "id": "rhs-quince",
+     "title": "How to grow quinces",
+     "publisher": "Royal Horticultural Society",
+     "region": "GB",
+     "url": "https://www.rhs.org.uk/fruit/quince/grow-your-own"
+    },
+    {
+     "id": "rhs-apple-pear-new-trees",
+     "title": "Apples and pears: pruning new trees (RHS Advice Guide)",
+     "publisher": "Royal Horticultural Society",
+     "region": "GB",
+     "url": "https://www.rhs.org.uk/fruit/apples/pruning-new-trees"
+    },
+    {
+     "id": "uconn-fruit-trees-fail-to-bear",
+     "title": "Fruit Trees that Fail to Bear",
+     "publisher": "University of Connecticut, Home Garden Education Office",
+     "region": "US",
+     "url": "https://homegarden.cahnr.uconn.edu/factsheets/fruit-trees-that-fail-to-bear"
+    },
+    {
+     "id": "vt-tree-fruit-home",
+     "title": "Tree Fruit in the Home Garden (Rongcai Yuan)",
+     "publisher": "Virginia Cooperative Extension, Virginia Tech",
+     "region": "US",
+     "url": "https://www.pubs.ext.vt.edu/426/426-841/426-841.html"
+    },
+    {
+     "id": "belsad-reglament-sbornik-2010",
+     "title": "Возделывание плодовых и ягодных культур: сборник отраслевых регламентов",
+     "publisher": "Institute of Fruit Growing, National Academy of Sciences of Belarus",
+     "region": "BY",
+     "url": "https://belsad.by/site/images/2021/Reglament.pdf"
+    },
+    {
+     "id": "umn-pears",
+     "title": "Growing pears in the home garden",
+     "publisher": "University of Minnesota Extension",
+     "region": "US",
+     "url": "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/growing-pears"
+    }
+   ],
+   "guides": {}
+  },
+  "en": {
+   "sources": [
+    {
+     "id": "rhs-quince",
+     "title": "How to grow quinces",
+     "publisher": "Royal Horticultural Society",
+     "region": "GB",
+     "url": "https://www.rhs.org.uk/fruit/quince/grow-your-own"
+    },
+    {
+     "id": "vt-tree-fruit-home",
+     "title": "Tree Fruit in the Home Garden (Rongcai Yuan)",
+     "publisher": "Virginia Cooperative Extension, Virginia Tech",
+     "region": "US",
+     "url": "https://www.pubs.ext.vt.edu/426/426-841/426-841.html"
+    },
+    {
+     "id": "uwisc-quince",
+     "title": "Uncommon Fruit: Quince",
+     "publisher": "University of Wisconsin–Madison, Center for Integrated Agricultural Systems",
+     "region": "US",
+     "url": "https://uncommonfruit.cias.wisc.edu/quince/"
+    },
+    {
+     "id": "ucanr-quince-plant",
+     "title": "Growing Temperate Tree Fruit and Nut Crops in the Home Garden and Landscape: Quince (Paul M. Vossen, Deborah Silver)",
+     "publisher": "University of California Cooperative Extension",
+     "region": "US",
+     "url": "https://ccfruitandnuts.ucanr.edu/sites/default/files/2025-03/UC%20Plant_Quince.pdf"
+    },
+    {
+     "id": "rhs-apple-pear-new-trees",
+     "title": "Apples and pears: pruning new trees (RHS Advice Guide)",
+     "publisher": "Royal Horticultural Society",
+     "region": "GB",
+     "url": "https://www.rhs.org.uk/fruit/apples/pruning-new-trees"
     }
    ],
    "guides": {}
@@ -2031,6 +4631,319 @@
     }
    ],
    "guides": {}
+  }
+ },
+ "sweet-cherry": {
+  "ru": {
+   "sources": [
+    {
+     "id": "belsad-cherry-home",
+     "title": "Технология возделывания вишни и черешни на приусадебных участках",
+     "publisher": "Institute of Fruit Growing, National Academy of Sciences of Belarus",
+     "region": "BY",
+     "url": "https://belsad.by/site/images/2022/Technologii/%D0%92%D0%B8%D1%88%D0%BD%D1%8F.pdf"
+    },
+    {
+     "id": "belsad-reglament-sbornik-2010",
+     "title": "Возделывание плодовых и ягодных культур: сборник отраслевых регламентов",
+     "publisher": "Institute of Fruit Growing, National Academy of Sciences of Belarus",
+     "region": "BY",
+     "url": "https://belsad.by/site/images/2021/Reglament.pdf"
+    },
+    {
+     "id": "mshp-orchard-summer-2015",
+     "title": "Рекомендации по работе в садах и ягодниках на июнь-август 2015",
+     "publisher": "Institute of Fruit Growing, National Academy of Sciences of Belarus",
+     "region": "BY",
+     "url": "https://mshp.gov.by/print/information/materials/kart-ov/fruit-growing/ae8a8b86afb5e157.html"
+    },
+    {
+     "id": "fruitgrowing-minchanka-cherry-2013",
+     "title": "Новый сорт черешни Минчанка (М. И. Вышинская, А. А. Таранов)",
+     "publisher": "Institute of Fruit Growing, National Academy of Sciences of Belarus",
+     "region": "BY",
+     "url": "https://fruit.belal.by/jour/article/download/380/379"
+    },
+    {
+     "id": "fruitgrowing-belitsa-cherry-2022",
+     "title": "Новый сорт черешни Беліца (А. А. Таранов, И. Г. Полубятко, Т. А. Гашенко)",
+     "publisher": "Institute of Fruit Growing, National Academy of Sciences of Belarus",
+     "region": "BY",
+     "url": "https://fruit.belal.by/jour/article/download/641/644"
+    },
+    {
+     "id": "rshc-omsk-fruit-trees-planting-2024",
+     "title": "Когда и как лучше сажать плодовые деревья говорят специалисты Россельхозцентра по Омской области",
+     "publisher": "Russian Agricultural Centre (FGBU Rosselkhoztsentr, Ministry of Agriculture of Russia), Omsk Oblast branch",
+     "region": "RU",
+     "url": "https://rosselhoscenter.ru/ob-uchrezhdenii/filialy/sibirskiy/omskaya-oblast/kogda-i-kak-luchshe-sazhat-plodovye-derevya-govoryat-spetsialisty-rosselkhoztsentra-po-omskoy-oblast/"
+    },
+    {
+     "id": "rshc-tyva-fruit-trees-autumn-planting-2023",
+     "title": "Как правильно сажать плодовые деревья осенью",
+     "publisher": "Russian Agricultural Centre (FGBU Rosselkhoztsentr, Ministry of Agriculture of Russia), Republic of Tyva branch",
+     "region": "RU",
+     "url": "https://rosselhoscenter.ru/ob-uchrezhdenii/filialy/sibirskiy/respublika-tyva/kak-pravilno-sazhat-plodovye-derevya-osenyu/"
+    },
+    {
+     "id": "psu-cherries-garden",
+     "title": "Cherries in the Garden and the Kitchen (updated Jan 2024)",
+     "publisher": "Penn State Extension",
+     "region": "US",
+     "url": "https://extension.psu.edu/cherries-in-the-garden-and-the-kitchen"
+    },
+    {
+     "id": "rhs-cherries",
+     "title": "How to grow cherries",
+     "publisher": "Royal Horticultural Society",
+     "region": "GB",
+     "url": "https://www.rhs.org.uk/fruit/cherries/grow-your-own"
+    },
+    {
+     "id": "isu-cherries",
+     "title": "Growing Cherries in the Home Garden",
+     "publisher": "Iowa State University Extension and Outreach",
+     "region": "US",
+     "url": "https://yardandgarden.extension.iastate.edu/how-to/growing-cherries-home-garden"
+    },
+    {
+     "id": "umd-starting-home-fruit-garden",
+     "title": "Starting a Home Fruit Garden",
+     "publisher": "University of Maryland Extension",
+     "region": "US",
+     "url": "https://extension.umd.edu/resource/starting-home-fruit-garden"
+    },
+    {
+     "id": "umd-growing-stone-fruits",
+     "title": "Growing Stone Fruits in a Home Garden - Cherries, Peaches, Plums",
+     "publisher": "University of Maryland Extension",
+     "region": "US",
+     "url": "https://extension.umd.edu/resource/growing-stone-fruits-home-garden-cherries-peaches-plums"
+    },
+    {
+     "id": "oregonstate-em9219-sweet-cherry-ipm",
+     "title": "An Integrated Pest Management Strategic Plan for Sweet Cherries in Oregon and Washington (EM 9219)",
+     "publisher": "Oregon State University Extension Service",
+     "region": "US",
+     "url": "https://extension.oregonstate.edu/sites/extd8/files/documents/em9219.pdf"
+    },
+    {
+     "id": "isu-protecting-trees-winter",
+     "title": "Protecting Trees and Shrubs in Winter",
+     "publisher": "Iowa State University Extension and Outreach",
+     "region": "US",
+     "url": "https://yardandgarden.extension.iastate.edu/how-to/protecting-trees-and-shrubs-winter"
+    },
+    {
+     "id": "ucipm-watering-fruit-and-nut-trees",
+     "title": "Watering Fruit and Nut Trees",
+     "publisher": "UC Statewide IPM Program, University of California Agriculture and Natural Resources",
+     "region": "US",
+     "url": "https://ipm.ucanr.edu/home-and-landscape/watering-fruit-and-nut-trees/"
+    },
+    {
+     "id": "umn-pears",
+     "title": "Growing pears in the home garden",
+     "publisher": "University of Minnesota Extension",
+     "region": "US",
+     "url": "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/growing-pears"
+    }
+   ],
+   "guides": {
+    "usual by-after-harvest": {
+     "when": "harvestDone",
+     "steps": [
+      {
+       "id": "byHangingAndOverlapping",
+       "title": "Уберите свисающие ветви",
+       "pins": {
+        "low": "Ветви, которые низко свисают.",
+        "crossing": "Ветви, которые ложатся друг на друга: одну из них уберите."
+       },
+       "text": "Обрезайте сразу, как соберёте урожай.",
+       "why": "Раны успеют зарасти до зимы.",
+       "show": "cut",
+       "picture": "treeWithLeaderInLeaf-of-low-crossing-upright-cut-low-crossing",
+       "marks": [
+        {
+         "at": [
+          90.4,
+          62.7
+         ],
+         "tip": [
+          75,
+          68.1
+         ]
+        },
+        {
+         "at": [
+          90.4,
+          20.3
+         ],
+         "tip": [
+          63.1,
+          24.7
+         ]
+        }
+       ]
+      },
+      {
+       "id": "byRivals",
+       "title": "Уберите растущее вверх",
+       "text": "Вырежьте сильные побеги, растущие прямо вверх, соперников главного ствола и побеги на стволе ниже первых основных ветвей. Ствол сейчас не укорачивайте. Когда дерево вырастет до 2,5–3 м, весной срежьте верх ствола над боковой ветвью.",
+       "show": "cut",
+       "picture": "treeWithLeaderInLeaf-of-low-crossing-upright-cut-upright-without-low-crossing",
+       "marks": []
+      },
+      {
+       "id": "byLeader",
+       "title": "Что должно получиться",
+       "text": "Один ствол выше всего остального, а ветви расходятся равномерно и растут почти горизонтально.",
+       "show": "result",
+       "picture": "treeWithLeaderInLeaf-of-low-crossing-upright-without-low-crossing-upright",
+       "marks": []
+      }
+     ]
+    }
+   }
+  },
+  "en": {
+   "sources": [
+    {
+     "id": "psu-cherries-garden",
+     "title": "Cherries in the Garden and the Kitchen (updated Jan 2024)",
+     "publisher": "Penn State Extension",
+     "region": "US",
+     "url": "https://extension.psu.edu/cherries-in-the-garden-and-the-kitchen"
+    },
+    {
+     "id": "isu-cherries",
+     "title": "Growing Cherries in the Home Garden",
+     "publisher": "Iowa State University Extension and Outreach",
+     "region": "US",
+     "url": "https://yardandgarden.extension.iastate.edu/how-to/growing-cherries-home-garden"
+    },
+    {
+     "id": "rhs-cherries",
+     "title": "How to grow cherries",
+     "publisher": "Royal Horticultural Society",
+     "region": "GB",
+     "url": "https://www.rhs.org.uk/fruit/cherries/grow-your-own"
+    },
+    {
+     "id": "umd-starting-home-fruit-garden",
+     "title": "Starting a Home Fruit Garden",
+     "publisher": "University of Maryland Extension",
+     "region": "US",
+     "url": "https://extension.umd.edu/resource/starting-home-fruit-garden"
+    },
+    {
+     "id": "umd-growing-stone-fruits",
+     "title": "Growing Stone Fruits in a Home Garden - Cherries, Peaches, Plums",
+     "publisher": "University of Maryland Extension",
+     "region": "US",
+     "url": "https://extension.umd.edu/resource/growing-stone-fruits-home-garden-cherries-peaches-plums"
+    },
+    {
+     "id": "psu-open-center-home-fruit-trees",
+     "title": "Pruning and Training Home Fruit Trees to an Open Center",
+     "publisher": "Penn State Extension",
+     "region": "US",
+     "url": "https://extension.psu.edu/pruning-and-training-home-fruit-trees-to-an-open-center"
+    },
+    {
+     "id": "oregonstate-ec819-tree-fruits-nuts-home",
+     "title": "Growing tree fruits and nuts at home (EC 819)",
+     "publisher": "Oregon State University Extension Service",
+     "region": "US",
+     "url": "https://extension.oregonstate.edu/sites/default/files/catalog/auto/EC819.pdf"
+    },
+    {
+     "id": "tennessee-home-tree-fruit-plan-sp307h",
+     "title": "Home Tree Fruit Plan (David W. Lockwood)",
+     "publisher": "University of Tennessee Agricultural Extension Service",
+     "region": "US",
+     "url": "https://uthort.tennessee.edu/wp-content/uploads/sites/228/2023/11/SP307-H.pdf"
+    },
+    {
+     "id": "rhs-fruit-production-chart",
+     "title": "Fruit production chart",
+     "publisher": "Royal Horticultural Society",
+     "region": "GB",
+     "url": "https://www.rhs.org.uk/advice/pdfs/fruitproductionchart.pdf"
+    },
+    {
+     "id": "usu-backyard-fruit-production",
+     "title": "Backyard Fruit Production in Utah's High Mountain Valleys",
+     "publisher": "Utah State University Extension",
+     "region": "US",
+     "url": "https://extension.usu.edu/yardandgarden/research/backyard-fruit-production-in-utah.pdf"
+    },
+    {
+     "id": "isu-protecting-trees-winter",
+     "title": "Protecting Trees and Shrubs in Winter",
+     "publisher": "Iowa State University Extension and Outreach",
+     "region": "US",
+     "url": "https://yardandgarden.extension.iastate.edu/how-to/protecting-trees-and-shrubs-winter"
+    }
+   ],
+   "guides": {
+    "usual psu-after-harvest": {
+     "when": "harvestDone",
+     "steps": [
+      {
+       "id": "sweetBrokenFirst",
+       "title": "First cut out what is sick",
+       "text": "Prune once you have picked the fruit, not in winter: the tree cannot protect the cuts from canker then. Cut out broken and sick branches.",
+       "show": "cut",
+       "picture": "treeOpenInLeaf-of-dead-upright-inward-cut-dead",
+       "marks": []
+      },
+      {
+       "id": "sweetUprightAndInside",
+       "title": "Open the middle",
+       "pins": {
+        "upright": "Strong branches that grow straight up. Leave the weaker ones.",
+        "inward": "Branches that shade the middle: thin them out or shorten them."
+       },
+       "text": "If the trunk goes up to the top, leave it whole. Do not cut much: a well shaped tree does not need it.",
+       "why": "With light and air inside, brown rot does less harm.",
+       "show": "cut",
+       "picture": "treeOpenInLeaf-of-dead-upright-inward-cut-upright-inward-without-dead",
+       "marks": [
+        {
+         "at": [
+          48.1,
+          5.1
+         ],
+         "tip": [
+          40,
+          12.1
+         ]
+        },
+        {
+         "at": [
+          64.1,
+          6.8
+         ],
+         "tip": [
+          47.6,
+          19.4
+         ]
+        }
+       ]
+      },
+      {
+       "id": "sweetOpen",
+       "title": "What you should have",
+       "text": "Three to five main branches spread evenly around the tree, and light in the middle.",
+       "show": "result",
+       "picture": "treeOpenInLeaf-of-dead-upright-inward-without-dead-upright-inward",
+       "marks": []
+      }
+     ]
+    }
+   }
   }
  }
 }
