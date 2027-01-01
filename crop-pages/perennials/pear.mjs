@@ -6,7 +6,7 @@ export default {
     lead: 'Сажайте с конца сентября до середины октября или рано весной, пока почки не раскрылись. Почти всем сортам нужна рядом груша другого сорта.',
     packet: 'Сажать с конца сентября до середины октября или рано весной',
     planting: [
-      ['Посадка осенью', 'с конца сентября до середины октября, на севере с сентября до начала октября'],
+      ['Посадка осенью', 'с конца сентября до середины октября, на севере в сентябре и начале октября'],
       ['Посадка весной', 'как только земля полностью оттает и пока почки не раскрылись'],
     ],
     harvest: { usual: 'Урожай' },
@@ -41,7 +41,7 @@ export default {
       ['Заморозки', 'Груша цветёт раньше яблони, и заморозки для неё опаснее. Если ночью обещают −2 °C или холоднее, небольшое дерево накройте укрывным материалом. Днём снимите его, чтобы к цветкам попали пчёлы. Молодые завязи страдают уже при −1…−2 °C, укрывайте и их.'],
       ['Лишняя завязь', 'Часть мелких груш в июне опадёт сама. Если осталось много, в конце июня или начале июля оставьте по одной-две в пучке, через 10–15 см.'],
       ['Бактериальный ожог', 'Если летом концы побегов побурели и согнулись крючком, это похоже на бактериальный ожог, он может погубить дерево. Не ждите весны: сразу срежьте такие побеги не меньше чем на 15 см ниже потемневшей коры и выбросьте. После каждого среза протирайте инструмент спиртом.'],
-      ['Зима', 'Осенью покрасьте ствол и развилки ветвей садовой краской, тогда кора не потрескается от зимнего солнца. Если не успели, сделайте это в марте. От мышей и зайцев поставьте вокруг ствола мелкую сетку высотой около метра, чтобы была выше снега, и заглубите её в землю на 5 см.'],
+      ['Зима', 'Осенью покрасьте ствол и развилки ветвей белой садовой краской: зимнее солнце нагревает кору, и она трескается. Молодым деревьям это нужнее всего. Известью гладкую кору не белите. Если не успели осенью, покрасьте в марте. От мышей и зайцев оградите ствол мелкой металлической сеткой до самых нижних ветвей. Поставьте её свободно, в нескольких сантиметрах от коры, и заглубите в землю на 5 см. Если снега много, а ветви низкие, оградите всё деревце сеткой повыше.'],
       ['Сбор', 'Снимайте груши твёрдыми, когда кожица из тёмно-зелёной станет светлее. На дереве они перезревают и становятся невкусными. Дома летние груши дойдут примерно за неделю, поздние могут лежать месяцами при температуре от −1 до +2 °C.'],
     ],
     pruning: {
@@ -145,6 +145,7 @@ export default {
       ['Food', 'Go easy. If the branches grew less than 12 in (30 cm) last year, spread compost under the tree in spring. Too much food brings soft growth that catches fire blight, the worst disease of pears in the US.'],
       ['Frost', 'Pears flower before apples, so late frosts hit them harder. Open flowers are damaged at about 28 °F (−2 °C). If a night that cold is forecast, cover a small tree with row cover (garden fleece).'],
       ['Thinning', 'Some small pears drop by themselves in early summer. If the tree still carries a lot, leave one or two in each cluster, 4–6 in (10–15 cm) apart.'],
+      ['Fire blight', 'If shoots turn brown and bend over like a hook, it is probably fire blight, which can kill the tree. Don’t wait for winter: cut them off at once, at least 6 in (15 cm) below the discolored bark, and throw them away. Disinfect the tool after each cut.'],
       ['Winter', 'In late fall (autumn) put a white guard around the trunk of a young tree, pushed 2 in (5 cm) into the soil. It protects the bark from winter sun, voles and rabbits. Loosen it as the trunk grows.'],
       ['Picking', 'Do not let pears ripen on the tree, or they turn gritty. Pick them firm, when the skin changes from dark to lighter green and the pear comes off with a lift and a twist. Let them soften indoors: early ones take about a week, late ones can take months. Asian pears ripen on the tree.'],
     ],
@@ -172,7 +173,7 @@ export default {
             [
               'An old, neglected tree',
               [
-                'Spread the work over a few years. Take out two or three large branches in the first year to let in light, and a few more in the second.',
+                'Spread the work over a few years. In the first year take out one or two large branches that crowd the crown most, together no more than a fifth of it. Go on the next year.',
                 'Start the cut on a large branch from below, then saw from above, so that it does not tear the bark. Cut just outside the swollen ring where the branch begins.',
               ],
             ],
@@ -183,8 +184,7 @@ export default {
         // The short fruiting branches: umd-growing-apple-and-pear-trees, Spurs.
         pearDeadFirst: {
           title: 'Cut out what is dead, broken or diseased',
-          text: 'Take each branch off whole, where it begins. Leave the short, stubby live shoots on older branches: they carry the pears.',
-          why: 'Shoots that turn brown and bend over like a hook have fire blight. Cut at least 6 in (15 cm) below the discolored bark, and disinfect the tool after each cut.',
+          text: 'Take a dead branch off whole, where it begins. If only the end is broken or dead, cut back to healthy wood, just above a side branch. Leave the short, stubby live shoots on older branches: they carry the pears.',
         },
         treeCrossingAndLow: {
           title: 'Take out what is in the way',
