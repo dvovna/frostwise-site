@@ -44,7 +44,7 @@ The pages of the crops are written from the app's data too, except the six writt
 `node crop-pages/take.mjs ../garden-planner && node crop-pages/build.mjs`. It also writes their part of
 `sitemap.xml` the page of all crops, `/crops/`, and the seed packets of the home page. `crops.js` looks for a name among
 the packets there. The words around the data are in
-`crop-pages/words.mjs`. The pictures are old engravings from Wikimedia Commons with their ink coloured by us:
+`crop-pages/words.mjs`. The pictures are old engravings from Wikimedia Commons and the Internet Archive (the fruit trees mostly from Duhamel du Monceau, 1768) with their ink coloured by us:
 `crop-pages/pictures/info.json` has each file's address and licence, `zones.json` the colours. To make them again,
 save the files as `engr/<crop id>.png` in an empty folder beside copies of these scripts and run `prep.py`, `ink.py`
 and `export.py <this repository>` there (Python with Pillow and NumPy). A picture that is not in the public domain is

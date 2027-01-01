@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { existsSync, readFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import path from 'node:path';
 import { test } from 'node:test';
 
 import { TEXTS } from '../cities/texts.mjs';
@@ -41,9 +43,15 @@ const lefts = (html, pattern) => [...html.matchAll(pattern)].map((match) => Numb
 
 test('the pages are what cities/build.mjs writes', () => {
   const files = [...pages.map(({ path }) => path), 'when-to-plant/in/index.html', 'ru/when-to-plant/v/index.html', 'sitemap.xml'];
-  const before = files.map(read);
-  execFileSync(process.execPath, ['cities/build.mjs'], { cwd: root });
-  assert.deepEqual(files.map(read), before);
+  // In a copy: another file of tests may be reading the pages at this moment.
+  const copy = mkdtempSync(path.join(tmpdir(), 'frostwise-cities-'));
+  try {
+    for (const one of ['cities', 'menu', 'stores.mjs', 'sitemap.xml', 'package.json']) cpSync(new URL(one, root), path.join(copy, one), { recursive: true });
+    execFileSync(process.execPath, [path.join(copy, 'cities/build.mjs')]);
+    for (const file of files) assert.equal(read(file), readFileSync(path.join(copy, file), 'utf8'), file);
+  } finally {
+    rmSync(copy, { recursive: true });
+  }
 });
 
 test("a city's page carries its sections in order", () => {

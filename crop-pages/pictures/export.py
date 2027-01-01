@@ -10,12 +10,10 @@ for f in sorted(os.listdir('out')):
     book=['Vilmorin-Andrieux, Les plantes potagères',1883 if '1883' in t else 1904]
     if id=='dill': book=['O. W. Thomé, Flora von Deutschland',1885]
     if id=='coriander': book=['The American Cyclopædia',1879]
-    if id in ('apple','raspberry','pear'): book=["The Gardener's Assistant",1910]
+    if id in ('apple','raspberry'): book=["The Gardener's Assistant",1910]
     if id=='chives': book=['Vilmorin-Andrieux, The Vegetable Garden',1920]
-    if id=='sweet-cherry': book=['Giuseppe Pera after D. del Pino, Ciliegia Acquajuola',1832]
-    if id=='cherry': book=['John Stockdale, May Duke Cherry',1789]
     if 'book' in v: book=[v['book'],v['year']]
-    near={'near':True} if id=='daikon' else {}
+    near={'near':True} if id in ('daikon','cherry-plum') else {}
     made.append(id); P[id]=dict(near,width=im.width,height=im.height,book=book[0],year=book[1],page=v['page'],licence=None if v['lic']=='Public domain' else v['lic'])
 # Lighter copies, for a page that shows many of them.
 os.makedirs(R+'/img/plants/middle',exist_ok=True)

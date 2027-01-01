@@ -11,6 +11,18 @@
    358
   ]
  },
+ "apricot": {
+  "width": 679,
+  "height": 720,
+  "book": "Duhamel du Monceau, Traité des arbres fruitiers",
+  "year": 1768,
+  "page": "https://archive.org/details/BIUSante_07605x01/page/n200",
+  "licence": "BIU Santé Paris, Licence Ouverte",
+  "middle": [
+   377,
+   400
+  ]
+ },
  "aronia": {
   "width": 720,
   "height": 393,
@@ -216,15 +228,28 @@
   ]
  },
  "cherry": {
-  "width": 720,
-  "height": 502,
-  "book": "John Stockdale, May Duke Cherry",
-  "year": 1789,
-  "page": "https://wellcomecollection.org/images/kmkxw9ze",
-  "licence": null,
+  "width": 606,
+  "height": 720,
+  "book": "Duhamel du Monceau, Traité des arbres fruitiers",
+  "year": 1768,
+  "page": "https://archive.org/details/BIUSante_07605x01/page/n264",
+  "licence": "BIU Santé Paris, Licence Ouverte",
   "middle": [
-   400,
-   279
+   337,
+   400
+  ]
+ },
+ "cherry-plum": {
+  "near": true,
+  "width": 638,
+  "height": 720,
+  "book": "Duhamel du Monceau, Traité des arbres fruitiers",
+  "year": 1768,
+  "page": "https://archive.org/details/BIUSante_07605x02/page/n169",
+  "licence": "BIU Santé Paris, Licence Ouverte",
+  "middle": [
+   354,
+   400
   ]
  },
  "chives": {
@@ -300,6 +325,18 @@
    400
   ]
  },
+ "fig": {
+  "width": 532,
+  "height": 720,
+  "book": "Duhamel du Monceau, Traité des arbres fruitiers",
+  "year": 1768,
+  "page": "https://archive.org/details/BIUSante_07605x01/page/n287",
+  "licence": "BIU Santé Paris, Licence Ouverte",
+  "middle": [
+   296,
+   400
+  ]
+ },
  "garlic": {
   "width": 720,
   "height": 588,
@@ -358,6 +395,18 @@
   "middle": [
    400,
    312
+  ]
+ },
+ "hazel": {
+  "width": 581,
+  "height": 720,
+  "book": "The Gardener's Assistant",
+  "year": 1910,
+  "page": "https://archive.org/details/gardenersassista05thom/page/n79",
+  "licence": null,
+  "middle": [
+   323,
+   400
   ]
  },
  "horseradish": {
@@ -552,16 +601,40 @@
    400
   ]
  },
- "pear": {
-  "width": 538,
+ "peach": {
+  "width": 592,
   "height": 720,
-  "book": "The Gardener's Assistant",
-  "year": 1910,
-  "page": "https://archive.org/details/gardenersassista04thom/page/n172",
-  "licence": null,
+  "book": "Duhamel du Monceau, Traité des arbres fruitiers",
+  "year": 1768,
+  "page": "https://archive.org/details/BIUSante_07605x02/page/n79",
+  "licence": "BIU Santé Paris, Licence Ouverte",
   "middle": [
-   299,
+   329,
    400
+  ]
+ },
+ "pear": {
+  "width": 579,
+  "height": 720,
+  "book": "Duhamel du Monceau, Traité des arbres fruitiers",
+  "year": 1768,
+  "page": "https://archive.org/details/BIUSante_07605x02/page/n353",
+  "licence": "BIU Santé Paris, Licence Ouverte",
+  "middle": [
+   322,
+   400
+  ]
+ },
+ "plum": {
+  "width": 720,
+  "height": 672,
+  "book": "Duhamel du Monceau, Traité des arbres fruitiers",
+  "year": 1768,
+  "page": "https://archive.org/details/BIUSante_07605x02/page/n162",
+  "licence": "BIU Santé Paris, Licence Ouverte",
+  "middle": [
+   400,
+   373
   ]
  },
  "pole-bean": {
@@ -598,6 +671,18 @@
   "middle": [
    400,
    335
+  ]
+ },
+ "quince": {
+  "width": 535,
+  "height": 720,
+  "book": "Duhamel du Monceau, Traité des arbres fruitiers",
+  "year": 1768,
+  "page": "https://archive.org/details/BIUSante_07605x01/page/n274",
+  "licence": "BIU Santé Paris, Licence Ouverte",
+  "middle": [
+   297,
+   400
   ]
  },
  "radish": {
@@ -709,15 +794,15 @@
   ]
  },
  "sweet-cherry": {
-  "width": 666,
-  "height": 701,
-  "book": "Giuseppe Pera after D. del Pino, Ciliegia Acquajuola",
-  "year": 1832,
-  "page": "https://wellcomecollection.org/images/ty2jefb3",
-  "licence": null,
+  "width": 720,
+  "height": 559,
+  "book": "Duhamel du Monceau, Traité des arbres fruitiers",
+  "year": 1768,
+  "page": "https://archive.org/details/BIUSante_07605x01/page/n254",
+  "licence": "BIU Santé Paris, Licence Ouverte",
   "middle": [
-   380,
-   400
+   400,
+   311
   ]
  },
  "sweet-corn": {
